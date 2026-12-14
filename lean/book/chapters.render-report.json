@@ -1,5 +1,5 @@
 {
-  "code_references": 38745,
+  "code_references": 39048,
   "previews": {
     "Chapter01.html": {
       "elements": 350,
@@ -54,41 +54,41 @@
       "distinct": 279
     },
     "Chapter14.html": {
-      "elements": 232,
-      "distinct": 58
+      "elements": 259,
+      "distinct": 69
     },
     "lemma-index.html": {
-      "elements": 4238,
-      "distinct": 4238
+      "elements": 4271,
+      "distinct": 4271
     },
     "results.html": {
-      "elements": 5520,
-      "distinct": 2030
+      "elements": 5763,
+      "distinct": 2068
     },
     "related-work.html": {
       "elements": 4,
       "distinct": 4
     },
     "statements.html": {
-      "elements": 522,
-      "distinct": 440
+      "elements": 535,
+      "distinct": 453
     },
     "sources.html": {
-      "elements": 18563,
-      "distinct": 5253
+      "elements": 18920,
+      "distinct": 5286
     }
   },
   "results": {
-    "entries": 235,
+    "entries": 238,
     "highlights": 26,
     "proofs": {
       "lean": 129,
-      "analysis": 75,
+      "analysis": 78,
       "written": 27,
       "mixed": 4
     },
-    "linked_lemmas": 674,
-    "linked_definitions": 235,
+    "linked_lemmas": 677,
+    "linked_definitions": 241,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
@@ -97,24 +97,24 @@
       "Spread.equality_family",
       "Spread.same_visits"
     ],
-    "expressions": 1535
+    "expressions": 1560
   },
   "register": {
     "guide": 135,
     "report": 544,
-    "notes": 137,
+    "notes": 142,
     "topics": 25,
     "labels": {
-      "lean": 110,
+      "lean": 115,
       "partial": 35,
       "written": 663,
       "history": 8
     },
-    "expressions": 6191
+    "expressions": 6217
   },
   "sources": {
-    "core": 2812,
-    "mathlib": 1471,
+    "core": 2815,
+    "mathlib": 1501,
     "private": 506,
     "earlier": 464,
     "research": 530,
@@ -143,8 +143,8 @@
     "expressions": 109
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 249,
-  "public_declarations": 2812,
+  "modules": 250,
+  "public_declarations": 2815,
   "chapters": [
     {
       "module_count": 4,
@@ -342,16 +342,16 @@
       ]
     },
     {
-      "module_count": 5,
-      "public_declaration_count": 23,
+      "module_count": 6,
+      "public_declaration_count": 26,
       "source_coverage_exact": true,
-      "narrative_word_count": 1809,
+      "narrative_word_count": 2250,
       "proof_disclosure_count": 3,
       "solution_disclosure_count": 2,
-      "manifest_sha256": "5637a406f8591c484df2795e87ba9bb8fa59ea9f4e708258bae43fe9b79c5756",
-      "html_sha256": "7b66d3beafe4499a28a4880a09388f527d87a4b9e7c43eedcddd1d65a91cf8cc",
+      "manifest_sha256": "687852ddca3376917d211b45752d18d11b64d198302b3089e93694a0ea5cc1e6",
+      "html_sha256": "5b48d73dfe222f1cae1f52eb43a7b95e39035e985858a7f9df469012ebb2c990",
       "page": "Chapter14.html",
-      "expressions": 176,
+      "expressions": 219,
       "exercises": [
         "14.1",
         "14.2"
@@ -360,10 +360,10 @@
   ],
   "index_sha256": {
     "index.html": "a0ffec49af5f10b4b5377087b7784477784b4ef27666a1c9a9f61297a185bd51",
-    "lemma-index.html": "2dbb8c8cd7f87d207965ce6022bf1f4d63e03a843aa9071a36d1f906b28339ed",
-    "results.html": "daee9991e3a3b3d744f77fb6c5905b3a2d08126e58910c2168791c7018a42eee",
-    "related-work.html": "3833e75309118ab767d5ee314c3ed0ae36d8ae5000765d7249462ec964701046",
-    "statements.html": "99e1f3d06981941ee2a023e58a7b9fc57f3a58a9d8f8b1f48436041e0f6192b6",
-    "sources.html": "4a7faa45990f83f3cdf8a3dcd38f846c6c0c47c6574ddbc94af7d340b5f50327"
+    "lemma-index.html": "38708f54758ff96fd5e2e9dfa4cd0ae58ff06d066f9183d85e9ed6aa265de02d",
+    "results.html": "9e1a55180d3ccec8cc2efa0cb143b7b2bd5ed8bb6c669f539a38a3fd093dbeb5",
+    "related-work.html": "74fdad6e2b0dec981ece61f8bd2f55296393c67f3f61855ada35129988d09b8d",
+    "statements.html": "2db1eec0cd0b21041e904985341129d5b2dbb7ce58291829549c9f85b48ea61b",
+    "sources.html": "136a81abc654686ecb361ddef7eb5069a7c93181fcc3e8c380ea06059f7c7314"
   }
 }

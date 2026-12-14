@@ -459,4 +459,7 @@
 'Collatz.FirstRows.top_by_time' does not depend on any axioms
 'Collatz.FirstRows.later_member' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.FirstRows.high_split' does not depend on any axioms
+'Collatz.FirstRows.raised_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.raised_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.double_example' does not depend on any axioms
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

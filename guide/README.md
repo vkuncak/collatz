@@ -6,7 +6,7 @@ Understanding the behavior of the iterates and their bounds is a research goal i
 
 [The top three values](fall_clock.md#the-four-largest-entries) in the table with $2^t$ starts through $t$ steps occur only on the last row for $t\ge2$. Lower the target a little and [a binomial count](fall_clock.md#how-many-entries-come-close) gives the number of different high entries up to constant factors. Most of them first appear in a bounded number of final columns above the three-quarter threshold.
 
-At the center, [the median time of first appearance](fall_clock.md#how-late-is-half-the-high-list) lies a square-root number of columns before the deadline. In a longer table [two groups of high values](fall_clock.md#same-proportions-very-different-sums) have asymptotically equal counts and the same limiting proportions at fixed multiples of the cutoff. Only the later group keeps a positive share of the high sum.
+At the center, [the median time of first appearance](fall_clock.md#how-late-is-half-the-high-list) lies a square-root number of columns before the deadline. In a longer table [two groups of high values](fall_clock.md#same-proportions-very-different-sums) have asymptotically equal counts and the same limiting proportions at fixed multiples of the cutoff. Only the later group keeps a positive share of the high sum. In units of the threshold [the two means](fall_clock.md#when-the-two-averages-part-company) grow as a square root and linearly.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).
 

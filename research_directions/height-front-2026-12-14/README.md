@@ -134,6 +134,14 @@ compare those groups for $n=1,2$. These small examples have
 changed substantially by the second observation and still lie
 far from their limits.
 
+[Raising the cutoff](../../research_report/fall_clock.md#raising-the-cutoff-in-both-groups)
+distinguishes the groups even by count once the displacement
+on the log scale exceeds the square-root range. The [means](../../lean-mathlib/CollatzAnalysis/GroupMeans.lean)
+divided by $432^n$ have orders $\sqrt n$ and $n$.
+An exact [endpoint calculation](../../lean-mathlib/CollatzAnalysis/WalkRamp.lean)
+estimates occupation times for the comparison walk, with
+a uniform additive error after multiplication by the drift.
+
 ## Questions to separate
 
 - Can the same law hold when the deadline exceeds the bit length

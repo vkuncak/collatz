@@ -330,7 +330,13 @@ The [early and late groups](results.html#r-high-halves)
 give a direct comparison with sampling by weight. Their
 conditional height distributions agree at every fixed
 multiple of the threshold in the limit. Their shares of
-the high sum tend to zero and one.
+the high sum tend to zero and one. [Moving the cutoff](results.html#r-raised-cut)
+separates the laws, and [the means](results.html#r-group-means)
+grow at different rates in units of the cutoff. A classical
+exponential martingale for the independent walk gives a useful
+correction after clipping. It bounds [the error in the occupation
+time calculation](results.html#r-walk-ramp) uniformly. The table
+itself counts each distinct value just once.
 
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and

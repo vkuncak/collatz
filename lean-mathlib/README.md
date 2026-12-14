@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [636 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [662 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -242,6 +242,26 @@ and `Table.over_ratio_at` through their explicit hypotheses.
 lake build CollatzAnalysis.CenterCount CollatzAnalysis.DiscoveryPercentile CollatzAnalysis.CenterExample CollatzAnalysis.EarlySum
 lake env leanchecker -v CollatzAnalysis.CenterCount CollatzAnalysis.Reindex CollatzAnalysis.EarlierTable CollatzAnalysis.CenterTime CollatzAnalysis.DiscoveryPercentile CollatzAnalysis.CenterExample
 lake env leanchecker -v CollatzAnalysis.HighFraction CollatzAnalysis.EarlySum
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Comparing the high means
+
+[MovingFactor](CollatzAnalysis/MovingFactor.lean) raises the
+cutoff in the early and late groups. The binomial limit at a
+nonzero offset is explicit only in `Table.raised_early` here.
+[DyadicTally](CollatzAnalysis/DyadicTally.lean) uses many
+different cutoffs at once to prove a lower bound on the sum.
+[GroupMeans](CollatzAnalysis/GroupMeans.lean) compares the
+means. [WalkRamp](CollatzAnalysis/WalkRamp.lean) bounds the
+occupation time of the comparison walk for every cutoff using
+the expected excess at the last step. These finite bounds and
+the two rates in `Table.early_mean` and `Table.late_mean`
+are unconditional.
+
+```sh
+lake build CollatzAnalysis.GroupMeans CollatzAnalysis.WalkRamp
+lake env leanchecker -v CollatzAnalysis.MovingFactor CollatzAnalysis.DyadicTally CollatzAnalysis.GroupMeans CollatzAnalysis.WalkRamp
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

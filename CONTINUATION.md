@@ -38,7 +38,7 @@ constant refinements is in progress.
 now has a Lean proof. The two profile statistics have the
 same transition under the classical binomial limit as an
 explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
-and [636 checked statements](lean-mathlib/clock_verification.txt)
+and [662 checked statements](lean-mathlib/clock_verification.txt)
 including the preceding development.
 
 [PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
@@ -51,7 +51,7 @@ now answers Chapter 13's question for $N=2^t$ and more generally
 when $2^t=o(N\sqrt{t+1})$. [RootPath](lean/Collatz/RootPath.lean)
 and the seven new [Mathlib modules](lean-mathlib/README.md#estimates-for-the-actual-table)
 passed kernel replay. The [core checks](lean/fall_clock_verification.txt)
-now cover 462 statements. At the center the count above or at
+now cover 465 statements. At the center the count above or at
 $27^n$ from $16^n$ starts through $4n$ steps grows as
 $(K/2)(256/27)^n$. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49267767844)
 passed at `0d0a8dc791ec42abe4c69a50b3c9897dbb831fe1`.
@@ -127,6 +127,25 @@ Test the order of the group means. Compare actual counts, sums
 and higher powers without forgetting that the last column of
 a single period can depend on the first representative. No time
 has been spent on successive constant refinements.
+
+[The center clock](https://github.com/vkuncak/collatz/commit/ee9358cad925731f1101394cf38da647fff311e0)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49283972711).
+[Raising the cutoff](research_report/fall_clock.md#raising-the-cutoff-in-both-groups)
+and [charging many heights](lean-mathlib/CollatzAnalysis/DyadicTally.lean)
+prove the early and late mean orders $\sqrt n$ and $n$ in
+units of $432^n$. The [walk calculation](research_report/fall_clock.md#occupation-times-from-one-endpoint)
+can replace the integral in the prediction question. It reduces
+a whole sum of tail probabilities to one terminal excess with
+bounded error after multiplying the sum by the drift.
+
+**Priority reassessment.** Check whether the comparison of
+first appearances with binomial probabilities still works on
+the smaller scale of the early sum. A uniform per-column error
+going to zero suffices near the middle if the tails can be
+summed. Then compare higher powers of height with both of these
+sampling rules. This changes the question from fitting a bound
+to explaining which parts of the table contribute. No sequence
+of constant refinements is in progress.
 
 ## 14 December 2026 · Height and iteration depth
 

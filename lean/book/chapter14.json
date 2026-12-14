@@ -22,6 +22,10 @@
     {
       "path": "Collatz/HighSplit.lean",
       "title": "Same proportions, very different sums"
+    },
+    {
+      "path": "Collatz/HeightFactors.lean",
+      "title": "Raising the cutoff"
     }
   ],
   "expected_exercises": [

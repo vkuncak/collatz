@@ -2810,5 +2810,133 @@ matter here. The normal laws of [Kontorovich and Lagarias,
 §§3,5](https://arxiv.org/abs/0910.1944) concern a model or
 trajectories sampled at their inputs.
 
-**Open question** How quickly do the two group means separate
-when measured in units of the height threshold?
+## Raising the cutoff in both groups
+
+Keep $N=256^n$, $X=432^n=Ne^{4n\gamma}$ and the split
+at time $4n$ through $8n$. Let $H=|A|+|B|$. For $b\ge1$
+write $A_b$ and $B_b$ for the parts of the two groups
+at least $bX$. Raising the cutoff commutes with splitting
+by first appearance. See [the core list proof](../lean/Collatz/HeightFactors.lean).
+
+### A square root on the logarithmic scale
+
+Let $b=b_n\ge1$ and $\log b=o(n)$. Then
+$b(|A_b|+|B_b|)/H\to1$. Separately,
+
+$
+ \frac bH(|A_b|,|B_b|)\longrightarrow
+ \begin{cases}
+ (1/2,1/2)&\log b=o(\sqrt n),\\
+ (0,1)&\log b/\sqrt n\to\infty .
+ \end{cases}
+$
+
+**Proof.** In the full table the gap between the typical
+log height of the last column and the cutoff, both relative
+to $N$, is $4n\gamma-\log b$. We need only that gap divided
+by $w(8n)=\sqrt{8n+1}$ tend to positive infinity. The scaled
+count tends to $K$, as it does at $b=1$. In the early table
+the offset from the center is $\log b$. Apply the midpoint
+or the estimate ahead of the center, then divide by the
+scaled count at the original threshold in the full table.
+Subtract to get the late part. In between, if
+$\log b/w(4n)\to z$, the [conditional transfer](../lean-mathlib/CollatzAnalysis/MovingFactor.lean)
+gives $(q,1-q)$ for a supplied binomial upper tail limit $q$
+at $z$. The two displayed limits use no external input.
+
+### How far the means separate
+
+Write $\mu_A,\mu_B$ for the arithmetic means. Then
+
+$
+ \mu_A/X=\Theta(\sqrt n),\qquad \mu_B/(nX)\to8\gamma.
+$
+
+**Proof.** For some $c>0$ and all sufficiently large $n$,
+$2^j|A_{2^j}|/H\ge1/4$ simultaneously for all integers
+$0\le j\le c w(4n)$. Otherwise choose failures with
+$n\to\infty$ and $j/w(4n)\to0$, contradicting the first
+limit above. The [sequence lemma](#a-sequence-lemma-for-changing-clocks)
+handles the change of index. Now for any finite set $D$ of
+nonnegative numbers, $X\ge0$ and any $m$,
+
+$
+ \sum_{j<m}2^j X\,\#\{y\in D:y\ge2^jX\}
+ \le 2\sum_{y\in D,\ y\ge X} y.
+$
+
+Sum first over the geometric sequence of charges to each
+$y$. Apply this with $D=A$ and $m=\lfloor c w(4n)\rfloor+1$.
+It gives the lower bound $\sum_A y\ge mXH/8$. This argument
+needs uniformity in $j$, beyond pointwise convergence at
+each fixed multiple. For the other direction use the
+[finite error bound](#a-finite-bound-for-the-fixed-test).
+It gives $\sum_A y=O(N^2\sqrt n)$, and $X|A|/N^2\to K/2$.
+Finally $\sum_B y/(nN^2)\to 4\gamma K$ from the half of the
+table's sum carried by $B$. Divide by $X|B|/N^2\to K/2$.
+[DyadicTally](../lean-mathlib/CollatzAnalysis/DyadicTally.lean)
+and [GroupMeans](../lean-mathlib/CollatzAnalysis/GroupMeans.lean)
+check the finite inequality, both orders and the late limit.
+
+## Occupation times from one endpoint
+
+A way to compute the leading early sum would be to add
+the comparison probabilities at a fixed cutoff. Usually
+this calls for an integral over many times. Here a bounded
+correction suffices.
+
+### An error bounded independently of the cutoff
+
+Start $S_0=0$. Each independent step adds $a=\log(3/2)$
+with probability $3/4$ or $-d=-\log2$ with probability
+$1/4$. For any $k$ and real $x$,
+
+$
+ 0\le \mathbb E(S_k-x)_+-(-x)_+
+    -\gamma\sum_{i=0}^{k-1}\Pr(S_i\ge x)\le 2.
+$
+
+**Proof.** Write $Lf(x)=(f(x+d)+3f(x-a))/4$,
+$R(x)=(-x)_+$ and $C(x)=(1-e^x)_+$. Put
+$D=LR-R-\gamma\,1_{x\le0}$. We have $0\le D\le2(LC-C)$.
+
+* At $x\le0$, $4D=(x+d)_+$ and $4(LC-C)=(e^{x+d}-1)_+$.
+  Use $e^u\ge1+u$. The latter identity uses $(2+3\cdot2/3)/4=1$.
+* At $x>0$, $4D=3(a-x)_+$ and $4(LC-C)=3(1-e^{x-a})_+$.
+  For $0\le u=a-x\le a$, $1-e^{-u}\ge u e^{-u}\ge2u/3$.
+  Both sides vanish when $x\ge a$.
+
+Apply $L^i$, then sum over $i<k$. Both differences telescope.
+The error is at most $2(L^k C-C)\le2$ since $0\le C\le1$.
+The inclusive convention at equality matters in the first case.
+
+### A single boundary probability
+
+Let $p_j=\binom kj3^j/4^k$. Choose $h\in[0,k+1]$ so
+$j\log3-k\log2\ge x$ exactly when $j\ge h$ for $0\le j\le k$.
+Using $p_{k+1}=0$,
+
+$
+ \mathbb E(S_k-x)_+=(\gamma k-x)\Pr(S_k\ge x)
+                 +\tfrac14(\log3) h p_h.
+$
+
+Indeed $4(j-3k/4)p_j=j p_j-(j+1)p_{j+1}$. Sum this from
+$h$ through $k$. For $k=4n,x=4n\gamma$ the probability
+multiplied by $\gamma k-x$ drops out. The expected excess
+is exactly $\tfrac34(\log3)n m_n$ with
+$m_n=\binom{4n}{3n}(27/256)^n$ from
+[the center comparison](#how-the-two-regions-meet).
+
+[WalkRamp](../lean-mathlib/CollatzAnalysis/WalkRamp.lean)
+checks both finite identities in the form of sums and
+iterated operators. Adjacent binomial identities and the
+exponential martingale of a walk are classical tools.
+This application uses a clipped exponential to estimate
+the occupation time uniformly. It concerns the auxiliary
+walk. The next step is to prove that the errors in
+transferring back to distinct table entries are small
+enough on the scale $\sqrt n$.
+
+**Open question** What is the limiting ratio of $\mu_A$ to
+$X n m_n$?

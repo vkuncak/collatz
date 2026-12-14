@@ -139,5 +139,10 @@
   {"ids":"N134","lean":"CollatzAnalysis.Table.Fits.before_cut CollatzAnalysis.Table.Fits.after_cut CollatzAnalysis.Table.Fits.percentile CollatzAnalysis.Table.median_discovery","related":"center-time"},
   {"ids":"N135","partial":"CollatzAnalysis.Table.Fits.observed_limit","detail":"The transfer to any supplied binomial tail is proved. The usual central limit theorem identifies that input.","related":"center-law"},
   {"ids":"N136","lean":"CollatzAnalysis.Table.over_ratio_at CollatzAnalysis.Table.early_count CollatzAnalysis.Table.later_count CollatzAnalysis.Table.equal_counts CollatzAnalysis.Table.same_tails","related":"high-halves"},
-  {"ids":"N137","lean":"CollatzAnalysis.Table.early_bound CollatzAnalysis.Table.early_sum CollatzAnalysis.Table.later_sum CollatzAnalysis.Table.unequal_sums","related":"high-halves"}
+  {"ids":"N137","lean":"CollatzAnalysis.Table.early_bound CollatzAnalysis.Table.early_sum CollatzAnalysis.Table.later_sum CollatzAnalysis.Table.unequal_sums","related":"high-halves"},
+  {"ids":"N138","lean":"CollatzAnalysis.Table.raised_total CollatzAnalysis.Table.raised_early CollatzAnalysis.Table.factor_split","related":"raised-cut"},
+  {"ids":"N139","lean":"CollatzAnalysis.Table.dyadic_charge CollatzAnalysis.Table.dyadic_total","related":"group-means"},
+  {"ids":"N140","lean":"CollatzAnalysis.Table.early_uniform CollatzAnalysis.Table.early_mean CollatzAnalysis.Table.late_mean","related":"group-means"},
+  {"ids":"N141","lean":"CollatzAnalysis.Visits.ramp_step CollatzAnalysis.Visits.ramp_gain CollatzAnalysis.Visits.ramp_tally","related":"walk-ramp"},
+  {"ids":"N142","lean":"CollatzAnalysis.Visits.ramp_terminal CollatzAnalysis.Visits.ramp_center","related":"walk-ramp"}
 ]

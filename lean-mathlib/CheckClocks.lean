@@ -64,6 +64,10 @@ import CollatzAnalysis.DiscoveryPercentile
 import CollatzAnalysis.CenterExample
 import CollatzAnalysis.HighFraction
 import CollatzAnalysis.EarlySum
+import CollatzAnalysis.MovingFactor
+import CollatzAnalysis.DyadicTally
+import CollatzAnalysis.GroupMeans
+import CollatzAnalysis.WalkRamp
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -701,3 +705,29 @@ import CollatzAnalysis.EarlySum
 #print axioms CollatzAnalysis.Table.same_tails
 #print axioms CollatzAnalysis.Table.equal_counts
 #print axioms CollatzAnalysis.Table.unequal_sums
+#print axioms CollatzAnalysis.Table.scaled_to_raised
+#print axioms CollatzAnalysis.Table.raised_total
+#print axioms CollatzAnalysis.Table.raised_early
+#print axioms CollatzAnalysis.Table.raised_far
+#print axioms CollatzAnalysis.Table.raised_later
+#print axioms CollatzAnalysis.Table.early_dyadic
+#print axioms CollatzAnalysis.Table.early_uniform
+#print axioms CollatzAnalysis.Table.raised_sublinear
+#print axioms CollatzAnalysis.Table.factor_split
+#print axioms CollatzAnalysis.Table.dyadic_cost
+#print axioms CollatzAnalysis.Table.dyadic_charge
+#print axioms CollatzAnalysis.Table.dyadic_total
+#print axioms CollatzAnalysis.Table.early_lower
+#print axioms CollatzAnalysis.Table.dyadic_bill
+#print axioms CollatzAnalysis.Table.early_upper
+#print axioms CollatzAnalysis.Table.group_scale
+#print axioms CollatzAnalysis.Table.group_mean_lower
+#print axioms CollatzAnalysis.Table.group_mean_upper
+#print axioms CollatzAnalysis.Table.early_mean
+#print axioms CollatzAnalysis.Table.later_scale
+#print axioms CollatzAnalysis.Table.late_mean
+#print axioms CollatzAnalysis.Visits.ramp_step
+#print axioms CollatzAnalysis.Visits.ramp_gain
+#print axioms CollatzAnalysis.Visits.ramp_tally
+#print axioms CollatzAnalysis.Visits.ramp_terminal
+#print axioms CollatzAnalysis.Visits.ramp_center

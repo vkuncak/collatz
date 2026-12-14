@@ -1199,3 +1199,41 @@ the rule that predicts the height test from time. Every
 early high value is charged as an error. The sum of those
 errors is negligible. See the [proof](../research_report/fall_clock.md#equal-counts-with-unequal-sums)
 and [the Lean statements](../lean-mathlib/CollatzAnalysis/EarlySum.lean).
+
+## When the two averages part company
+
+In the same table of $256^n$ starts and $8n$ steps raise
+the cutoff from $X=432^n$ to $bX$. We still divide each
+list at the original time $4n$. A first appearance keeps
+its date when we filter by height.
+
+For $b\ge1$ with $\log b=o(n)$ the combined count is
+asymptotic to the original count divided by $b$. But who
+supplies those survivors?
+
+* If $b=n^{100}$, the early and late groups still supply
+  half each in the limit. It suffices that $\log b=o(\sqrt n)$.
+* If $b=\exp(n^{2/3})$, almost every survivor is late. It
+  suffices here that $\log b/\sqrt n\to\infty$ with the
+  same sublinear condition on $\log b$.
+
+Measure each mean in units of $X$. The early mean has
+order **square root of $n$**, but the late mean divided
+by $n$ tends to **$8\gamma$** with
+$\gamma=\frac34\log3-\log2$. See the [proof](../research_report/fall_clock.md#raising-the-cutoff-in-both-groups)
+and [Lean modules](../lean-mathlib/README.md#comparing-the-high-means).
+
+Here is a useful trick for the early lower bound. Charge
+a value of $5X$ the three amounts $X,2X,4X$. A value of
+$9X$ also pays $8X$. The total charge never exceeds twice
+the value. Each doubling roughly halves the number of
+payers while doubling the price. The proof needs this
+comparison uniformly across order $\sqrt n$ doublings.
+
+A second trick works in the auxiliary binomial walk.
+To estimate how long it spends above a horizontal line,
+look at the final excess and subtract the initial excess,
+both counted as zero below the line. The result differs
+from the drift times the expected number of steps starting
+at or above the line by [at most two](../research_report/fall_clock.md#occupation-times-from-one-endpoint).
+That bound holds however long the walk runs.

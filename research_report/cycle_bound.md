@@ -8,7 +8,7 @@
 
 [When is the multiplier enough to find a smaller source?](inverse_word.md) The longer inverse word test and the test on a suffix give a formal list of possible step and odd counts for short cycles with large minima.
 
-[Guide](../guide/cycle_bound.md) · [Full period proof and replay](../research_directions/landing-period-2026-12-13/PERIOD.md)
+[Guide](../guide/cycle_bound.md) · [Full period proof and replay](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
 · [Source comparisons](../research_directions/unequal-returns-2026-12-13/MINIMUM.md)
 
 ## The period bound in Lean
@@ -20,7 +20,7 @@ has no additional input. The [96-visit theorem](../lean-mathlib/CollatzAnalysis/
 takes only `Windows.Remaining`, the 810 larger tree checks.
 The [98-visit theorem](../lean-mathlib/CollatzAnalysis/LongPeriods.lean)
 takes a [different table](../research_directions/landing-period-2026-12-13/ACCOUNT.md#pricing-a-sixteen-row-calculation)
-with 1,175 outstanding roots (`Windows.Long.Remaining`).
+with 1,175 roots checked outside Lean (`Windows.Long.Remaining`).
 [`LapPeriod.transfer`](../lean/Collatz/PeriodTransfer.lean)
 adds the coverage premise when passing to arbitrary starting
 points of nontrivial cycles, including the positive index map.
@@ -41,9 +41,32 @@ geometric sum without optimizing partitions. With the new
 correction bound, counts at four thresholds reduce the final
 Farey calculation from four transitions to three. The
 [axiom checks](../lean-mathlib/visit_price_verification.txt)
-include the use of the logarithm estimate and both period transfers.
+include the logarithm estimate and the transfers for 90 and 96.
+The [log for 98](../lean-mathlib/long_periods_verification.txt)
+records the transfer for the longer table.
 
-## External inputs to the 96-visit bound [NoLean]
+## External calculation for 98 [NoLean]
+
+Using [Bařina’s interval](https://doi.org/10.1007/s11227-025-07337-0)
+and [two full tree calculations](../research_directions/landing-period-2026-12-13/ACCOUNT.md#reproducing-the-check-for-98-nolean),
+every nontrivial cycle has **at least 98 visits**. The two
+programs agree on the [sixteen row summaries](../research_directions/landing-period-2026-12-13/windows98.txt),
+including 1,398,234,645,602 nodes, at most seven visits and depth
+at most 127. The [Lean table](../lean/Collatz/LongPlan.lean)
+contains 1,239 roots. Kernel reduction handles the four largest
+run lengths in each row. The remaining 1,175 and the published
+interval are explicit hypotheses for `Lap.periods98`.
+
+The key change in the estimate is to use the threshold
+$45\cdot2^{69}$ directly and keep sixteen rows before applying
+the geometric estimate. This gives a coefficient of $1.97$.
+The additive term grows by a factor of at most $(317/200)^8$
+because the [window rule](../lean/Collatz/WindowPlan.lean)
+looks ahead at most eight visits. The proof rules out $J\le97$
+for arbitrarily long shortcut periods. It uses no bound on
+ordinary time between two visits.
+
+## The shorter calculation for 96 [NoLean]
 
 Let $P$ be the least shortcut period of a nontrivial positive
 cycle, $O$ its odd count and $J$ its number of visits to

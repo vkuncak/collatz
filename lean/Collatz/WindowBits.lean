@@ -9,8 +9,8 @@ them, even when a long climb takes place at residue 26.
 We may start measuring partway through one return, then
 stop after one or more visits as soon as a useful bound holds.
 
-The [bound of 96](results.html#r-lap-length) involves an
-external calculation on binary trees. We isolate its logic.
+The [bounds of 96 and 98](results.html#r-lap-length) both use
+an external calculation on binary trees. We isolate its logic.
 Why can we explore a whole family of possible starts using just
 a few low bits? How do we account for steps between visits?
 And what does it mean to restart the calculation?

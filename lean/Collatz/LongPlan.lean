@@ -103,6 +103,30 @@ theorem total : ((List.range 16).map count).sum=1239 := by decide +kernel
 theorem examples : ∀ i : Fin 16, ∀ k : Fin 4,
     plan.test i (budget i/1000-k.val) := by decide +kernel
 
+/-!
+## What has to be checked?
+
+Consider the first row. Its budget increases by $75000-71500=3500$.
+A climb of length three costs at most $1170+3\cdot585=2925$,
+which fits. At four the same estimate gives 3510, just too much.
+So we check $r=4,\ldots,71$. The four largest $r$ leave the
+fewest choices of the odd factor. The kernel handles those
+four in every row (`examples`). The exact proposition `Remaining`
+asks for the other 1,175 trees.
+
+**External calculation [NoLean].** Two programs agree on all
+[16 rows](statements.html#note-N96), including the number of
+nodes, the largest visit count (7) and the greatest depth (127).
+The deepest branch stopped with just one bit to spare.
+
+**Putting the chapter together.** In the optional Mathlib project,
+[the last implication](results.html#r-lap-length) takes `Remaining`
+and the interval below $2^{71}$ (`LapPeriod.Below`). If $k>0$,
+$i>0$ and $F^i(k)=k$, it gives **$i\ge98$**. A least period
+back on the original shortcut map can be much longer, since $i$
+counts only visits. The proof places no upper bound on $i$.
+-/
+
 def Remaining : Prop :=
   ∀ i : Fin 16, ∀ k : Fin (count i-4), plan.test i (first i+k.val)
 

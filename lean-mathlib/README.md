@@ -67,7 +67,10 @@ nontrivial landing periods are `Lap.periods90` and `Lap.periods96`.
 [LongPeriods](CollatzAnalysis/LongPeriods.lean) gives `Lap.ninety_eight`
 and `Lap.periods98` with the separate `Windows.Long.Remaining`.
 The three transfers take `LapPeriod.Below (2^71)` as the interval hypothesis.
-See the [argument and proof map](../research_directions/landing-period-2026-12-13/ACCOUNT.md).
+See the [argument and proof map](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
+and [two external checks](../research_directions/landing-period-2026-12-13/ACCOUNT.md#reproducing-the-check-for-98-nolean).
+The axiom logs concern the implications. They leave the interval
+and the specified tree checks explicit.
 
 ```sh
 lake build CollatzAnalysis.RestartCost

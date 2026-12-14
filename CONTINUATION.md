@@ -121,9 +121,14 @@ and [Pages](https://github.com/vkuncak/collatz/actions/runs/49188647607).
 
 [Sixteen rows](research_directions/landing-period-2026-12-13/ACCOUNT.md#pricing-a-sixteen-row-calculation)
 give the conditional theorem `Lap.periods98`. The budget, 64
-sample roots and the transfer replay in Lean. Check both
-implementations on the remaining 1,175 roots, including the
-128-bit limit, before reporting a computational bound. The
+sample roots and the transfer replay in Lean. Both programs
+[finished all 1,239 trees](research_directions/landing-period-2026-12-13/ACCOUNT.md#reproducing-the-check-for-98-nolean).
+They agree on 1,398,234,645,602 nodes, depth at most 127 and
+at most seven visits per window. The 1,175 remaining checks
+and the interval below $2^{71}$ are external inputs to the
+bound of 98. Use `python3 check_tables.py` in that directory
+for the quick comparison, which does not rerun the search.
+The
 [implication](https://github.com/vkuncak/collatz/commit/24868636302ba4f6200d0b703d9478966942897a)
 passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49189855599).
 
@@ -150,7 +155,9 @@ give a stronger transfer at the still open larger interval.
 The [lengths](lean-mathlib/local_length_verification.txt) and
 [weights](lean-mathlib/weight_verification.txt) use standard
 axioms. Do not report the much larger period bound from
-`Grid.weighted` as unconditional.
+`Grid.weighted` as unconditional. See
+[d0ebe22](https://github.com/vkuncak/collatz/commit/d0ebe2253f096246c79d61d2768c2f4d351d78dc)
+and [Pages](https://github.com/vkuncak/collatz/actions/runs/49193936969).
 
 **Open question** Can trimming preserve the starting section?
 

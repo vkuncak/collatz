@@ -110,20 +110,26 @@ count shortcut steps (`walk`) and $J$ count positive returns to
 $S=20+27\mathbb N$ (`jumps`). One jump may use many steps, so a
 large lower bound for $P$ leaves the question about $J$ open.
 
-**What Lean proves.** On any closed path with minimum at least
-$2^{71}$, we have $J\ge90$ (`CollatzAnalysis.Lap.ninety`).
-If we also assume that 810 specified finite checks succeed
-(`Windows.Remaining`), we have $J\ge96$
-(`CollatzAnalysis.Lap.ninety_six`). Both implications include
-the proof of the estimate on the two logarithms, using Lee
-Marshall’s [argument](results.html#r-period-log). The
+**With the local interval.** Two visits cannot suffice. Every
+nontrivial positive cycle must make **at least 17** visits.
+The [proof for 17](results.html#r-local-periods) needs only the
+standard Lean axioms. One short `native_decide` calculation raises
+the bound to **23**, with the extra trust in the compiler.
+
+**With a large minimum.** For a closed path of positive length
+with minimum at least $2^{71}$, we have $J\ge90$
+(`CollatzAnalysis.Lap.ninety`). With 810 more tree checks
+(`Windows.Remaining`) we have $J\ge96$. With a different table
+of 1,175 checks (`Windows.Long.Remaining`) we have **$J\ge98$**.
+Lean proves these implications including Lee Marshall’s
+[estimate on logarithms](results.html#r-period-log). The
 [transfer proof](results.html#r-lap-length) gives the same bounds
 for `jumps`, `landing` and positive cycles of `indexStep`.
 
 **External inputs [NoLean].** [Bařina’s verification](related-work.html#lit-cycles)
 supplies convergence below $2^{71}$ for the application to every
-nontrivial cycle. Two external programs have checked the 810
-trees used for 96. The statement for 90 requires no trees.
+nontrivial cycle. Two external programs checked the trees for
+both larger bounds. The statement for 90 requires no trees.
 
 **Why looking ahead helps.** Between visits, the only place where
 a long climb can accumulate without another visit is a run of
@@ -136,7 +142,7 @@ leaves fewer choices for $u$. The right side then fixes bits of
 the next steps. Treating each new climb as if we could choose it
 freely wastes that information. Checking until a new height bound
 applies, sometimes **between** visits, raises the earlier bound
-from 90 to 96. See the [calculation and its limits](results.html#r-lap-length).
+from 90 to 98. See the [calculation and its limits](results.html#r-lap-length).
 
 The least value in a cycle, the least positive integer that never
 reaches 1, and the least such integer in $S$ need not coincide by

@@ -1,5 +1,9 @@
 # A nontrivial cycle would visit 20 modulo 27 at least 96 times
 
+The [sixteen-row calculation](ACCOUNT.md#reproducing-the-check-for-98-nolean)
+now gives **98** with the same interval and a larger external
+computation. This note retains the shorter proof and its test data.
+
 **Theorem.** Let $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$.
 In one traversal of any nontrivial positive integer cycle let $P$ be its
 least period, $O$ the number of odd inputs and $J$ the number of inputs

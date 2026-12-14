@@ -16,20 +16,25 @@ would it take for such a cycle to repeat?
 
 ## What Lean can prove about landing periods
 
-Start with one assumption about a particular cycle. Suppose
-its minimum is at least $2^{71}$. Then there must be **at least 90
-landings** ([`Lap.ninety`](../lean-mathlib/CollatzAnalysis/VisitPrice.lean)).
-This needs no search. With the 810 remaining binary tree checks
-as an explicit premise, the conclusion becomes **at least 96**
-([`Lap.ninety_six`](../lean-mathlib/CollatzAnalysis/RestartCost.lean)).
-A [sixteen-row table](../research_directions/landing-period-2026-12-13/ACCOUNT.md#pricing-a-sixteen-row-calculation)
-would give **at least 98**. The implication is
-[proved](../lean-mathlib/CollatzAnalysis/LongPeriods.lean) and
-the larger calculation is a separate premise.
-To apply any of these theorems to all nontrivial cycles we also need
-convergence below $2^{71}$. The [transfer](../lean/Collatz/PeriodTransfer.lean)
-preserves the same number of jumps for `jumps`, `landing` and
-positive cycles of `indexStep`, our $F$.
+Let $J$ count visits in one period, counting the starting point
+only once. Under the same assumptions $J$ also counts steps of
+the first-return map `landing` and steps of `indexStep` on
+positive indices, our $F$. The [transfer](../lean/Collatz/PeriodTransfer.lean)
+proves this even if we start the cycle far from $S$.
+
+| At least this many visits | What the proof for all nontrivial cycles uses |
+|---:|---|
+| [17](short_periods.md) | Standard Lean axioms and the local interval proof through $2^{22}$ |
+| [23](short_periods.md) | The same interval and one `native_decide` check of 385 trees |
+| [90](../lean-mathlib/CollatzAnalysis/VisitPrice.lean) | Published convergence below $2^{71}$ |
+| [96](../lean-mathlib/CollatzAnalysis/RestartCost.lean) | The published interval and 810 externally checked trees |
+| [98](../lean-mathlib/CollatzAnalysis/LongPeriods.lean) | The published interval and 1,175 externally checked trees in a different table |
+
+The last three results can instead be read as theorems about
+any particular cycle with minimum at least $2^{71}$. In that
+case the interval premise drops out. In particular **90**
+requires no search given the minimum. The two larger calculations
+are alternatives. Each has its own [explicit hypotheses](../research_directions/landing-period-2026-12-13/ACCOUNT.md#exact-scope-of-the-proof).
 
 Here is the idea behind the estimates. Write down one point
 on each return before its long climb, and record how many steps
@@ -46,12 +51,13 @@ needs, even if many short returns are interleaved with long ones.
 
 ## The two external inputs [NoLean]
 
-Count the initial visit just once. Together, Bařina’s verification below $2^{71}$ and the finite window checks give **96**. This counts the least
-period on the landing map $L$. It also counts the period on
-indices for $F(k)$ defined by $L(27k+20)=27F(k)+20$ when the
-return succeeds. We are discussing cycles away from the stopping
-value. The [book](../lean/Collatz/Loops.lean) proves the qualitative
-correspondence in Lean.
+For the bound of **98**, [Bařina’s verification](https://doi.org/10.1007/s11227-025-07337-0)
+gives the required lower bound on the minimum. Two programs
+[checked the same 1,239 trees](../research_directions/landing-period-2026-12-13/ACCOUNT.md#reproducing-the-check-for-98-nolean)
+by different methods. Lean checks the argument and 64 of the
+trees. It takes success on the other 1,175 as a premise. This
+is a lower bound on the least period of $F$ away from its stopping
+value. It gives no new interval of consecutive convergent starts.
 
 One difficulty is that a single jump can take many steps. For
 example a large climb can spend $r$ steps at residue 26, going
@@ -86,7 +92,7 @@ also describes how exposing the next bit of an unknown factor
 changes the current value. This lets us follow all the integers
 represented by that node.
 
-The [Lean proof](../lean/Collatz/WindowSchedule.lean) shows
+In the calculation for **96**, the [Lean proof](../lean/Collatz/WindowSchedule.lean) shows
 that after a successful check we can restart even between visits.
 A window pays for one to eight visits. Stop once the total row
 number reaches 12. It is then at most 19. The next part of the
@@ -94,7 +100,13 @@ argument has a smaller growth bound than it would have had at
 the beginning. There are 858 trees to check. Lean evaluates
 48 short ones and takes success for the remaining 810 as an
 explicit assumption. The two external programs handle all 858.
-This is why the full result above still carries a qualification.
+
+For **98** we extend the table to sixteen rows, using a more
+accurate estimate of the initial height. This lowers the
+coefficient in the bound on a climb $j$ visits later from
+$4.7$ to $1.97$. Since $1.97(317/200)^{97}\le 4.99\cdot10^{19}$,
+two more visits now fit under the same limit. The price is
+nearly five times as many search nodes.
 
 ## What can a meeting with a smaller start exclude?
 

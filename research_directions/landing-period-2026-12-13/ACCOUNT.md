@@ -28,6 +28,10 @@ positive index map](../../lean/Collatz/PeriodTransfer.lean)
 the published coverage. The [two independent checks](PERIOD.md#reproduction-and-limits)
 agree on 282,857,881,702 tree nodes. Lean evaluates 48 of the 858
 roots and `Windows.Remaining` states the other 810 checks explicitly.
+For 98, two implementations agree on [all 16 rows](#reproducing-the-check-for-98-nolean).
+Lean evaluates 64 of the 1,239 roots and `Windows.Long.Remaining`
+requires the other 1,175. The longer calculation replaces the
+shorter one. We do not assume both.
 The logarithm estimate of [Lee Marshall](../../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
 and the comparisons of rational numbers with logarithms are proved
 in the optional Mathlib project.
@@ -197,9 +201,59 @@ roots in all, with at most 83 bits of free cofactor. The
 the last four roots in each row. The [Mathlib proof](../../lean-mathlib/long_periods_verification.txt)
 takes the other 1,175 as `Windows.Long.Remaining`.
 
-**Computation [NoLean].** This is a conditional bound. Both
-programs are being run with `-DVISITS=98`. The scalar comparison
-alone gives no guarantee that the table works.
+## Reproducing the check for 98 [NoLean]
+
+The [direct](check_windows.cpp) and [inverse](check_inverse.cpp)
+programs agree byte for byte on the [16 row summaries](windows98.txt).
+They share the input table. The direct algorithm follows the value
+and its increment as successive low bits of the odd cofactor become
+known. The inverse algorithm instead specifies parity choices and
+computes what they require of the cofactor using powers of $3^{-1}$
+modulo $2^{128}$. See the [two recursions](PERIOD.md#reproduction-and-limits).
+
+| Bound on $J$ | Rows | Roots | Nodes per program | Most visits in a window | Greatest depth | Most cofactor bits |
+|---:|---:|---:|---:|---:|---:|---:|
+| [23](LOCAL.md) | 14 | 385 | 2,164,894 | 6 | 58 | 30 |
+| [96](PERIOD.md) | 12 | 858 | 282,857,881,702 | 6 | 120 | 72 |
+| **98** | **16** | **1,239** | **1,398,234,645,602** | **7** | **127** | **83** |
+
+The deepest branch stopped with one bit to spare. No branch
+exhausted the 128-bit precision or needed more than eight visits.
+The first row alone accounted for 445,354,157,039 nodes. A root
+represents a family of possible starts. The node count is neither
+a count of starting integers nor a verified interval.
+
+From this directory, run `python3 check_tables.py` for a quick
+check of the Lean and C++ budgets, tail recurrence, inequalities,
+root ranges and saved totals. It does **not** replay the trees.
+For a full run on a system with GNU C++ and OpenMP, use
+
+```sh
+set -eu
+out=$(mktemp -d)
+for name in check_windows check_inverse; do
+    g++ -std=c++17 -O3 -fopenmp -DVISITS=98 "$name.cpp" -o "$out/$name"
+    OMP_NUM_THREADS=3 "$out/$name" > "$out/$name.txt"
+    python3 check_tables.py --compare 98 "$out/$name.txt"
+done
+```
+
+Omit `-fopenmp` for a single thread. The two runs took about
+64 and 56 minutes respectively here. For a small test, change
+both occurrences of 98 to 23. In the original direct run for
+98 the table was inline and the depth guard counted and reported
+any exhausted branches, allowing the run to finish for diagnosis.
+There were none. The distributed version aborts immediately in
+that case, as did the independent inverse program. No unsuccessful
+branch is accepted on reaching the depth limit.
+
+This leaves two inputs outside Lean for the result about all
+cycles. The interval verifies that the minimum is large, and the
+external computation supplies the unproved tree tests. The
+[Lean theorem](../../lean-mathlib/CollatzAnalysis/LongPeriods.lean)
+connects exactly those inputs to the bound. Agreement of the row
+summaries provides an independent cross-check. A kernel proof of
+all 1,239 trees remains open.
 
 ## Relation to prior work and replay
 

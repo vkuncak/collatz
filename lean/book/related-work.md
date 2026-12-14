@@ -223,7 +223,7 @@ Two Lean projects use the dependence between **successive** runs
 of odd inputs. [Alick](cite:alick101) bounds two consecutive rises.
 [Marshall](cite:marshall111) extends this approach to longer windows.
 Their bounds concern local minima. An idea carries over to our
-[bound of 96 landings](results.html#r-lap-length). At the end of a
+[bound of 98 landings](results.html#r-lap-length). At the end of a
 long climb we already know some of the arithmetic of the start of
 the next one. To exploit it we track a residue and a height between
 visits and allow the length of the window to vary.
@@ -243,10 +243,12 @@ through $2^{22}$, Lean proves 17 visits using the standard axioms
 and 23 with one `native_decide` check. At minimum $2^{71}$ we
 obtain 90, or 96 with 810 specified tree checks. A different
 [table for 98](statements.html#note-N87) uses a smaller coefficient
-for climbs many visits apart. **External
-inputs [NoLean].** The 810 trees have been checked by two C++
-programs. Applying the larger bounds to every nontrivial cycle
-also uses [Bařina’s published interval](cite:barina2025).
+for climbs many visits apart. **External inputs [NoLean].**
+Two C++ programs checked both tables. They agree on
+[all sixteen rows](statements.html#note-N96) for the larger bound,
+which has 1,175 trees outside the kernel. Applying these three
+bounds to every nontrivial cycle also uses
+[Bařina’s published interval](cite:barina2025).
 
 ## When does the multiplier predict a drop? {#crossing}
 

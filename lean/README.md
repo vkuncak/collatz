@@ -38,7 +38,9 @@ instantiates the fourteen rows used with the local interval proof.
 Only [SmallTrees](Collatz/SmallTrees.lean) uses native evaluation
 in this sequence. It checks 385 roots.
 [LongPlan](Collatz/LongPlan.lean) checks the budgets and 64 sample
-roots for sixteen rows. It leaves a separate premise for 1,175 roots.
+roots for sixteen rows. Two [external calculations](../research_directions/landing-period-2026-12-13/ACCOUNT.md#reproducing-the-check-for-98-nolean)
+cover all 1,239 trees. The 1,175 roots outside the kernel remain
+a separate premise.
 
 ```sh
 lake build Collatz.SmallPlan
@@ -61,7 +63,7 @@ keeps the same ordered cuts for both inequalities.
 [PeriodTransfer](Collatz/PeriodTransfer.lean) turns any bound at
 a minimum with verified coverage below it into a period bound for
 the three evaluators, including the index map. Compare the
-[proof of 90 and 96](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
+[proofs of 90, 96 and 98](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
 with the [separate Mathlib checks](../lean-mathlib/README.md#how-many-visits).
 
 ```sh
@@ -275,7 +277,7 @@ consecutive verified interval. Run `lake build Collatz.MinimumStarts`
 and `lake env lean CheckMinimumStarts.lean`. See the
 [12 checks](minimum_starts_verification.txt) and
 [exact hypotheses](../research_directions/unequal-returns-2026-12-13/MINIMUM.md).
-The separate [96-landing proof](../research_directions/landing-period-2026-12-13/PERIOD.md)
+The separate [98-landing proof](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
 uses the verified interval and finite calculations outside Lean.
 The [logarithm estimate](../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
 is checked in the optional Mathlib project.

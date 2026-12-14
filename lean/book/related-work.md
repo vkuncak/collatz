@@ -271,6 +271,14 @@ weights $3/4,1/4$ as a counting device. It controls actual
 overlaps of classes at different depths by splitting a word
 after a prescribed number of odd steps.
 
+[Theorems 3.2 and 5.4 of the same survey](cite:arxiv0910.1944)
+discuss Gaussian limits for a stopping time in a model and for
+accelerated trajectories sampled by density. Our [transition
+curve](results.html#r-depth-normal) concerns the time needed to
+see high **distinct destinations** or large multipliers at
+inverse roots. Its normal law comes from iterating an inequality
+that compares two deadlines on the same roots.
+
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
 $1$ in any order. We obtain the [first two sources at fixed time](results.html#r-spaced-dominance)

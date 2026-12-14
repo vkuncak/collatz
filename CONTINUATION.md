@@ -73,7 +73,7 @@ The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-t
 are now formal. In a bounded band the latest times eventually
 follow an actual lap with maximal steps per fall. An escaping
 band has multipliers tending to infinity. The
-[193 Mathlib results](lean-mathlib/clock_verification.txt)
+[218 Mathlib results](lean-mathlib/clock_verification.txt)
 include a uniform log correction and a test of eventual repetition by
 a single low multiplier. These use no external computation.
 
@@ -149,10 +149,16 @@ uses disjoint ternary classes at a common multiplier scale.
 [The Lean proof](lean-mathlib/CollatzAnalysis/PositiveTail.lean)
 gives $K\ge1/4000$. It combines [same-count separation](lean/Collatz/WordCredit.lean)
 with the exclusion between different rise counts and averaging.
-The next distinct question concerns the **depth** at which the
-law becomes visible. Study first crossings under the word
-weights $3/4,1/4$, and compare the sum of all distinct
-destinations with the sum contributed by one new layer.
+
+[The time scale](research_report/fall_clock.md#the-time-needed-to-see-a-high-state)
+is $\log s\sim\gamma t$ with $\gamma=(3/4)\log3-\log2$.
+The two sides are formal at distances much larger than
+$\sqrt t$. A [separate proof](research_report/fall_clock.md#the-normal-transition-between-the-two-regimes-nolean)
+gives a normal transition on the intervening scale. This is a
+profile theorem. Transfer it to actual starting intervals
+when the threshold and deadline vary together. Compare
+the sum of all distinct destinations with the sum contributed
+by one new layer.
 Also investigate the compressed clocks. Distinguish
 a fixed shortcut budget with marked states from a fixed
 number of actual jumps. Keep these questions separate from

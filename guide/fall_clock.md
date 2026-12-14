@@ -752,5 +752,45 @@ oscillations in the two tails. The Lean proof starts with the
 [score](../lean/Collatz/WordCredit.lean) and ends with the
 [two positive limits](../lean-mathlib/CollatzAnalysis/PositiveTail.lean).
 
-**Open question** How far along a trajectory must we look to
-see this distribution at a threshold that itself grows?
+## A time scale for seeing high values
+
+How long does it take to see the tail at height $s$ times
+our starting cutoff? At a fixed time budget $t$, let the
+starting interval grow. Write $E_t(s)$ for the resulting
+number of distinct states per start on or above that scale.
+One way to see the time scale is to plot $sE_t(s)$ against
+$\log s$ for successively larger $t$.
+
+There is a dividing line
+$$
+     \log s=\gamma t,\qquad
+     \gamma=\tfrac34\log 3-\log 2\approx0.1308.
+$$
+Far enough below it the normalized count approaches $K$
+as $s$ grows. Far enough above it the normalized count
+approaches zero. Here **far enough** means the distance
+in the plot divided by $\sqrt{t+1}$ tends to infinity.
+The same holds for the normalized fraction of inverse roots
+$s^2P_t^>(s)$. The [Lean proof](../lean-mathlib/CollatzAnalysis/DepthRate.lean)
+gives explicit bounds for every finite $t$.
+
+The idea is to compare what becomes possible when we give a
+path more time. If either predecessor improves, the maximum
+over them can increase by at most the sum of the two
+improvements. In the scaled plot this compares gains one
+step apart using weights $1/4$ and $3/4$. A quadratic has
+an [exact average](../research_report/fall_clock.md#why-a-quadratic-suffices)
+under this comparison. Its center moves by $\gamma$ each step.
+
+## Zooming in on the transition [NoLean]
+
+Zoom in by putting $\log s=\gamma t+z\sqrt{vt}$, with
+$v=3(\log 3)^2/16$. The [transition curve](../research_report/fall_clock.md#the-normal-transition-between-the-two-regimes-nolean)
+has the shape of a normal upper tail. At $z=0$ the
+normalized counts tend to **half** their value well below
+the dividing line. To get the shape we can expand the step
+comparison over many steps. It is the expansion that has
+binomial weights. The Collatz trajectories remain deterministic.
+
+**Open question** What changes if we allow only $2^t$ starts
+for $t$ steps, so the time and size grow together?

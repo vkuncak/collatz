@@ -1638,5 +1638,144 @@ estimate would already be too expensive. The strict
 positivity argument supplies both ingredients without a
 random model for the inverse tree.
 
-**Open question** At what depth do the states on this scale
-first appear when the threshold grows with the starting interval?
+## The time needed to see a high state
+
+The preceding order of limits left open the question of
+how much time suffices at a growing threshold. We first
+answer it for the profile averages. At each fixed depth
+these are actual large-interval limits. Below we distinguish
+estimates that also allow the interval to vary with depth.
+
+Use natural logarithms and put
+$$
+ \gamma=\tfrac34\log3-\log2=\tfrac14\log(27/16),\qquad
+ v=\tfrac3{16}(\log3)^2 .
+$$
+For $s=e^x$ use either of the two functions
+$$
+ F_t(x)=s E_t(s)\quad\text{or}\quad F_t(x)=s^2P_t^>(s).
+$$
+In this section $F_t$ denotes a normalized profile statistic,
+unrelated to the landing index map $F$. Put $G(x)=\lim_t F_t(x)$,
+so $G(x)\to K$ as $x\to+\infty$.
+
+**Theorem.** For every $t\ge0$ and $d>0$,
+$$
+ F_t(\gamma t+d)\le \frac{vt}{d^2},\qquad
+ 0\le G(\gamma t-d)-F_t(\gamma t-d)\le\frac{4vt+32}{d^2}.
+$$
+In particular if $x\to+\infty$ and
+$(\gamma t-x)/\sqrt{t+1}\to+\infty$, both normalized
+statistics tend to $K$. If $(x-\gamma t)/\sqrt{t+1}\to+\infty$,
+both tend to zero. This includes $x=ct$ for fixed $0<c<\gamma$
+and $c>\gamma$, respectively. It says nothing about the
+vanishing of an individual far record.
+
+### Compare two deadlines on the same root
+
+Write $L$ for the positive linear operator
+$$
+ Lf(x)=\tfrac14 f(x+\log 2)+\tfrac34 f(x-\log(3/2)).
+$$
+The predecessor bounds give $F_{t+1}\le L F_t$ on $x\ge0$.
+We also have the stronger comparison, for $u\ge t$ and **all** real $x$,
+$$
+  F_{u+1}(x)-F_{t+1}(x)\le L(F_u-F_t)(x).
+$$
+For any nondecreasing observable, its value on a maximum
+is the maximum of its values. At a fixed root the two
+branch values $a,b$ can only increase to $A,B$. The empty
+path gives the same value $c$ at both deadlines. Thus
+$$
+ \max(c,A,B)-\max(c,a,b)\le (A-a)+(B-b).
+$$
+Take the observable $(z-s)_+$ or $\mathbf1_{z>s}$.
+Average at the longer period, in which the shorter one
+repeats exactly. The even and odd averages scale as before.
+After normalization the weights are $1/4$ and $3/4$ for
+**both** observables. Sending $u$ to infinity gives
+$G-F_{t+1}\le L(G-F_t)$ on the entire line.
+
+### Why a quadratic suffices
+
+The two shifts defining $L$ have mean $-\gamma$ and
+variance $v$. For any real constants $a,b,c$, put
+$$
+ Q_t(x)=a\big((x-\gamma t+b)^2+vt\big)+c.
+$$
+Then $LQ_t=Q_{t+1}$ exactly. For the upper estimate use
+$(a,b,c)=(1/d^2,-d,0)$. This bounds $F_0$ on $x\ge0$,
+where $F_0=0$, and bounds every $F_t$ on $x<0$, where
+$Q_t\ge1$. Induction gives the first estimate by evaluating
+at $\gamma t+d$.
+
+For the second, use $(4/d^2,d,32/d^2)$. We have
+$G(x)-F_0(x)\le\min(1,2e^x)$. At $x\ge-d/2$ the quadratic
+at time zero is already at least one. Otherwise
+$2e^x\le 32/d^2$ since $e^{d/4}\ge d/4$. The all-real
+comparison propagates the bound on the difference. Evaluate
+at $\gamma t-d$.
+
+[DepthExcess](../lean-mathlib/CollatzAnalysis/DepthExcess.lean)
+proves the comparison and checks both instances.
+[DepthRate](../lean-mathlib/CollatzAnalysis/DepthRate.lean)
+proves the two finite inequalities and the limits outside
+the transition window.
+
+## The normal transition between the two regimes [NoLean]
+
+**Theorem.** Let $\Phi$ denote the standard normal distribution
+function. For either normalized statistic, if $t\to\infty$ and
+$x=\gamma t+z\sqrt{vt}+o(\sqrt t)$ with fixed real $z$, then
+$$
+                 F_t(x)\longrightarrow K(1-\Phi(z)).
+$$
+The middle value is $K/2$. The coefficient $K$ describes
+actual overlaps. The shape of the transition comes from
+the two shifts alone.
+
+**Proof.** Set $m=\lfloor t^{3/4}\rfloor$, $n=t-m$.
+Iterating the all-real comparison $n$ times gives
+$$
+    G-L^nG+L^n F_m \ \le\ F_t\ \le\ F_n+L^n F_m .
+$$
+For the right side compare $t$ with $n$ and discard the
+nonnegative $L^n F_0$. Now $F_n(x)\to0$ since
+$x-\gamma n\sim\gamma m\gg\sqrt t$.
+
+Expand $L^n f(x)=\mathbb E f(Y)$, where $Y=x-S_n$ and
+$S_n=B_n\log3-n\log2$ with $B_n$ binomial with parameters
+$n,3/4$. This is just the binomial theorem for the commuting
+translations. The mean of $Y$ is $\gamma m+O(\sqrt t)$
+and its variance $vn$. Hence $Y\to+\infty$ in probability.
+In particular $L^nG(x)\to K$, the same limit as $G(x)$.
+It remains to evaluate $\mathbb E F_m(Y)$.
+
+Write $Z_n=(S_n-\gamma n)/\sqrt{vn}$. Fix $\epsilon>0$.
+On $Z_n\le z-\epsilon$ we have
+$Y\ge\gamma m+\epsilon\sqrt{vn}/2$ eventually. The upper
+estimate makes $F_m(Y)$ uniformly $o(1)$ there since
+$m/n\to0$. On $Z_n\ge z+\epsilon$ the lower estimate
+makes $G(Y)-F_m(Y)$ uniformly $o(1)$, and $G(Y)$ tends to
+$K$ in mean by boundedness. The remaining strip contributes
+at most its probability. The classical de Moivre–Laplace
+theorem gives limiting strip probability
+$\Phi(z+\epsilon)-\Phi(z-\epsilon)$. Send $\epsilon$ to
+zero. This proves the asserted limit.
+
+### Which normal distribution is this?
+
+[Kontorovich and Lagarias](https://arxiv.org/abs/0910.1944)
+discuss a Gaussian stopping-time limit for a biased random
+walk model in Theorem 3.2 and a central limit theorem for
+accelerated trajectories sampled by density in Theorem 5.4.
+Here we ask about **existence** of a path from a given
+root, or the **count of distinct destinations** from a
+starting interval, with a growing deadline. The binomial
+law enters in a linear comparison that controls the error
+between deadlines. We make no distributional assumption
+on the branches of a Collatz tree.
+
+**Open question** How closely do these profile averages
+describe the actual table at time $t$ if the initial interval
+has only $2^t$ entries?

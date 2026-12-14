@@ -56,15 +56,23 @@ range are excluded. [PositiveTail](CollatzAnalysis/PositiveTail.lean)
 sums over scales and gives $K\ge1/4000$ for the coefficient in
 both limits.
 
+[DepthExcess](CollatzAnalysis/DepthExcess.lean) compares the
+improvements at two deadlines for a monotone observable of
+the best inverse multiplier. [DepthRate](CollatzAnalysis/DepthRate.lean)
+gives a pair of finite inequalities and two limiting regimes
+for both scaled statistics. The [normal transition](../research_report/fall_clock.md#the-normal-transition-between-the-two-regimes-nolean)
+between them is a separate written result.
+
 ```sh
 lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
-lake build CollatzAnalysis.PositiveTail
+lake build CollatzAnalysis.DepthRate
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake env leanchecker -v CollatzAnalysis.VolumeTail CollatzAnalysis.VolumeLimit CollatzAnalysis.HeightSample
 lake env leanchecker -v CollatzAnalysis.ProfileAverage CollatzAnalysis.ProfileExcess
 lake env leanchecker -v CollatzAnalysis.ShiftExtrema CollatzAnalysis.ShiftSizes CollatzAnalysis.ShiftIntegral CollatzAnalysis.HighTail CollatzAnalysis.MultiplierTail
 lake env leanchecker -v CollatzAnalysis.TiltedWords CollatzAnalysis.TiltedOverlap CollatzAnalysis.PositiveTail
+lake env leanchecker -v CollatzAnalysis.DepthExcess CollatzAnalysis.DepthRate
 ```
 
 ### Optional native check for the uniform counter

@@ -17,6 +17,8 @@ import CollatzAnalysis.MultiplierTail
 import CollatzAnalysis.TiltedWords
 import CollatzAnalysis.TiltedOverlap
 import CollatzAnalysis.PositiveTail
+import CollatzAnalysis.DepthExcess
+import CollatzAnalysis.DepthRate
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -211,3 +213,28 @@ import CollatzAnalysis.PositiveTail
 #print axioms CollatzAnalysis.Tilt.scales
 #print axioms CollatzAnalysis.Tilt.positive
 #print axioms CollatzAnalysis.Tilt.positive_tails
+#print axioms CollatzAnalysis.Visits.average_sub
+#print axioms CollatzAnalysis.Visits.U_mono
+#print axioms CollatzAnalysis.Visits.average_periodic
+#print axioms CollatzAnalysis.Visits.branch_change
+#print axioms CollatzAnalysis.Visits.excess_change
+#print axioms CollatzAnalysis.Visits.chance_change
+#print axioms CollatzAnalysis.Visits.area_front
+#print axioms CollatzAnalysis.Visits.roots_front
+#print axioms CollatzAnalysis.Visits.speed_pos
+#print axioms CollatzAnalysis.Visits.speed_formula
+#print axioms CollatzAnalysis.Visits.spread_pos
+#print axioms CollatzAnalysis.Visits.transfer_mono
+#print axioms CollatzAnalysis.Visits.transfer_quadratic
+#print axioms CollatzAnalysis.Visits.Front.le_limit
+#print axioms CollatzAnalysis.Visits.Front.gap
+#print axioms CollatzAnalysis.Visits.Front.upper
+#print axioms CollatzAnalysis.Visits.Front.lower
+#print axioms CollatzAnalysis.Visits.Front.above
+#print axioms CollatzAnalysis.Visits.Front.below
+#print axioms CollatzAnalysis.Visits.Ahead.bound
+#print axioms CollatzAnalysis.Visits.Ahead.pos
+#print axioms CollatzAnalysis.Visits.Front.over
+#print axioms CollatzAnalysis.Visits.Front.under
+#print axioms CollatzAnalysis.Visits.above_limits
+#print axioms CollatzAnalysis.Visits.below_limits

@@ -148,6 +148,11 @@ includes both comparisons between pairs and heights.
 count all the shared heights with four falls. This is the
 base case of the [comparison of growth across layers](../lean-mathlib/README.md#comparing-different-fall-counts).
 
+[TopFraction](Collatz/TopFraction.lean) relates a fall budget
+to the maximum at time $t$ over $(t+1)$-bit starts. The
+[loss calculation](../lean-mathlib/README.md#losses-above-the-threshold)
+counts extra copies among all entries above this cutoff.
+
 The [polynomial formula](../lean-mathlib/README.md#fixed-fall-counts)
 is proved in the separate Mathlib project.
 
@@ -157,7 +162,7 @@ uses Mathlib.
 
 ```sh
 lake build Collatz.RecordNodes Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
-lake build Collatz.VolumeHeight Collatz.IndexRate Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls
+lake build Collatz.VolumeHeight Collatz.IndexRate Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls Collatz.TopFraction
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
@@ -166,7 +171,7 @@ lake env leanchecker -v Collatz.WordShape Collatz.PeakPosition Collatz.OneClimb
 lake env leanchecker -v Collatz.WordComparison Collatz.PeakRecords Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
 lake env leanchecker -v Collatz.DyadicPair Collatz.BandFilter Collatz.RecordTree Collatz.RecordCount Collatz.RecordNodes
 lake env leanchecker -v Collatz.AboveBand Collatz.FirstRows Collatz.NewStates Collatz.FirstBand Collatz.VolumeHeight Collatz.SameRate Collatz.IndexRate
-lake env leanchecker -v Collatz.InverseProfile Collatz.ProfileVolume Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls
+lake env leanchecker -v Collatz.InverseProfile Collatz.ProfileVolume Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls Collatz.TopFraction
 ```
 
 ### Checking the 64-bit record

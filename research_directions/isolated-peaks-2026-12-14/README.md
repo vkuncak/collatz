@@ -222,3 +222,22 @@ with very few falls. Combine whole layers at a common time
 and return to the upper height threshold. The dependence
 on a fixed fall count is now the main restriction. Look for
 bounds on overlaps uniform in a growing budget.
+
+## 14. Count all marks above one cutoff
+
+The [loss formula](../../research_report/high_losses.md)
+uses the preceding column to predict how many extra copies
+occur among heights above a fraction of the maximum. The
+correction has relative order $1/t^3$ for fixed $d\ge4$.
+[Direct iteration](top.py) and the earlier digit comparison
+agree at 108 thresholds.
+
+```sh
+python3 -I -S top.py | diff -u top.txt -
+```
+
+**Reassessment.** The polynomial comparison fixes the number
+of falls before letting the time grow. Its coefficients and
+starting threshold depend on that choice. Return to the
+actual parity words. Can size and congruence constraints
+on the first few falls control the loss uniformly?

@@ -28,6 +28,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [Comparing different fall counts](shortfall.md) shows when an entire family of difference tables can be read from a single smaller layer. With $d\ge4$ falls, the shortfall from $1+\binom{h+d-1}d$ has leading term $h^{d-3}/(d-3)!$.
 
+[High entries and different heights](high_losses.md) relates the threshold $3^{t-d}$ to the maximum for $(t+1)$-bit starts. After $t$ steps, removing repeated entries costs a share asymptotic to $d/t$ for each fixed $d\ge2$. A count from the previous column predicts this loss to within a share of order $1/t^3$ for fixed $d\ge4$.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

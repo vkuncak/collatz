@@ -131,10 +131,20 @@ the same leading term works from the third rise. One core
 module and four Mathlib modules passed replay. The receipts
 cover 675 core and 1,309 Mathlib queries.
 
-**Next question.** Combine the disjoint height layers at one
-time to count what is lost on insisting on different heights
-above $3^{t-d}$. Determine which effects persist as the
-fall count grows with the time.
+After [the layer comparison](https://github.com/vkuncak/collatz/commit/fb84357acd2544bb479b9d175dcd7f85972d4169)
+and its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49341919338),
+the [whole threshold](research_report/high_losses.md) has
+relative loss asymptotic to $d/t$ for fixed $d\ge2$, with
+a correction to the binomial prediction of relative order
+$t^{-3}$ for $d\ge4$. One core and three Mathlib modules
+passed replay with 677 and 1,346 axiom queries in the two
+receipts. [Chapter 17](lean/book/Chapter17.html) gives the
+example at $t=16$.
+
+**Next question.** Can one compare the losses to the
+same binomial prediction with uniform error when $d/t$
+is small? Try reading the words in time order and using
+both absolute size and divisibility to restrict collisions.
 Keep the question about
 the lower entropy band separate. The earlier
 question about late competitors in the distinct sum is still open.

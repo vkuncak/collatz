@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [1,309 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,346 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -543,6 +543,22 @@ difference between the binomial bound and the actual count.
 ```sh
 lake build CollatzAnalysis.Shortfall CollatzAnalysis.AdjacentCounts
 lake env leanchecker -v CollatzAnalysis.FourthLayer CollatzAnalysis.CountLeading CollatzAnalysis.AdjacentCounts CollatzAnalysis.Shortfall
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Losses above the threshold
+
+[HighValues](CollatzAnalysis/HighValues.lean) sums the disjoint
+height sets for all fall counts up to a budget. It proves
+the exact lower bound and its equality cases.
+[HighShortfall](CollatzAnalysis/HighShortfall.lean) takes
+finite differences in the time and [HighLossRatio](CollatzAnalysis/HighLossRatio.lean)
+compares the resulting leading coefficients with the number
+of qualifying starts.
+
+```sh
+lake build CollatzAnalysis.HighLossRatio
+lake env leanchecker -v CollatzAnalysis.HighValues CollatzAnalysis.HighShortfall CollatzAnalysis.HighLossRatio
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

@@ -507,6 +507,15 @@ uses the degree to determine exactly how many finite
 differences erase the overlap. The proof uses
 [Mathlib's forward difference identities](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/ForwardDiff.html).
 
+For a [fixed threshold relative to the maximum](results.html#r-marked),
+we can add the exact counts from several disjoint layers.
+Every parity word occurs once, as in the classical
+[parity correspondence](cite:lagarias1990cycles). The [relative
+losses](results.html#r-loss-limit) measure the extra copies among
+the resulting integer heights in a single column. A limit for
+each fixed fall count alone gives no uniformity for a changing
+threshold.
+
 ## What can a cycle word tell us? {#cycles}
 
 [Böhm and Sontacchi, Propositions 4–5](cite:bohm1978) write down the

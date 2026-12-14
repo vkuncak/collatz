@@ -1,0 +1,14 @@
+{
+  "chapter": 17,
+  "title": "How many high entries are repeats?",
+  "subtitle": "Mark the entries above a fraction of the maximum. How many remain when we keep each value only once?",
+  "modules": [
+    {
+      "path": "Collatz/TopFraction.lean",
+      "title": "How high is the cutoff?"
+    }
+  ],
+  "expected_exercises": [
+    "17.1"
+  ]
+}

@@ -672,4 +672,6 @@
 'Collatz.Fibers.other_pass' depends on axioms: [propext, Classical.choice]
 'Collatz.Fibers.other_bridge' depends on axioms: [propext, Classical.choice]
 'Collatz.Fibers.four_distinct' depends on axioms: [propext, Classical.choice]
+'Collatz.Fibers.shifted_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fibers.marked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

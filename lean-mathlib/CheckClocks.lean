@@ -155,6 +155,9 @@ import CollatzAnalysis.FourthLayer
 import CollatzAnalysis.CountLeading
 import CollatzAnalysis.AdjacentCounts
 import CollatzAnalysis.Shortfall
+import CollatzAnalysis.HighValues
+import CollatzAnalysis.HighShortfall
+import CollatzAnalysis.HighLossRatio
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1465,3 +1468,40 @@ import CollatzAnalysis.Shortfall
 #print axioms CollatzAnalysis.Collisions.excess_zero
 #print axioms CollatzAnalysis.Collisions.shortfall_diff
 #print axioms CollatzAnalysis.Collisions.shortfall_polynomial
+#print axioms CollatzAnalysis.Collisions.top_first
+#print axioms CollatzAnalysis.Collisions.top_step
+#print axioms CollatzAnalysis.Collisions.top_apart
+#print axioms CollatzAnalysis.Collisions.top_size
+#print axioms CollatzAnalysis.Collisions.zero_layer
+#print axioms CollatzAnalysis.Collisions.value_le_rows
+#print axioms CollatzAnalysis.Collisions.loss_plus
+#print axioms CollatzAnalysis.Collisions.zero_loss
+#print axioms CollatzAnalysis.Collisions.step_loss
+#print axioms CollatzAnalysis.Collisions.top_losses
+#print axioms CollatzAnalysis.Collisions.excess_zero_iff
+#print axioms CollatzAnalysis.Collisions.least_loss
+#print axioms CollatzAnalysis.Collisions.least_loss_iff
+#print axioms CollatzAnalysis.Collisions.excess_lower
+#print axioms CollatzAnalysis.Collisions.start_increases
+#print axioms CollatzAnalysis.Collisions.start_late
+#print axioms CollatzAnalysis.Collisions.abundance_rows
+#print axioms CollatzAnalysis.Collisions.abundance_step
+#print axioms CollatzAnalysis.Collisions.diff_succ_eq
+#print axioms CollatzAnalysis.Collisions.abundance_top
+#print axioms CollatzAnalysis.Collisions.diff_ext_tail
+#print axioms CollatzAnalysis.Collisions.diff_additive
+#print axioms CollatzAnalysis.Collisions.bandExcess_three
+#print axioms CollatzAnalysis.Collisions.add_last
+#print axioms CollatzAnalysis.Collisions.short_difference
+#print axioms CollatzAnalysis.Collisions.excess_top
+#print axioms CollatzAnalysis.Collisions.excess_polynomial
+#print axioms CollatzAnalysis.Collisions.band_excess_high
+#print axioms CollatzAnalysis.Collisions.loss_decompose
+#print axioms CollatzAnalysis.Collisions.loss_top
+#print axioms CollatzAnalysis.Collisions.loss_polynomial
+#print axioms CollatzAnalysis.Collisions.equal_degree_limit
+#print axioms CollatzAnalysis.Collisions.ratio_limit
+#print axioms CollatzAnalysis.Collisions.high_polynomial
+#print axioms CollatzAnalysis.Collisions.normalized_loss
+#print axioms CollatzAnalysis.Collisions.loss_limit
+#print axioms CollatzAnalysis.Collisions.excess_limit

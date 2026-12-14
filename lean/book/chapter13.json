@@ -54,9 +54,30 @@
     {
       "path": "Collatz/HeightTable.lean",
       "title": "Two ways to measure the high tail"
+    },
+    {
+      "path": "Collatz/RootPath.lean",
+      "title": "Where one word can land"
+    },
+    {
+      "path": "Collatz/HeightShare.lean",
+      "title": "Almost all the values carry half the sum"
+    },
+    {
+      "path": "Collatz/DiscoveryHeight.lean",
+      "title": "A height test at the moment of discovery"
+    },
+    {
+      "path": "Collatz/FourGroups.lean",
+      "title": "Two tests, four equal shares"
+    },
+    {
+      "path": "Collatz/BestCut.lean",
+      "title": "Can a clever rule do better?"
     }
   ],
   "expected_exercises": [
-    "13.1"
+    "13.1",
+    "13.2"
   ]
 }

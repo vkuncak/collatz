@@ -83,6 +83,25 @@ a first peak even on an orbit that will later repeat. The
 [limit test](results.html#r-clock-limits) then combines all
 the rows of one band on the clock that counts falls.
 
+### How many different entries get close to the maximum?
+
+The [last three entries of one row](results.html#r-top-three) settle
+the highest cutoff. Below it we use the classical ballot problem.
+Give a rise one point and charge a fall two. To count words that
+never go into debt, put one extra rise first and ask that the
+score stay strictly positive. This is the cycle lemma of
+[Dvoretzky and Motzkin](cite:dvoretzkymotzkin1947). Lean checks
+the exact count here by a recurrence.
+
+What makes this useful for the shortcut is a separate fact.
+At fixed length and fixed rise count those words produce
+[different values in the chosen interval](results.html#r-band-count).
+Counting arbitrary words would count several histories of one
+value. Counting starts whose trajectories pass a threshold
+would also give a different statistic. The [binomial bounds](results.html#r-high-count)
+count each high value once across the table and locate
+[when most first appear](results.html#r-last-columns).
+
 ### Which starts can set later records?
 
 [Terras, Definitions 1.5 and 1.12 and Theorem 1.17](cite:terras1976)
@@ -277,7 +296,62 @@ accelerated trajectories sampled by density. Our [transition
 curve](results.html#r-depth-normal) concerns the time needed to
 see high **distinct destinations** or large multipliers at
 inverse roots. Its normal law comes from iterating an inequality
-that compares two deadlines on the same roots.
+that compares two deadlines on the same roots. [A separate counting argument](results.html#r-table-error)
+transfers the profile to all the actual rows below $2^t$ run
+through column $t$. It uses the known parity parametrization
+and takes special care to count each destination once.
+
+Giving each distinct destination a weight equal to its value
+changes the sampling again. [Log height divided by time](results.html#r-height-share)
+has a uniform limit in the growing table. This explains
+[how a vanishing fraction of the values can carry half the sum](results.html#r-half-height).
+This assertion is about the full set of destinations from an
+interval, with all repetitions removed. A density theorem for
+starting points does not directly give this distribution.
+Keeping the first discovery time as well gives [a joint law](results.html#r-moving).
+The [integer test](results.html#r-own-height) uses only the
+proved midpoint. The usual binomial central limit theorem gives
+[the full normal fluctuation law](results.html#r-discovery-normal)
+after centering at the discovery time.
+
+One application is [forecasting from the discovery column](results.html#r-predict).
+An arbitrary choice of one answer per column misses half the
+weight for the moving test in the limit. The [four equal shares](results.html#r-quarters)
+and the vanishing penalty fraction for a fixed time cut are
+proved directly. [The leading error for the best possible rule](results.html#r-prediction-size)
+can be computed by integration with a normal limit. A second,
+fully checked proof uses [two times](results.html#r-endpoint-price),
+a [bounded correction](results.html#r-walk-ramp) and Mathlib's
+proof of Stirling's formula. At the final column this also computes
+[the mean at the central height](results.html#r-center-height).
+The general distribution at every offset still uses a normal
+limit beyond the midpoint.
+
+In [Chapter 14](results.html#r-center-time), sampling by
+**count** among values above the central height puts the
+first appearance a square-root number of steps from the
+end. The [identification of the limit](results.html#r-center-law)
+uses the classical binomial limit at nonzero offsets.
+The [early and late groups](results.html#r-high-halves)
+give a direct comparison with sampling by weight. Their
+conditional height distributions agree at every fixed
+multiple of the threshold in the limit. Their shares of
+the high sum tend to zero and one. [Moving the cutoff](results.html#r-raised-cut)
+separates the laws, and [the means](results.html#r-group-means)
+grow at different rates in units of the cutoff. A classical
+exponential martingale for the independent walk gives a useful
+correction after clipping. It bounds [the error in the occupation
+time calculation](results.html#r-walk-ramp) uniformly. The table
+itself counts each distinct value just once.
+
+The elementary Toeplitz averaging lemma explains one step
+of the [height and time comparison](results.html#r-time-height).
+Here the weights are tail probabilities of the independent
+walk. The work specific to this table is to [control the
+errors in both sums](results.html#r-shared-occupation) on
+the scale of the transition. A distributional limit alone
+would leave the [mean time](results.html#r-mean-left)
+unaccounted for.
 
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and

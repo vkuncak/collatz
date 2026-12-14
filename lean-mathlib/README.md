@@ -60,12 +60,14 @@ both limits.
 improvements at two deadlines for a monotone observable of
 the best inverse multiplier. [DepthRate](CollatzAnalysis/DepthRate.lean)
 gives a pair of finite inequalities and two limiting regimes
-for both scaled statistics. The [normal transition](../research_report/fall_clock.md#the-normal-transition-between-the-two-regimes-nolean)
-between them is a separate written result.
+for both scaled statistics. The [normal curve](../research_report/fall_clock.md#the-normal-transition-between-the-two-regimes-nolean)
+uses an external classical limit. See the next section.
 
 ```sh
 lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake build CollatzAnalysis.DepthRate
+lake build CollatzAnalysis.BinomialExpansion CollatzAnalysis.Transition
+lake build CollatzAnalysis.FiniteLimits
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake env leanchecker -v CollatzAnalysis.VolumeTail CollatzAnalysis.VolumeLimit CollatzAnalysis.HeightSample
@@ -73,6 +75,110 @@ lake env leanchecker -v CollatzAnalysis.ProfileAverage CollatzAnalysis.ProfileEx
 lake env leanchecker -v CollatzAnalysis.ShiftExtrema CollatzAnalysis.ShiftSizes CollatzAnalysis.ShiftIntegral CollatzAnalysis.HighTail CollatzAnalysis.MultiplierTail
 lake env leanchecker -v CollatzAnalysis.TiltedWords CollatzAnalysis.TiltedOverlap CollatzAnalysis.PositiveTail
 lake env leanchecker -v CollatzAnalysis.DepthExcess CollatzAnalysis.DepthRate
+```
+
+### The transition at a growing height
+
+[BinomialBounds](CollatzAnalysis/BinomialBounds.lean) bounds the
+gains and losses from additional time, and [BinomialExpansion](CollatzAnalysis/BinomialExpansion.lean)
+computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
+checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
+takes the ordinary binomial upper-tail limit at the specified
+offset as an explicit hypothesis (`Visits.BinomialLimit`).
+The same transfer covers both statistics. The [787 axiom queries](clock_verification.txt)
+include these modules.
+
+```sh
+lake build CollatzAnalysis.BinomialExpansion CollatzAnalysis.Transition
+lake env leanchecker -v CollatzAnalysis.BinomialBounds CollatzAnalysis.BinomialExpansion CollatzAnalysis.SplitWindow CollatzAnalysis.Transition
+```
+
+### Estimates for the actual table
+
+For the sum of an increasing test function on the set of
+destinations see [ProgressionSum](CollatzAnalysis/ProgressionSum.lean),
+[RootEnvelope](CollatzAnalysis/RootEnvelope.lean),
+[WordBudget](CollatzAnalysis/WordBudget.lean) and
+[TableEstimate](CollatzAnalysis/TableEstimate.lean). The resulting
+error bound for the sum of heights applies at every deadline.
+[BinomialPeak](CollatzAnalysis/BinomialPeak.lean) and
+[HighWords](CollatzAnalysis/HighWords.lean) bound the scaled
+count error uniformly in the threshold. [FiniteLimits](CollatzAnalysis/FiniteLimits.lean)
+transfers the three limiting regimes. [BinomialPairs](CollatzAnalysis/BinomialPairs.lean)
+and [BinomialMidpoint](CollatzAnalysis/BinomialMidpoint.lean)
+give a direct proof at the center including shifts $o(\sqrt t)$.
+See `Visits.central_unconditional` for the $16^n$ starts.
+
+```sh
+lake build CollatzAnalysis.FiniteLimits
+lake env leanchecker -v CollatzAnalysis.ProgressionSum CollatzAnalysis.RootEnvelope CollatzAnalysis.WordBudget CollatzAnalysis.TableEstimate
+lake env leanchecker -v CollatzAnalysis.BinomialPeak CollatzAnalysis.HighWords CollatzAnalysis.FiniteLimits
+```
+
+### How the sum is distributed
+
+[ClippedProfile](CollatzAnalysis/ClippedProfile.lean) differentiates the
+capped weight and [ProfileSlope](CollatzAnalysis/ProfileSlope.lean)
+obtains its limiting slope from the two outer bounds.
+[HeightMass](CollatzAnalysis/HeightMass.lean) transfers it to
+the actual union and [MeanHeight](CollatzAnalysis/MeanHeight.lean)
+compares two arithmetic means. [HalfHeight](CollatzAnalysis/HalfHeight.lean)
+gives the example $256^n$ versus $432^n$ in `Table.half_the_sum`,
+with no hypotheses. In `Table.large_count` the premise identifies
+$K$. Use `Tilt.positive_tails` for its existence and positivity.
+
+```sh
+lake build CollatzAnalysis.BinomialMidpoint CollatzAnalysis.HalfHeight
+lake env leanchecker -v CollatzAnalysis.BinomialPairs CollatzAnalysis.BinomialMidpoint
+lake env leanchecker -v CollatzAnalysis.ClippedProfile CollatzAnalysis.ProfileSlope CollatzAnalysis.HeightMass CollatzAnalysis.MeanHeight CollatzAnalysis.HalfHeight
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+### Height at the time of first discovery
+
+[ConcaveLaw](CollatzAnalysis/ConcaveLaw.lean) derives the next
+increment from the average slope. [SplitGain](CollatzAnalysis/SplitGain.lean)
+and [LayerCurve](CollatzAnalysis/LayerCurve.lean) prove simultaneous
+upper and lower bounds using the weight lost since a fixed earlier
+deadline. [ExactSlice](CollatzAnalysis/ExactSlice.lean) identifies
+the actual new column with `FirstRows.layer`.
+[LayerLaw](CollatzAnalysis/LayerLaw.lean) gives a uniform comparison
+with a binomial score if $2^i=o(N)$ for step $i+1$.
+[MidColumn](CollatzAnalysis/MidColumn.lean) compares two lists at
+the same integer threshold in `Table.two_halves`.
+
+[MovingCut](CollatzAnalysis/MovingCut.lean) sums the errors for all
+columns and all cuts. [ArrivalLaw](CollatzAnalysis/ArrivalLaw.lean)
+gives the joint law, conditional on the corresponding binomial
+probability limit. [OwnHeight](CollatzAnalysis/OwnHeight.lean) checks
+the integer test without assumptions in `Table.own_half` for the
+dyadic cutoff. Use `Table.Broad.own_prefix` for general cutoffs
+with $2^t=o(tN)$ and any positive limiting time fraction.
+
+```sh
+lake build CollatzAnalysis.MidColumn CollatzAnalysis.OwnHeight
+lake env leanchecker -v CollatzAnalysis.ConcaveLaw CollatzAnalysis.SplitGain CollatzAnalysis.LayerCurve CollatzAnalysis.ExactSlice
+lake env leanchecker -v CollatzAnalysis.LayerLaw CollatzAnalysis.MidColumn CollatzAnalysis.MovingCut CollatzAnalysis.ArrivalLaw CollatzAnalysis.OwnHeight
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+### Prediction from the discovery time
+
+[CrossBound](CollatzAnalysis/CrossBound.lean) sums the weights on
+the wrong sides of the crossing. [TimeCut](CollatzAnalysis/TimeCut.lean)
+bounds the sum of values in the symmetric difference of the time
+and height cuts. [TimeVote](CollatzAnalysis/TimeVote.lean) compares
+the moving integer test to a rule giving one answer per column.
+[HalfVote](CollatzAnalysis/HalfVote.lean) proves the limiting error
+of one half even for the best rule. [TwoTests](CollatzAnalysis/TwoTests.lean)
+proves `Table.four_quarters` with no assumptions. The leading
+constant for the best static prediction error now has a
+[second proof in Lean](#the-best-column-rule).
+
+```sh
+lake build CollatzAnalysis.TwoTests
+lake env leanchecker -v CollatzAnalysis.CrossBound CollatzAnalysis.TimeCut CollatzAnalysis.TimeVote CollatzAnalysis.HalfVote CollatzAnalysis.TwoTests
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
 ### Optional native check for the uniform counter
@@ -89,6 +195,123 @@ The separate axiom output includes the compiler dependency.
 lake build CollatzAnalysis.CounterNative
 lake env lean CheckScoreNative.lean | diff -u score_native_verification.txt -
 lake env leanchecker -v Collatz.ScoreNative CollatzAnalysis.CounterNative
+```
+
+### Near the maximum of the table
+
+[Ballot](CollatzAnalysis/Ballot.lean) proves the classical exact
+count of words of nonnegative score and separates their large
+values. [HighCover](CollatzAnalysis/HighCover.lean) covers the
+whole table with a union indexed by words. [ModeCover](CollatzAnalysis/ModeCover.lean)
+compares earlier words with their completions. [ColumnBound](CollatzAnalysis/ColumnBound.lean)
+pays for earlier columns using the number of unused steps.
+[NearMaximum](CollatzAnalysis/NearMaximum.lean) sums the bounds.
+See `Near.uniform_count` and `Near.uniform_time` for the [two
+conclusions](../research_report/fall_clock.md#a-binomial-bound-uniform-up-to-the-maximum).
+They require no unproved hypotheses.
+
+```sh
+lake build CollatzAnalysis.NearMaximum
+lake env leanchecker -v CollatzAnalysis.Ballot CollatzAnalysis.HighCover CollatzAnalysis.ModeCover CollatzAnalysis.ColumnBound CollatzAnalysis.NearMaximum
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+### The central count and its discovery times
+
+[CenterCount](CollatzAnalysis/CenterCount.lean) proves the extra
+square-root factor without Stirling’s formula. [Reindex](CollatzAnalysis/Reindex.lean)
+proves a sequence lemma for arbitrary observation clocks.
+[EarlierTable](CollatzAnalysis/EarlierTable.lean) makes the finite
+comparison uniform over those clocks. [CenterTime](CollatzAnalysis/CenterTime.lean)
+proves the unconditional limits for removing short and long final
+time intervals and a conditional limit for the intervening scale.
+[DiscoveryPercentile](CollatzAnalysis/DiscoveryPercentile.lean)
+bounds every fixed percentile unconditionally.
+[CenterExample](CollatzAnalysis/CenterExample.lean) gives two
+integer deadlines with the same height test.
+
+[HighFraction](CollatzAnalysis/HighFraction.lean) changes the
+height by any fixed factor. [EarlySum](CollatzAnalysis/EarlySum.lean)
+uses this comparison to put the same limiting height proportions
+in two groups that have very different weights. See `Table.equal_counts`,
+`Table.same_tails` and `Table.unequal_sums`. The ordinary binomial
+limit at nonzero offsets only enters `Table.Fits.observed_limit`
+and `Table.over_ratio_at` through their explicit hypotheses.
+
+```sh
+lake build CollatzAnalysis.CenterCount CollatzAnalysis.DiscoveryPercentile CollatzAnalysis.CenterExample CollatzAnalysis.EarlySum
+lake env leanchecker -v CollatzAnalysis.CenterCount CollatzAnalysis.Reindex CollatzAnalysis.EarlierTable CollatzAnalysis.CenterTime CollatzAnalysis.DiscoveryPercentile CollatzAnalysis.CenterExample
+lake env leanchecker -v CollatzAnalysis.HighFraction CollatzAnalysis.EarlySum
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Comparing the high means
+
+[MovingFactor](CollatzAnalysis/MovingFactor.lean) raises the
+cutoff in the early and late groups. The binomial limit at a
+nonzero offset is explicit only in `Table.raised_early` here.
+[DyadicTally](CollatzAnalysis/DyadicTally.lean) uses many
+different cutoffs at once to prove a lower bound on the sum.
+[GroupMeans](CollatzAnalysis/GroupMeans.lean) compares the
+means. [WalkRamp](CollatzAnalysis/WalkRamp.lean) bounds the
+occupation time of the comparison walk for every cutoff using
+the expected excess at the last step. These finite bounds and
+the two rates in `Table.early_mean` and `Table.late_mean`
+are unconditional.
+
+```sh
+lake build CollatzAnalysis.GroupMeans CollatzAnalysis.WalkRamp
+lake env leanchecker -v CollatzAnalysis.MovingFactor CollatzAnalysis.DyadicTally CollatzAnalysis.GroupMeans CollatzAnalysis.WalkRamp
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The best column rule
+
+[NarrowBand](CollatzAnalysis/NarrowBand.lean) adds small errors
+near a moving time. [GapCharge](CollatzAnalysis/GapCharge.lean)
+applies it both to errors in the comparison and to savings from
+changing the answers. [CutVotes](CollatzAnalysis/CutVotes.lean)
+proves the optimum in a finite table.
+[EndpointPrice](CollatzAnalysis/EndpointPrice.lean) transfers
+the same leading formula to the simple time rule and the optimum
+for every sequence of cuts.
+
+[CenterRamp](CollatzAnalysis/CenterRamp.lean) computes the
+central excess in terms of the limiting scaled binomial mass.
+[CenterValues](CollatzAnalysis/CenterValues.lean) uses the final
+column to find the high mean, while [InteriorPrice](CollatzAnalysis/InteriorPrice.lean)
+computes the costs for an interior cut. [FactorialRatio](CollatzAnalysis/FactorialRatio.lean)
+and [StirlingCenter](CollatzAnalysis/StirlingCenter.lean) evaluate
+the constants using Mathlib's Stirling theorem. Look for
+`Table.Fits.prediction` and `Table.Fits.center_height`. Neither
+requires a normal approximation.
+
+```sh
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Stirling
+lake build CollatzAnalysis.StirlingCenter
+lake env leanchecker -v CollatzAnalysis.NarrowBand CollatzAnalysis.GapCharge CollatzAnalysis.CutVotes CollatzAnalysis.EndpointPrice CollatzAnalysis.CenterRamp CollatzAnalysis.CenterValues CollatzAnalysis.InteriorPrice CollatzAnalysis.FactorialRatio CollatzAnalysis.StirlingCenter
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Height and the time left
+
+[BlurWidth](CollatzAnalysis/BlurWidth.lean) gives one estimate for
+all real cutoffs. [RealBand](CollatzAnalysis/RealBand.lean) adds
+the errors across deadlines. [HeightGap](CollatzAnalysis/HeightGap.lean)
+and [UnusedSteps](CollatzAnalysis/UnusedSteps.lean) compare the
+total height and the total time left when each entry first appeared
+with the same walk probabilities. [TailRatios](CollatzAnalysis/TailRatios.lean)
+takes the ratio and [MeanAge](CollatzAnalysis/MeanAge.lean) computes
+the central mean. [BeyondCenter](CollatzAnalysis/BeyondCenter.lean)
+proves `Table.Fits.window_time_height` for every fixed offset in
+square-root units, without a normal approximation.
+[TopAges](CollatzAnalysis/TopAges.lean) gives a different limit at
+the top three entries.
+
+```sh
+lake build CollatzAnalysis.TopAges
+lake env leanchecker -v CollatzAnalysis.BlurWidth CollatzAnalysis.RealBand CollatzAnalysis.HeightGap CollatzAnalysis.UnusedSteps CollatzAnalysis.TailRatios CollatzAnalysis.MeanAge CollatzAnalysis.BeyondCenter CollatzAnalysis.TopAges
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
 ## Counting small cycle values
@@ -320,6 +543,7 @@ Mathlib's precompiled files.
 ```sh
 lake exe cache get Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics \
   Mathlib.Analysis.SpecialFunctions.Log.Base \
+  Mathlib.Analysis.SpecialFunctions.Stirling \
   Mathlib.Tactic.Linarith \
   Mathlib.Tactic.FieldSimp \
   Mathlib.Tactic.Positivity \

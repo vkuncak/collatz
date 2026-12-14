@@ -53,6 +53,15 @@
   },
   "additional": [
     {
+      "id": "dvoretzkymotzkin1947",
+      "authors": "Aryeh Dvoretzky and Theodore Motzkin",
+      "sort": "Dvoretzky",
+      "year": 1947,
+      "title": "A problem of arrangements",
+      "doi": "10.1215/s0012-7094-47-01423-3",
+      "venue": "Duke Mathematical Journal 14, 305–313"
+    },
+    {
       "id": "arxiv0910.1944",
       "authors": "Kontorovich, Lagarias",
       "year": 2009,

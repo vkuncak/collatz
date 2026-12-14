@@ -56,10 +56,10 @@ theorem two_columns :
 
 Fix a depth $t$. Average over the residues $y\bmod 3^t$,
 each with the same weight. For $s>0$ write
-$
+$$
  E_t(s)=\operatorname{avg}_y\max(U_t(y)-s,0),\qquad
  P_t^>(s)=\Pr_y[U_t(y)>s].
-$
+$$
 Here the probability is just a fraction of a finite list.
 The first expression counts different high states per start
 in the large-interval limit. When $N$ is suitably divisible,
@@ -71,20 +71,20 @@ line from $s$ to $s+\delta$. The fraction $P_t^>(s)$ tells
 us how many bars can lose some length above the line.
 Each bar still sticking out at $s+\delta$ has lost the full
 $\delta$. Thus
-$
+$$
  \delta P_t^>(s+\delta)\le E_t(s)-E_t(s+\delta)
        \le \delta P_t^>(s).
-$
+$$
 This reasoning works even at a tie. In the example $U_2=3/2$
 occurs twice.
 
 Let $E$ and $P$ be the limits as the deadline tends to
 infinity, with $s$ fixed. There is **one positive number**
 $K$ with
-$
+$$
  \lim_{s\to\infty}sE(s)=\lim_{s\to\infty}s^2P(s)=K,
  \qquad 1/4000\le K\le1.
-$
+$$
 So doubling an already high threshold roughly halves the
 number of different values above it **per start** and
 quarters the fraction of inverse roots. In the two limits,
@@ -115,9 +115,9 @@ On the graph of $sE_t(s)$ against $x$, one more step
 compares the values at $x+\log 2$ and $x-\log(3/2)$
 with weights $1/4$ and $3/4$. The same weights apply to
 $s^2P_t^>(s)$. Their weighted shift is $-\gamma$ with
-$
+$$
  \gamma=\tfrac34\log 3-\log2\approx0.1308.
-$
+$$
 Consequently a useful first estimate for the time needed
 at a very large threshold is $\log(s)/\gamma$. For instance
 the line crosses a thousand times the cutoff at about 53
@@ -131,23 +131,71 @@ $-\infty$. The [finite bounds](results.html#r-depth-rate)
 come from a quadratic whose weighted average after a shift
 we can compute exactly.
 
-## At the dividing line [NoLean]
+## All heights at once
 
-The [written proof of the transition](results.html#r-depth-normal)
-places the value **halfway** between zero and $K$ when
-$x=\gamma t$. Moving by $z\sqrt{vt}$ from this center,
+The comparison by translations also gives a [uniform
+calculation](results.html#r-all-heights). Let $p_t(x)$ be
+the probability of reaching score at least $x$ after $t$
+tosses of the coin described below. For **every** positive
+factor $s$, multiply the eventual profile statistic by
+$p_t(\log s)$. This estimates the corresponding statistic
+through step $t$.
+
+For instance, count each distinct value at least $sN$ once.
+Multiply the count by $s/N$. For $2^t=o(N\sqrt{t+1})$, the
+difference from
+$$
+                 s E(s)\,p_t(\log s)
+$$
+tends to zero **uniformly in $s$** (`CollatzAnalysis.Table.Fits.all_heights`).
+Here $E(s)$ is the limiting count per start with the
+starting interval growing first. Using $s E(s)$ keeps
+the dependence on small fixed $s$. The estimate controls
+absolute error after scaling. If the predicted quantity is
+very small it may tell us little about relative error.
+
+## At the dividing line
+
+The [midpoint theorem](results.html#r-depth-transfer) puts
+both limits **halfway** between zero and $K$ at
+$x=\gamma t$. It also allows any shift that becomes
+negligible compared with $\sqrt t$.
+
+## The whole curve [NoLean]
+
+[Moving](results.html#r-depth-normal) by $z\sqrt{vt}$ from this center,
 with $v=3(\log3)^2/16$, gives $K$ times the fraction of a
 standard normal distribution above $z$. Only the expansion
 of the two translations uses a binomial distribution. No
 independence assumption on Collatz paths is needed.
 
-These statements concern the profile at each deadline. To
-read it as a forward count, take a large starting interval
-first. The [maximum at one time](results.html#r-fixed-time)
-can depend on just one exceptional row.
+## Which part needs probability?
 
-**Open question** If we run the first $2^t$ starts for $t$
-steps, do we see the same transition in the actual counts?
+Imagine tossing a coin with a $3/4$ chance of heads and
+paying $\log(3/2)$ for heads and $-\log 2$ for tails.
+After $n$ tosses, $h$ heads have probability
+$\binom nh 3^h/4^n$. The [comparison checked in Lean](results.html#r-depth-transfer)
+proves that **if** the probability of reaching a given
+score near the mean tends to $q$, **then** each scaled
+height statistic at that offset tends to $Kq$.
+At the center we need only $q=1/2$.
+Lean uses an explicit premise for general offsets
+(`CollatzAnalysis.Visits.BinomialLimit`). At the center
+we can [prove the premise](results.html#r-table-center)
+directly. With $4m$ tosses, pair the chance of $3m-j$
+heads with that of $3m+1+j$ heads for each $0\le j\le3m$.
+The left member is always at least as large. Multiplying
+each difference by $2j+1$ and adding gives exactly one,
+because the mean is $3m$. The differences near the middle
+are small since each single probability goes to zero.
+The sum far away is small because of those large weights.
+So the two halves become equal.
+
+We first defined these statistics using the profile at
+each deadline. The next lesson [transfers the result](results.html#r-table-error)
+to an actual table with just $2^t$ starts. As always, the
+[maximum at one time](results.html#r-fixed-time) can depend
+on a single exceptional row.
 -/
 
 end Collatz.FirstRows

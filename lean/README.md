@@ -79,11 +79,37 @@ fixed counts that pass the prefix score. [WordRoot](Collatz/WordRoot.lean)
 converts their congruences to lower bounds on the inverse profile.
 [HeightTable](Collatz/HeightTable.lean) checks the examples in
 [Chapter 13](book/Chapter13.html), including the counts above the
-threshold after two shortcut steps.
+threshold after two shortcut steps. [RootPath](Collatz/RootPath.lean)
+identifies the entire progression for every word and witnesses
+the best multiplier. [HeightShare](Collatz/HeightShare.lean)
+checks an example of splitting a table by height. [DiscoveryHeight](Collatz/DiscoveryHeight.lean)
+checks the corresponding [rule at each discovery time](../lean-mathlib/README.md#height-at-the-time-of-first-discovery).
+[FourGroups](Collatz/FourGroups.lean) checks the four-way split and
+the implication between the two tests on either side of the crossing.
+[BestCut](Collatz/BestCut.lean) computes the best answer per column
+and proves the resulting forecast minimizes total loss.
+[Chapter 14](book/Chapter14.html) starts with the positions in
+[one full period](Collatz/OnePeriod.lean). [ThreeHigh](Collatz/ThreeHigh.lean)
+identifies the four largest values. [HighWindow](Collatz/HighWindow.lean)
+bounds the falls and time left at every high occurrence. See
+[the binomial count](../lean-mathlib/README.md#near-the-maximum-of-the-table)
+for the number and timing of distinct high entries.
+[BoundaryTime](Collatz/BoundaryTime.lean) keeps a fixed threshold
+while the observation time varies. [HighSplit](Collatz/HighSplit.lean)
+separates early and late discoveries at that threshold.
+[HeightFactors](Collatz/HeightFactors.lean) raises the cutoff
+in either group and introduces the different orders of the means.
+[TimeAndHeight](Collatz/TimeAndHeight.lean) adds the first appearances
+of the three highest entries and an example of summing earlier counts.
+The [height to time ratio](../lean-mathlib/README.md#height-and-the-time-left)
+compares means on the same list.
+The [general limits for the sum](../lean-mathlib/README.md#how-the-sum-is-distributed)
+use Mathlib. The [finite comparison](../lean-mathlib/README.md#estimates-for-the-actual-table)
+uses Mathlib.
 
 ```sh
 lake build Collatz.RecordNodes Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
-lake build Collatz.VolumeHeight Collatz.IndexRate Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable
+lake build Collatz.VolumeHeight Collatz.IndexRate Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
@@ -92,7 +118,7 @@ lake env leanchecker -v Collatz.WordShape Collatz.PeakPosition Collatz.OneClimb
 lake env leanchecker -v Collatz.WordComparison Collatz.PeakRecords Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
 lake env leanchecker -v Collatz.DyadicPair Collatz.BandFilter Collatz.RecordTree Collatz.RecordCount Collatz.RecordNodes
 lake env leanchecker -v Collatz.AboveBand Collatz.FirstRows Collatz.NewStates Collatz.FirstBand Collatz.VolumeHeight Collatz.SameRate Collatz.IndexRate
-lake env leanchecker -v Collatz.InverseProfile Collatz.ProfileVolume Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable
+lake env leanchecker -v Collatz.InverseProfile Collatz.ProfileVolume Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight
 ```
 
 ### Checking the 64-bit record

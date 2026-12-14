@@ -793,5 +793,526 @@ the dividing line. To get the shape we can expand the step
 comparison over many steps. It is the expansion that has
 binomial weights. The Collatz trajectories remain deterministic.
 
-**Open question** What changes if we allow only $2^t$ starts
-for $t$ steps, so the time and size grow together?
+## The precise binomial input
+
+Here is a way to read the [Lean theorem](../lean-mathlib/CollatzAnalysis/Transition.lean).
+Toss a coin $n$ times with a $3/4$ chance of heads.
+For $h$ heads the score is $h\log 3-n\log 2$.
+Suppose the chance of scoring at least
+$\gamma n+u\sqrt{n+1}+o(\sqrt n)$ tends to $q$.
+Lean proves that at this same scale of **log height**, each
+normalized statistic tends to $Kq$. We can even use a
+different small error in the requested height.
+
+The [classical binomial limit](../research_report/fall_clock.md#what-lean-needs-from-the-binomial-law)
+is the explicit premise `Visits.BinomialLimit`. At the
+center a [direct pairing proof](../research_report/fall_clock.md#a-direct-proof-at-the-center)
+gives $q=1/2$ without any input. The [finite comparison](../lean-mathlib/CollatzAnalysis/BinomialBounds.lean)
+uses no limit theorem. It accounts for the fact that different
+inverse paths can reach the same root.
+
+## A high count with no rounding of the question
+
+Start every row below $16^n$. Give it $4n$ steps. Count
+each **different** value at least $27^n$ in the entire table
+once. Call that count $H_n$ (`Table.central`).
+
+For $n=1$, only the last row contributes. On it we see
+$15,23,35,53,80$. Circle 35, 53 and 80. The [first five
+examples](../research_directions/height-front-2026-12-14/central.txt) are
+
+| $n$ | Starts | Steps | Threshold | $H_n$ | $H_n(27/256)^n$ |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 16 | 4 | 27 | 3 | 0.31641 |
+| 2 | 256 | 8 | 729 | 26 | 0.28922 |
+| 3 | 4,096 | 12 | 19,683 | 229 | 0.26866 |
+| 4 | 65,536 | 16 | 531,441 | 2,151 | 0.26616 |
+| 5 | 1,048,576 | 20 | 14,348,907 | 20,360 | 0.26570 |
+
+**Theorem.** $H_n(27/256)^n\to K/2$. The
+[Lean proof](../lean-mathlib/CollatzAnalysis/BinomialMidpoint.lean)
+includes the midpoint limit for the biased coin.
+The small table illustrates the normalization. It gives no
+error bar for $K$.
+
+Why 27? On the log scale, the threshold at the center
+is $N\exp(\gamma t)$. Put $N=2^t$ and $t=4n$.
+The powers of two cancel, giving exactly $27^n$.
+This grows like $N^{1.18872\ldots}$. The exponent concerns
+a distribution of many distinct values. A single long
+climb already gives a larger exponent for the maximum.
+
+## Why the profile works for an actual table
+
+Compare all $2^t$ starts and all $3^t$ destination residues.
+Trying to round one count in each of the $3^t$ classes
+would give an error larger than the starting set.
+
+Instead add parity words one by one, starting with words
+having the fewest rises. A word with $h$ rises allows one
+class modulo $3^h$ (`ResidueProduct.Root`). Earlier classes
+either cover the entire class or miss it. The word can
+therefore add just one interval of a progression, extending
+the old cutoff if it helps.
+
+At each length, far fewer words can reach a very high level.
+Under the weights $\lambda/2^i$ for a word of length $i$
+and multiplier $\lambda$, the number of rises has a binomial
+distribution. The [largest mass](../lean-mathlib/CollatzAnalysis/BinomialPeak.lean)
+is at most $2/\sqrt{i+1}$. This saves the factor we need.
+
+In fact, for any $N>0$ and $s\ge0$, let $H$ be the number
+of distinct values at least $sN$ through step $t$. Then
+$$
+ \left|sH/N-sE_t(s)\right|
+ \le \frac{120\cdot2^t}{N\sqrt{t+1}}+\frac{5t\,2^t}{N^2}.
+$$
+[The proof](../research_report/fall_clock.md#high-values-in-an-actual-table)
+works at all heights at once. All the profile limits for
+the scaled count carry over if $2^t/(N\sqrt{t+1})\to0$.
+For $N=2^k$ we can even take $t=k+\lfloor c\log_2 k\rfloor$
+for any fixed $0<c<1/2$.
+
+The same comparison can charge $y$ for each value $y$.
+The resulting [sum of heights](../research_report/fall_clock.md#one-estimate-for-counts-and-sums)
+is governed by $Q_t$, the profile average of $U_t^2$.
+
+**Open question** How far can this estimate of the central
+count be extended past the binary precision of the starts?
+
+## Almost all the values carry half the sum
+
+Imagine sorting the different entries in the table and
+throwing the largest ones away. Could we lose half the sum
+while keeping nearly all the entries?
+
+**Theorem.** Take $256^n$ starts beginning at zero, give
+each $8n$ shortcut steps, and keep the starting column.
+Count every different value once. Keeping only values
+**strictly below** $432^n$ leaves a proportion tending to
+one by count and one half by sum. [Lean checks both](../lean-mathlib/CollatzAnalysis/HalfHeight.lean).
+Here are the [first two splits](../research_directions/height-front-2026-12-14/central.txt).
+
+| Starts | Steps | Cut | Values kept | Sum kept |
+|---:|---:|---:|---:|---:|
+| 256 | 8 | 432 | 318 of 376 | 53,225 of 112,993 |
+| 65,536 | 16 | 186,624 | 90,515 of 100,002 | 4,776,454,074 of 9,661,510,581 |
+
+We can explain this by charging each value $y$ a fee equal
+to its height, with a cap of $Ne^x$. Raising $x$ slightly
+increases the fee only for values above the cap. This is
+exactly where the earlier **count** of high values helps.
+
+In the inverse profile the capped sum, scaled by $N^2$, is
+$$
+ J_t(x)=\tfrac12\operatorname{avg}\big[U_t^2-(U_t-e^x)_+^2\big].
+$$
+The derivative is the familiar $e^xE_t(e^x)$. On the long
+interval from $0$ to $\gamma t$ it is close to $K$ away
+from the ends. Farther to the right it becomes small. In
+the actual table we must subtract the capped fees of the
+discarded values. That correction and the rounding error are
+both small compared with $tN^2$ when $2^t=o(N\sqrt{t+1})$.
+
+As a result, the share of the sum below $Ne^{bt}$ tends to
+$b/\gamma$ for $0\le b\le\gamma$. Taking $b=\gamma/2$
+explains the unusual cutoff above. Even the discarded
+count grows as $K(4096/27)^n$.
+
+### Which mean are we taking?
+
+The sum of the distinct values is asymptotic to
+$\gamma KtN^2$. There are about $CN$ of them, so the
+mean is about $(\gamma K/C)tN$. If we keep only values at
+least $R=Ne^{bt}$ with $0<b<\gamma$, their mean is about
+$(\gamma-b)tR$. Both unknown constants have canceled.
+See the [proofs](../research_report/fall_clock.md#two-different-means).
+
+## Write the time on each entry
+
+In the sorted list put the **first** column number $j$ next
+to each $y$. Here is a test that uses both numbers. With
+$N=2^t$ starts and $t$ steps keep $y$ precisely when
+$$
+                      16^j y^4<27^j N^4 .
+$$
+The sum kept is asymptotically **half** the total sum of
+the different values. Even if we stop keeping entries
+halfway through the time allowed, we get a quarter of the
+full sum. The [Lean theorem](../lean-mathlib/CollatzAnalysis/OwnHeight.lean)
+works for any fixed fraction of the deadline.
+
+At $N=16$ the entries new in column one are 17, 20 and
+23. Only 17 passes. The next columns add 26 and 35,
+then 53, then 80. None of those pass. Together with the
+initial 120 we kept 137 of 374 units of height. See
+[the example](../lean/Collatz/DiscoveryHeight.lean).
+
+### Follow the sloping line
+
+The test just says $y<Ne^{\gamma j}$. Draw time horizontally
+and $\log(y/N)$ vertically. The line of slope $\gamma$
+runs through the middle of the height **weight** at late
+discovery times. Earlier we put a horizontal line halfway
+up the plot. Now the line rises with time.
+
+Take $256^n$ starts. The rising line reaches $432^n$ at
+column $4n$. In the limit, cutting at $432^n$ gives half
+the sum in two separate experiments.
+
+1. Keep only values **first seen** at step $4n$.
+2. Use all different values through step $8n$.
+
+Both [limit statements](../lean-mathlib/CollatzAnalysis/MidColumn.lean)
+are checked. Here are the [small cases](../research_directions/height-front-2026-12-14/discoveries.txt).
+In the first experiment the first two proportions even move
+away from the limit.
+
+| $n$ | New at $4n$, sum below / total | Through $8n$, sum below / total |
+|---:|---:|---:|
+| 1 | 2,643 / 9,198 | 53,225 / 112,993 |
+| 2 | 90,427,546 / 425,013,182 | 4,776,454,074 / 9,661,510,581 |
+
+### One column or many?
+
+The best inverse multiplier at depth $i$ is $U_i$. Its
+mean square divided by two predicts the sum of all heights
+through time $i$ in units of $N^2$. The increase from $i$
+to $i+1$ predicts just the sum first discovered at $i+1$.
+
+These predicted increases can only go down. The two
+predecessor branches contribute weights $1/4$ and $3/4$
+after squaring. They add to one. A competition at the
+same root can only lose weight. Since the average increase
+tends to $\gamma K$, so does each increase. Apply the same
+reasoning to the gains below and above the cut separately.
+This gives a [binomial comparison](../research_report/fall_clock.md#a-distribution-for-one-column)
+with an error tending to zero at all heights at once.
+
+| Statistic | A sufficient condition as time grows |
+|---|---|
+| Sum first discovered at step $i+1$ and its height distribution | $2^i=o(N)$ |
+| Scaled number of different high values through step $t$ | $2^t=o(N\sqrt{t+1})$ |
+| Sum through step $t$, with a different cut at every discovery time | $2^t=o(tN)$ |
+
+The last line is possible because the rounding errors form
+a geometric sum. For $N=2^k$ we may take
+$t=k+\lfloor c\log_2 k\rfloor$ with any fixed $0<c<1$
+for this last comparison. The [joint law](../research_report/fall_clock.md#a-different-cut-at-each-step)
+says how the weight is shared across time and height.
+For the full normal distribution of fluctuations we use
+the classical binomial central limit theorem
+outside Lean. The integer half-sum test uses a direct proof.
+
+**Open question** Does the first line still hold with just
+one period of starts, $N=2^{i+1}$?
+
+## Two tests give four equal shares
+
+Use the same $256^n$ starts and $8n$ shortcut steps as
+before. Every distinct $y$ has a first discovery time $j$.
+For $N=256^n$ put two yes/no questions to each entry.
+
+1. Is it below $432^n$?
+2. Does it satisfy $16^j y^4<27^jN^4$?
+
+**Theorem.** Each of the four possible answer pairs
+accounts for one quarter of the total sum in the limit.
+Here are the [first exact sums](../research_directions/height-front-2026-12-14/discoveries.txt).
+
+| $n$ | Both | Fixed only | Moving only | Neither |
+|---:|---:|---:|---:|---:|
+| 1 | 40,296 | 12,929 | 2,304 | 57,464 |
+| 2 | 2,957,673,520 | 1,818,780,554 | 264,729,346 | 4,620,327,161 |
+
+Try to predict the answers using just $j$. Give the same
+answer to the entire group of entries discovered at the same
+time. Each incorrect answer costs the value $y$.
+
+For the fixed test, answering yes through step $4n$ and no
+afterward works well in the limit. The weight of errors is
+a vanishing fraction of the total. This is the [finite estimate](../research_report/fall_clock.md#a-finite-bound-for-the-fixed-test).
+It works at **any** time cut if we move the corresponding
+height cut along with it.
+
+For the moving test **every** rule based on the discovery
+column gets half the weight wrong in the limit. Even allow
+the best yes/no choice after adding up both sides in each
+column. Near the center of the binomial distribution each
+side contributes about half the weight on average, and
+[the errors are controlled in absolute value](../research_report/fall_clock.md#any-forecast-for-the-moving-test).
+The optimal error fractions for the two small examples above
+are only 8.8% and 11.1%.
+
+It follows that the two tests disagree on half the weight in
+the limit. Each also accepts half. This proves the equal
+quarters. See [all four Lean limits](../lean-mathlib/CollatzAnalysis/TwoTests.lean)
+and [the worked example](../lean/Collatz/FourGroups.lean).
+
+### The size of the prediction error
+
+In the first test there is a more precise answer. For $t=8n$
+even the best time rule has error fraction asymptotic to
+$\sqrt{v/\pi}/(\gamma\sqrt t)$. The simple halfway rule has
+the same leading term. Only times within order $\sqrt t$ of
+the cut contribute significantly.
+
+A [small checked example](../lean/Collatz/BestCut.lean) shows
+why this is surprising. For $N=16,t=4,k=2$ the halfway
+rule costs 84. Optimizing each column costs 23. In an
+interior column with $k/t\to a\in(0,1)$, both error
+fractions multiplied by $\sqrt{t+1}$ tend to
+$\sqrt{2av/\pi}/\gamma$ when $2^t=o(N\sqrt{t+1})$.
+
+Why the same constant? Near the crossing, changing the
+answer helps very little. Away from it, the simple rule
+already has a small cost. An [estimate for adding those
+errors](../research_report/fall_clock.md#summing-small-errors-near-a-moving-center)
+makes this precise. [The proof](../research_report/fall_clock.md#two-endpoints-price-a-prediction)
+computes the answer by looking at just two times of the
+comparison walk. It uses [Stirling's formula in Lean](../lean-mathlib/CollatzAnalysis/StirlingCenter.lean).
+The [alternative argument](../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut)
+uses the classical normal limit outside Lean.
+
+## The four largest entries
+
+Take the table with starts $0,\ldots,2^t-1$ and columns
+$0,\ldots,t$ of the shortcut. We know its maximum $3^t-1$.
+Delete just the last row. How far does the maximum drop?
+
+For $t=4$ the row we removed is $15,23,35,53,80$. It
+takes **all three** values at or above 27 with it. The
+remaining maximum is 26, reached in two steps from 11.
+
+[The same thing happens for every $t\ge2$](../research_report/fall_clock.md#the-last-three-entries-of-one-row).
+The last row supplies the three largest values and every
+occurrence of them. The new maximum after deletion is
+$3^{t-1}-1$. See the [Lean proof](../lean/Collatz/ThreeHigh.lean)
+and [Chapter 14](../lean/book/Chapter14.html).
+
+The key is that the starts contain whole repetitions of
+every parity word up to length $t$. If the word has $s$
+rises and there are $j$ steps left, its destinations are
+strictly below $2^j3^s$. To see $3^{t-d}$ with $f$ falls
+we need $j+3f<3d$. For the highest cutoff $d=1$, we can
+afford no falls and at most two unused steps.
+
+## How many entries come close?
+
+Here are [exact counts](../research_directions/height-front-2026-12-14/near.txt).
+Each column in the display counts the different values at
+least as high as its heading, including all earlier steps.
+
+| $t$ | $3^{t-1}$ | $3^{t-2}$ | $3^{t-3}$ |
+|---:|---:|---:|---:|
+| 4 | 3 | 14 | 20 |
+| 8 | 3 | 26 | 133 |
+| 12 | 3 | 37 | 229 |
+| 15 | 3 | 45 | 336 |
+| 16 | 3 | 40 | 370 |
+
+Why is the second count broadly linear and the third quadratic?
+Write $m=t-1$. In column $m$, any word with $h$ rises
+has two sources. Its second destination lies between $3^h$
+and $2\cdot 3^h$. For $h=m-1$, the only decision is
+where to put one fall. For $h=m-2$, choose two positions.
+
+There are two obstacles. Different words may give the same
+destination. Also, the other columns may add many values.
+To handle the first, [earn one point per rise and spend two
+per fall](../lean/Collatz/WordCredit.lean). Keeping a
+nonnegative balance separates the endpoints at fixed counts.
+[The classical ballot count](https://doi.org/10.1215/s0012-7094-47-01423-3)
+shows that at least a third of the words survive this test
+when $4h\ge3m$. To handle the second, [complete earlier
+words in all possible ways](../lean-mathlib/CollatzAnalysis/ModeCover.lean)
+and compare their weighted counts with the largest term
+of a binomial expansion.
+
+[The resulting theorem](../research_report/fall_clock.md#a-binomial-bound-uniform-up-to-the-maximum)
+is uniform. Fix $3/4<p<1$. For $pm\le h\le m$, the count
+above or at $3^h$ lies between $\tfrac13\binom mh$
+and $C_p\binom mh$. Even the time needed has a simple
+description. To capture 99% of these values at their
+**first** appearance, it suffices to keep a fixed number
+of final columns, depending only on $p$. The same holds
+with any prescribed fraction below one. Both results have
+[Lean proofs](../lean-mathlib/CollatzAnalysis/NearMaximum.lean).
+
+### What happens at three quarters?
+
+[The central example](#a-high-count-with-no-rounding-of-the-question)
+answers this. At $t=4n,h=3n$ there are more entries than
+the binomial comparison predicts by a factor of order
+$\sqrt n$. A [recurrence](../research_report/fall_clock.md#how-the-two-regions-meet)
+and the [Lean proof](../lean-mathlib/CollatzAnalysis/CenterCount.lean)
+give a positive limit after dividing by the extra square root.
+The constant above cannot stay bounded as $p$ decreases to
+three quarters.
+
+## How late is half the high list?
+
+Return to $16^n$ starts, $4n$ steps and the cutoff $27^n$.
+Mark the column where half the high list has appeared. This
+mark is about a square root of the deadline from the end, up
+to constant factors. So is the mark for **any** fixed percentage
+between 0 and 100. The [percentile proof](../lean-mathlib/CollatzAnalysis/DiscoveryPercentile.lean)
+uses just two comparisons.
+
+* Remove far fewer than $\sqrt n$ final columns. Almost the
+  entire high list was already there.
+* Remove far more than $\sqrt n$ final columns. A vanishing
+  fraction was already there.
+
+Keep the initial population and the cutoff unchanged as you
+remove columns. A [version with integer exponents](../lean-mathlib/CollatzAnalysis/CenterExample.lean)
+uses $16^{k^4}$ starts, cutoff $27^{k^4}$ and deadline $4k^4$.
+Try removing $k$ and $k^3$ columns. In both cases the fraction
+of **time** removed tends to zero.
+
+[The clock transfer](../research_report/fall_clock.md#stopping-earlier-without-changing-the-starting-set)
+also works for observation times that repeat or temporarily
+decrease. A [reusable sequence lemma](../lean-mathlib/CollatzAnalysis/Reindex.lean)
+lets the time and the threshold vary together.
+
+### Distribution of the time left [NoLean]
+
+At the central cutoff $Ne^{\gamma t}$ the fraction of high
+entries that have already appeared $a\sqrt t$ steps before
+the end tends to $2(1-\Phi(\gamma a/\sqrt v))$ for $a\ge0$.
+See [the argument](../research_report/fall_clock.md#identification-of-the-distribution-nolean).
+It uses the ordinary binomial central limit theorem. The
+two comparisons and the percentile result above are unconditional.
+
+## Same proportions, very different sums
+
+Take $256^n$ starts and stop at step $8n$. First remove
+everything below $X=432^n$. As [we saw earlier](#almost-all-the-values-carry-half-the-sum),
+the remaining high list carries half of the entire sum in
+the limit. Split this list again according to **when** each
+value appears for the first time.
+
+| Group | Time of first appearance | Share by count | Share of the high sum |
+|---|---|---:|---:|
+| Early | By $4n$ | $1/2$ | $0$ |
+| Late | After $4n$ | $1/2$ | $1$ |
+
+These are limits. In the [smaller examples](../research_directions/height-front-2026-12-14/discoveries.txt)
+the early group has more members and its share of the high
+sum is far from zero.
+
+The groups agree on more than just their size. Choose any
+fixed $b\ge1$. **In either group**, the fraction at least
+$bX$ tends to $1/b$. Thus each group has about half its members
+above twice the height, and about a quarter above four times.
+How can their sums be so different?
+
+The conclusion only holds for each fixed factor. No fixed
+factor suffices to capture the contributions at larger and
+larger heights. To see why the sums split as shown, recall
+the rule that predicts the height test from time. Every
+early high value is charged as an error. The sum of those
+errors is negligible. See the [proof](../research_report/fall_clock.md#equal-counts-with-unequal-sums)
+and [the Lean statements](../lean-mathlib/CollatzAnalysis/EarlySum.lean).
+
+## When the two averages part company
+
+In the same table of $256^n$ starts and $8n$ steps raise
+the cutoff from $X=432^n$ to $bX$. We still divide each
+list at the original time $4n$. A first appearance keeps
+its date when we filter by height.
+
+For $b\ge1$ with $\log b=o(n)$ the combined count is
+asymptotic to the original count divided by $b$. But who
+supplies those survivors?
+
+* If $b=n^{100}$, the early and late groups still supply
+  half each in the limit. It suffices that $\log b=o(\sqrt n)$.
+* If $b=\exp(n^{2/3})$, almost every survivor is late. It
+  suffices here that $\log b/\sqrt n\to\infty$ with the
+  same sublinear condition on $\log b$.
+
+Measure each mean in units of $X$. The early mean has
+order **square root of $n$**, but the late mean divided
+by $n$ tends to **$8\gamma$** with
+$\gamma=\frac34\log3-\log2$. See the [proof](../research_report/fall_clock.md#raising-the-cutoff-in-both-groups)
+and [Lean modules](../lean-mathlib/README.md#comparing-the-high-means).
+
+Here is a useful trick for the early lower bound. Charge
+a value of $5X$ the three amounts $X,2X,4X$. A value of
+$9X$ also pays $8X$. The total charge never exceeds twice
+the value. Each doubling roughly halves the number of
+payers while doubling the price. The proof needs this
+comparison uniformly across order $\sqrt n$ doublings.
+
+A second trick works in the auxiliary binomial walk.
+To estimate how long it spends above a horizontal line,
+look at the final excess and subtract the initial excess,
+both counted as zero below the line. The result differs
+from the drift times the expected number of steps starting
+at or above the line by [at most two](../research_report/fall_clock.md#occupation-times-from-one-endpoint).
+That bound holds however long the walk runs.
+
+## The high mean from the cost of saying yes
+
+Suppose our rule always says yes because $k=t$. It pays
+exactly the sum of the entries at least $X=Ne^{\gamma t}$.
+There are no late columns. Only one of the two contributions
+to the interior prediction cost survives. The same unknown
+$K$ occurs in the count and the sum. Divide to get the mean
+$\mu$ of the distinct high entries. Under $2^t=o(N\sqrt{t+1})$,
+
+$$
+ \frac{\mu}{X\sqrt{t+1}} \longrightarrow \sqrt{2v/\pi},
+ \qquad v=3(\log3)^2/16.
+$$
+
+Apply this with $N=256^n,t=4n$. It [evaluates the earlier
+mean](../research_report/fall_clock.md#the-interior-constant-and-the-boundary-mean)
+in our two-list example. Even without evaluating the constant
+in Stirling's formula we can divide that early mean by
+$432^n n\binom{4n}{3n}(27/256)^n$. The limit is
+$\tfrac32\log3$ ([Lean](../lean-mathlib/CollatzAnalysis/CenterValues.lean)).
+
+## How many steps are left?
+
+Keep the same high list. For each entry $y$ record its
+**first** column $j(y)$ anywhere in the table. At deadline
+$t$ there were $t-j(y)$ steps left when we first saw it.
+This measures how early we found the entry. It says nothing
+about its own stopping time.
+
+With 16 starts, through four steps, take $X=21$.
+The entries $23,26,35,53,80$ first appear in columns
+$1,2,2,3,4$. They contribute a total of $3+2+2+1+0=8$
+unused steps. You can recover this total $A$ by adding
+the high counts through columns $0,1,2,3$, giving $0+1+3+4$.
+Each entry appears in just as many of those lists as it
+has steps left. Compare this with the sum $Y=217$ of the
+five entries. The ratio is $Y/(XA)=217/(21\cdot 8)$.
+
+**Theorem.** Take $N=2^t$ starts, or more generally
+$2^t=o(N\sqrt{t+1})$. For any $X$ with $X/N\to\infty$
+and $X\le Ne^{\gamma t}$ we have
+
+$$
+  \frac{Y}{XA}\longrightarrow \gamma=\tfrac34\log 3-\log 2 .
+$$
+
+In words, the average height in units of $X$ is asymptotic
+to $\gamma$ times the average number of steps left.
+The theorem even allows $X\le Ne^{\gamma t+z\sqrt{t+1}}$
+for any fixed real $z$. Both totals are approximated by
+[the same sum of walk probabilities](../research_report/fall_clock.md#two-sums-of-one-walk-probability)
+with different factors. The [Lean proof](../lean-mathlib/CollatzAnalysis/BeyondCenter.lean)
+compares these factors. At the central cutoff $X=Ne^{\gamma t}$
+the average unused time divided by $\sqrt{t+1}$ tends to
+$\sqrt{2v/\pi}/\gamma$.
+
+There are two cautions when trying this out. With $2^{16}$
+starts and $t=16$ the [central example](../research_directions/height-front-2026-12-14/ages.txt)
+still gives about $0.428$, well above the limit near $0.131$.
+And at the much higher cutoff $X=3^{t-1}$ with $N=2^t$,
+only the [three largest entries](#the-four-largest-entries)
+qualify for $t\ge2$. They have just three steps left between
+them. In that case the ratio tends to $19/9$.

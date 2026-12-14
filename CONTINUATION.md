@@ -15,6 +15,176 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 14 December 2026 · How many high values appear by a deadline?
+
+The user merged [#69](https://github.com/vkuncak/collatz/pull/69)
+at `3ab35dea67da280c0ed7629c95f80444d49ea7bd`. The lead verified
+ancestry and tree equality with the published head
+`997bf6d5aafd8aca9e758e2e417e01659409fd33`.
+[Pages deployed the 13-chapter edition](https://github.com/vkuncak/collatz/actions/runs/49263522908).
+Only `research/height-front-2026-12-14` is active for research.
+It starts at this merge. No other heads were imported.
+
+The [new investigation](research_directions/height-front-2026-12-14/README.md)
+asks whether the transition for the inverse search survives
+when the cutoff and time increase together. Keep one count
+per distinct value in the table, including time zero. Compare
+this with the *sum* of the distinct values and the weight of
+the states discovered in the last column. Keep the maximum
+for a single exceptional source separate. No sequence of
+constant refinements is in progress.
+
+[The binomial comparison](research_report/fall_clock.md#what-lean-needs-from-the-binomial-law)
+now has a Lean proof. The two profile statistics have the
+same transition under the classical binomial limit as an
+explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
+and [787 checked statements](lean-mathlib/clock_verification.txt)
+including the preceding development.
+
+[PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
+`46b4dee6b1a0abf49f2bfedbd5370f3dec7dce1c` and passed the
+[Pages check](https://github.com/vkuncak/collatz/actions/runs/49264183342).
+All 21 files deployed from #69 matched the reviewed sources.
+
+[The finite comparison](research_report/fall_clock.md#high-values-in-an-actual-table)
+now answers Chapter 13's question for $N=2^t$ and more generally
+when $2^t=o(N\sqrt{t+1})$. [RootPath](lean/Collatz/RootPath.lean)
+and the seven new [Mathlib modules](lean-mathlib/README.md#estimates-for-the-actual-table)
+passed kernel replay. The [core checks](lean/fall_clock_verification.txt)
+now cover 471 statements. At the center the count above or at
+$27^n$ from $16^n$ starts through $4n$ steps grows as
+$(K/2)(256/27)^n$. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49267767844)
+passed at `0d0a8dc791ec42abe4c69a50b3c9897dbb831fe1`.
+
+The [pairing argument](research_report/fall_clock.md#a-direct-proof-at-the-center)
+proves the midpoint input unconditionally. The [law for sums](research_report/fall_clock.md#almost-all-the-values-carry-half-the-sum)
+uses only the outer estimates and gives a second answer to
+what a high table looks like. Equal fractions of the log
+height interval carry equal shares of the sum. The mean of
+the very high values loses both unknown constants. See
+[the Mathlib checks](lean-mathlib/README.md#how-the-sum-is-distributed).
+
+[The sum laws](https://github.com/vkuncak/collatz/commit/e44404164c5b2a5012ea3a810b7893e91083a699)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49271264905).
+The gains of $Q_i/2$ are indeed nonincreasing. Transporting both
+sides works. See [the one-step proof](research_report/fall_clock.md#a-distribution-for-one-column)
+and [the joint law](research_report/fall_clock.md#a-different-cut-at-each-step).
+The weight at a single discovery time becomes asymptotically
+binomial on the log scale with sufficiently many starts. Averaging
+the absolute errors permits even $2^t=o(tN)$. [The integer test](lean-mathlib/CollatzAnalysis/OwnHeight.lean)
+keeps half the sum and splits that half evenly across discovery times.
+
+[The moving cutoff](https://github.com/vkuncak/collatz/commit/64ed9ddf1deb4dc960e6ae9f1b440e8e529560f4)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49274355421).
+The [comparison of cuts](research_report/fall_clock.md#predicting-height-from-discovery-time)
+now gives the predicted bound on disagreement. The moving test
+also has a stronger property. Even the best rule choosing one
+answer per discovery time misses half the weight in the limit.
+See [the Lean statements](lean-mathlib/README.md#prediction-from-the-discovery-time).
+The [leading asymptotic](research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut)
+for the fixed cut initially used the normal limit outside Lean.
+The later calculation below supersedes this dependency.
+
+**Priority reassessment.** These results describe sampling with
+probability proportional to height. Contrast the distribution
+of early discoveries by count. Consider higher powers of height,
+which could emphasize the last few columns and connect to the
+separate maximum problem. The exact last step of a single binary
+period is still delicate because of integer rounding. No sequence
+of constant refinements is in progress.
+
+[Four equal shares](https://github.com/vkuncak/collatz/commit/0512cc761b22e7c59c6211a46ca5911671d9f694)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49276518469).
+[Chapter 14](lean/book/Chapter14.html) now answers the upper-end
+question. The [four largest entries](research_report/fall_clock.md#the-last-three-entries-of-one-row)
+are exact. Lower the target to $b3^h$ for $b2^{m+1}$ starts and
+$m+1$ steps. For $h/m$ bounded above three quarters, the count is
+within constant factors of $b\binom mh$ uniformly to the very top.
+The [Lean bounds on the time](lean-mathlib/CollatzAnalysis/NearMaximum.lean)
+give a fixed number of final columns for any prescribed fraction
+below one. See [the exact examples](research_directions/height-front-2026-12-14/near.txt).
+
+**Priority reassessment.** Compare count and time at exactly
+three quarters with the region above it. The center seems to
+require a square-root number of columns. Try to prove the
+contrast in Lean using the already checked mass recurrence.
+Then ask how these different scales affect the sum of squares
+of the actual distinct values. No sequence of improvements to
+a constant is in progress.
+
+[The high count](https://github.com/vkuncak/collatz/commit/1367fef405c74189e6bb97144459a861503f51c6)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49281175548).
+The [center](research_report/fall_clock.md#how-the-two-regions-meet)
+has both square roots. There are order $\sqrt n$ more values
+relative to the binomial comparison, and [each fixed percentile](research_report/fall_clock.md#every-fixed-percentile-needs-a-square-root-of-time)
+lies order $\sqrt n$ columns from the deadline. [The clock lemma](lean-mathlib/CollatzAnalysis/Reindex.lean)
+works with repetitions and reversals. [Early and late](research_report/fall_clock.md#equal-counts-with-unequal-sums)
+values at least $432^n$ have the same limiting tail at every
+fixed factor but completely different shares of the sum.
+
+**Priority reassessment.** The outstanding point in this comparison
+is how the early sum escapes all fixed multiples of the height.
+Test the order of the group means. Compare actual counts, sums
+and higher powers without forgetting that the last column of
+a single period can depend on the first representative. No time
+has been spent on successive constant refinements.
+
+[The center clock](https://github.com/vkuncak/collatz/commit/ee9358cad925731f1101394cf38da647fff311e0)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49283972711).
+[Raising the cutoff](research_report/fall_clock.md#raising-the-cutoff-in-both-groups)
+and [charging many heights](lean-mathlib/CollatzAnalysis/DyadicTally.lean)
+prove the early and late mean orders $\sqrt n$ and $n$ in
+units of $432^n$. The [walk calculation](research_report/fall_clock.md#occupation-times-from-one-endpoint)
+can replace the integral in the prediction question. It reduces
+a whole sum of tail probabilities to one terminal excess with
+bounded error after multiplying the sum by the drift.
+
+**Priority reassessment.** Check whether the comparison of
+first appearances with binomial probabilities still works on
+the smaller scale of the early sum. A uniform per-column error
+going to zero suffices near the middle if the tails can be
+summed. Then compare higher powers of height with both of these
+sampling rules. This changes the question from fitting a bound
+to explaining which parts of the table contribute. No sequence
+of constant refinements is in progress.
+
+[The group means](https://github.com/vkuncak/collatz/commit/017b8be14ce7a7cf9d7e4ee04249e38f4fb65174)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49286618385).
+[Two endpoints](research_report/fall_clock.md#two-endpoints-price-a-prediction)
+determine the leading cost for both the simple time forecast
+and the optimum. The [moving center lemma](lean-mathlib/CollatzAnalysis/NarrowBand.lean)
+gives a reusable passage from small individual errors to a
+square-root scale sum. [StirlingCenter](lean-mathlib/CollatzAnalysis/StirlingCenter.lean)
+proves both the interior prediction limit and the precise mean
+of all values at least $Ne^{\gamma t}$, including the earlier
+group at $432^n$. No normal approximation enters either proof.
+The other offset laws retain their earlier status.
+
+**Priority reassessment.** Compare the mean high value just
+computed with the mean number of unused steps at first discovery
+of a high entry. The two quantities may agree to leading order
+after scaling by the cutoff and the drift. This tests a direct
+relation between height and time. Then try weighting by the
+square. No succession of constant improvements is in progress.
+
+[The prediction cost](https://github.com/vkuncak/collatz/commit/30fcda04c895d807d1d3f688c5eb12dc49a586c4)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49289845322).
+[Height and the time left](research_report/fall_clock.md#height-and-the-time-left)
+now gives the ratio of two means on the same high list for every
+cutoff with $X/N\to\infty$ up through any fixed number of
+square-root widths above the center on the log scale. The mean
+time left at the center is also determined. All three results
+and [the contrasting example](lean/Collatz/TimeAndHeight.lean)
+of the top three entries have Lean proofs.
+
+**Priority reassessment.** Squaring the entries asks which
+parts of the table support an entirely different average.
+Try to prove bounds for the actual table over a single binary
+period by counting disjoint slots, with all words giving an
+upper bound. Compare first appearances with all occurrences.
+The normal limit away from the center is a separate verification
+question. No constant refinement sequence is in progress.
+
 ## 14 December 2026 · Height and iteration depth
 
 The user merged [#68](https://github.com/vkuncak/collatz/pull/68)

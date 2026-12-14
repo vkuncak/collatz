@@ -64,12 +64,14 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
         totals[kind] += 1
         links = []
         for name in row.get("definitions", []):
-            root_name = name if name.startswith("CollatzAnalysis.") else "Collatz." + name
-            targets = references.declarations.get("decl-" + root_name, [])
-            if len(targets) != 1 or name in entries:
+            # The preview library checks uniqueness. Mathlib definitions
+            # live in the source index, core definitions in the chapters.
+            key = ("lookup-" if name.startswith("CollatzAnalysis.") else "decl-Collatz.") + name
+            node = references.library.nodes.get(key)
+            if not node or node[1].is_private or node[1].kind in {"theorem", "lemma"}:
                 raise reader.RenderError(f"Expected a unique public definition {name} in {anchor}")
             definitions.add(name)
-            links.append(f'<a class="definition" href="{escape(targets[0].href(PAGE))}">'
+            links.append(f'<a class="definition" href="{escape(node[2].href(PAGE))}">'
                          f'{escape(name)}</a>')
         for name in names + row.get("subsumes", []):
             if name not in entries:

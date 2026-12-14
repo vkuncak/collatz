@@ -2,9 +2,17 @@
 
 Understanding the behavior of the iterates and their bounds is a research goal in its own right, alongside the convergence question. [How high, and after how many steps?](fall_clock.md) compares shortcut time, the number of falls and landing depth. It gives an exact rule for the last two possible peak times and a theorem on reaching a height as early as possible with the fewest falls. The same time table estimates the running maximum at every deadline within a factor of $9/4$ for large starting bands. [One path with both endpoints known](fall_clock.md#why-some-words-reach-a-higher-peak-sooner) gives a complementary peak bound. [The counter](fall_clock.md#can-an-integer-counter-select-the-peak) selects one candidate per row in very long blocks.
 
+[An integer family](fall_clock.md#a-high-count-with-no-rounding-of-the-question) counts the different values at least $27^n$ reached in at most $4n$ steps from starts below $16^n$. The estimate for actual tables is uniform in the height threshold. [Almost all the values carry half the sum](fall_clock.md#almost-all-the-values-carry-half-the-sum) explains why a cutoff of $432^n$ has this property for $256^n$ starts and $8n$ steps. [A second rule](fall_clock.md#write-the-time-on-each-entry) uses the first time each value appears. For $2^t=o(tN)$ its limiting share is one half. Applying both rules to the same list gives [four equal shares](fall_clock.md#two-tests-give-four-equal-shares).
+
+[The top three values](fall_clock.md#the-four-largest-entries) in the table with $2^t$ starts through $t$ steps occur only on the last row for $t\ge2$. Lower the target a little and [a binomial count](fall_clock.md#how-many-entries-come-close) gives the number of different high entries up to constant factors. Most of them first appear in a bounded number of final columns above the three-quarter threshold.
+
+At the center, [the median time of first appearance](fall_clock.md#how-late-is-half-the-high-list) lies a square-root number of columns before the deadline. In a longer table [two groups of high values](fall_clock.md#same-proportions-very-different-sums) have asymptotically equal counts and the same limiting proportions at fixed multiples of the cutoff. Only the later group keeps a positive share of the high sum. In units of the threshold [the two means](fall_clock.md#when-the-two-averages-part-company) grow as a square root and linearly. The [mean at the central height](fall_clock.md#the-high-mean-from-the-cost-of-saying-yes) comes from the cost of classifying every value as small.
+
+[Height and the time left](fall_clock.md#how-many-steps-are-left) compares the sum of distinct values above a cutoff with their total time left at first appearance. Their ratio in units of the cutoff tends to $\tfrac34\log 3-\log 2$ over a range including the central height. At the top three entries the limit changes to $19/9$.
+
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).
 
-[Counting each visited state once](fall_clock.md#a-limit-we-can-prove-without-assuming-convergence) leads to a common limit for a growing number of shortcut steps. [Chapter 13](../lean/book/Chapter13.html) follows this count from eight starts to [two tail laws](fall_clock.md#why-there-really-is-a-tail) and [the time needed to see them](fall_clock.md#a-time-scale-for-seeing-high-values). Doubling a very high threshold roughly halves the limiting count above it per start.
+[Counting each visited state once](fall_clock.md#a-limit-we-can-prove-without-assuming-convergence) leads to a common limit for a growing number of shortcut steps. [Chapter 13](../lean/book/Chapter13.html) follows this count from eight starts to [two tail laws](fall_clock.md#why-there-really-is-a-tail) and [the time needed to see them](fall_clock.md#a-time-scale-for-seeing-high-values). Doubling a very high threshold roughly halves the limiting count above it per start. [The transition proof](fall_clock.md#the-precise-binomial-input) separates the classical binomial limit from the Collatz argument checked in Lean.
 
 [How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.
 
@@ -20,7 +28,7 @@ A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-fol
 
 [Can a trajectory climb higher by falling occasionally?](coordinated_climbs.md) The new supplement to the guide works through the twenty-step example, successive peaks and the question about a fixed power gain.
 
-[Collatz in Lean](../lean/book/README.md) is an offline HTML textbook. Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–12 connect the research to its Lean statements.
+[Collatz in Lean](../lean/book/README.md) is an offline HTML textbook. Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–13 connect the research to its Lean statements.
 
 [Read the guide](collatz_research_guide.md) · [Open the PDF](collatz_research_guide.pdf) · [Read the research report](../research_report/README.md) · [Run the Lean project](../lean/README.md) · [Resume the research](../CONTINUATION.md)
 

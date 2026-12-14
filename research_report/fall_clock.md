@@ -1777,6 +1777,1476 @@ law enters in a linear comparison that controls the error
 between deadlines. We make no distributional assumption
 on the branches of a Collatz tree.
 
-**Open question** How closely do these profile averages
-describe the actual table at time $t$ if the initial interval
-has only $2^t$ entries?
+## What Lean needs from the binomial law
+
+**Theorem (conditional transfer).** Let $q$ be the limit of
+$\Pr(S_n\ge y_n)$ whenever $n$ tends to infinity and
+$(y_n-\gamma n)/\sqrt{n+1}\to u$. Then for every sequence with
+$(x_t-\gamma t)/\sqrt{t+1}\to u$, both $F_t(x_t)$ tend to
+$Kq$. This is [profile_transition](../lean-mathlib/CollatzAnalysis/Transition.lean).
+The premise `Visits.BinomialLimit` is exclusively about a sum of
+two-valued independent variables. The [operator identity](../lean-mathlib/CollatzAnalysis/BinomialExpansion.lean)
+is a finite sum,
+$$
+ L^n f(x)=\sum_{h=0}^n {n\choose h} \frac{3^h}{4^n}
+          f(x-h\log 3+n\log 2).
+$$
+This also fixes the weak inequality in the tail at lattice points.
+
+Here is the finite comparison used by Lean. Set $p_n(y)=\Pr(S_n\ge y)$.
+For any $B\ge0$ and $a$ such that $G(y)\le B$ for $y\ge a$,
+and any $d>0$,
+$$
+\begin{aligned}
+ F_{n+m}(x)-F_n(x)&\le B p_n(x-\gamma m-d)+p_n(x-a)+vm/d^2,\\
+ G(x)-F_{n+m}(x)&\le B(1-p_n(x-\gamma m+d))+p_n(x-a)+(4vm+32)/d^2.
+\end{aligned}
+$$
+Indeed, for $Y=x-S_n$ use the upper quadratic estimate on
+$Y>\gamma m+d$ and the lower one on $Y\le\gamma m-d$. On the
+remaining parts of each comparison use $G\le B$ whenever
+$Y\ge a$, paying at most one extra unit on $Y\le a$.
+The [two inequalities](../lean-mathlib/CollatzAnalysis/BinomialBounds.lean)
+hold at every deadline.
+
+[Choose](../lean-mathlib/CollatzAnalysis/SplitWindow.lean)
+$m=\lfloor(t+1)^{3/4}\rfloor$, $n=t-m$ and
+$d=((m+1)(t+1))^{1/4}$. Then $m/\sqrt t\to\infty$ and
+$m/t\to0$. In particular $p_n(x_t-a)$ and $F_n(x_t)$ tend
+to zero by the quadratic bounds. Also $m/d^2\to0$ and
+$d/\sqrt t\to0$. For each $B>K$ we can choose a fixed $a$.
+The upper limiting bound is $Bq$ and the lower one is
+$K-B(1-q)$. Letting $B$ decrease to $K$ proves the transfer.
+At $u=z\sqrt v$, de Moivre–Laplace supplies $q=1-\Phi(z)$.
+The general identification is external. At the midpoint the
+[pairing argument](#a-direct-proof-at-the-center) proves the input in Lean.
+
+## High values in an actual table
+
+Let $V_{N,t}$ contain every $T^i(x)$ for $0\le x<N$, $0\le i\le t$,
+once each. Retain zero. Put
+$$
+ H(N,t,s)=\#\{y\in V_{N,t}: y\ge Ns\}.
+$$
+**Theorem.** For every positive integer $N$, every $t\ge0$ and
+every real $s\ge0$,
+$$
+ \left|sH(N,t,s)/N-sE_t(s)\right|
+ \le 120\,\frac{2^t}{N\sqrt{t+1}}+5\,\frac{t2^t}{N^2}.
+$$
+See [finite_count](../lean-mathlib/CollatzAnalysis/HighWords.lean).
+The bound is uniform in $s$ and uses no divisibility or
+probability hypothesis. In particular if $t\to\infty$ and
+$2^t/(N\sqrt{t+1})\to0$, the right hand side tends to zero.
+The second term is five times the square of this ratio
+times $t(t+1)/2^t$.
+
+Take $s=\exp(x_t)$ with $x_t\to\infty$. The limit of $sH/N$
+is $K$ if $(\gamma t-x_t)/\sqrt{t+1}\to+\infty$, zero if
+it tends to $-\infty$ and $K(1-\Phi(z))$ if
+$x_t=\gamma t+z\sqrt{vt}+o(\sqrt t)$. The [transfer](../lean-mathlib/CollatzAnalysis/FiniteLimits.lean)
+checks all three cases. Only the last with $z\ne0$ uses an external binomial
+limit.
+
+### One estimate for counts and sums
+
+Fix a nonnegative nondecreasing observable $f$ on $[0,\infty)$
+and $F$ with $F(0)=0$ such that
+$$
+ (b-a)f(a)\le F(b)-F(a)\le(b-a)f(b)\qquad(0\le a\le b).
+$$
+Use $f=1_{[sN,\infty)}$, $F(x)=(x-sN)_+$ for the count and
+$f(x)=x$, $F(x)=x^2/2$ for the sum. Every word $w$ of length
+$i\le t$ with $h$ rises has
+$$
+ q_w=3^h,\qquad \lambda_w=q_w/2^i,\qquad
+ \delta_w=C(w)/2^i,\quad B_w=N\lambda_w+\delta_w.
+$$
+Then
+$$
+ \left|\sum_{y\in V_{N,t}} f(y)
+ -\operatorname{avg}_{y\bmod 3^t} F(NU_t(y))\right|
+ \le 5\sum_{|w|\le t} f(B_w).
+$$
+
+**Proof.** The endpoint equation $2^i y=q_w x+C(w)$ forces
+one residue $r_w$ modulo $q_w$. Every nonnegative $y$ in that
+class has a nonnegative source. Strip off last steps, using
+the even predecessor $2y$ or the odd predecessor $2\lfloor y/3\rfloor+1$
+when $y\equiv2\bmod3$. The divisibility test from Chapter 3
+checks every prescribed parity. At $r_w$ this gives a source
+less than $2^i$ and $\delta_w<q_w$. The source is below $N$
+exactly for $y<B_w$. See [RootPath](../lean/Collatz/RootPath.lean).
+
+For a single progression $r\bmod q$ the sum of $f$ below $b$
+differs from $F(b)/q$ by at most $2f(b)$. Indeed at an integer
+cutoff $m$ let $A$ be $q$ times the sum and $d$ the distance to
+the next sample at or after $m$. Induction with the two rectangle
+inequalities gives
+$$
+ F(m)-(q-d)f(m)\le A\le F(m)+df(m).
+$$
+When we advance the cutoff by one, $d$ decreases by one except
+that a sample adds $q$. For a real cutoff use $m=\lfloor b\rfloor$
+and allow one more sample. See [ProgressionSum](../lean-mathlib/CollatzAnalysis/ProgressionSum.lean).
+
+Insert words by increasing $h$. Earlier classes are constant in
+membership on the class being inserted. On it the old maximum
+cutoff $a$ changes to $\max(a,B_w)$. A nonempty change contributes
+one interval with error at most $4f(B_w)$ by subtracting two
+prefix estimates. Its contribution to the model is the same
+change in $F$ divided by $q_w$, since the class has that weight
+in a full ternary period. Finally replace all $B_w$ by $N\lambda_w$.
+At each $y$ charge the decrease in $F$ to one maximizing word.
+It is at most $q_w f(B_w)$ there and the word has weight $1/q_w$.
+This costs at most one more $f(B_w)$ per word. The straight
+cutoff is $NU_t(y)$ by the profile witness. See
+[RootEnvelope](../lean-mathlib/CollatzAnalysis/RootEnvelope.lean)
+and [TableEstimate](../lean-mathlib/CollatzAnalysis/TableEstimate.lean).
+
+At length $i$, $\sum_w\lambda_w=2^i$ and
+$\sum_w\delta_w=(i/4)2^i$. To see the latter, prefix a word by
+a fall or a rise. The two translations are $\delta_w$ and
+$\delta_w+\lambda_w/2$. [WordBudget](../lean-mathlib/CollatzAnalysis/WordBudget.lean)
+proves both identities. For $Q_t=\operatorname{avg}U_t^2$ we get
+$$
+ \left|\sum_{y\in V_{N,t}}y-N^2 Q_t/2\right|
+ \le 5(N+t/4)2^{t+1}.
+$$
+
+### Why a square root is saved
+
+At length $i$ put weight $\lambda_w/2^i$ on each word. Its rise
+count has masses $p_i(h)=\binom ih 3^h/4^i$. We use
+$p_i(h)\le2/\sqrt{i+1}$. At $i=4m$ a mode is $3m$. The ratio
+of successive four-step peaks is
+$$
+ \frac{9(4m+1)(4m+2)(4m+3)}
+ {64(3m+1)(3m+2)(m+1)}.
+$$
+Its square times $m+2$ is at most $m+1$ by expansion. This proves
+the bound for $4m$ through $4m+3$ since each new entry is an
+average of two older entries. See [BinomialPeak](../lean-mathlib/CollatzAnalysis/BinomialPeak.lean).
+
+For $B_w\ge sN$ and $\lambda_w<s/2$ we have $s\le2\delta_w/N$.
+For $\lambda_w\ge s/2$, $s/\lambda_w$ is at most two and
+drops by a factor three per additional rise. The sum of these
+ratios over such **rise counts** is at most three. Thus
+$$
+ s\sum_{|w|=i}1_{\{B_w\ge sN\}}
+ \le 6\cdot2^i/\sqrt{i+1}+i2^i/(2N).
+$$
+Lean writes the geometric terms as consecutive differences of
+$\min(3,3s2^i/(2\cdot3^h))$. Sum over $i$ and use
+$\sum_{i=0}^t2^i/\sqrt{i+1}\le4\cdot2^t/\sqrt{t+1}$ by
+induction. The general comparison proves the announced bound.
+
+### Sixteen starts become a family
+
+At $t=4n$, $N=16^n$ the central threshold is exactly
+$Ne^{\gamma t}=27^n$. Put $H_n=H(16^n,4n,(27/16)^n)$.
+The theorem at $z=0$ gives
+$$
+                  (27/256)^n H_n\longrightarrow K/2 .
+$$
+The [midpoint proof](../lean-mathlib/CollatzAnalysis/BinomialMidpoint.lean)
+discharges the last hypothesis of [central_limit](../lean-mathlib/CollatzAnalysis/FiniteLimits.lean).
+[Small tables and independent checks](../research_directions/height-front-2026-12-14/README.md)
+illustrate the scale.
+
+The fixed-length parity parametrization used here is classical.
+See [Terras](../lean/book/related-work.md#lit-parity) and the
+[earlier comparison with the inverse literature](#comparison-with-the-inverse-tree-literature).
+The statistic is a union across **all** columns with multiplicity
+one. The uniform rounding estimate lets the threshold grow along
+with time in an actual table. It does not determine the greatest
+record or its time.
+
+**Open question** Can the central transition be proved when
+$t/\log_2 N$ tends to a fixed number larger than one?
+
+### A direct proof at the center
+
+For $4m$ trials with success probability $3/4$ pair the masses
+$L_j=p_{4m}(3m-j)$ and $R_j=p_{4m}(3m+1+j)$ for $0\le j\le3m$,
+with masses outside the support zero. Each $L_j\ge R_j$.
+At $j=0$ use the mode. To advance one step when $j+1<m$, use
+$p_{4m}(k+1)/p_{4m}(k)=3(4m-k)/(k+1)$ and
+$$
+ 9(m-j-1)(m+j+1)\le(3m-j)(3m+j+2).
+$$
+Beyond this the right side of the pair is zero. The masses
+sum to one and have mean $3m$, hence
+$$
+ \sum_{j=0}^{3m} (2j+1)(L_j-R_j)=1.
+$$
+For any fixed positive integer $J$, by splitting at $J$ and
+using the single-mass bound for the first part we have
+$$
+ 0\le D_m=\sum_{j=0}^{3m}(L_j-R_j)\le
+ 2J/\sqrt{4m+1}+1/J.
+$$
+Thus $D_m\to0$, and the chance of at least $3m$ successes
+is $(1-D_m)/2+L_0\to1/2$. See [BinomialPairs](../lean-mathlib/CollatzAnalysis/BinomialPairs.lean).
+
+Scores lie on a lattice of spacing $\log3$. Changing the
+threshold from $x$ to $y$ changes the upper-tail probability
+by at most $(1+|y-x|/\log3)2/\sqrt{n+1}$. In particular the
+probability at the mean changes by at most $4/\sqrt{n+1}$ over
+one new toss by conditioning on that toss. This covers the
+three steps after each multiple of four and all displacements
+$o(\sqrt n)$. The [unconditional Lean theorem](../lean-mathlib/CollatzAnalysis/BinomialMidpoint.lean)
+gives the limit $K/2$ for the scaled count under the stated
+growth condition, even if the central threshold is multiplied
+by any fixed positive number. The elementary binomial limit
+itself is classical.
+
+## Almost all the values carry half the sum
+
+For $N=256^n$ take all starts $0\le x<N$ and all shortcut times
+$0\le i\le8n$. In the set $V=V_{N,8n}$ keep each value just
+once and let $A=\{y\in V:y<432^n\}$. Then
+$$
+ \frac{|A|}{|V|}\longrightarrow 1,\qquad
+ \frac{\sum_{y\in A} y}{\sum_{y\in V} y}\longrightarrow\frac12,
+ \qquad |V\setminus A|\sim K(4096/27)^n.
+$$
+All three are consequences of the following more general laws.
+See [HalfHeight](../lean-mathlib/CollatzAnalysis/HalfHeight.lean) for
+the specialization, [the first examples](../research_directions/height-front-2026-12-14/central.txt)
+for scale, and [Chapter 13](../lean/book/Chapter13.html) for the intuition.
+
+### The second moment of the best multiplier
+
+Write $C_t=\operatorname{avg}U_t$, $Q_t=\operatorname{avg}U_t^2$,
+where the average uses one complete ternary period. Define
+$$
+ J_t(x)=\tfrac12\operatorname{avg}\big[U_t^2-(U_t-e^x)_+^2\big].
+$$
+Its derivative at every real $x$ is $e^x E_t(e^x)$, between
+zero and one. The square on the positive part is what makes
+the derivative exist at the knots. Since $1\le U_t\le(3/2)^t$,
+$J_t(0)=C_t-1/2$ stays bounded and $J_t(t\log(3/2))=Q_t/2$.
+
+**Claim.** For $b\ge0$, $J_t(bt)/t\to K\min(b,\gamma)$.
+For any fixed $0\le a<b\le\gamma$ remove a length
+$m=\lfloor(t+1)^{3/4}\rfloor$ from both ends of $[at,bt]$.
+By the mean value theorem the change over the remaining interval
+is $((b-a)t-2m)J_t'(x_t)$ at an interior point. There $x_t\to\infty$
+and $(\gamma t-x_t)/\sqrt{t+1}\to+\infty$, so the derivative tends
+to $K$. Restoring the ends costs at most $2m=o(t)$. For
+$\gamma\le a<b$ the same argument gives limiting slope zero.
+Split at $\gamma$ to obtain the claim. In particular
+$$
+                  Q_t/t\longrightarrow 2\gamma K.
+$$
+See [ClippedProfile](../lean-mathlib/CollatzAnalysis/ClippedProfile.lean)
+and [ProfileSlope](../lean-mathlib/CollatzAnalysis/ProfileSlope.lean).
+No identification of the transition at the center enters this argument.
+
+### A uniform law on the log scale
+
+Assume $t\to\infty$ and $2^t=o(N\sqrt{t+1})$ with $N=N(t)>0$.
+Let $V=V_{N,t}$. Applying the [sum estimate](#one-estimate-for-counts-and-sums)
+and dividing by $tN^2$ gives
+$$
+ \frac{\sum_{y\in V}y}{tN^2}\longrightarrow\gamma K.
+$$
+For $R=Ne^x$ apply the same estimate with
+$f(y)=\min(y,R)$ and $F(y)=(y^2-(y-R)_+^2)/2$. Its model
+is $N^2 J_t(x)$ with error at most $5(N+t/4)2^{t+1}=o(tN^2)$.
+Exactly
+$$
+ \sum_{y\in V}\min(y,R)=\sum_{y\in V,\ y<R}y+R H(N,t,e^x).
+$$
+The final term divided by $tN^2$ tends to zero uniformly in
+$x$ since $e^xH/N$ is uniformly bounded by the count estimate.
+At $x=bt$ we conclude
+$$
+ \frac{\sum_{y\in V,\ y<Ne^{bt}}y}{tN^2}\longrightarrow K\min(b,\gamma),
+ \qquad
+ \frac{\sum_{y\in V,\ y<Ne^{bt}}y}{\sum_{y\in V}y}\longrightarrow
+ \frac{\min(b,\gamma)}{\gamma}
+ \qquad (b\ge0).
+$$
+This is [HeightMass](../lean-mathlib/CollatzAnalysis/HeightMass.lean).
+Thus sampling the distinct destinations with probability proportional
+to their height gives the uniform limit on $[0,\gamma]$ for
+$\log(y/N)/t$. Zero has weight zero. Negative arguments follow by
+comparison with $b=0$. An inclusive cut has the same limit by
+squeezing between nearby strict cuts.
+
+### Two different means
+
+At $s=1$ the count estimate gives $|V|/N\to C$ since all
+$N$ smaller values occur initially. Hence the arithmetic mean
+of the distinct destinations divided by $tN$ tends to $\gamma K/C$.
+The fraction of entries at least $R=Ne^{bt}$ tends to zero for
+every fixed $b>0$. For $0<b<\gamma$ their count is asymptotic
+to $KNe^{-bt}$. This tends to infinity by the growth condition.
+Their sum is asymptotic to $K(\gamma-b)tN^2$ by subtraction.
+So their mean divided by $tR$ tends to $\gamma-b$. See
+[MeanHeight](../lean-mathlib/CollatzAnalysis/MeanHeight.lean).
+For $t=8n$, $N=2^t$, $b=\gamma/2$, the threshold is exactly
+$432^n$, giving the announced split.
+
+These are deterministic laws for the union of columns. The
+[comparison with trajectory and inverse-tree statistics](#comparison-with-the-inverse-tree-literature)
+applies here too. The new ingredient in the argument is to use
+a capped weight with the scaled count as its derivative, after
+removing repeats across rows and times. The laws give no bound
+on a single exceptional trajectory beyond what the sum implies.
+
+This raises a second question. Where does the weight lie if we
+keep only the values first seen at a particular time?
+
+## Height at the moment of discovery
+
+Let $j(y)$ be the first column in which $y$ occurs in $V_{N,t}$.
+For $N=2^t$, sum the values satisfying
+$$
+                       16^{j(y)}y^4<27^{j(y)}N^4 .
+$$
+The sum divided by the sum of **all** different values tends
+to $1/2$. If we keep only the successes with $j(y)\le k(t)$,
+where $k\le t$ and $k/t\to a>0$, the share tends to $a/2$.
+This also holds for $2^t=o(tN)$. [OwnHeight](../lean-mathlib/CollatzAnalysis/OwnHeight.lean)
+proves the result including the initial column. No external
+probability limit is required.
+
+### From the sum to the next column
+
+Let $L_i=V_{N,i+1}\setminus V_{N,i}$ be the column of values
+first seen at step $i+1$. The inverse model for its total
+weight divided by $N^2$ is
+$$
+ d_i=(Q_{i+1}-Q_i)/2,\qquad Q_i=\operatorname{avg}U_i^2 .
+$$
+**Lemma.** $d_i$ decreases weakly to $\gamma K>0$.
+
+Apply [the two-branch comparison](../lean-mathlib/CollatzAnalysis/DepthExcess.lean)
+to $f(z)=(z_+)^2/2$. Its gains from one additional step are
+nonnegative. Moving forward one step, the even branch contributes
+at most $d_i/4$ and the odd branch at most $(9/4)d_i/3$, so
+$d_{i+1}\le d_i$. For any sequence $w_i$ with nonincreasing
+differences, the slopes on $[i,2i]$ and $[0,i]$ sandwich
+$w_{i+1}-w_i$. Both converge to $\ell$ if $w_i/i\to\ell$.
+Use $w_i=Q_i/2$ and the [second moment](#the-second-moment-of-the-best-multiplier).
+See [ConcaveLaw](../lean-mathlib/CollatzAnalysis/ConcaveLaw.lean).
+The monotonicity refers to the model. The actual sum added to a
+fixed finite table need not decrease at each step.
+
+### A distribution for one column
+
+For $x\in\mathbb R$ set
+$$
+ B_i(x)=\operatorname{avg}\min(U_i^2,e^{2x})/2,\qquad
+ D_i(x)=B_{i+1}(x)-B_i(x).
+$$
+The complementary increment is $d_i-D_i(x)$. Both increments
+are nonnegative. Indeed the two observables $\min(z^2,e^{2x})/2$
+and $(z^2-e^{2x})_+/2$ are increasing on $z\ge0$. Both
+satisfy $f_x(az)=a^2 f_{x-\log a}(z)$ for $a>0$. Thus the
+increments at $i+1$ are each bounded above by applying the same
+averaging operator $L$ to the increment at $i$,
+$$
+      Lf(x)=(f(x+\log 2)+3f(x-\log(3/2)))/4.
+$$
+This uses the inequality for the change of a maximum. It
+already includes competition for the same destination.
+
+Write $p_i(x)=\Pr(S_i\ge x)$ for the score
+$S_i=h\log3-i\log2$ with $h$ binomial of parameters $i,3/4$.
+For $i=n+m$, iterate the two inequalities $n$ times.
+Since $1\le U_m,U_{m+1}\le(3/2)^{m+1}$, $D_m(x)=0$ for
+$x\le0$ and $d_m-D_m(x)=0$ for $x\ge c_m=(m+1)\log(3/2)$.
+Everywhere else use $d_m$ as an upper bound. Consequently
+$$
+ D_i(x)\le d_m(1-p_n(x)),\qquad d_i-D_i(x)\le d_m p_n(x-c_m).
+$$
+See [SplitGain](../lean-mathlib/CollatzAnalysis/SplitGain.lean).
+Adding $m$ tosses changes a score by between $-m\log 2$ and
+$m\log(3/2)$. The bounds on either side therefore use the
+tail at $i$ with shifts of at most $(m+1)\log3$. By the
+[lattice estimate](#a-direct-proof-at-the-center),
+$$
+ |D_i(x)-d_i(1-p_i(x))|
+ \le d_m-d_i+2d_m(m+2)/\sqrt{i+1}.
+$$
+Let $i$ grow, then $m$. This gives **uniform convergence of
+the difference to zero**, even though the functions vary
+with $i$. See [LayerCurve](../lean-mathlib/CollatzAnalysis/LayerCurve.lean).
+The proof controls the entire distribution by the loss of
+total weight after a fixed earlier time.
+
+### From the profile to first appearances
+
+Let $W_i(x)=\sum_{y\in L_i,\ y<Ne^x} y$ and $W_i=\sum_{y\in L_i}y$.
+The [finite sum and count bounds](#high-values-in-an-actual-table)
+give
+$$
+ \left|\frac{1}{N^2}\sum_{y\in V_{N,i},\ y<Ne^x} y-B_i(x)\right|
+ \le R(N,i),\qquad R(N,i)=130(2^i/N+i2^i/N^2).
+$$
+Indeed $B_i(x)=J_i(x)-e^x E_i(e^x)$, so subtract the scaled
+count from the capped sum, treating ties on the upper side.
+The same error applies to the total with model $Q_i/2$.
+Subtracting adjacent estimates gives
+$$
+ |W_i(x)/N^2-D_i(x)|\le 2R(N,i+1),\qquad
+ |W_i/N^2-d_i|\le 2R(N,i+1).
+$$
+[ExactSlice](../lean-mathlib/CollatzAnalysis/ExactSlice.lean)
+also proves $L_i$ is exactly the set of values in `FirstRows.layer`
+at time $i+1$.
+
+**Theorem.** If $i\to\infty$ and $2^i=o(N)$ then
+$$
+ W_i/N^2\to\gamma K,\qquad
+ \sup_x |W_i(x)/W_i-\Pr(S_i<x)|\to0.
+$$
+Both error terms vanish. Division is valid eventually by
+positivity of $\gamma K$. See [LayerLaw](../lean-mathlib/CollatzAnalysis/LayerLaw.lean).
+
+**Example.** With $N=256^n$ the values first seen at step
+$4n$ split in half by sum at $432^n$ in the limit. Indeed
+$2^{4n-1}/N\to0$ and the log cut is $\gamma(4n)$, a bounded
+distance from the mean score after $4n-1$ tosses. Use the
+unconditional midpoint. The [earlier uniform law](#almost-all-the-values-carry-half-the-sum)
+gives the same split for the entire table through step $8n$.
+See [MidColumn](../lean-mathlib/CollatzAnalysis/MidColumn.lean)
+and the [exact small examples](../research_directions/height-front-2026-12-14/discoveries.txt).
+The speed of convergence may differ between the two lists.
+
+### A different cut at each step
+
+**Theorem.** For $2^t=o(tN)$ as $t\to\infty$,
+$$
+ \frac1t\sum_{i=0}^{t-1}
+ |W_i(x_i)/N^2-\gamma K\Pr(S_i<x_i)|\longrightarrow0
+$$
+uniformly over all real lists of cuts $(x_0,\ldots,x_{t-1})$.
+The list may depend on $t$. The total weight of $V_{N,t}$
+divided by $tN^2$ tends to $\gamma K$ in the same range.
+
+**Proof.** The sum of the finite errors is at most $4R(N,t)$
+because $2R(N,i)\le R(N,i+1)$. After division by $t$ the term
+$2^t/N^2$ also vanishes, being $(2^t/(tN))^2 t^2/2^t$.
+Average the uniform profile errors by Cesàro, including
+$|d_i-\gamma K|$. For the total use the estimate with $Q_t/2$.
+See [MovingCut](../lean-mathlib/CollatzAnalysis/MovingCut.lean).
+No exchange of a pointwise limit and a growing maximum is needed.
+
+**Corollary.** Let $k\le t$, $k\to\infty$, $k/t\to a$.
+Then $\sum_{y\in V_{N,k}}y/\sum_{y\in V_{N,t}}y\to a$.
+If $p_i(x_i)\to q$ for a fixed sequence of cuts, the share
+obtained by imposing them on steps $1$ through $k$ tends to
+$a(1-q)$. Indeed the preceding bound holds on any subset of
+steps, and the average predicted share through $k$ tends to
+$1-q$. The initial column weighs at most $N^2$. See
+[ArrivalLaw](../lean-mathlib/CollatzAnalysis/ArrivalLaw.lean).
+For $x_i=\gamma(i+1)$, the proved midpoint gives $q=1/2$.
+Raising $y<Ne^{\gamma j}$ to the fourth power gives exactly
+the integer test at the beginning of this section.
+
+### Normal fluctuations around discovery time [NoLean]
+
+Set $x_i=\gamma(i+1)+z\sqrt{v(i+1)}$ with $v=3(\log3)^2/16$.
+The ordinary binomial central limit theorem gives $q=1-\Phi(z)$.
+Thus if a distinct value is sampled with probability proportional
+to its height, the pair
+$$
+ \left(\frac{j}{t},\frac{\log(y/N)-\gamma j}{\sqrt{vj}}\right),
+ \qquad j=j(y),
+$$
+tends in distribution to independent uniform on $[0,1]$ and
+standard normal variables. Assign any fixed second coordinate
+at step zero, whose share tends to zero. For any $0<a\le1$
+use $k=\lfloor at\rfloor$. The limit on lower rectangles is
+$a\Phi(z)$ by the corollary, with the endpoint and other
+inequalities by continuity. The joint transfer in Lean ends
+at $a(1-q)$. The full Gaussian identification here is written.
+
+The [comparison with earlier Gaussian laws](#which-normal-distribution-is-this)
+still matters. The random choice here is a height-weighted
+distinct integer and its **first** time in a deterministic
+table. Repeated visits receive no extra weight. We use classical
+binomial asymptotics only for the explicit score. We make no
+claim to have surveyed every weighted statistic in the literature.
+
+**Open question** Does the one-column theorem hold when $N=2^{i+1}$?
+The sum over many columns tolerates the last few large errors.
+At the exact last column that argument is unavailable.
+
+## Predicting height from discovery time
+
+A distinct value $y$ has weight $y$ and first column $j$.
+Write $A_k=V_{N,k}$ for the early discoveries and put
+$$
+ F_k=\{y\in V_{N,t}:16^k y^4<27^kN^4\},\qquad
+ G=\{y\in V_{N,t}:16^j y^4<27^jN^4\}.
+$$
+Here $k$ is fixed across the entire table. The moving test
+uses each value's own $j$. Write $w(S)=\sum_{y\in S}y$ and
+$d(S,S')=w(S\triangle S')$.
+
+### A finite bound for the fixed test
+
+**Theorem.** Put $c=\log(3/2)$, $v=3(\log3)^2/16$ and
+$A=1+(2v+2c^2)/\gamma^2$. For $0\le k\le t$, $N\ge1$,
+$$
+ \frac{d(A_k,F_k)}{N^2}
+ \le 8d_0 A\sqrt{t+1}+520(2^t/N+t2^t/N^2).
+$$
+Here $d_0=(Q_1-Q_0)/2=5/24$, using $U_1=1,1,3/2$.
+It follows that the fraction of mismatched weight tends
+to zero uniformly in $k$ for $2^t=o(tN)$. For $N=2^t$
+the fraction is $O(1/\sqrt t)$.
+
+**Proof.** Use the preceding [one-column bounds](#a-distribution-for-one-column)
+with $m=0$, $x=\gamma k$. Before the cut ($i<k$), the model
+weight of new values too high is at most $d_0 p_i(x-c)$.
+After it ($i\ge k$), the corresponding weight below the cut
+is at most $d_0(1-p_i(x))$. All starts themselves are below
+the cut. The probabilities $u$ on the two sides satisfy
+$$
+ 0\le u\le1,\qquad
+ (\gamma r)^2u\le(2v+2c^2)(t+1),\qquad r=|i-k|.
+$$
+Indeed their distances from the mean on the relevant side
+are $g=\gamma r-c$ and $g=\gamma r$. If $g>0$, use the
+second-moment bound $g^2 u\le vi$. The inequality follows
+from $\gamma r\le\max(g,0)+c$ even for $g\le0$.
+
+Set $b=\sqrt{t+1}$, $P_r=4Ab^2/(b+r)$. We have
+$u(b+r)(b+r+1)\le4u(b^2+r^2)\le4Ab^2$. Hence $u\le P_r-P_{r+1}$.
+Each side of the crossing costs at most $4d_0Ab$ by telescoping.
+In the actual table the distance is the total at $k$ plus
+the weight below the cut at $t$ minus twice that below it at $k$.
+Apply the three finite comparisons, at cost at most $4R(N,t)$.
+See [CrossBound](../lean-mathlib/CollatzAnalysis/CrossBound.lean)
+and [TimeCut](../lean-mathlib/CollatzAnalysis/TimeCut.lean).
+
+### Any forecast for the moving test
+
+**Theorem.** Under $2^t=o(tN)$ let a predictor give one
+yes/no answer for each discovery time. It may know the full
+table and choose a new rule for each $t$. If $B$ is the set
+of values receiving yes then
+$$
+                 d(B,G)/w(V_{N,t})\longrightarrow1/2.
+$$
+In particular, choosing the heavier side in each column is
+asymptotically no better than always answering yes.
+
+**Proof.** At $x_i=\gamma(i+1)$ the binomial probability
+$\Pr(S_i<x_i)$ tends to $1/2$ by the direct pairing proof.
+The [absolute error estimate](#a-different-cut-at-each-step)
+therefore gives
+$$
+ \frac1t\sum_{i<t}|W_i(x_i)/N^2-\gamma K/2|\to0 .
+$$
+We likewise have $\frac1t\sum_{i<t}|W_i/N^2-\gamma K|\to0$
+by the finite estimate for a whole layer and $d_i\to\gamma K$.
+The predictor pays either $W_i(x_i)$ or $W_i-W_i(x_i)$,
+and at most $N^2$ initially. The error after division by
+$tN^2$ is bounded by the sum of the two displayed mean errors
+and $1/t$. Divide by the limiting total $\gamma K>0$.
+The [finite decomposition](../lean-mathlib/CollatzAnalysis/TimeVote.lean)
+and [uniform error](../lean-mathlib/CollatzAnalysis/HalfVote.lean)
+are checked. There is no assertion of stochastic independence
+of consecutive parities along a trajectory.
+
+### Two tests give four equal shares
+
+Take $B=A_k$. The triangle inequality gives
+$|d(F_k,G)-d(A_k,G)|\le d(A_k,F_k)$. Thus
+$d(F_k,G)/w(V_{N,t})\to1/2$ for every sequence $k\le t$.
+When $k/t\to a>0$, $w(F_k)$ has share $a$ and $w(G)$ has
+share $1/2$. Their intersection then has share $a/2$ by
+inclusion and exclusion. At $N=256^n$, $k=4n$, $t=8n$
+the fixed cut is exactly $y<432^n$. Both, fixed only, moving
+only and neither each carry one quarter in the limit. See
+[TwoTests](../lean-mathlib/CollatzAnalysis/TwoTests.lean),
+[the book](../lean/Collatz/FourGroups.lean) and
+[small tables](../research_directions/height-front-2026-12-14/discoveries.txt).
+All four shares refer to sums. The count of entries below
+$432^n$ already has limiting share one.
+
+### The best time rule for a fixed cut
+
+Assume $k/t\to a\in(0,1)$ and $2^t=o(N\sqrt{t+1})$. The
+finite bounds above have an asymptotically sharp counterpart
+for both the simple rule and the optimum over all forecasts $B$
+that are constant on each discovery column. More precisely,
+$$
+ \frac{d(A_k,F_k)}{N^2\sqrt{k}}\longrightarrow
+ K\sqrt{\frac{2v}{\pi}},\qquad
+ \frac{\min_B d(B,F_k)}{N^2\sqrt{k}}\longrightarrow
+ K\sqrt{\frac{2v}{\pi}} .
+$$
+Consequently the leading mismatch **fraction** for either rule
+is $\sqrt{2av/\pi}/(\gamma\sqrt t)$, independent of $K$.
+
+**Lean proof.** See [the endpoint formula](#two-endpoints-price-a-prediction)
+below. It reduces the constant to Stirling's formula. In
+particular [the exact fractional limits](../lean-mathlib/CollatzAnalysis/StirlingCenter.lean)
+have no normal-limit hypothesis.
+
+**Alternative proof by normal approximation [NoLean].**
+For the optimum, replace the payment per column by the
+smaller of its lower and upper weights. The payment from the
+starting column is zero for both rules. Summing the bounds on
+$W_i(\gamma k)$ and $W_i$ gives error $O(R(N,t))=o(\sqrt k)$
+in units $N^2$, since taking a minimum is 1-Lipschitz in the
+maximum norm and $t2^t/N^2=o(1)$. The smaller model weight is
+at most the model payment of the simple rule.
+
+Write $u=(i-k)/\sqrt k$. On any fixed bounded interval of $u$,
+the model lower weight tends uniformly to
+$\gamma K\Phi(-\gamma u/\sqrt v)$. Indeed the centered score
+threshold tends to $-\gamma u/\sqrt v$ along any sequence
+with a limiting $u$. Use the classical binomial limit, the
+uniform [profile comparison](#a-distribution-for-one-column)
+and $d_i\to\gamma K$. A subsequence in a compact interval
+would contradict this if uniformity failed. The complementary
+weight has the complementary normal probability. For $u<0$
+the smaller side is the upper one in the limit, for $u>0$ it
+is the lower one, and at zero the limiting weights agree. Thus
+both payments have the same limiting integrand
+$\gamma K\Phi(-\gamma |u|/\sqrt v)$.
+
+For $|u|>L$, the telescoping estimate in the finite proof
+bounds either sum by $2d_0 P_{\lfloor L\sqrt k\rfloor}$
+before normalization, or $O(1/L)$ after division by $\sqrt k$,
+uniformly for large $k$. Both ends of the time interval recede
+on this scale. Riemann summation and then $L\to\infty$ give
+$$
+ 2\gamma K\int_0^\infty \Phi(-\gamma u/\sqrt v)\,du
+   = K\sqrt{2v/\pi},
+$$
+using the positive-part mean of a standard normal.
+The [earlier literature comparison](#which-normal-distribution-is-this)
+describes the distinction between the binomial score and an
+orbit sampled by density. The forecast here concerns first
+appearances with multiplicities removed.
+
+**Open question** Which features besides time can predict
+the moving test with a limiting advantage?
+
+## Near the maximum of a finite table
+
+Fix $N=b2^t$, with integers $b\ge1$ and $t\ge1$. The table
+contains $T^i(x)$ for $0\le x<N$ and $0\le i\le t$. Use
+the [shortcut](../lean/Collatz/Basic.lean). Count a value once
+even if several rows or columns reach it.
+
+### The last three entries of one row
+
+**Theorem.** For $b=1$, $t\ge2$ every occurrence at height
+at least $3^{t-1}$ has $x=2^t-1$ and $i\ge t-2$.
+The four largest distinct entries, in descending order, are
+
+$$
+ 3^t-1,\quad 2\cdot3^{t-1}-1,\quad 4\cdot3^{t-2}-1,\quad 3^{t-1}-1 .
+$$
+
+Deleting the last row leaves the fourth value as the maximum.
+In particular the gap between third and fourth is $3^{t-2}$.
+
+**Proof.** A parity word $w$ of length $i$ with $s$ odd
+inputs gives exactly the destinations $r+3^s k$ for
+$0\le k<b2^{t-i}$, where $0\le r<3^s$. Indeed the first
+source is less than $2^i$, and increasing the source by
+$2^i$ increases the destination by $3^s$ and preserves the word.
+Every solution of the affine equation gives a valid path.
+[OnePeriod](../lean/Collatz/OnePeriod.lean) proves both directions
+using the [description of the first source](../lean/Collatz/RootPath.lean).
+
+Put $j=t-i$ and let $f=i-s$ be the number of falls.
+Every value is strictly below $b2^j3^{t-j-f}$. For $b=1$,
+one fall already rules out the required height. So does
+$j\ge3$ because $2^j\le3^{j-1}$. On an all-odd path
+$x+1=2^i a$, $y+1=3^i a$, $a\le 2^j$. To exceed $3^{t-1}$
+after adding one forces $a=2^j$ for $j=0,1,2$. All
+three occurrences exist. The fourth entry is reached by
+$3\cdot 2^{t-2}-1$ in $t-2$ steps. See
+[ThreeHigh](../lean/Collatz/ThreeHigh.lean), in particular
+`high_only`, `top_three` and `fourth`.
+
+### A window for every occurrence
+
+For $0\le d\le t$, reaching $b3^{t-d}$ forces
+
+$$
+  3^{j+f}<2^j 3^d,\qquad j+3f<3d.
+$$
+
+The first inequality follows from the strict progression
+bound. Cube and use $8^j\le 9^j$ for the second.
+Thus at most $d-1$ falls and fewer than $3d$ unused steps
+are possible. See [`Line.window`](../lean/Collatz/HighWindow.lean).
+This applies to individual paths and allows repetitions.
+
+### The ballot lower bound
+
+Let $m=t-1$ and $0\le h\le m$. Write $H$ for the number of
+different entries at least $b3^h$. Count words of length $m$
+with $h$ rises, earning one per rise and paying two per fall.
+Let $G(m,h)$ be the number whose score never goes negative
+from zero. Then
+
+$$
+ H\ \ge\ bG(m,h)
+ = b\,\frac{(3h+1-2m)_+}{h+1}\binom mh .
+$$
+
+**Proof.** In column $m$ the slots $b$ through $2b-1$ of
+each such word give entries in $[b3^h,2b3^h)$. Different
+slots within a word give different entries. Different
+eligible words at these common counts have different
+destination residues by [the credit lemma](../lean/Collatz/WordCredit.lean).
+Their destination sets are therefore disjoint.
+
+The formula for $G$ is the classical ballot count. Prepend
+a rise and ask for strict positivity. The
+[cycle lemma of Dvoretzky and Motzkin](https://doi.org/10.1215/s0012-7094-47-01423-3)
+gives $(3h+1-2m)/(m+1)$ times $\binom{m+1}{h+1}$ for
+nonnegative final score of the original walk. In Lean
+[Ballot](../lean-mathlib/CollatzAnalysis/Ballot.lean) proves
+the formula directly by removing the last step. A negative
+final score gives zero. Otherwise the two predecessor counts
+add, with $G(0,0)=1$ and out-of-range indices contributing
+zero. Substitution with Pascal's rule gives
+$(h+1)G=(3h+1-2m)_+\binom mh$. For $4h\ge3m$ this is at least
+$(h+1)\binom mh/3$.
+
+### A binomial bound uniform up to the maximum
+
+**Theorem.** Fix $3/4<p<1$. For all $b,m,h$ as above with $pm\le h$,
+
+$$
+  \tfrac13 b\binom mh \le H \le C_p b\binom mh .
+$$
+
+For example, fix an integer $d\ge1$ and take $h=t-d$.
+For sufficiently large $t$ one can take $p=4/5$. The
+binomial coefficient becomes $\binom{t-1}{d-1}$. For
+$d=2$ the count grows linearly, even though
+[the examples](../research_directions/height-front-2026-12-14/near.txt)
+show decreases from one deadline to the next.
+
+**Proof of the upper bound.** At $i=m-l$, a necessary
+condition for a word with $s$ rises to contribute is
+$2^{l+1}3^s>3^h$. The number of potential entries in this
+column is at most
+
+$$
+  B_l=b2^{l+1}\sum_{s:\ 2^{l+1}3^s>3^h}\binom{m-l}s .
+$$
+
+Include only $0\le s\le m-l$. If the final column reaches
+the threshold, its predecessor passes the test at $l=0$.
+Indeed otherwise $2\cdot3^s\le 3^h$, hence $3^{s+1}\le3^h$.
+The predecessor is at most $2b3^s-1$ and so its successor
+is below $b3^{s+1}$. We can thus use
+$H\le 2\sum_{l=0}^m B_l$. This cover, which allows
+overlaps, is [HighCover](../lean-mathlib/CollatzAnalysis/HighCover.lean).
+
+Choose $u>1$ with $3u^3(1-p)\le p$. Choose $z=3v^3$ with
+$v\ge u$ so that $\binom mh z^h$ is maximal among
+$\binom mk z^k$. Take $z=h/(m-h)$ if $h<m$, otherwise
+take any $z\ge\max(m,3u^3)$. Complete a word of length
+$i=m-l$ in every possible way. For each $0\le k\le l$,
+$\binom is\binom lk\le\binom m{s+k}$. Weight by $z^{s+k}$
+and sum over $k$ to obtain
+
+$$
+ \binom is z^s(1+z)^l\le(l+1)\binom mh z^h .
+$$
+
+When the eligible set is nonempty take its least element $a$.
+Since $z\ge2$, summing the resulting geometric upper bounds
+over $s\ge a$ costs at most twice the bound at $a$.
+See [ModeCover](../lean-mathlib/CollatzAnalysis/ModeCover.lean).
+
+Write $D=\max(h-a,0)$. Then $3^D<2^{l+1}$, so $D\le l$
+and $3D\le2(l+1)$ by cubing. Therefore
+$2^{l+1} z^D\le4^{l+1} v^{2(l+1)}$.
+Also $1+3v^3\ge(3+u)v^2$ by
+$1+2v^3-3v^2=(v-1)^2(2v+1)$. When $l\ge2$, use
+$1+3v^3\ge3v^3$ on two factors and the preceding
+bound on the others. Including $l=0,1$ directly gives
+
+$$
+ 2^{l+1}\frac{z^D}{(1+z)^l}\le(3+u)^2 r^l,\qquad
+ r=\frac4{3+u}<1 .
+$$
+
+Thus $B_l\le 2(3+u)^2 b\binom mh(l+1)r^l$ by
+[ColumnBound](../lean-mathlib/CollatzAnalysis/ColumnBound.lean).
+Sum over $l$ to obtain $C_p=4(3+u)^2/(1-r)^2$.
+No normal approximation or assumption on the distribution
+of the first sources enters the argument.
+
+### Most large entries are new near the end
+
+Count the high values already seen through $m-D$ for any
+$0\le D\le m$. They are covered by $\sum_{l=D}^m B_l$
+without the factor of two for successors. Dividing by
+the ballot lower bound, their fraction is at most
+
+$$
+ 6(3+u)^2\,r^D\frac{1+D(1-r)}{(1-r)^2}.
+$$
+
+Given any $\varepsilon>0$ choose $D$ using just
+$p,\varepsilon$. At most $\varepsilon H$ have been seen
+through column $m-D$. Equivalently the last $D+1$
+columns contain at least $(1-\varepsilon)H$ **first**
+appearances, uniformly in the number of starts and the
+deadline. See [NearMaximum](../lean-mathlib/CollatzAnalysis/NearMaximum.lean),
+`uniform_count`, `early_fraction`, `late` and `uniform_time`.
+The theorem in Lean defines the earlier set as empty when
+$D>m$. All estimates are unconditional.
+
+### How the two regions meet
+
+The restriction $p>3/4$ matters. Take $b=1$, $t=4n$,
+$h=3n$. The [center theorem](#sixteen-starts-become-a-family)
+gives $H\sim (K/2)(256/27)^n$. In contrast
+$\binom{4n-1}{3n}=\tfrac14\binom{4n}{3n}$
+is smaller than $H$ by a factor asymptotic to a positive
+constant times $\sqrt{n+1}$. In particular the uniform binomial
+upper bound fails at $p=3/4$.
+
+**Proof without Stirling.** Put
+$a_n=\binom{4n}{3n}(27/256)^n$. The [mass recurrence](../lean-mathlib/CollatzAnalysis/BinomialPeak.lean)
+has ratio
+$$
+ R_n=\frac{9(4n+1)(4n+2)(4n+3)}
+              {64(3n+1)(3n+2)(n+1)} .
+$$
+Clearing denominators and expanding verifies
+$(6n+1)/(6n+7)\le R_n^2\le(n+1)/(n+2)$.
+Thus $a_n^2(6n+1)\ge1$ by induction, while
+$a_n\sqrt{n+1}$ is nonincreasing. Call its strictly
+positive limit $L$. Consequently
+$$
+ \frac{H}{\sqrt{n+1}\binom{4n-1}{3n}}\longrightarrow 2K/L .
+$$
+[CenterCount](../lean-mathlib/CollatzAnalysis/CenterCount.lean)
+proves existence of the positive limit and divergence of the
+unadjusted ratio.
+
+The [earlier entropy argument](../research_directions/inverse-competition-2026-12-13/ENTROPY.md)
+and [ballot construction](../research_directions/inverse-competition-2026-12-13/LOWER.md)
+also use multiplicities of words. Here the sets are actual
+distinct values in a table, including all earlier columns.
+[Terras](https://doi.org/10.4064/aa-30-3-241-252) counts
+parity patterns for stopping questions. The maximum excursion
+in [Kontorovich and Lagarias](https://arxiv.org/abs/0910.1944)
+varies time on one trajectory. Those questions and this
+two-parameter count have different quantifiers. We make
+no priority claim for the ballot or binomial methods.
+
+**Open question** For $b=1$, $h=\lceil pm\rceil$ and
+$3/4<p<1$, does $H/\binom mh$ converge? The cover and the
+disjoint subfamily do not determine a leading constant.
+
+## The discovery time at the central height
+
+Choose $N=N(t)$ positive with $2^t=o(N\sqrt{t+1})$. Set
+$X=N\exp(\gamma t)$, $\gamma=\tfrac34\log3-\log2$.
+Write $H(i;X)$ for the number of distinct entries at least
+$X$ through column $i$ of this **same** population. Define
+
+$$
+ R(t,i)=H(i;X)/H(t;X),\qquad 0\le i\le t.
+$$
+
+The denominator is positive for all sufficiently large $t$
+by the midpoint limit. The fraction $R(t,i)$ counts how many
+of the high values have already appeared. The time of first
+appearance counts equally for every distinct high value.
+
+### A sequence lemma for changing clocks
+
+Suppose a conclusion $f(n,x_n)\to k$ holds for **all** side
+data sequences with $g(n,x_n)\to l$, and one such reference
+sequence exists. Here $k,l$ can be arbitrary filters.
+For any integer clock $t_j\to\infty$ and data $y_j$ with
+$g(t_j,y_j)\to l$, one has $f(t_j,y_j)\to k$. The times can
+repeat or decrease.
+
+**Proof.** For a set in $k$, choose one failing witness in
+each fiber of the clock containing a failure. Elsewhere use
+the reference choice. For each set in $l$, all witnesses
+at sufficiently large clock times have sufficiently large
+indices, because the finitely many early indices have bounded
+clock times. The resulting data therefore still satisfy the
+premise. Its conclusion rules out failures for all sufficiently
+large clock times. See
+[`along_clock`](../lean-mathlib/CollatzAnalysis/Reindex.lean).
+
+### Stopping earlier without changing the starting set
+
+Write $w(t)=\sqrt{t+1}$. The comparison error between the
+scaled count and the inverse profile at **every** $i\le t$
+is bounded by the [same error at the deadline](#high-values-in-an-actual-table)
+because $2^i/w(i)$ and $i2^i$ are nondecreasing.
+Use the sequence lemma with
+$g(i,x)=(x-\gamma i)/w(i)$ and the profile at $x$ as $f$.
+The reference sequence for offset $z$ is $\gamma i+zw(i)$.
+
+Let $(t-i)/w(t)\to a$ finite. Then $i\to\infty$,
+$w(i)/w(t)\to1$ and $(\gamma t-\gamma i)/w(i)\to\gamma a$.
+**Given** the classical binomial upper-tail limit $q$ at
+offset $\gamma a$, the scaled count at $i$ tends to $Kq$.
+At $t$ the limit is $K/2$. Cancelling the identical scale
+factors gives $R(t,i)\to2q$. See
+[EarlierTable](../lean-mathlib/CollatzAnalysis/EarlierTable.lean)
+and [CenterTime](../lean-mathlib/CollatzAnalysis/CenterTime.lean).
+
+### Two unconditional clock limits
+
+* If $t-i=o(w(t))$, then $R(t,i)\to1$ by the **proved**
+  binomial midpoint.
+* If $(t-i)/w(t)\to\infty$, then $R(t,i)\to0$. The gap
+  $\gamma(t-i)$ dominates $w(i)$, so the earlier scaled
+  count tends to zero by the quadratic estimate. The earlier
+  time can even stay bounded.
+
+A version without real-valued cutoffs takes $16^{n^4}$
+starts, $4n^4$ steps and threshold $27^{n^4}$. A fraction
+tending to one of the high entries first appear **after**
+$4n^4-n^3$ and **by** $4n^4-n$.
+[CenterExample](../lean-mathlib/CollatzAnalysis/CenterExample.lean)
+uses $n^2\le w(4n^4)\le3n^2$ for $n\ge1$.
+
+### Every fixed percentile needs a square root of time
+
+For $0<q<1$ take the first $j$ with $R(t,j)\ge q$. There are
+$c,C>0$ such that for all sufficiently large $t$,
+$$
+ c\,w(t)\le t-j\le C\,w(t).
+$$
+
+**Proof.** If no upper constant works, for each $n$ choose
+$t\ge n$, $i\le t$ with $R(t,i)\ge q$ and $(t-i)/w(t)>n+1$.
+This contradicts the second limit. Similarly a sequence of
+indices with $R(t,i)<q$ and $(t-i)/w(t)\le1/w(n)$
+contradicts the first limit. Hence $R(t,i)\ge q$ throughout
+some last interval of width $c' w(t)$ for all large $t$.
+This proves existence and gives the lower bound on the
+distance to the end, allowing one step of rounding.
+See [DiscoveryPercentile](../lean-mathlib/CollatzAnalysis/DiscoveryPercentile.lean).
+Compare the [bounded final interval](#most-large-entries-are-new-near-the-end)
+strictly above three quarters.
+
+### Identification of the distribution [NoLean]
+
+Under uniform sampling of the different high values let $J$
+be the first appearance time. The [conditional calculation](#stopping-earlier-without-changing-the-starting-set)
+and the ordinary central limit theorem give
+$$
+ \Pr\{(t-J)/w(t)\ge a\}\longrightarrow
+ 2(1-\Phi(\gamma a/\sqrt v))\quad(a\ge0),
+ \qquad v=3(\log3)^2/16 .
+$$
+Use $i=\lfloor t-aw(t)\rfloor$. This is the distribution
+of $\sqrt v\,|Z|/\gamma$ for a standard normal $Z$.
+The binomial theorem at a general nonzero offset remains an
+explicit external input. The two clock limits and the
+orders of all fixed percentiles above need no such input.
+
+## Equal counts with unequal sums
+
+Take $N=256^n$, $X=432^n$, $t=8n$. Keep each different
+entry at least $X$ once. Write $A$ for the values seen through
+time $4n$ and $B$ for the rest. See
+[the exact lists at a smaller cutoff](../lean/Collatz/HighSplit.lean)
+and [two larger examples](../research_directions/height-front-2026-12-14/discoveries.txt).
+
+### The same conditional height law
+
+**Theorem.** Both groups have asymptotically half the count.
+In either group the fraction reaching $bX$ tends to $1/b$
+for every fixed $b\ge1$.
+
+**Proof.** For each $b>0$ count distinct entries above or
+at $bX$ once. Multiply by $(27/4096)^n$. Through step $8n$
+this tends to $K/b$ and through step $4n$ to $K/(2b)$.
+Indeed $\log(bX/N)=4n\gamma+\log b$. The shift $\log b$
+is constant so the earlier table is still at the center,
+whereas the full table is far past it. The multiplicative
+normalization for the profile is $b(27/4096)^n$.
+Subtract the two counts, then divide the count in each group
+by the corresponding count at $b=1$.
+[HighFraction](../lean-mathlib/CollatzAnalysis/HighFraction.lean)
+also gives the transfer for observation times $i\le8n$
+tending to infinity with $\gamma(4n-i)/w(i)\to z$.
+The count reaching $bX$ by $i$, divided by $|A|+|B|$,
+tends to $q/b$ given the binomial limit $q$ at $z$.
+
+### The late group carries almost the entire high sum
+
+The early group's share of the sum over $A\cup B$ tends
+to **zero** and the late group's share to **one**. Thus the
+late group alone carries half the sum of the whole table in
+the limit.
+
+**Proof.** The early group consists of entries seen through
+$4n$ that fail the fixed height test $y<X$. These are part
+of the [error for the time prediction](#a-finite-bound-for-the-fixed-test).
+That error divided by the entire sum tends to zero. The sum
+of the high list divided by the entire sum tends to $1/2$.
+Divide to conclude. [EarlySum](../lean-mathlib/CollatzAnalysis/EarlySum.lean)
+checks `equal_counts`, `same_tails` and `unequal_sums`.
+
+For every fixed factor both groups have the same limiting
+tail. A tail proportional to $1/b$ has divergent first
+moment. The proportions at fixed factors leave room for
+very different contributions from factors that grow with
+the table. This is also why the different sampling conventions
+in [the comparison with the literature](#which-normal-distribution-is-this)
+matter here. The normal laws of [Kontorovich and Lagarias,
+§§3,5](https://arxiv.org/abs/0910.1944) concern a model or
+trajectories sampled at their inputs.
+
+## Raising the cutoff in both groups
+
+Keep $N=256^n$, $X=432^n=Ne^{4n\gamma}$ and the split
+at time $4n$ through $8n$. Let $H=|A|+|B|$. For $b\ge1$
+write $A_b$ and $B_b$ for the parts of the two groups
+at least $bX$. Raising the cutoff commutes with splitting
+by first appearance. See [the core list proof](../lean/Collatz/HeightFactors.lean).
+
+### A square root on the logarithmic scale
+
+Let $b=b_n\ge1$ and $\log b=o(n)$. Then
+$b(|A_b|+|B_b|)/H\to1$. Separately,
+
+$$
+ \frac bH(|A_b|,|B_b|)\longrightarrow
+ \begin{cases}
+ (1/2,1/2)&\log b=o(\sqrt n),\\
+ (0,1)&\log b/\sqrt n\to\infty .
+ \end{cases}
+$$
+
+**Proof.** In the full table the gap between the typical
+log height of the last column and the cutoff, both relative
+to $N$, is $4n\gamma-\log b$. We need only that gap divided
+by $w(8n)=\sqrt{8n+1}$ tend to positive infinity. The scaled
+count tends to $K$, as it does at $b=1$. In the early table
+the offset from the center is $\log b$. Apply the midpoint
+or the estimate ahead of the center, then divide by the
+scaled count at the original threshold in the full table.
+Subtract to get the late part. In between, if
+$\log b/w(4n)\to z$, the [conditional transfer](../lean-mathlib/CollatzAnalysis/MovingFactor.lean)
+gives $(q,1-q)$ for a supplied binomial upper tail limit $q$
+at $z$. The two displayed limits use no external input.
+
+### How far the means separate
+
+Write $\mu_A,\mu_B$ for the arithmetic means. Then
+
+$$
+ \mu_A/X=\Theta(\sqrt n),\qquad \mu_B/(nX)\to8\gamma.
+$$
+
+**Proof.** For some $c>0$ and all sufficiently large $n$,
+$2^j|A_{2^j}|/H\ge1/4$ simultaneously for all integers
+$0\le j\le c w(4n)$. Otherwise choose failures with
+$n\to\infty$ and $j/w(4n)\to0$, contradicting the first
+limit above. The [sequence lemma](#a-sequence-lemma-for-changing-clocks)
+handles the change of index. Now for any finite set $D$ of
+nonnegative numbers, $X\ge0$ and any $m$,
+
+$$
+ \sum_{j<m}2^j X\,\#\{y\in D:y\ge2^jX\}
+ \le 2\sum_{y\in D,\ y\ge X} y.
+$$
+
+Sum first over the geometric sequence of charges to each
+$y$. Apply this with $D=A$ and $m=\lfloor c w(4n)\rfloor+1$.
+It gives the lower bound $\sum_A y\ge mXH/8$. This argument
+needs uniformity in $j$, beyond pointwise convergence at
+each fixed multiple. For the other direction use the
+[finite error bound](#a-finite-bound-for-the-fixed-test).
+It gives $\sum_A y=O(N^2\sqrt n)$, and $X|A|/N^2\to K/2$.
+Finally $\sum_B y/(nN^2)\to 4\gamma K$ from the half of the
+table's sum carried by $B$. Divide by $X|B|/N^2\to K/2$.
+[DyadicTally](../lean-mathlib/CollatzAnalysis/DyadicTally.lean)
+and [GroupMeans](../lean-mathlib/CollatzAnalysis/GroupMeans.lean)
+check the finite inequality, both orders and the late limit.
+
+## Occupation times from one endpoint
+
+To compute the leading early sum, add
+the comparison probabilities at a fixed cutoff. Usually
+this calls for an integral over many times. Here a bounded
+correction suffices.
+
+### An error bounded independently of the cutoff
+
+Start $S_0=0$. Each independent step adds $a=\log(3/2)$
+with probability $3/4$ or $-d=-\log2$ with probability
+$1/4$. For any $k$ and real $x$,
+
+$$
+ 0\le \mathbb E(S_k-x)_+-(-x)_+
+    -\gamma\sum_{i=0}^{k-1}\Pr(S_i\ge x)\le 2.
+$$
+
+**Proof.** Write $Lf(x)=(f(x+d)+3f(x-a))/4$,
+$R(x)=(-x)_+$ and $C(x)=(1-e^x)_+$. Put
+$D=LR-R-\gamma\,1_{x\le0}$. We have $0\le D\le2(LC-C)$.
+
+* At $x\le0$, $4D=(x+d)_+$ and $4(LC-C)=(e^{x+d}-1)_+$.
+  Use $e^u\ge1+u$. The latter identity uses $(2+3\cdot2/3)/4=1$.
+* At $x>0$, $4D=3(a-x)_+$ and $4(LC-C)=3(1-e^{x-a})_+$.
+  For $0\le u=a-x\le a$, $1-e^{-u}\ge u e^{-u}\ge2u/3$.
+  Both sides vanish when $x\ge a$.
+
+Apply $L^i$, then sum over $i<k$. Both differences telescope.
+The error is at most $2(L^k C-C)\le2$ since $0\le C\le1$.
+The inclusive convention at equality matters in the first case.
+
+### A single boundary probability
+
+Let $p_j=\binom kj3^j/4^k$. Choose $h\in[0,k+1]$ so
+$j\log3-k\log2\ge x$ exactly when $j\ge h$ for $0\le j\le k$.
+Using $p_{k+1}=0$,
+
+$$
+ \mathbb E(S_k-x)_+=(\gamma k-x)\Pr(S_k\ge x)
+                 +\tfrac14(\log3) h p_h.
+$$
+
+Indeed $4(j-3k/4)p_j=j p_j-(j+1)p_{j+1}$. Sum this from
+$h$ through $k$. For $k=4n,x=4n\gamma$ the probability
+multiplied by $\gamma k-x$ drops out. The expected excess
+is exactly $\tfrac34(\log3)n m_n$ with
+$m_n=\binom{4n}{3n}(27/256)^n$ from
+[the center comparison](#how-the-two-regions-meet).
+
+[WalkRamp](../lean-mathlib/CollatzAnalysis/WalkRamp.lean)
+checks both finite identities in the form of sums and
+iterated operators. Adjacent binomial identities and the
+exponential martingale of a walk are classical tools.
+This application uses a clipped exponential to estimate
+the occupation time uniformly. It concerns the auxiliary
+walk. Here is the transfer to the table itself.
+
+## Two endpoints price a prediction
+
+Use $N=N(t)$ starts and $2^t=o(N\sqrt{t+1})$. Let
+$0\le k=k(t)\le t$. Compare the fixed test $y<Ne^{\gamma k}$
+with the rule “first seen by step $k$”. Pay $y$ for each
+distinct mismatch. Call the payment $D$ and the least
+possible payment from a rule depending only on first discovery
+$D_*$. The rule minimizing cost may see the table before voting.
+
+### A formula valid for every time cut
+
+Write $R_i(x)=\mathbb E(S_i-x)_+$ and $w(t)=\sqrt{t+1}$.
+For either $D'=D$ or $D'=D_*$,
+
+$$
+ \frac{D'}{N^2}=K\left(2 R_k(\gamma k)-R_t(\gamma k)
+                       +\gamma(t-k)\right)+o(w(t)).
+$$
+
+In particular $D-D_*=o(N^2 w(t))$ uniformly in $k$. The
+statement is additive. It need not give a relative estimate
+when the leading expression is small. The proof works for
+every sequence of choices, so it also works for the cut
+with greatest absolute error for each $t$.
+
+### Summing small errors near a moving center
+
+Suppose $0\le e_{t,i}\le r_i\to0$ for $i<t$, and
+$|i-k|^2 e_{t,i}\le C w(t)^2$ with $C\ge0$. Then
+$\sum_{i<t}e_{t,i}=o(w(t))$. This allows arbitrary centers
+$k=k(t)$. Choose $b\ge1$ and take $m$ so $r_i\le b^{-2}$
+for $i\ge m$. Put $d=|i-k|$, $w=w(t)$ and
+$P(d)=4(C+1)w^2/(bw+d)$. For $i\ge m$,
+
+$$
+ e_{t,i}(bw+d)(bw+d+1)\le4e_{t,i}(b^2w^2+d^2)
+ \le4(1+C)w^2.
+$$
+
+Thus $e_{t,i}\le P(d)-P(d+1)$ there. There are at most
+two indices per distance. The total is bounded by
+$\sum_{i<m}r_i+8(C+1)w/b$. Divide by $w$, let $t$ grow
+and then $b$ grow. See [NarrowBand](../lean-mathlib/CollatzAnalysis/NarrowBand.lean).
+
+### The most one can save by changing answers
+
+Let $p_i=\Pr(S_i\ge\gamma k)$. For the new discoveries in
+column $i+1$, put $q_i=p_i$ for $i<k$ and $q_i=1-p_i$
+otherwise. Let $s_i$ be the corresponding high or low model
+weight. The model weight of all discoveries is $d_i$. Put
+
+$$
+ e_{t,i}=|s_i-\gamma K q_i|+(2s_i-d_i)_+ .
+$$
+
+The first term measures the cost error. The second is the
+whole saving possible by switching answers. Both vanish
+uniformly in $k$ as $i\to\infty$. Indeed the [one-column
+comparison](#a-distribution-for-one-column) gives
+$|s_i-d_i q_i|\le\delta_i\to0$, while $d_i\to\gamma K$.
+By monotonicity of the binomial tail,
+$q_i\le1/2+|\Pr(S_i\ge\gamma i)-1/2|$. The last absolute
+difference tends to zero by [pairing](#a-direct-proof-at-the-center).
+For the square decay, both $q_i$ and $s_i$ obey the
+[earlier variance bounds](#a-finite-bound-for-the-fixed-test).
+Also $e_{t,i}\le3s_i+\gamma Kq_i$. Apply the small-error
+lemma. See [GapCharge](../lean-mathlib/CollatzAnalysis/GapCharge.lean).
+
+[CutVotes](../lean-mathlib/CollatzAnalysis/CutVotes.lean)
+checks the decomposition into fresh columns, the minimum
+and the transfer to the actual table. At the initial column
+every entry passes the fixed test. The added absolute error
+in units of $N^2$ is bounded by $28R(N,t)$ with
+$R(N,t)=130(2^t/N+t2^t/N^2)$. This follows by summing the
+geometric error bounds for successive layers. It is $o(w(t))$.
+Thus $D'/N^2=\gamma K\sum_{i<t}q_i+o(w(t))$. Now
+
+$$
+ \sum_{i<t}q_i=2\sum_{i<k}p_i-\sum_{i<t}p_i+t-k .
+$$
+
+Apply [the bounded correction](#an-error-bounded-independently-of-the-cutoff)
+twice. The error in the bracket of the endpoint formula
+is at most four. [EndpointPrice](../lean-mathlib/CollatzAnalysis/EndpointPrice.lean)
+proves the formula and the savings bound.
+
+### The interior constant and the boundary mean
+
+Write $L=\lim_n w(n)m_n$ and $\sigma=\sqrt{2v/\pi}$, where
+$v=3(\log3)^2/16$. The [central excess](../lean-mathlib/CollatzAnalysis/CenterRamp.lean)
+satisfies
+
+$$
+ R_t(\gamma t)/w(t)\to (3\log3/8)L=\sigma/2.
+$$
+
+For multiples of four use the [single mass](#a-single-boundary-probability).
+Adding up to three more steps changes the centered positive
+part by at most $3\log3$. To evaluate $L$, put
+$a_j=j!/(\sqrt{2j}(j/e)^j)$ for $j\ge1$. The [factorial identity](../lean-mathlib/CollatzAnalysis/FactorialRatio.lean)
+$(a_{4n}/(a_{3n}a_n))^2=(3/2)n m_n^2$ and Mathlib's
+[Stirling limit](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Stirling.html#Stirling.tendsto_stirlingSeq_sqrt_pi)
+$a_j\to\sqrt\pi$ give $L=\sqrt{2/(3\pi)}$.
+
+For $k<t$, the last endpoint satisfies
+
+$$
+ 0\le R_t(\gamma k)-\gamma(t-k)\le
+ \frac{v t}{4\gamma(t-k)}.
+$$
+
+For $d=\gamma(t-k)>0$, apply $u_+\le (u+d)^2/(4d)$ to
+$u=S_t-\gamma k$. If $k/t\to a\in(0,1)$ the upper bound
+is $O(1)$. Hence $D'/(N^2\sqrt{k})\to K\sigma$.
+Dividing by the limiting total in units of $tN^2$ proves
+[the prediction asymptotic](#the-best-time-rule-for-a-fixed-cut).
+See [InteriorPrice](../lean-mathlib/CollatzAnalysis/InteriorPrice.lean)
+and [StirlingCenter](../lean-mathlib/CollatzAnalysis/StirlingCenter.lean).
+
+At $k=t$ only **one** central excess survives. Here $D$
+is exactly the sum of the high entries, those at least
+$X=Ne^{\gamma t}$. Write $H$ for their number and $\mu$
+for their arithmetic mean. Since $XH/N^2\to K/2$,
+
+$$
+ \frac{\mu}{X w(t)}\to \sigma.
+$$
+
+For $N=256^n,t=4n$ this is the early group at $X=432^n$.
+In particular $\mu_A/(432^n w(n))\to2\sigma$. Even without
+Stirling, $\mu_A/(432^n n m_n)\to(3/2)\log3$. See
+[CenterValues](../lean-mathlib/CollatzAnalysis/CenterValues.lean).
+The elementary charge for every doubling gives an independent
+lower bound and locates the range of heights contributing to
+this average.
+
+The mean time left gives the same constant after rescaling by
+the drift, as follows from the more general identity below.
+
+## Height and the time left
+
+In the shortcut table through column $t$ from $0,\ldots,N-1$,
+keep each distinct $y\ge X$ once. Let $J(y)$ be the first
+column in which it is present. Set
+$Y=\sum y$ and $A=\sum (t-J(y))$ over this high list.
+
+**Theorem.** Suppose $2^t=o(N\sqrt{t+1})$ and $X/N\to\infty$.
+For any fixed real $z$, allow any sequence of real cutoffs
+satisfying $X\le N\exp(\gamma t+z\sqrt{t+1})$ eventually.
+Then
+
+$$
+ \frac{Y}{X A}\longrightarrow\gamma=\tfrac34\log3-\log2 .
+$$
+
+In particular $N=2^t$ works. Both means in this comparison
+use a uniform choice from the *same* list. Each entry is
+counted once. This statement about means supplies neither
+a pointwise estimate nor a delay bound for a trajectory.
+The proof uses two different sums of binomial probabilities.
+It needs no normal approximation. See [the Lean statement](../lean-mathlib/CollatzAnalysis/BeyondCenter.lean)
+and [the worked example](../lean/Collatz/TimeAndHeight.lean).
+
+### A uniform estimate for every real cutoff
+
+Set $x=\log(X/N)$, $s=e^x$ and $p_i(x)=\Pr(S_i\ge x)$.
+Use the two pairs of finite and limiting profiles
+$(f_t,g)=(sE_t(s),sE(s))$ and $(s^2P_t^>(s),s^2P(s))$,
+viewed as functions of $x$. Both satisfy
+
+$$
+ \sup_{x\in\mathbb R}|f_t(x)-g(x)p_t(x)|\longrightarrow0 .
+$$
+
+Thus for $H_i$ the number of distinct entries at least $X$
+by time $i$, the [finite table estimate](#high-values-in-an-actual-table)
+gives $XH_t/N^2=sE(s)p_t(x)+o(1)$ uniformly in $s>0$
+under the same growth condition on $N$. Fixed small $s$ require
+the actual $sE(s)$. The constant $K$ suffices when $s\to\infty$.
+None of the statements asserts small *relative* error far
+ahead of the center.
+
+**Proof.** Write $t=n+m$ with $m=\lfloor(t+1)^{3/4}\rfloor$
+for large $t$, $w(i)=\sqrt{i+1}$, $d=\sqrt{w(m)w(t)}$
+and $a=\gamma m/3$. Conditional on the first $n$ steps,
+Chebyshev for the last $m$ and the [single mass estimate](#a-direct-proof-at-the-center)
+sandwich $p_t(x)$ between $p_n(x-\gamma m+d)-vm/d^2$ and
+$p_n(x-\gamma m-d)+vm/d^2$. The two bounding probabilities
+differ by at most $(2d/\log3+1)2/w(n)$. All three errors
+tend to zero. Denote the latter bound plus $vm/d^2$ by $B_t$.
+
+For $x\le\gamma t-a$, use the two variance bounds for
+$g-f_t$ and $1-p_t$. Their maximum is at most
+$W(t,a)=(4v+32)(t+1)/a^2$. For $x\ge\gamma t-a$,
+choose $c$ so that for every $y\ge c$ one has
+$g(y)\le B$ and $B-g(y)\le\epsilon$, with $0\le B\le2$.
+This is possible since $g$ tends to $K$. Eventually $c\le a$,
+$x-\gamma n\ge2a$ and $x-c-\gamma n\ge a$.
+Apply the [two comparisons](#what-lean-needs-from-the-binomial-law)
+for $f_t-f_n$ and $g-f_t$ (`Front.first` and `Front.last`).
+The error terms $f_n(x)$ and $p_n(x-c)$ each cost at most
+$W(t,a)$. Altogether
+
+$$
+ |f_t(x)-g(x)p_t(x)|\le\epsilon+2B_t+2W(t,a)+W(m,d).
+$$
+
+All terms after $\epsilon$ tend to zero. This proves the
+uniform statement. See [BlurWidth](../lean-mathlib/CollatzAnalysis/BlurWidth.lean)
+and [RealBand](../lean-mathlib/CollatzAnalysis/RealBand.lean).
+
+### Two sums of one walk probability
+
+The identity $A=\sum_{i<t}H_i$ follows by counting each
+$y$ at all earlier deadlines $J(y),\ldots,t-1$. The table,
+starting interval and height are fixed within this sum.
+Set $O_t(x)=\sum_{i<t}p_i(x)$. Uniformly along sequences
+of heights $x\ge0$,
+
+$$
+ \begin{aligned}
+  XA/N^2 &= g(x)O_t(x)+o(w(t)),\qquad g(x)=sE(s),\\
+  Y/N^2 &= \sum_{i<t} d_i p_i(x)+o(w(t)),
+           \qquad d_i=(Q_{i+1}-Q_i)/2\to\gamma K.
+ \end{aligned}
+$$
+
+Use [the summation lemma](#summing-small-errors-near-a-moving-center),
+now centered at $\lfloor x/\gamma\rfloor$. The time to score
+comparison uses
+$\gamma^2|i-\lfloor x/\gamma\rfloor|^2
+\le2(x-\gamma i)^2+2\gamma^2$.
+For the first sum, the new uniform bound at time $i$ supplies
+$r_i\to0$. The variance estimates on either side of the
+threshold give
+$(x-\gamma i)^2 |f_i(x)-g(x)p_i(x)|\le(4v+32)(i+1)$.
+The finite count errors sum to at most $4R(N,t)=o(w(t))$
+by geometric summation. [UnusedSteps](../lean-mathlib/CollatzAnalysis/UnusedSteps.lean)
+also proves that the number of earlier deadlines containing
+an entry from layer $j$ is $t-j$.
+
+For the second sum, use the [weight of each new high layer](#a-distribution-for-one-column).
+The error relative to $d_i p_i(x)$ is uniformly small as
+$i$ grows. To bound the same error times $(x-\gamma i)^2$,
+use the low part when $x<\gamma i$ and the high part when
+$x\ge\gamma i$. The low probability is $1-p_i(x)$, and the
+high probability has upper bound $p_i(x-\log(3/2))$. This
+costs at most $(2v+2\log^2(3/2))d_0(i+1)$. Telescope
+the model weights through $t$ and use the finite estimate
+for a whole table. See [HeightGap](../lean-mathlib/CollatzAnalysis/HeightGap.lean).
+
+### Why the common time sum is large enough
+
+For every fixed $z$, $p_t(\gamma t+z w(t))$ is bounded
+away from zero eventually. The midpoint limit and the
+single-mass estimate first give a lower bound $1/4$ at
+$z=(\log3)/16$. Split $t$ into two nearly equal parts $n,m$.
+Then $w(n)+w(m)\ge(4/3)w(t)$. If the bound at $z\ge0$
+is $b$, two successes give bound $b^2$ at $(4/3)z$. Iterate
+a fixed number of times and use monotonicity. This argument
+concerns independent steps of the comparison walk only.
+
+Apply that lower bound with $z+1$. Clearing $x+w(t)$
+contributes at least $w(t)$ to the final positive part.
+Hence the [bounded correction](#an-error-bounded-independently-of-the-cutoff)
+gives $O_t(x)\ge c_z w(t)$ eventually with $c_z>0$.
+Divide both sums by $O_t(x)$. The first tends to $K$.
+In the second the weights $p_i(x)$ are nonnegative, bounded
+by one and have diverging sum, so the weighted mean of $d_i$
+tends to $\gamma K$. Indeed every fixed initial segment
+has vanishing weight and the remaining terms can all be
+made as close to the limit as desired. This elementary form
+of the Toeplitz lemma is `Table.row_average` in
+[TailRatios](../lean-mathlib/CollatzAnalysis/TailRatios.lean).
+Since $K>0$ the required ratio follows. The more general
+Lean statement `Fits.height_time` needs just the lower bound
+on $O_t(x)$ and $x\to\infty$ in addition to the starting
+interval condition.
+
+### A mean time with no distribution hypothesis
+
+At $X=Ne^{\gamma t}$ the average of $t-J(y)$ over the
+distinct high entries satisfies
+
+$$
+ \frac{A}{H_t\sqrt{t+1}}\to\frac{\sqrt{2v/\pi}}{\gamma}.
+$$
+
+Use either the [central high mean](#the-interior-constant-and-the-boundary-mean)
+and the ratio just proved, or the occupation sum at the
+center and $XH_t/N^2\to K/2$. [MeanAge](../lean-mathlib/CollatzAnalysis/MeanAge.lean)
+takes the second route. Merely knowing [the limiting distribution](#identification-of-the-distribution-nolean)
+would not ensure convergence of the mean. The proof controls
+the summed tails directly.
+
+### A different answer at the top
+
+For $N=2^t,t\ge2$ take $X=3^{t-1}$. This still has
+$X/N\to\infty$. With $r=3^{t-2}$ the [top three](#the-last-three-entries-of-one-row)
+are $4r-1,6r-1,9r-1$. They leave two, one and zero steps.
+Thus $Y/(XA)=(19r-3)/(9r)\to19/9>\gamma$.
+[TopAges](../lean-mathlib/CollatzAnalysis/TopAges.lean)
+checks the limit. See [the independent calculation](../research_directions/height-front-2026-12-14/ages.txt)
+for small cases. This gives a counterexample to dropping
+the upper restriction altogether.
+
+**Open question** How far above $\gamma t$ can the log
+cutoff grow in excess of every fixed multiple of $\sqrt t$
+while keeping the height to time ratio equal to the drift
+in the limit?

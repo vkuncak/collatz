@@ -22,7 +22,9 @@ Or fix a possible destination and [look backwards](results.html#r-inverse-profil
 to find the smallest starting interval that could reach it.
 This second view gives a distribution of heights and a
 [time scale for very high states](results.html#r-depth-rate).
-Neither calculation assumes that all rows reach 1.
+We can even [keep almost every circle](results.html#r-half-height)
+and lose half their sum by discarding just the largest numbers.
+None of the calculations assumes that all rows reach 1.
 
 For the second question we must specify which quantities grow.
 First we keep the height a fixed multiple of $N$. Later we

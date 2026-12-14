@@ -29,6 +29,7 @@ To follow **height and time**, start with [four three-bit numbers](Chapter01.htm
 compare [the highest and latest peaks](Chapter03.html#module-collatz-twotimes-7ee5ac005a),
 and see how to [certify a record among 64-bit starts](Chapter04.html#module-collatz-sixtyfour-4591d5dd66).
 For a different view, [Chapter 13](Chapter13.html) counts each number once across all paths.
+[Chapter 14](Chapter14.html) returns to the upper end of the same table.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -44,7 +45,8 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
 | [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 | [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
-| [13](Chapter13.html) | How many high values appear, and when? | [FirstRows](../Collatz/FirstRows.lean), [InverseProfile](../Collatz/InverseProfile.lean), [HeightTable](../Collatz/HeightTable.lean) |
+| [13](Chapter13.html) | How many high values appear, and when? | [FirstRows](../Collatz/FirstRows.lean), [InverseProfile](../Collatz/InverseProfile.lean), [HeightTable](../Collatz/HeightTable.lean), [BestCut](../Collatz/BestCut.lean) |
+| [14](Chapter14.html) | How many values lie near the maximum? | [OnePeriod](../Collatz/OnePeriod.lean), [ThreeHigh](../Collatz/ThreeHigh.lean), [HighWindow](../Collatz/HighWindow.lean), [BoundaryTime](../Collatz/BoundaryTime.lean), [HighSplit](../Collatz/HighSplit.lean), [HeightFactors](../Collatz/HeightFactors.lean), [TimeAndHeight](../Collatz/TimeAndHeight.lean) |
 
 ### Reading path for cycle bounds
 
@@ -107,8 +109,33 @@ to a [general limit criterion](results.html#r-two-shifts).
 [Counting disjoint classes](results.html#r-positive-tail) proves
 that the coefficient is positive. See [the time scale](results.html#r-depth-rate)
 and [the transition](results.html#r-depth-normal) for a growing height.
-The [closing lesson](Chapter13.html#module-collatz-heighttable-d8daacccf7)
-explains the two powers of height using just two steps.
+The [worked example](Chapter13.html#module-collatz-heighttable-d8daacccf7)
+explains the two powers of height using just two steps. [An integer family](results.html#r-table-center)
+shows how [the finite comparison](results.html#r-table-error)
+transfers the profile to an actual table. [HeightShare](../Collatz/HeightShare.lean)
+uses that comparison to [split the sum in half](results.html#r-half-height)
+by keeping almost all the different numbers in the list. The next
+lesson puts [a time on each entry](results.html#r-own-height) and
+uses a different cut for each new column. Their combination
+leads to [four equal shares](results.html#r-quarters) and a
+[comparison of prediction rules](results.html#r-predict).
+[BestCut](../Collatz/BestCut.lean) asks how much one can save
+by choosing the cheaper answer in every column. The [exact limit](results.html#r-prediction-size)
+also explains [the mean above the central height](results.html#r-center-height).
+
+For the opposite end of the distribution start with [the top three](results.html#r-top-three).
+Lowering the threshold opens a [window at the end](results.html#r-high-window).
+[A ballot count](results.html#r-band-count) certifies many different
+entries in this window. A [matching upper bound](results.html#r-high-count)
+also shows that [most of them arrive very late](results.html#r-last-columns).
+
+At the center compare the [square root in the count](results.html#r-center-factor)
+with the [square root in the discovery time](results.html#r-center-time).
+[Two high groups](results.html#r-high-halves) share the same limiting
+proportions at fixed heights while contributing very different sums.
+Compare [the mean height with the time left](results.html#r-time-height)
+on a single high list, then [change the cutoff](results.html#r-top-clock)
+to leave just three entries.
 
 ### Returning to competing starts
 

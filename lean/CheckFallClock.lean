@@ -40,6 +40,18 @@ import Collatz.TernaryProfile
 import Collatz.WordCredit
 import Collatz.WordRoot
 import Collatz.HeightTable
+import Collatz.RootPath
+import Collatz.HeightShare
+import Collatz.DiscoveryHeight
+import Collatz.FourGroups
+import Collatz.OnePeriod
+import Collatz.ThreeHigh
+import Collatz.HighWindow
+import Collatz.BoundaryTime
+import Collatz.HighSplit
+import Collatz.HeightFactors
+import Collatz.BestCut
+import Collatz.TimeAndHeight
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -462,4 +474,53 @@ import Collatz.HeightTable
 #print axioms Collatz.ResidueProduct.Root.profile_le
 #print axioms Collatz.FirstRows.eight_starts
 #print axioms Collatz.FirstRows.two_columns
+#print axioms Collatz.ResidueProduct.Line.root
+#print axioms Collatz.ResidueProduct.line_false
+#print axioms Collatz.ResidueProduct.line_true
+#print axioms Collatz.ResidueProduct.Root.line
+#print axioms Collatz.ResidueProduct.Line.orbit_eq
+#print axioms Collatz.ResidueProduct.count_rises
+#print axioms Collatz.ResidueProduct.shifted_numerator
+#print axioms Collatz.ResidueProduct.Line.matches
+#print axioms Collatz.ResidueProduct.Line.periods
+#print axioms Collatz.ResidueProduct.first_and_all
+#print axioms Collatz.ResidueProduct.correction_lt
+#print axioms Collatz.ResidueProduct.path_word
+#print axioms Collatz.ResidueProduct.seen_word
+#print axioms Collatz.ResidueProduct.profile_witness
+#print axioms Collatz.ResidueProduct.sixteen
+#print axioms Collatz.FirstRows.split_sixteen
+#print axioms Collatz.FirstRows.kept_iff
+#print axioms Collatz.FirstRows.discovery_example
+#print axioms Collatz.FirstRows.higher_cut
+#print axioms Collatz.FirstRows.four_sums
+#print axioms Collatz.ResidueProduct.endpoint_bounds
+#print axioms Collatz.ResidueProduct.endpoint_hits
+#print axioms Collatz.ResidueProduct.Line.slot
+#print axioms Collatz.ResidueProduct.endpoint_seen
+#print axioms Collatz.ResidueProduct.endpoint_unique
+#print axioms Collatz.ResidueProduct.five_witnesses
+#print axioms Collatz.ResidueProduct.Line.bound
+#print axioms Collatz.ResidueProduct.full_shift
+#print axioms Collatz.ResidueProduct.Line.full
+#print axioms Collatz.ResidueProduct.high_rises
+#print axioms Collatz.ResidueProduct.high_only
+#print axioms Collatz.ResidueProduct.last_value
+#print axioms Collatz.ResidueProduct.top_three
+#print axioms Collatz.ResidueProduct.fourth
+#print axioms Collatz.ResidueProduct.Line.window
+#print axioms Collatz.FirstRows.high_member
+#print axioms Collatz.FirstRows.earlier_subset
+#print axioms Collatz.FirstRows.top_by_time
+#print axioms Collatz.FirstRows.later_member
+#print axioms Collatz.FirstRows.high_split
+#print axioms Collatz.FirstRows.raised_early
+#print axioms Collatz.FirstRows.raised_later
+#print axioms Collatz.FirstRows.double_example
+#print axioms Collatz.FirstRows.cheaper_loss
+#print axioms Collatz.FirstRows.cheaper_total
+#print axioms Collatz.FirstRows.price_example
+#print axioms Collatz.FirstRows.eight_steps_left
+#print axioms Collatz.FirstRows.top_times
+#print axioms Collatz.FirstRows.top_layers
 #print axioms Collatz.Modification.count_by_weight

@@ -1,5 +1,21 @@
 # Consolidated branch map
 
+## 14 December 2026 · High values in a finite table
+
+The user merged [#69](https://github.com/vkuncak/collatz/pull/69)
+at `3ab35dea67da280c0ed7629c95f80444d49ea7bd`. The lead verified
+ancestry and tree equality with the published head
+`997bf6d5aafd8aca9e758e2e417e01659409fd33`.
+[Pages deployed the 13-chapter edition](https://github.com/vkuncak/collatz/actions/runs/49263522908).
+Only `research/height-front-2026-12-14` is active for research.
+It starts at this merge. No other heads were imported.
+
+[PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
+`46b4dee6b1a0abf49f2bfedbd5370f3dec7dce1c`.
+The lead owns the [notes](height-front-2026-12-14/README.md),
+Lean proofs, guide, report and book. See [the continuation record](../CONTINUATION.md)
+for the current questions.
+
 ## 14 December 2026 · Height and iteration depth
 
 `research/fall-clock-2026-12-14` starts from the verified merge of

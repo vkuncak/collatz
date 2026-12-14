@@ -487,7 +487,10 @@ can be compared with rational-base arithmetic in
 and [Marsault and Sakarovitch](cite:marsault2013).
 Here the digits count earlier falls. Their order prevents
 a rival path from leaving one loop and reaching another
-while the observed digit stays fixed.
+while the observed digit stays fixed. The [last-step bound](results.html#r-last-bound)
+replaces the count of all parity words by the number of
+different heights. It subtracts the overlap between heights
+reached by a final rise and those reached by a final fall.
 
 ## What can a cycle word tell us? {#cycles}
 

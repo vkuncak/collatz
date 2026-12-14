@@ -81,7 +81,10 @@ says that after $(d+1)(d+2)$ copies, adding another one
 preserves multiplicity. The remaining freedom consists of
 distributing excess length over at most $d+1$ long blocks.
 
-## Two falls [NoLean]
+## Two falls
+
+See the [general last-step bound](last_step_counts.md) and
+the [Lean proof of the complete two-fall histogram](../lean-mathlib/CollatzAnalysis/DoubleHeights.lean).
 
 For two falls the first unequal digits must be $2,0$ or
 $0,2$. In the first orientation the carry becomes one.

@@ -204,7 +204,7 @@ two ones, giving four distinct heights.
 
 </details>
 
-## An exact formula with two falls [NoLean]
+## An exact formula with two falls
 
 With two falls a first difference between two digit lists must
 be $2$ against $0$, since $2^a\equiv2^b\pmod 3$ at this
@@ -221,6 +221,9 @@ position of its first zero. In the other list the differing
 digit is its last two. Thus exactly $h$ heights occur twice.
 All others occur once, proving the formula at the start of
 the chapter for every $h$, even before the general threshold.
+See the [formal count](results.html#r-two-falls) and the
+[next lesson](results.html#r-meet-rec) on how a common final
+step changes the counts.
 
 **Open question** How does the largest number of witnesses
 for any one height grow as we increase the fall budget?

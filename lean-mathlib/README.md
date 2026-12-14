@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [1,183 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,209 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -467,6 +467,22 @@ for all weights, in particular every fixed multiplicity.
 ```sh
 lake build CollatzAnalysis.FiberPolynomial
 lake env leanchecker -v CollatzAnalysis.DigitLists CollatzAnalysis.BandFibers CollatzAnalysis.FiberWeights CollatzAnalysis.CountInterpolation CollatzAnalysis.ShiftedCounts CollatzAnalysis.FiberPolynomial
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The last step
+
+[LastStepSets](CollatzAnalysis/LastStepSets.lean) partitions
+the words by their final step and counts the intersection of
+the two sets of heights. It uses [MeetingDigits](../lean/Collatz/MeetingDigits.lean).
+[LastStepBound](CollatzAnalysis/LastStepBound.lean) gives
+the [bound and exact equality criterion](../research_report/last_step_counts.md).
+[DoubleHeights](CollatzAnalysis/DoubleHeights.lean) counts all
+single and double heights with two falls and excludes triples.
+
+```sh
+lake build CollatzAnalysis.DoubleHeights
+lake env leanchecker -v CollatzAnalysis.LastStepSets CollatzAnalysis.LastStepBound CollatzAnalysis.DoubleHeights
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

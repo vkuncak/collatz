@@ -18,11 +18,16 @@
     {
       "path": "Collatz/LongDigit.lean",
       "title": "Why one more copy of a digit eventually costs nothing"
+    },
+    {
+      "path": "Collatz/MeetingDigits.lean",
+      "title": "What does the last step contribute?"
     }
   ],
   "expected_exercises": [
     "16.1",
     "16.2",
-    "16.3"
+    "16.3",
+    "16.4"
   ]
 }

@@ -166,7 +166,10 @@ $$
 uses Mathlib's `shift_eq_sum_fwdDiff_iter` and writes the
 binomials as rational polynomials using falling factorials.
 
-## Two falls give exactly one lost height per rise [NoLean]
+## Two falls give exactly one lost height per rise
+
+See the [general last-step bound](last_step_counts.md) and
+the [Lean proof of the complete two-fall histogram](../lean-mathlib/CollatzAnalysis/DoubleHeights.lean).
 
 For $d=2$ the first difference of rival lists must be $2$ against
 $0$, since the digits have to be congruent modulo two when

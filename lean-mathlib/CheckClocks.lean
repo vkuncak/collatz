@@ -138,6 +138,9 @@ import CollatzAnalysis.FiberWeights
 import CollatzAnalysis.CountInterpolation
 import CollatzAnalysis.ShiftedCounts
 import CollatzAnalysis.FiberPolynomial
+import CollatzAnalysis.LastStepSets
+import CollatzAnalysis.LastStepBound
+import CollatzAnalysis.DoubleHeights
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1322,3 +1325,29 @@ import CollatzAnalysis.FiberPolynomial
 #print axioms CollatzAnalysis.Collisions.distinct_formula
 #print axioms CollatzAnalysis.Collisions.histogram_formula
 #print axioms CollatzAnalysis.Collisions.actual_formula
+#print axioms CollatzAnalysis.Collisions.same_images
+#print axioms CollatzAnalysis.Collisions.fall_card
+#print axioms CollatzAnalysis.Collisions.rise_card
+#print axioms CollatzAnalysis.Collisions.last_union
+#print axioms CollatzAnalysis.Collisions.count_last
+#print axioms CollatzAnalysis.Collisions.in_overlap
+#print axioms CollatzAnalysis.Collisions.shared
+#print axioms CollatzAnalysis.Collisions.shared_pos
+#print axioms CollatzAnalysis.Collisions.shared_unique
+#print axioms CollatzAnalysis.Collisions.list_size
+#print axioms CollatzAnalysis.Collisions.at_zero
+#print axioms CollatzAnalysis.Collisions.one_count
+#print axioms CollatzAnalysis.Collisions.ceiling_zero
+#print axioms CollatzAnalysis.Collisions.ceiling_step
+#print axioms CollatzAnalysis.Collisions.last_bound
+#print axioms CollatzAnalysis.Collisions.through_three
+#print axioms CollatzAnalysis.Collisions.residues_card
+#print axioms CollatzAnalysis.Collisions.small_corners
+#print axioms CollatzAnalysis.Collisions.one_rise_size
+#print axioms CollatzAnalysis.Collisions.ceiling_back
+#print axioms CollatzAnalysis.Collisions.ceiling_iff
+#print axioms CollatzAnalysis.Collisions.mult_sum
+#print axioms CollatzAnalysis.Collisions.two_mult
+#print axioms CollatzAnalysis.Collisions.two_loss
+#print axioms CollatzAnalysis.Collisions.double_count
+#print axioms CollatzAnalysis.Collisions.single_count

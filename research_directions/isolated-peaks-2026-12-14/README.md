@@ -132,3 +132,23 @@ proof leaves the coefficients undetermined. Study the first
 unequal digit in a colliding pair. Can the two-fall example
 explain most repetitions for larger $d$? Keep the question
 of maximum multiplicity distinct from counting the lost heights.
+
+## 10. Pascal's rule with a correction
+
+[Split by the last step](../../research_report/last_step_counts.md).
+In every layer with at least two falls and one rise there
+is a height reached both ways. With two or three falls
+there is exactly one. The resulting upper bound has an
+exact criterion for equality. Two finite strict examples
+account for every strict case by the same recurrence.
+The [two-fall histogram](../../lean-mathlib/CollatzAnalysis/DoubleHeights.lean)
+is also proved for every length.
+
+**Reassessment.** The main new object is the intersection
+of two sets of heights. Common final steps can be removed.
+Consider the number of different lengths of constant blocks
+that can vary after the two digit lists have diverged.
+A bound for the number of independently variable lengths
+would give a degree bound for the overlap and hence a way
+to compute the first terms of $U_d$ for large $d$ from
+small cases.

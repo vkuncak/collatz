@@ -72,6 +72,7 @@ import Collatz.FallDigits
 import Collatz.FiberCarry
 import Collatz.CarryRank
 import Collatz.LongDigit
+import Collatz.MeetingDigits
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -691,4 +692,21 @@ import Collatz.LongDigit
 #print axioms Collatz.Fibers.stable
 #print axioms Collatz.Fibers.stable_inside
 #print axioms Collatz.Fibers.long_digit
+#print axioms Collatz.Fibers.cancel_head
+#print axioms Collatz.Fibers.repeat_legal
+#print axioms Collatz.Fibers.repeat_pass
+#print axioms Collatz.Fibers.first_carry
+#print axioms Collatz.Fibers.bridge
+#print axioms Collatz.Fibers.zero_digits
+#print axioms Collatz.Fibers.tail_two
+#print axioms Collatz.Fibers.cross_two
+#print axioms Collatz.Fibers.end_three
+#print axioms Collatz.Fibers.tail_three
+#print axioms Collatz.Fibers.cross_three
+#print axioms Collatz.Fibers.legal_weaken
+#print axioms Collatz.Fibers.one_inj
+#print axioms Collatz.Fibers.pass_swap
+#print axioms Collatz.Fibers.lower_or_two
+#print axioms Collatz.Fibers.both_two
+#print axioms Collatz.Fibers.triple_two
 #print axioms Collatz.Modification.count_by_weight

@@ -81,9 +81,20 @@ explains the carry test and stability in every long block.
 [Lean and Mathlib](lean-mathlib/README.md#fixed-fall-counts)
 passed replay. The receipts cover 619 and 1,183 queries.
 
-**Next question.** Prove the exact two-fall formula in Lean.
-Determine how its pairs occur with more falls and how much
-of the total loss they explain. Keep the question about
+### The last step
+
+After the [polynomial proof](https://github.com/vkuncak/collatz/commit/7d167105a5eb0bb72d584357256518e3d2e27bf9),
+the [last-step correction](research_report/last_step_counts.md)
+gives a bound for every $d\ge1,h\ge0$ with a complete equality
+criterion. The [two-fall histogram](lean-mathlib/CollatzAnalysis/DoubleHeights.lean)
+is formal. One core module and three Mathlib modules passed
+replay. Updated receipts cover 636 and 1,209 queries.
+
+**Next question.** At a fixed fall count study the number
+$B_d(h)$ of heights reached both by a last rise and by a last
+fall. How many long blocks can a pair with different last
+letters share? This should constrain the degree of $B_d$
+and the leading coefficients of $U_d$. Keep the question about
 the lower entropy band separate. The earlier
 question about late competitors in the distinct sum is still open.
 No successive refinement of one constant is in progress.

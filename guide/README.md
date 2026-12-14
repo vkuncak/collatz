@@ -22,6 +22,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [How often does the same height occur?](fixed_falls.md) fixes the number $d$ of falls. From $(d+1)^2(d+2)$ rises onward, the number of different heights and the count at each multiplicity are exact polynomials of degree at most $d$. Chapter 16 starts with 12 and 13 reaching 5.
 
+[Splitting by the last step](last_step_counts.md) bounds the number of distinct heights by $1+\binom{h+d-1}d$ for $d\ge1$ falls and $h$ rises. Equality holds exactly for $d\le3$, $h\le1$, or $(d,h)=(4,2)$.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

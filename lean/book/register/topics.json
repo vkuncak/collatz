@@ -143,5 +143,10 @@
     "id":"arrivals","chapter":18,"title":"Exact inverse costs and possible arrival times",
     "report":"","guide":"",
     "intro":"Prescribe the destination and number of rises. The [deadline](results.html#r-odd-deadline) can be met from an odd start if the same target can be hit on the dot with an arbitrary initial parity. From the earliest odd start onward, [exact times](results.html#r-odd-times) have either two gaps or none, for two or more rises. The [odd-to-odd clock](results.html#r-cost-clock) gives the same answer about total divisions for odd destinations. With the source also prime to three, [six consecutive tests](results.html#r-unit-window) suffice from depth three, and we know [when five extra steps fail](results.html#r-last-gap). [Appending digits](results.html#r-append-bits) also gives witnesses that preserve all the high bits. A [record winner](results.html#r-record-fall) has extra restrictions."
+  },
+  {
+    "id":"multipliers","chapter":19,"title":"Which start has the best multiplier?",
+    "report":"","guide":"",
+    "intro":"At a meeting compare the multipliers, then prefer the smaller start. Among all trajectories that meet an escaping trajectory there is [one representative](results.html#r-component-winner) that wins every contest against other starts. Comparing paths only up to the present time yields [two tests](results.html#r-prefix-bounded) for the existence of an escaping component. They use [only the parity word](results.html#r-word-local). The [selection theorem](results.html#r-word-choice) explains how to count survivors without retaining all earlier paths."
   }
 ]

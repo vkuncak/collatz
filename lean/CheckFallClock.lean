@@ -93,6 +93,12 @@ import Collatz.FirstCompanion
 import Collatz.BinaryDelays
 import Collatz.DelayedRecords
 import Collatz.RecordCompanion
+import Collatz.PathOrder
+import Collatz.BestSource
+import Collatz.BestProfile
+import Collatz.WordTest
+import Collatz.FreeTest
+import Collatz.WordChoice
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -970,4 +976,78 @@ import Collatz.RecordCompanion
 #print axioms Collatz.InverseTime.record_double
 #print axioms Collatz.InverseTime.six_suffixes
 #print axioms Collatz.InverseTime.all_trits
+#print axioms Collatz.Multiplier.Prefer.trans
+#print axioms Collatz.Multiplier.scale
+#print axioms Collatz.Multiplier.Wins.trans
+#print axioms Collatz.Multiplier.Wins.extend
+#print axioms Collatz.Multiplier.Better.meet
+#print axioms Collatz.Multiplier.Better.trans
+#print axioms Collatz.Multiplier.no_self
+#print axioms Collatz.Multiplier.Best.unique
+#print axioms Collatz.Multiplier.Best.compare
+#print axioms Collatz.Multiplier.Best.tie
+#print axioms Collatz.Multiplier.Best.above_one
+#print axioms Collatz.Multiplier.Best.positive
+#print axioms Collatz.Multiplier.above_one_escape
+#print axioms Collatz.Multiplier.Best.escapes
+#print axioms Collatz.Multiplier.source_bound
+#print axioms Collatz.Multiplier.rivals_bounded
+#print axioms Collatz.Multiplier.finite_best
+#print axioms Collatz.Multiplier.high_best
+#print axioms Collatz.Multiplier.best_source
+#print axioms Collatz.Multiplier.escapes_iff_best
+#print axioms Collatz.Multiplier.escapes_exist_iff
+#print axioms Collatz.Multiplier.profile_ge
+#print axioms Collatz.Multiplier.profile_attained
+#print axioms Collatz.Multiplier.Best.passes_all
+#print axioms Collatz.Multiplier.passes_escape
+#print axioms Collatz.Multiplier.passes_component
+#print axioms Collatz.Multiplier.passes_iff
+#print axioms Collatz.Multiplier.bounded_iff
+#print axioms Collatz.Multiplier.next_profile
+#print axioms Collatz.Multiplier.persists
+#print axioms Collatz.Multiplier.passes.prefix
+#print axioms Collatz.Multiplier.witness_of_loss
+#print axioms Collatz.Multiplier.path_examples
+#print axioms Collatz.Multiplier.block_ceiling
+#print axioms Collatz.Multiplier.rival_lift
+#print axioms Collatz.Multiplier.rival_down
+#print axioms Collatz.Multiplier.wins_lift
+#print axioms Collatz.Multiplier.loss_step
+#print axioms Collatz.Multiplier.loss_shift
+#print axioms Collatz.Multiplier.loss_word
+#print axioms Collatz.Multiplier.rival_small
+#print axioms Collatz.Multiplier.rejected_iff_loss
+#print axioms Collatz.Multiplier.Loss.persist
+#print axioms Collatz.Multiplier.rejected_later
+#print axioms Collatz.Multiplier.Best.no_loss
+#print axioms Collatz.Multiplier.test_bound
+#print axioms Collatz.Multiplier.word_component
+#print axioms Collatz.Multiplier.word_criterion
+#print axioms Collatz.Multiplier.no_shorter
+#print axioms Collatz.Multiplier.all_rises
+#print axioms Collatz.Multiplier.all_ones
+#print axioms Collatz.Multiplier.trim
+#print axioms Collatz.Multiplier.more_rises
+#print axioms Collatz.Multiplier.Strict.loss
+#print axioms Collatz.Multiplier.loss_iff_deadline
+#print axioms Collatz.Multiplier.loss_iff_rises
+#print axioms Collatz.Multiplier.profile_next
+#print axioms Collatz.Multiplier.profile_dom
+#print axioms Collatz.Multiplier.strict_iff
+#print axioms Collatz.Multiplier.strict_step
+#print axioms Collatz.Multiplier.passes_step
+#print axioms Collatz.Multiplier.passes_word
+#print axioms Collatz.Multiplier.passes_of_survives
+#print axioms Collatz.Multiplier.tie_counts
+#print axioms Collatz.Multiplier.rejected_iff
+#print axioms Collatz.Multiplier.trim_example
+#print axioms Collatz.Multiplier.same_time
+#print axioms Collatz.Multiplier.choose_path
+#print axioms Collatz.Multiplier.choose_score
+#print axioms Collatz.Multiplier.no_loss_prefix
+#print axioms Collatz.Multiplier.least_start
+#print axioms Collatz.Multiplier.least_time
+#print axioms Collatz.Multiplier.unique_word
+#print axioms Collatz.Multiplier.prefix_example
 #print axioms Collatz.Modification.count_by_weight

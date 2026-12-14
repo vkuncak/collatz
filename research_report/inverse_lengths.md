@@ -83,6 +83,14 @@ argument in [FirstTime](../lean/Collatz/FirstTime.lean).
 The same change at the initial rise replaces $x$ by
 $4x+1$ and shows $m\le E_h\le m+2$.
 
+[Frosio Roncalli, Theorem 6.1 and Corollary 6.4](https://doi.org/10.5281/zenodo.25063798)
+compares the actual cost along a trajectory with the
+minimum at each fixed odd depth. The deficit cannot
+decrease. At a numerical component minimum a product
+of correction factors bounds the deficit. For the
+different problem of comparing **across** depths see
+[the multiplier order](multiplier_order.md).
+
 Our $m$ corresponds to the unrestricted-source minimum
 called $F_h$ in the [earlier rate calculation](../research_directions/inverse-competition-2026-12-13/ODD_RATE.md).
 The new step here describes **every** length at that depth

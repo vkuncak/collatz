@@ -267,6 +267,30 @@ shortcut time and equal odd count. [Chapter 9](results.html#r-best)
 instead fixes the balance $2h-t$ for $h$ rises in $t$ steps.
 We compare time first and break ties by the start.
 
+[Frosio Roncalli, Theorem 6.1 and Corollary 6.4](cite:frosioroncalli2026inverse)
+compares the cost actually paid with the minimum at the
+same odd depth. The deficit cannot decrease. For comparison
+across depths [Alhawarat and Schimmelpfennig, §4 and
+Proposition 6.8](cite:alhawaratSchimmelpfennig2026costs)
+select a head minimizing an infinite product times
+the start. At a meeting the common tail cancels.
+[Chapter 19](results.html#r-component-winner) gives a
+finite-inequality proof on shortcut paths, resolves
+possible ties and derives [tests for boundedness](results.html#r-prefix-bounded).
+
+The agent-authored rStation manuscripts
+[152, Definition 1.2](cite:mahler2026ballot) and
+[167, Lemma 2 and Theorem 1](cite:weaver2026ballot)
+treat finite odd-map words. The [word selection](results.html#r-word-choice)
+in Chapter 19 gives the same comparison as their
+asymptotic test. Group each rise with the ensuing
+falls and choose an odd terminal value. Winning means
+having the least inverse slope, with ties broken by
+the least intercept. Their strict test of the actual
+starting values on **every** positive lift is stronger.
+The second manuscript obtains a common exponential rate
+for the two families.
+
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)
 concern the ordinary clock. On the shortcut clock

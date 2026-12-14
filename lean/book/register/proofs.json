@@ -265,5 +265,9 @@
   {"ids":"N260","related":"paired-gaps","lean":"InverseTime.Arrives.failed_row InverseTime.paired_gaps"},
   {"ids":"N261","related":"append-bits","lean":"InverseTime.Arrives.five InverseTime.Arrives.six InverseTime.Arrives.seven InverseTime.two_delays InverseTime.binary_delays InverseTime.binary_two"},
   {"ids":"N262","related":"replay-record","lean":"InverseTime.delayed_four InverseTime.record_start InverseTime.record_extensions InverseTime.unit_replay InverseTime.record_example"},
-  {"ids":"N263","related":"record-fall","lean":"InverseTime.first_fall_rule InverseTime.record_companion InverseTime.even_band InverseTime.six_suffixes InverseTime.all_trits"}
+  {"ids":"N263","related":"record-fall","lean":"InverseTime.first_fall_rule InverseTime.record_companion InverseTime.even_band InverseTime.six_suffixes InverseTime.all_trits"},
+  {"ids":"N264","related":"component-winner","lean":"Multiplier.Better.trans Multiplier.Best.escapes Multiplier.rivals_bounded Multiplier.best_source Multiplier.escapes_iff_best"},
+  {"ids":"N265","related":"prefix-bounded","lean":"Multiplier.passes_component Multiplier.bounded_iff Multiplier.persists Multiplier.word_component Multiplier.word_criterion Multiplier.rejected_later"},
+  {"ids":"N266","related":"word-local","lean":"Multiplier.loss_word Multiplier.passes_word Multiplier.loss_iff_deadline Multiplier.loss_iff_rises Multiplier.rejected_iff Multiplier.all_ones"},
+  {"ids":"N267","related":"word-choice","lean":"Multiplier.choose_score Multiplier.no_loss_prefix Multiplier.least_start Multiplier.least_time Multiplier.unique_word"}
 ]

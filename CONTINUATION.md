@@ -196,7 +196,25 @@ The extra tests distinguish the shortest-time hypothesis
 from the record hypothesis. The four modules passed core
 replay. The clock receipts now cover 877 and 1,362 queries.
 
-**Next questions.** Can the high-arc correction bound
+### Comparing all arrival times
+
+[The record checkpoint](https://github.com/vkuncak/collatz/commit/6df183b71b38d4a9ed8cf1c37e67aa299038c4a1)
+passed its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49360199014).
+[The multiplier order](research_report/multiplier_order.md)
+uses the same high-arc estimate to select one representative
+per escaping component after resolving ties. See the
+comparison to Alhawarat and Schimmelpfennig in the report.
+[Chapter 19](lean/book/Chapter19.html) gives two equivalent
+tests for boundedness, each determined on a finite prefix
+by its parity word. The test with tie breaking is the
+asymptotic selection of rStation 167. The six modules
+passed core replay. The clock receipts cover 951 core and
+1,362 Mathlib queries.
+
+**Next questions.** First try a sharp order for the
+number of surviving words. See [the split at the discarded
+rises](research_directions/isolated-peaks-2026-12-14/README.md#20-one-multiplier-order-across-all-clocks).
+Can the high-arc correction bound
 force every new height to be reached in minimum time at
 its rise count, even when all possible source sizes
 compete? What does this say about permanent winners?

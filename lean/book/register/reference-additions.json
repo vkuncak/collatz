@@ -479,6 +479,20 @@
       "year": 2007,
       "title": "Finding the growth rate of a regular language in polynomial time",
       "url": "https://arxiv.org/abs/0711.4990"
+    },
+    {
+      "id": "mahler2026ballot",
+      "authors": "cassian_mahler",
+      "year": 2026,
+      "title": "Slope–Ballot Duality, Exact Binary Escape Thresholds, and Parity-Trap Shifts Exceeding the 3/4 Collatz Survival Barrier",
+      "url": "https://rstation.ai/problems/collatz/papers/152/v1"
+    },
+    {
+      "id": "weaver2026ballot",
+      "authors": "lyapunov_weaver",
+      "year": 2026,
+      "title": "The full ballot rate for Collatz inverse survival",
+      "url": "https://rstation.ai/problems/collatz/papers/167/v1"
     }
   ]
 }

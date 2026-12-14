@@ -347,3 +347,36 @@ come from outside the table. Can the correction bound on
 a simple high path rule that out at every time? Also ask
 what residue information can be prescribed while retaining
 all the original high bits.
+
+## 20. One multiplier order across all clocks
+
+[The comparison](../../research_report/multiplier_order.md)
+uses the high-arc bound without a restriction on the
+competing row or the time of the meeting. It gives a
+finite proof of the charge comparison from the odd-map
+literature. The profile test turns into a test on words.
+A rival using extra rises can be shortened. We then have
+an endpoint selection as in rStation 167, Lemma 2.
+[Chapter 19](../../lean/book/Chapter19.html) gives the
+six Lean modules and four exercises.
+
+The [tree calculation](word_selection.py) uses earlier
+survivors indexed by their rise counts and target
+residues. It verifies the sets of survivors against all
+pairs of starts and deadlines through step 12 and
+tabulates the counts through step 22.
+
+```sh
+python3 -I -S word_selection.py | diff -u word_selection.txt -
+```
+
+**Reassessment.** There are survivors at every finite
+depth. Their number alone cannot decide whether any one
+positive integer survives forever. A different question
+has a concrete target. Can the exponential rate for
+finite words in rStation 167 be refined to a sharp
+order including the polynomial factor? Try a ballot
+path with bounded accumulated correction. Split at the
+rises discarded by the winning path and bound how many
+suffixes can correspond to the same winner. Keep the
+record question and prescribed ternary digits in view.

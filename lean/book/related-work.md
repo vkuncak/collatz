@@ -376,6 +376,15 @@ trajectory. Each has just one possible time offset. This yields
 numbers of periods. The proof works for fixed integers without
 any random-word assumption.
 
+[Chapter 24](Chapter24.html) returns to the same cost
+comparison. Choose a first arrival from an initial interval
+before applying the estimate. The resulting [bound on all
+maximizing sources](results.html#r-rival-range) is independent
+of the deadline, even for orbits that repeat. The [finite
+search](results.html#r-test-copy) does not assume a competitor
+is known in advance. Deciding whether two paths will ever
+meet is still a separate problem.
+
 The [discovery limit](results.html#r-discovery-mean) links
 this law to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

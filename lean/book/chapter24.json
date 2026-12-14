@@ -1,0 +1,23 @@
+{
+  "chapter": 24,
+  "title": "How many rival starts must we check?",
+  "subtitle": "A bound for every deadline, a small exact test and the difference between a finite list and a finite wait.",
+  "modules": [
+    {
+      "path": "Collatz/RivalRange.lean",
+      "title": "Replace the path by a first arrival"
+    },
+    {
+      "path": "Collatz/SmallRivals.lean",
+      "title": "A smaller exact test"
+    },
+    {
+      "path": "Collatz/TestCopies.lean",
+      "title": "Test one copy without building the table"
+    }
+  ],
+  "expected_exercises": [
+    "24.1",
+    "24.2"
+  ]
+}

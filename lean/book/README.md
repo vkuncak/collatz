@@ -39,6 +39,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 21](Chapter21.html) asks when a winning path first discovers a height in a finite table.
 [Chapter 22](Chapter22.html) sums the powers of new heights at their first visit.
 [Chapter 23](Chapter23.html) returns to one fixed start and gives an equivalent test for boundedness.
+[Chapter 24](Chapter24.html) bounds the starting values of rivals at every deadline.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -65,6 +66,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [21](Chapter21.html) | When does a winning path discover its height? | [FirstWinner](../Collatz/FirstWinner.lean), [CopyGap](../Collatz/CopyGap.lean), [RisingFloor](../Collatz/RisingFloor.lean), [MarginCode](../Collatz/MarginCode.lean), [PartialPeriod](../Collatz/PartialPeriod.lean), [OnlyVisit](../Collatz/OnlyVisit.lean), [CornerRule](../Collatz/CornerRule.lean) |
 | [22](Chapter22.html) | How much comes from the last column? | [DueCopies](../Collatz/DueCopies.lean), [FirstSquares](../Collatz/FirstSquares.lean), [WholeLayers](../Collatz/WholeLayers.lean), [ProfileSums](../Collatz/ProfileSums.lean), [ThreeSums](../Collatz/ThreeSums.lean) |
 | [23](Chapter23.html) | Can a fixed copy keep making first appearances? | [FixedRivals](../Collatz/FixedRivals.lean), [CopyCutoff](../Collatz/CopyCutoff.lean), [CopyPrefix](../Collatz/CopyPrefix.lean), [ScreenRivals](../Collatz/ScreenRivals.lean) |
+| [24](Chapter24.html) | How many rival starts must we check? | [RivalRange](../Collatz/RivalRange.lean), [SmallRivals](../Collatz/SmallRivals.lean), [TestCopies](../Collatz/TestCopies.lean) |
 
 ### Reading path for cycle bounds
 
@@ -183,6 +185,8 @@ In [Chapter 23](Chapter23.html), see [a plateau lasting 51 depths](results.html#
 and [the cutoff for all copies](results.html#r-fixed-cutoff).
 Exercise 23.2 returns to [the two five-bit maxima](results.html#r-fixed-time)
 from the opening chapter and identifies the earlier rival explicitly.
+[Chapter 24](Chapter24.html) bounds [every maximizing start](results.html#r-rival-range)
+and [checks both sides of the cutoff](results.html#r-test-copy) without being told to try 31.
 
 ### Returning to competing starts
 

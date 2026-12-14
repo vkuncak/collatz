@@ -123,6 +123,9 @@ import Collatz.FixedRivals
 import Collatz.CopyCutoff
 import Collatz.CopyPrefix
 import Collatz.ScreenRivals
+import Collatz.RivalRange
+import Collatz.SmallRivals
+import Collatz.TestCopies
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1268,4 +1271,23 @@ import Collatz.ScreenRivals
 #print axioms Collatz.Multiplier.copies_at_58
 #print axioms Collatz.Multiplier.copies_at_8
 #print axioms Collatz.Multiplier.copies27
+#print axioms Collatz.Multiplier.simple_first
+#print axioms Collatz.Multiplier.high_first
+#print axioms Collatz.Multiplier.first_arc
+#print axioms Collatz.Multiplier.first_profile_cost
+#print axioms Collatz.Multiplier.highStart_cut
+#print axioms Collatz.Multiplier.uniform_cost
+#print axioms Collatz.Multiplier.AtProfile.source
+#print axioms Collatz.Multiplier.AtProfile.bounded
+#print axioms Collatz.Multiplier.AtProfile.small
+#print axioms Collatz.Multiplier.Attains.bound
+#print axioms Collatz.Multiplier.profile_winner
+#print axioms Collatz.Multiplier.small_loss
+#print axioms Collatz.Multiplier.smallRejected_iff
+#print axioms Collatz.Multiplier.same_rejection
+#print axioms Collatz.Multiplier.small_test27
+#print axioms Collatz.Multiplier.small_bits
+#print axioms Collatz.Multiplier.earlierTooLarge_iff
+#print axioms Collatz.Multiplier.testCopy_iff
+#print axioms Collatz.Multiplier.tested_copy
 #print axioms Collatz.Modification.count_by_weight

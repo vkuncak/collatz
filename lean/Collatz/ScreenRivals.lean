@@ -236,10 +236,10 @@ about a particular maximum. To study boundedness, the
 [one-failure test](results.html#r-one-failure) keeps the
 same low bits and the same period count at every depth.
 
-**Open question** Can we bound the set of rival starts needed
-at **all** depths using only the original $x$? A bound on
-the number of rivals would still leave the time of their
-first meetings to be understood.
+[Chapter 24](Chapter24.html) gives a bound on the rival
+starts that works at **all** depths using only the original
+$x$. It also explains what we still need to know about
+the dates of meetings.
 -/
 
 end Collatz.Multiplier

@@ -15,6 +15,31 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 14 December 2026 · A finite list at all depths
+
+The [next branch](research_directions/rival-ranges-2026-12-14/README.md) starts at the
+[reviewed head of #73](https://github.com/vkuncak/collatz/commit/c69a04a5efff6ffa0749476e6cf7246d8b73cce3).
+The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49412206825)
+passed. The release fallback has 650 pages and 422 bookmarks.
+Its 8023 pinned line links passed the local source check.
+
+[Chapter 24](lean/book/Chapter24.html) answers the rival
+question from [the review](#what-to-try-on-the-next-branch).
+All starts attaining the best multiplier at $T^n(x)$ by
+time $n$ lie below or at $10\max(x,3\cdot2^{499})/9$.
+This works on every trajectory. The proof looks at a
+**first** arrival from an initial interval to control the
+**best** multiplier. The [generic test for 27](guide/rival_ranges.md)
+uses a smaller bound from the rise count. See [the proof](research_report/rival_ranges.md)
+and the [Lean inventory](lean/README.md).
+
+**Next.** Compare the predicted least start with the
+actual least start uniformly in the target and deadline.
+Use the finite list to study how often the leading rival
+can change and what range of starts an escaping component
+would need to supply. Keep the [three questions](#keep-the-three-questions-together)
+separate. No repeated refinement of one constant is in progress.
+
 ## 14 December 2026 · Closing review of PR #73
 
 [PR #73](https://github.com/vkuncak/collatz/pull/73) ends with

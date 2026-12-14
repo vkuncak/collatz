@@ -60,6 +60,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [One fixed start across all depths](fixed_copies.md) gives a rational cutoff working simultaneously for every number of binary periods. Every shortcut trajectory is bounded if and only if each pair of fixed low bits and fixed period count has a finite failure. For 27 one rule holds for 51 depths before all copies fail.
 
+[A finite list for every deadline](rival_ranges.md) bounds all maximizing rivals without assuming escape. The executable first-visit test uses two short lists even with $9\cdot2^{58}$ rows.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

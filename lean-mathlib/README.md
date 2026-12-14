@@ -7,6 +7,19 @@ built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
 The [manifest](lake-manifest.json) pins the corresponding Mathlib
 release candidate.
 
+## A sharp logarithmic correction between landings
+
+[LogCut](CollatzAnalysis/LogCut.lean) proves the logarithmic form
+and its optimality. [ShortLap](CollatzAnalysis/ShortLap.lean) sums
+the estimate on a cycle to obtain [two lower bounds on visits for
+short periods](../research_report/return_charge.md).
+
+```sh
+lake build CollatzAnalysis.ShortLap
+lake env lean CheckLogCut.lean | diff -u log_cut_verification.txt -
+lake env leanchecker -v CollatzAnalysis.LogCut CollatzAnalysis.ShortLap
+```
+
 ## A separate target for the logarithm estimate
 
 [Marshall’s Gelfond proof](CollatzAnalysis/Gelfond/README.md)

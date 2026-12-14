@@ -1,5 +1,7 @@
 # From simultaneous returns to cycle and size bounds
 
+[A sharp bound between visits](return_charge.md) If the minimum is at least $2^{71}$, a cycle with fewer than 539,722,056,247 shortcut steps would have at least 1,060,710,159 landings. The unrestricted estimate below must also cover much longer cycles.
+
 [When is the multiplier enough to find a smaller source?](inverse_word.md) The longer inverse word test and the test on a suffix give a formal list of possible step and odd counts for short cycles with large minima.
 
 [Guide](../guide/cycle_bound.md) · [Full period proof and replay](../research_directions/landing-period-2026-12-13/PERIOD.md)

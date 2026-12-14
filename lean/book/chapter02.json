@@ -58,6 +58,14 @@
     {
       "path": "Collatz/WindowSchedule.lean",
       "title": "When to stop a search and where to restart it"
+    },
+    {
+      "path": "Collatz/Anchor.lean",
+      "title": "An exact bound for the correction between visits"
+    },
+    {
+      "path": "Collatz/AnchorSharp.lean",
+      "title": "First returns that approach the bound"
     }
   ],
   "expected_exercises": [

@@ -88,6 +88,11 @@ $\ln(1+u)<u$ give the stated constant. The arithmetic checker replays
 that certificate. The choice of cut before any loop step ensures
 the next cut never takes a run away from the section that contains it.
 
+**Improvement.** The [sharp estimate](SHARP.md) proves the second
+bound in (1) with $2/(m_i-1)$ in place of $(7/2)/m_i$. The
+witness lies at or before the first loop step, so the same cuts
+work. Sections 2–5 retain the original constants for reproduction.
+
 ## 2. A potential that can be read between landings
 
 For a unit $x$, put

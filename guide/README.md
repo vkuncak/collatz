@@ -2,6 +2,8 @@
 
 [When is the multiplier enough to find a smaller source?](inverse_word.md) The longer inverse word test and the test on a suffix give a formal list of possible step and odd counts for short cycles with large minima.
 
+[How much do the added ones matter?](return_charge.md) A sharp local estimate yields a tradeoff between shortcut steps and visits to $20\bmod27$.
+
 [What does a common return say about cycles and least counterexamples?](cycle_bound.md) This supplement separates the bound of 96 landings from the restricted convergence results beyond $2^{71}$.
 
 [Where else is Collatz being formalized?](formalizations.md) This supplement to the related work follows [the papers behind the code](../research_directions/related-work-notes-2026-12-12/10-formalizations.md) and explains how to recognize a visit by its last three digits in base $3/2$.

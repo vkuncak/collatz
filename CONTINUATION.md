@@ -82,7 +82,19 @@ The [binary windows](research_directions/landing-period-2026-12-13/PERIOD.md#wha
 now have a Lean soundness proof through the restart. Of 858 roots,
 48 use kernel reduction and 810 remain explicit in `Windows.Remaining`.
 See [the 22 checks](lean/windows_verification.txt). Keep the large
-run external. Next connect the local charge and the cycle estimates.
+run external. This is checkpoint [7fc45fb](https://github.com/vkuncak/collatz/commit/7fc45fbea48fc7f67d165dc0ac89453ade2cb3f4)
+with [Pages build](https://github.com/vkuncak/collatz/actions/runs/49181747418).
+
+[The sharp local correction](research_directions/landing-period-2026-12-13/SHARP.md)
+bounds the relative error due to the added ones by $2/(m+1)$
+and the log correction by $2/(m-1)$ before the next landing.
+Both coefficients are optimal even at arbitrarily large minima.
+For minimum at least $2^{71}$ and shortcut period below
+539,722,056,247 this forces at least 1,060,710,159 landings.
+See [guide](guide/return_charge.md), [report](research_report/return_charge.md),
+`CheckAnchor` and `CheckLogCut`. All four modules passed kernel
+replay. Next combine the sharper estimate with the restart rule
+for periods of arbitrary length.
 
 **Open question** Can trimming preserve the starting section?
 

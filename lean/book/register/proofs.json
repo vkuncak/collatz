@@ -84,5 +84,8 @@
   {"ids":"N74","lean":"CollatzAnalysis.CyclePair.price CollatzAnalysis.CyclePair.interval CollatzAnalysis.CyclePair.split CollatzAnalysis.CyclePair.counts","related":"cycle-pairs"},
   {"ids":"N75","lean":"CollatzAnalysis.CyclePair.cap CollatzAnalysis.CyclePair.above_cap CollatzAnalysis.CyclePair.transfer","related":"cycle-pairs"},
   {"ids":"N76","lean":"Windows.cover_next Windows.check_sound Windows.from_loop Windows.Bound.after Windows.root_width","related":"binary-window"},
-  {"ids":"N77","lean":"Windows.examples Windows.root_count Windows.widths Windows.trees_iff Windows.remaining_count Windows.complete Windows.small_restart","related":"binary-window"}
+  {"ids":"N77","lean":"Windows.examples Windows.root_count Windows.widths Windows.trees_iff Windows.remaining_count Windows.complete Windows.small_restart","related":"binary-window"},
+  {"ids":"N78","lean":"Anchor.cases27 Anchor.track Anchor.cut Anchor.fraction CollatzAnalysis.Lap.cut CollatzAnalysis.Lap.upper","related":"sharp-correction"},
+  {"ids":"N79","lean":"Anchor.choose Anchor.samples Anchor.Sample.lower Anchor.sharp CollatzAnalysis.Lap.sample_charge CollatzAnalysis.Lap.sharp","related":"sharp-correction"},
+  {"ids":"N80","lean":"Anchor.rotate CollatzAnalysis.Lap.lap CollatzAnalysis.Lap.visits_of_gap CollatzAnalysis.Lap.billion CollatzAnalysis.Lap.six_billion","related":"short-lap"}
 ]

@@ -8,6 +8,16 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## A sharp bound on the error of the multiplier
+
+[Anchor](Collatz/Anchor.lean) bounds the effect of the added ones
+between landings, and [AnchorSharp](Collatz/AnchorSharp.lean) constructs
+returns approaching equality at arbitrarily large minima. Build with
+`lake build Collatz.AnchorSharp` and compare `lake env lean CheckAnchor.lean`
+with [the axiom log](anchor_verification.txt). See the
+[guide](../guide/return_charge.md) and the
+[logarithmic form](../lean-mathlib/CollatzAnalysis/LogCut.lean).
+
 ## Binary windows and restarts
 
 [WindowBits](Collatz/WindowBits.lean) proves the low-bit tree

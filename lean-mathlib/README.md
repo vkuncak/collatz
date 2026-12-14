@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [1,069 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,362 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -407,6 +407,404 @@ See [the report](../research_report/neighbor_heights.md#how-much-can-all-the-gap
 lake build CollatzAnalysis.ShiftEnergy CollatzAnalysis.IsolatedPeaks
 lake env leanchecker -v CollatzAnalysis.RowMoments CollatzAnalysis.RoundedRoom CollatzAnalysis.GapSeries CollatzAnalysis.ShiftMatrix CollatzAnalysis.ShiftProducts CollatzAnalysis.ShiftEnergy CollatzAnalysis.EqualHeights CollatzAnalysis.RelativeHeight CollatzAnalysis.IsolatedPeaks
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Distinct isolated heights
+
+On a full period of starts at a single shortcut time,
+[PeakInterior](CollatzAnalysis/PeakInterior.lean) keeps complete windows.
+[RiseWindow](CollatzAnalysis/RiseWindow.lean) controls the loss from
+three filters and [PeakWords](CollatzAnalysis/PeakWords.lean) bounds the
+remaining sum of squares. [PeakTags](CollatzAnalysis/PeakTags.lean) makes
+the multiplicity bound precise. [PeakBand](CollatzAnalysis/PeakBand.lean)
+converts this sum to counts in a height band.
+[DistinctPeaks](CollatzAnalysis/DistinctPeaks.lean) and
+[PeakRate](CollatzAnalysis/PeakRate.lean) prove the bounds and exact
+logarithmic rate for fixed radius and comparison factor.
+[PeakTest](CollatzAnalysis/PeakTest.lean) transfers them to the actual
+[list](../lean/Collatz/PeakValues.lean). See [the proof](../research_report/isolated_peaks.md).
+
+```sh
+lake build CollatzAnalysis.PeakTest
+lake env leanchecker -v CollatzAnalysis.RiseWindow CollatzAnalysis.PeakInterior CollatzAnalysis.PeakWords CollatzAnalysis.PeakTags CollatzAnalysis.PeakBand CollatzAnalysis.DistinctPeaks CollatzAnalysis.PeakRate CollatzAnalysis.PeakTest
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The share of high starts
+
+[HighBand](CollatzAnalysis/HighBand.lean) counts all starts in the
+$(t+1)$-bit band above a threshold after $t$ steps and lower bounds
+the number of distinct isolated values with unique witnesses.
+The [injection](../lean/Collatz/PadClimbs.lean) is in the core project.
+[PeakShare](CollatzAnalysis/PeakShare.lean) compares the counts by
+deleting positions in a subset and proves the limit when the
+explicit error tends to zero. [GrowingShare](CollatzAnalysis/GrowingShare.lean)
+gives one choice increasing the fall budget, comparison factor and
+radius together. See the [statement and proof](../research_report/many_peaks.md).
+
+```sh
+lake build CollatzAnalysis.GrowingShare
+lake env leanchecker -v CollatzAnalysis.HighBand CollatzAnalysis.PeakShare CollatzAnalysis.GrowingShare
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Fixed fall counts
+
+[DigitLists](CollatzAnalysis/DigitLists.lean) counts rivals via
+the [core carry test](../lean/Collatz/FiberCarry.lean).
+[BandFibers](CollatzAnalysis/BandFibers.lean) proves that the
+height set and multiplicities count actual starts.
+[FiberWeights](CollatzAnalysis/FiberWeights.lean) distributes
+a rational weight on a height among its witnesses.
+[CountInterpolation](CollatzAnalysis/CountInterpolation.lean)
+gives a finite difference criterion and its polynomial.
+[ShiftedCounts](CollatzAnalysis/ShiftedCounts.lean) applies the
+[long block lemma](../lean/Collatz/LongDigit.lean) to verify
+the criterion. [FiberPolynomial](CollatzAnalysis/FiberPolynomial.lean)
+gives the [counting theorem](../research_report/fixed_falls.md)
+for all weights, in particular every fixed multiplicity.
+
+```sh
+lake build CollatzAnalysis.FiberPolynomial
+lake env leanchecker -v CollatzAnalysis.DigitLists CollatzAnalysis.BandFibers CollatzAnalysis.FiberWeights CollatzAnalysis.CountInterpolation CollatzAnalysis.ShiftedCounts CollatzAnalysis.FiberPolynomial
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The last step
+
+[LastStepSets](CollatzAnalysis/LastStepSets.lean) partitions
+the words by their final step and counts the intersection of
+the two sets of heights. It uses [MeetingDigits](../lean/Collatz/MeetingDigits.lean).
+[LastStepBound](CollatzAnalysis/LastStepBound.lean) gives
+the [bound and exact equality criterion](../research_report/last_step_counts.md).
+[DoubleHeights](CollatzAnalysis/DoubleHeights.lean) counts all
+single and double heights with two falls and excludes triples.
+
+```sh
+lake build CollatzAnalysis.DoubleHeights
+lake env leanchecker -v CollatzAnalysis.LastStepSets CollatzAnalysis.LastStepBound CollatzAnalysis.DoubleHeights
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The distance between loops
+
+[DropFractions](CollatzAnalysis/DropFractions.lean) cancels powers of
+two in fractions with odd numerators and denominators.
+[DropLength](CollatzAnalysis/DropLength.lean) gives the length test.
+[DroppedPowers](CollatzAnalysis/DroppedPowers.lean) applies it to
+accumulated drops. [LoopDistance](CollatzAnalysis/LoopDistance.lean)
+proves the four-unit rule along paths of [paired carries](../lean/Collatz/PairedCarries.lean).
+[WitnessBound](CollatzAnalysis/WitnessBound.lean) bounds multiplicity
+uniformly in the number of rises. See the
+[degree argument](../research_report/loop_spacing.md) for how
+these facts combine.
+
+```sh
+lake build CollatzAnalysis.LoopDistance CollatzAnalysis.WitnessBound
+lake env leanchecker -v CollatzAnalysis.DropFractions CollatzAnalysis.DropLength CollatzAnalysis.DroppedPowers CollatzAnalysis.LoopDistance CollatzAnalysis.WitnessBound
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The degree of the intersection
+
+[PathCounts](CollatzAnalysis/PathCounts.lean) counts the continuations
+of a digit pair. The number of pairs is between the number of
+shared heights and that number times the square of the witness
+bound. [LoopCounts](CollatzAnalysis/LoopCounts.lean) proves the upper
+estimate by summing over the time spent waiting at a loop.
+[LoopFamily](CollatzAnalysis/LoopFamily.lean) proves the matching
+binomial lower bound. [DegreeFromCounts](CollatzAnalysis/DegreeFromCounts.lean)
+gives the polynomial comparison over the rationals.
+[IntersectionDegree](CollatzAnalysis/IntersectionDegree.lean)
+concludes with `intersection_degree` for all $b+2$ falls and
+$1+(b+3)^2(b+4)+n$ rises, $n\ge0$. The degree is $\lfloor b/4\rfloor$
+and the leading coefficient is positive.
+
+```sh
+lake build CollatzAnalysis.IntersectionDegree
+lake env leanchecker -v CollatzAnalysis.PathCounts CollatzAnalysis.LoopCounts CollatzAnalysis.LoopFamily CollatzAnalysis.DegreeFromCounts CollatzAnalysis.IntersectionDegree
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Comparing different fall counts
+
+[FourthLayer](CollatzAnalysis/FourthLayer.lean) uses
+[FourFalls](../lean/Collatz/FourFalls.lean) to determine the
+two shared heights and derive a lower bound on the shortfall.
+[CountLeading](CollatzAnalysis/CountLeading.lean) extracts
+the leading coefficient from the last nonzero difference.
+[AdjacentCounts](CollatzAnalysis/AdjacentCounts.lean) proves
+the [exact threshold](../research_report/shortfall.md)
+for transferring differences between layers at a common
+initial time. [Shortfall](CollatzAnalysis/Shortfall.lean)
+proves the exact degree and leading coefficient of the
+difference between the binomial bound and the actual count.
+
+```sh
+lake build CollatzAnalysis.Shortfall CollatzAnalysis.AdjacentCounts
+lake env leanchecker -v CollatzAnalysis.FourthLayer CollatzAnalysis.CountLeading CollatzAnalysis.AdjacentCounts CollatzAnalysis.Shortfall
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Losses above the threshold
+
+[HighValues](CollatzAnalysis/HighValues.lean) sums the disjoint
+height sets for all fall counts up to a budget. It proves
+the exact lower bound and its equality cases.
+[HighShortfall](CollatzAnalysis/HighShortfall.lean) takes
+finite differences in the time and [HighLossRatio](CollatzAnalysis/HighLossRatio.lean)
+compares the resulting leading coefficients with the number
+of qualifying starts.
+
+```sh
+lake build CollatzAnalysis.HighLossRatio
+lake env leanchecker -v CollatzAnalysis.HighValues CollatzAnalysis.HighShortfall CollatzAnalysis.HighLossRatio
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Six missing values
+
+[SixExceptions](CollatzAnalysis/SixExceptions.lean) counts
+the distinct heights without an odd witness. It uses the
+[explicit formula](../lean/Collatz/MissingValues.lean)
+from the core project. It also counts the exceptions near
+the maximum.
+
+```sh
+lake build CollatzAnalysis.SixExceptions
+lake env leanchecker -v CollatzAnalysis.SixExceptions
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Three positive exceptions
+
+[FirstExceptions](CollatzAnalysis/FirstExceptions.lean)
+counts the heights given by the [formula for the first block](../lean/Collatz/FirstLoss.lean),
+both with and without the zero start.
+
+```sh
+lake build CollatzAnalysis.FirstExceptions
+lake env leanchecker -v CollatzAnalysis.FirstExceptions
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Surviving words
+
+The namespace `CollatzAnalysis.Survival` uses odds $z=p/(1-p)$
+for sampling parity words. See the [report](../research_report/surviving_words.md)
+and [Chapter 19](../lean/book/Chapter19.html).
+
+* `WordPacking` counts words by the prefix, the winning rival and
+  a bounded suffix tag from core Lean. `WalkRisk` and `WalkTilt`
+  estimate the affine correction and the mass at small scores.
+* `transfer` in `FadingWeights` turns
+  a lower bound on two successive geometric averages into a bound
+  on every term of a nonincreasing sequence. `PositiveDrift` and
+  `CriticalDrift` give the threshold, including the case of zero mean.
+* `PrefixLimit` passes a uniform limit through any prefix-closed
+  test. `squared_share` in `LiveHeights`
+  identifies the limiting fraction of the sum of squares carried
+  by distinct winning heights. `share_bounds` puts it in
+  $(1/80,81/100]$. The finite enumeration in the report is separate.
+
+```sh
+lake build CollatzAnalysis.LiveHeights
+lake env leanchecker -v CollatzAnalysis.WordPacking CollatzAnalysis.WalkRisk CollatzAnalysis.WalkTilt CollatzAnalysis.FadingWeights CollatzAnalysis.PositiveDrift CollatzAnalysis.CriticalDrift CollatzAnalysis.PrefixLimit CollatzAnalysis.LiveHeights
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## First meetings
+
+For parity words with independent rise probability $p>\log_3 2$,
+$0<p<1$, fix two rise counts and a signed offset. The sum of
+geometric means of the weights of pairs first meeting after
+$n$ steps is at most $2\rho^n$ with $\rho<1$ independent of
+the three data. See the [report](../research_report/late_rivals.md)
+and [guide](../guide/late_rivals.md) for the passage to
+first losses and the limiting winning probability.
+
+* `ExitMark`, `PairPrices` and `PairBarrier` construct a weight
+  whose average contracts strictly for both possible parity
+  comparisons. See `pay_match` and `pay_mismatch`.
+* `PairLabel`, `PairMass` and `SquarePrice` apply that estimate
+  to first meetings. See `Survival.first_meet_exp` and
+  `Survival.square_meeting` for the uniform and explicit bounds.
+
+* `LossByTime` pays for large savings, `AlignedCount` for small ones.
+  `SavingSplit` combines the bounds. `GeometricTail` proves
+  `tail_sequence` at any natural degree and `exponential_error`.
+* `SquareTail` and `WinningBits` give a computable integer
+  approximation for the limiting share of squared heights, with
+  error at most $2^{-k}$ after scaling down by $2^k$.
+* `LossSeries` uses `ComplexLimits` for the locally uniform sum
+  of the first loss polynomials. See `survival_analytic` and
+  `not_analytic_threshold`. The general algorithm for derivatives
+  in the report is written.
+
+```sh
+lake build CollatzAnalysis.WinningBits CollatzAnalysis.LossSeries
+lake env leanchecker -v CollatzAnalysis.ExitMark CollatzAnalysis.PairPrices CollatzAnalysis.PairBarrier CollatzAnalysis.PairLabel CollatzAnalysis.PairMass CollatzAnalysis.SquarePrice CollatzAnalysis.LossByTime CollatzAnalysis.AlignedCount CollatzAnalysis.SavingSplit CollatzAnalysis.GeometricTail CollatzAnalysis.SquareTail CollatzAnalysis.LossSeries CollatzAnalysis.WinningBits
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The critical bias
+
+At $p=\log_3 2$ the log multiplier has mean zero. The probability
+of winning against all arrivals by time $n$ is bounded above and
+below by positive multiples of $1/\sqrt n$ for every $n\ge1$.
+The [guide](../guide/critical_words.md) explains the result and
+the [report](../research_report/critical_words.md) gives the bounds.
+
+* `CriticalScore` and `LowVisits` prove that the expected
+  winning credit decreases and that the cost of low scores
+  before leaving the ballot set is summable.
+* `CriticalBudget` bounds the expected cost of the affine offset
+  with the same credit. `ScorePacking` transfers that credit
+  to winners. `spread_transfer` in `SeriesTransfer` (in the namespace
+  `CollatzAnalysis.Survival`) removes the two delays.
+  `PositiveReserve` proves `reserve_pos`.
+* `CriticalUpper` keeps a quadratic term in the exponential
+  estimate. `CriticalVariance` and `CriticalOrder` use the
+  surviving second moment for the opposite bound. The theorem
+  `critical_order` assumes only positive odds and zero drift.
+
+```sh
+lake build CollatzAnalysis.CriticalOrder
+lake env leanchecker -v CollatzAnalysis.CriticalScore CollatzAnalysis.LowVisits CollatzAnalysis.CriticalBudget CollatzAnalysis.ScorePacking CollatzAnalysis.SeriesTransfer CollatzAnalysis.PositiveReserve CollatzAnalysis.CriticalUpper CollatzAnalysis.CriticalVariance CollatzAnalysis.CriticalOrder
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Waiting for a first loss
+
+[Chapter 20](../lean/book/Chapter20.html) and the
+[proof map](../research_report/critical_words.md#the-exact-constant)
+now include the exact coefficient and two consequences for timing.
+
+* `WinningSlope` computes the derivative of the finite winning
+  probability at critical bias and its limit as time increases.
+* `DiscountScore` and `DiscountSeries` stop an exponential
+  average when a word first loses. `CriticalTilt` gives the
+  resulting square root singularity of the generating function.
+* `SeriesSamples`, `GaussianPolys`, `IntervalPolys`, `RootPartial`
+  and `RootDensity` prove a special case of Karamata's theorem
+  and monotone density (`root_tauberian`). `SeriesIntegrals`
+  imports the Gaussian integral and polynomial approximation.
+* `CriticalConstant` gives `critical_exact` and `mean_score`.
+  `LossClock` proves `loss_certain`, `mean_loss_infinite` and
+  `continued_survival`. These are sums and ratios of word
+  probabilities. They impose no hypothesis about the parities
+  of a given integer.
+
+```sh
+lake build CollatzAnalysis.LossClock
+lake env leanchecker -v CollatzAnalysis.WinningSlope CollatzAnalysis.DiscountScore CollatzAnalysis.DiscountSeries CollatzAnalysis.CriticalTilt CollatzAnalysis.SeriesSamples CollatzAnalysis.GaussianPolys CollatzAnalysis.IntervalPolys CollatzAnalysis.RootPartial CollatzAnalysis.RootDensity CollatzAnalysis.CriticalConstant CollatzAnalysis.LossClock CollatzAnalysis.SeriesIntegrals
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Powers of winning heights
+
+The [report](../research_report/height_powers.md) and
+[guide](../guide/height_powers.md) compare all heights at a single
+time with those carrying a winning path.
+
+* `LateTest` proves `conditional_limit` for any test inherited
+  by prefixes whose probability changes by a vanishing fraction
+  over every fixed delay. See `conditional_source` and
+  `conditional_endpoint` even at critical bias.
+* `UnitPowers` passes from uniformity to all positive powers
+  using the area under the tail probability (`power_error`).
+* `ColumnPowers` identifies the two actual sums and proves
+  `full_moment` and `share_ratio`. `PowerThreshold` proves
+  `subcritical_column`, `threshold_column`, `positive_column`
+  and the example `root_column`.
+
+```sh
+lake build CollatzAnalysis.PowerThreshold
+lake env leanchecker -v CollatzAnalysis.LateTest CollatzAnalysis.UnitPowers CollatzAnalysis.ColumnPowers CollatzAnalysis.PowerThreshold
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## How many copies of a winning word?
+
+[PolynomialCopies](CollatzAnalysis/PolynomialCopies.lean)
+uses `RhinTwo` from [Rhin](CollatzAnalysis/Rhin.lean) explicitly.
+The reversed estimate `reverse_gap` applies when the power of
+three is larger. Then `polynomial_copies` gives a universal
+table of $(2+n^{14})2^n$ rows. See the
+[guide](../guide/first_winners.md) and
+[proofs](../research_report/first_winners.md).
+The elementary table and exact minimum at 19 are in
+[core Lean](../lean/Collatz/CopyGap.lean) without this hypothesis.
+
+```sh
+lake build CollatzAnalysis.PolynomialCopies
+lake env leanchecker -v CollatzAnalysis.PolynomialCopies
+```
+
+## When the earlier ratio stops changing
+
+[The proof](../research_report/ratio_law.md) studies the best
+strictly earlier multiplier relative to the winner's. The
+[guide](../guide/ratio_law.md) works out the first 19 steps from 239.
+
+* `RivalCount` and `ChangeCost` prove `change_bound`. A change can
+  be a first loss or an improvement while still winning.
+* In `FixedRatio` the theorem `Survival.frozen_error`
+  bounds the chance of any future change using limits of
+  probabilities on finite words. `RatioTests` gives `always_frozen`
+  and `uniform_error` for every test in the unit interval.
+* `RatioAtoms` gives `candidate_count`, `test_clip`, `atoms_total`
+  and `live_atom`. The last proves that a ratio below one has
+  positive mass at positive drift. These are finite-law limits.
+  Identifying them with events on an infinite independent bit
+  sequence uses continuity of probability from above.
+
+```sh
+lake build CollatzAnalysis.RatioAtoms
+lake env leanchecker -v CollatzAnalysis.RivalCount CollatzAnalysis.ChangeCost CollatzAnalysis.FixedRatio CollatzAnalysis.RatioTests CollatzAnalysis.RatioAtoms
+```
+
+## Partial periods and hidden records
+
+[The report](../research_report/corner_records.md) and
+[guide](../guide/corner_records.md) separate sums from extremes.
+[CutError](CollatzAnalysis/CutError.lean) proves `restore`,
+`prediction_count` and `prediction_error`.
+[CutScale](CollatzAnalysis/CutScale.lean) proves `scaled_strip`
+for arbitrary sequences with a positive lower bound on the number
+of periods. [HiddenRecords](CollatzAnalysis/HiddenRecords.lean)
+applies the coordinated climb theorem to exclude a predicted
+all-time record in its smallest table outside an exceptional set
+of $O(X^{287/320})$ bit lengths below $X$.
+
+```sh
+lake build CollatzAnalysis.HiddenRecords CollatzAnalysis.CutScale
+lake env leanchecker -v CollatzAnalysis.HiddenRecords CollatzAnalysis.CutError CollatzAnalysis.CutScale
+```
+
+## The power sum of discoveries at one time
+
+[Chapter 22](../lean/book/Chapter22.html) includes the integer
+bijection and an example with two and a half periods.
+[The proof](../research_report/discovery_mean.md) and
+[guide](../guide/discovery_mean.md) explain the passage to a limit.
+
+* [CopyGrid](CollatzAnalysis/CopyGrid.lean) gives the exact
+  predicted sum at arbitrary cutoffs (`CollatzAnalysis.Survival.grid_identity`).
+* [GridCount](CollatzAnalysis/GridCount.lean),
+  [CutCurve](CollatzAnalysis/CutCurve.lean) and
+  [GridPowers](CollatzAnalysis/GridPowers.lean) control every
+  positive power using two cuts on a shifted grid.
+* [MovingGrid](CollatzAnalysis/MovingGrid.lean) separates the
+  late ratio error from endpoint mixing.
+  [DiscoveryMean](CollatzAnalysis/DiscoveryMean.lean) gives
+  `discovery_limit`, `first_positive`, `first_zero`, `finite_anti`
+  and `first_rate` for the limiting constant. The exponential
+  rate is for the finite integral means.
+
+```sh
+lake build CollatzAnalysis.DiscoveryMean
+lake env leanchecker -v CollatzAnalysis.CopyGrid CollatzAnalysis.GridCount CollatzAnalysis.CutCurve CollatzAnalysis.GridPowers CollatzAnalysis.MovingGrid CollatzAnalysis.DiscoveryMean
 ```
 
 ## Counting small cycle values

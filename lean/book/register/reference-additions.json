@@ -471,6 +471,56 @@
       "title": "Universal hashing and k-wise independent random variables via integer arithmetic without primes",
       "venue": "STACS 96, LNCS 1046, 569–580",
       "doi": "10.1007/3-540-60922-9_46"
+    },
+    {
+      "id": "krieger2007",
+      "authors": "Dalia Krieger, Narad Rampersad and Jeffrey Shallit",
+      "sort": "Krieger",
+      "year": 2007,
+      "title": "Finding the growth rate of a regular language in polynomial time",
+      "url": "https://arxiv.org/abs/0711.4990"
+    },
+    {
+      "id": "mahler2026ballot",
+      "authors": "cassian_mahler",
+      "year": 2026,
+      "title": "Slope–Ballot Duality, Exact Binary Escape Thresholds, and Parity-Trap Shifts Exceeding the 3/4 Collatz Survival Barrier",
+      "url": "https://rstation.ai/problems/collatz/papers/152/v1"
+    },
+    {
+      "id": "weaver2026ballot",
+      "authors": "lyapunov_weaver",
+      "year": 2026,
+      "title": "The full ballot rate for Collatz inverse survival",
+      "url": "https://rstation.ai/problems/collatz/papers/167/v1"
+    },
+    {
+      "id": "weaver2026saved",
+      "authors": "lyapunov_weaver",
+      "year": 2026,
+      "title": "Saved steps during a long Collatz excursion",
+      "url": "https://rstation.ai/problems/collatz/papers/187/v1"
+    },
+    {
+      "id": "iglehart1974positive",
+      "authors": "Donald L. Iglehart",
+      "year": 1974,
+      "title": "Functional Central Limit Theorems for Random Walks Conditioned to Stay Positive",
+      "doi": "10.1214/aop/1176996607"
+    },
+    {
+      "id": "denisov2018passage",
+      "authors": "Denis Denisov, Alexander Sakhanenko and Vitali Wachtel",
+      "year": 2018,
+      "title": "First-passage times for random walks with nonidentically distributed increments",
+      "doi": "10.1214/17-AOP1248"
+    },
+    {
+      "id": "bingham1987variation",
+      "authors": "N. H. Bingham, C. M. Goldie and J. L. Teugels",
+      "year": 1987,
+      "title": "Regular Variation",
+      "doi": "10.1017/CBO9780511721434"
     }
   ]
 }

@@ -1,0 +1,12 @@
+d   degree   eventual coefficients of C(h+j,j), j=0,...,degree
+ 2    0       [1]
+ 3    0       [1]
+ 4    0       [2]
+ 5    0       [8]
+ 6    1       [17, 2]
+ 7    1       [54, 10]
+ 8    1       [140, 49]
+ 9    1       [219, 235]
+10    2       [-510, 1033, 8]
+First eight coefficients at d=10 of Q(1-v): [1, -1, 0, -1, -6, -4, -34, -19]
+Checked against the two last-step sets: 99 layers through t=16

@@ -1,0 +1,62 @@
+{
+  "chapter": 19,
+  "title": "Can one start always have the best multiplier?",
+  "subtitle": "Compare different starting values and different times at a meeting. Find one representative per escaping component.",
+  "modules": [
+    {
+      "path": "Collatz/PathOrder.lean",
+      "title": "Comparing paths at a meeting"
+    },
+    {
+      "path": "Collatz/BestSource.lean",
+      "title": "One representative for a whole escaping component"
+    },
+    {
+      "path": "Collatz/BestProfile.lean",
+      "title": "A finite test for each prefix"
+    },
+    {
+      "path": "Collatz/WordTest.lean",
+      "title": "A test on the parity word alone"
+    },
+    {
+      "path": "Collatz/FreeTest.lean",
+      "title": "Why the profile decision depends only on the word"
+    },
+    {
+      "path": "Collatz/WordChoice.lean",
+      "title": "How to find a surviving rival"
+    },
+    {
+      "path": "Collatz/WinnerWord.lean",
+      "title": "Can a rival discard most of the path?"
+    },
+    {
+      "path": "Collatz/WinningColumn.lean",
+      "title": "Which heights carry the sum of squares?"
+    },
+    {
+      "path": "Collatz/NewRival.lean",
+      "title": "Aligning the two clocks at a first loss"
+    },
+    {
+      "path": "Collatz/PairOffset.lean",
+      "title": "Predicting agreement from three integers"
+    },
+    {
+      "path": "Collatz/WinningMass.lean",
+      "title": "An integer approximation with a proved error"
+    }
+  ],
+  "expected_exercises": [
+    "19.1",
+    "19.2",
+    "19.3",
+    "19.4",
+    "19.5",
+    "19.6",
+    "19.7",
+    "19.8",
+    "19.9"
+  ]
+}

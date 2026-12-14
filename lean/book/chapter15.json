@@ -1,7 +1,7 @@
 {
   "chapter": 15,
   "title": "How similar are neighboring trajectories?",
-  "subtitle": "When do neighbors meet? Compare counts and heights, find isolated peaks and take differences of any order.",
+  "subtitle": "When do neighbors meet? Count different peak heights, then build a start that beats a growing neighborhood at two consecutive times.",
   "modules": [
     {
       "path": "Collatz/BalancedRows.lean",
@@ -30,6 +30,26 @@
     {
       "path": "Collatz/HeightFilters.lean",
       "title": "Can neighboring heights cancel?"
+    },
+    {
+      "path": "Collatz/PeakValues.lean",
+      "title": "How many different isolated heights are there?"
+    },
+    {
+      "path": "Collatz/FewFalls.lean",
+      "title": "When can a near multiple have very few falls?"
+    },
+    {
+      "path": "Collatz/TwoLongRuns.lean",
+      "title": "Why two long climbs rule out nearby rivals"
+    },
+    {
+      "path": "Collatz/WidePeaks.lean",
+      "title": "An isolated peak at two consecutive deadlines"
+    },
+    {
+      "path": "Collatz/PadClimbs.lean",
+      "title": "Counting high starts with two long climbs"
     }
   ],
   "expected_exercises": [

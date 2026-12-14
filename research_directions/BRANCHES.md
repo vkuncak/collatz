@@ -1,5 +1,19 @@
 # Consolidated branch map
 
+## 14 December 2026 · Distinct isolated heights
+
+[PR #71](https://github.com/vkuncak/collatz/pull/71) was prepared for merge
+at `0562c27bc64c3421b70453d2f747b35c8e4b817f`. Its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49317618713)
+passed. At the user's request that head is frozen for review.
+The single active research branch `research/isolated-peaks-2026-12-14`
+starts at that head. No other branches were imported.
+The lead owns [the investigation](isolated-peaks-2026-12-14/README.md),
+proofs, report, guide and book. See the [handoff](../CONTINUATION.md).
+
+[PR #72](https://github.com/vkuncak/collatz/pull/72) opened at
+`ce6b44426149daa12edcec4a303a555c225e4a31` against the frozen #71 head.
+Only this new branch is receiving research checkpoints.
+
 ## 14 December 2026 · Which columns matter?
 
 The user merged [#70](https://github.com/vkuncak/collatz/pull/70)

@@ -1,0 +1,14 @@
+All strict records through 128 steps, counting ties separately
+bits winners-at-t>=4 winners-at-t>k largest-height
+2 0 0 8
+3 0 0 26
+4 1 0 80
+5 11 9 4616
+6 9 6 4616
+7 7 3 4616
+8 5 0 6560
+9 6 0 19682
+10 10 3 125252
+11 12 4 638468
+12 10 1 638468
+13 14 4 4076810

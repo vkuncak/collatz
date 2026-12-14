@@ -14,6 +14,48 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [Neighboring heights](neighbor_heights.md) compares all $2^t$ rows at time $t$. Almost all adjacent pairs have equal outputs by the earlier density result. The sum of their products is nevertheless only about a tenth of the sum of squares. Lean proves both limits and the three-step bounds. The tighter enclosure uses a separate integer calculation. The [isolation theorem](neighbor_heights.md#one-row-and-a-crowd-of-neighbors) gives a positive share of the squares to heights exceeding every neighbor in a fixed window by any prescribed factor.
 
+[Distinct isolated heights](isolated_peaks.md) counts each output once. With any fixed comparison radius and factor, the isolated heights near $3^{9t/10}$ have exponential growth rate $\log10-(9/10)\log9$. The Lean proof also applies to an executable list.
+
+[A peak near two maxima](wide_peaks.md) computes a $k$-bit start that beats all its neighbors within $2^m$ by more than a factor of three, at both times $k-1$ and $k$, whenever $k\ge15m+122$. Its heights are within factors of 6 and 18 of the fixed-time maxima. The comparison factor and radius can also grow together.
+
+[How many high starts stand alone?](many_peaks.md) considers $(t+1)$-bit starts at exactly $t$ steps. Among those reaching $3^{t-j}$ for $t\ge16^j$, all but a fraction at most $15j/2^j$ have a unique height and beat every neighbor to distance $2^{2^j}$ by more than a factor of $3^j$.
+
+[How often does the same height occur?](fixed_falls.md) fixes the number $d$ of falls. From $(d+1)^2(d+2)$ rises onward, the number of different heights and the count at each multiplicity are exact polynomials of degree at most $d$. Chapter 16 starts with 12 and 13 reaching 5.
+
+[Splitting by the last step](last_step_counts.md) bounds the number of distinct heights by $1+\binom{h+d-1}d$ for $d\ge1$ falls and $h$ rises. Equality holds exactly for $d\le3$, $h\le1$, or $(d,h)=(4,2)$.
+
+[One degree per four additional falls](loop_spacing.md) gives the exact degree $\lfloor(d-2)/4\rfloor$ for the overlap of the two last-step groups at fixed $d\ge2$. Lean verifies the full proof, including the construction and the count of distinct heights.
+
+[Comparing different fall counts](shortfall.md) shows when an entire family of difference tables can be read from a single smaller layer. With $d\ge4$ falls, the shortfall from $1+\binom{h+d-1}d$ has leading term $h^{d-3}/(d-3)!$.
+
+[High entries and different heights](high_losses.md) relates the threshold $3^{t-d}$ to the maximum for $(t+1)$-bit starts. After $t$ steps, removing repeated entries costs a share asymptotic to $d/t$ for each fixed $d\ge2$. A count from the previous column predicts this loss to within a share of order $1/t^3$ for fixed $d\ge4$.
+
+[Six missing heights](six_exceptions.md) gives an exact answer when we discard half the starts. Deleting every even start from $[j2^t,(j+1)2^t)$ removes just $\min(t,6)$ distinct heights after $t$ shortcut steps, for all $t,j\ge1$. The formula identifies each one.
+
+[Three exceptions below a power of two](three_exceptions.md) settles the initial block. Restricting $1\le x<2^t$ to odd starts loses exactly three different heights from step five onward. Two are the same formulas at every time. The third depends on the parity of $t$.
+
+[Which exact inverse costs occur?](inverse_lengths.md) Fix a target prime to three and at least two rises. From odd starts either every time from the minimum works, or exactly the delays one and three are missing. Two divisibility tests decide. If the odd source must also be prime to three, every delay from six onwards works at depth three or higher. Five can fail.
+
+[Append bits to replay a record](binary_delays.md) Appending $d\ge6$ digits can replay a shortest odd path with at least three rises, or a strict record set at time at least four, with two different odd starts. A first-fall test excludes the largest start from winning any strict record after the bit length when that length is even.
+
+[Comparing multipliers at a meeting](multiplier_order.md) gives every escaping component a unique representative after breaking ties by the smaller start. All trajectories are bounded exactly when every positive integer eventually fails a finite test on its parity word. The proof leaves the question of nontrivial cycles separate.
+
+[How much height do the winners keep?](surviving_words.md) A vanishing fraction of the rows win, yet their distinct heights carry a positive limiting share of the sum of squares. The proof gives the exact threshold $p>\log_3 2$ for survival when each parity bit is independently odd with probability $p$.
+
+[How late can a word first lose?](late_rivals.md) Lean bounds first meetings using two remaining rise counts and one signed integer. It proves an exponential error bound, real analyticity above the threshold and the accuracy of an integer approximation to the limiting share of squared heights.
+
+[What happens at zero drift?](critical_words.md) At rise probability $\log_3 2$ the winning mass has order $n^{-1/2}$. Lean proves that the winners keep a positive total score in the limit even as their probability goes to zero.
+
+[Which powers of heights matter?](height_powers.md) The full sum at time $n$ is asymptotic to $(1+3^s)^n/(1+s)$ for every fixed power $s>0$. The winning share has a threshold just below $1/2$, so even the square roots of winning heights retain a positive fraction.
+
+[When does a winner discover its height?](first_winners.md) Every first appearance at the last step in a table of complete periods has a winning row. Every winning word becomes first in the last copy of a large enough table. At depth 19 exactly 75 periods are needed. An explicit two-logarithm hypothesis gives a polynomial number of periods at every depth.
+
+[A discrete law for the earlier multiplier](ratio_law.md) Its ratio to the current multiplier on winning words eventually stops changing with probability one. Above $p=\log_3 2$, at most $m+1$ rational values carry all but exponentially small limiting mass.
+
+[A small error that can hide the record](corner_records.md) Correcting the last $\lfloor n/3\rfloor$ rows makes the prediction exact. Left alone it misses the unique peak from 27 forever and, for almost every bit length, any all-time record in its smallest table.
+
+[Weight first seen at one time](discovery_mean.md) For every positive real $s$ and $N\ge c2^n$ the sum of the $s$th powers of new heights at step $n$ has a limit on the scale $N^{s+1}((1+3^s)/2^{s+1})^n$. Its positivity threshold is about $0.4881$. Chapter 22 and Lean cover the limit, the threshold and a decreasing approximation to its constant.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

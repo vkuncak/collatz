@@ -15,6 +15,392 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 14 December 2026 · Closing review of PR #72
+
+[PR #72](https://github.com/vkuncak/collatz/pull/72) ends with
+[Chapter 22](lean/book/Chapter22.html). Keep the release head
+fixed for review and put further work on one new PR.
+[The research log](research_directions/isolated-peaks-2026-12-14/README.md)
+records the checkpoints. For a short tour see
+[the reading path](lean/book/README.md#reading-path-from-records-to-discoveries).
+
+### Three different questions
+
+1. **How high, how soon, and from which start?** Compare
+   $M(k,t)$ at exactly $t$ shortcut steps with the highest
+   value through $t$ and with the maximum after a fixed
+   number of falls or landings. [Isolated peaks](research_report/wide_peaks.md)
+   can be close to two maxima. [Repeated heights](research_report/fixed_falls.md)
+   explain why a count of paths can overstate the number of
+   high values. For a record, [keep the boundary rows](research_report/corner_records.md).
+   The inverse multiplier test misses even the unique peak
+   from 27 forever. The theorem about rare predicted records
+   counts exceptional **bit lengths**.
+2. **Which heights contribute the weight?** [Winning](research_report/height_powers.md),
+   [being first](research_report/first_winners.md) and being
+   a record are three different tests. The [last layer](research_report/discovery_mean.md)
+   now has a proved limit $J_s$ for every positive power.
+   The threshold near $0.4881$ concerns whether $J_s>0$.
+   The change at $1$ concerns whether the scale grows.
+   The [guide](guide/discovery_mean.md) uses 40 starts.
+3. **Can one orbit keep escaping?** Preserve the quantifiers
+   in [the boundedness criterion](research_report/multiplier_order.md).
+   A positive start must eventually fail the winning test,
+   for every fixed start. A rare family of long finite winners
+   does not decide this. Boundedness would still leave the
+   nontrivial cycle question. Use the landing and cycle tests
+   for that separate obligation.
+
+### Next investigation
+
+Start with a reusable sequence lemma. For fixed $s>0$, write
+$a_s(i)$ for `finiteMean s i`. Compare the total distinct
+power sum divided by $N^{s+1}$ with
+$\sum_{i=0}^n\eta_s^i a_s(i)$. Aim for an error $o(\eta_s^n)$
+for **all** $N\ge c2^n$. For fixed distance from the last
+column use `discovery_limit`. For earlier columns the
+[grid lemma](research_report/discovery_mean.md#one-uncertain-point-at-each-cut)
+also works with a deterministic shift and discrepancy one.
+Together with the boundary estimate this suggests a summable
+bound in the distance $j=n-i$, proportional to $(2\eta_s)^{-j}$.
+It avoids assuming the individual layer limits can simply be
+summed. Look for the constant term at $s=1$, the missing tail
+below one and the exact last-column share above one.
+
+Then return to the fixed-start problem. Can a constraint
+on winning prefixes interact with the actual high binary
+digits of a fixed start, or with successive landings?
+Keep measuring extremes directly. Use a proof of a new link,
+a counterexample to such a link or an explicit obstruction as
+the criterion for continuing a line. No sequence of successive
+improvements to one constant is in progress.
+
+### Verification scope
+
+The [core clock receipt](lean/fall_clock_verification.txt)
+and [Mathlib receipt](lean-mathlib/clock_verification.txt)
+cover 1,097 and 1,838 queries. The discovery theorem uses
+no unproved logarithm estimate. The [polynomial bound on
+copies](research_report/first_winners.md#a-polynomial-bound-from-two-logarithms)
+assumes `RhinTwo`. Preserve the distinction between the
+[written joint limit](research_report/power_limit.md) and
+the [formal layer result](lean-mathlib/README.md#the-power-sum-of-discoveries-at-one-time).
+
+## 14 December 2026 · Distinct isolated heights
+
+The user merged [PR #71](https://github.com/vkuncak/collatz/pull/71)
+at `43087446ba6d627837c65fc355413c70e89893f2`. The tree is identical
+to the reviewed head `0562c27bc64c3421b70453d2f747b35c8e4b817f`.
+Its [last check](https://github.com/vkuncak/collatz/actions/runs/49317618713)
+and [deployment](https://github.com/vkuncak/collatz/actions/runs/49336031547) passed. All
+23 public files matched the staged release byte for byte.
+[PR #72](https://github.com/vkuncak/collatz/pull/72) now targets
+`main` and its [check after the merge](https://github.com/vkuncak/collatz/actions/runs/49337432254) passed.
+The single active research branch `research/isolated-peaks-2026-12-14`
+starts at the reviewed head. No other branches were imported.
+
+The [next investigation](research_directions/isolated-peaks-2026-12-14/README.md)
+uses $0\le x<2^t$ at exactly $t$ shortcut steps.
+[Distinct isolated heights](research_report/isolated_peaks.md)
+carry a positive share of $10^t$ even after removing repetitions.
+Both the general height band and the [integer test](lean/Collatz/PeakValues.lean)
+have the entropy rate at rise frequency $9/10$. See the
+[guide](guide/isolated_peaks.md), [Chapter 15](lean/book/Chapter15.html)
+and [Mathlib proofs](lean-mathlib/README.md#distinct-isolated-heights).
+The new test and eight analysis modules passed kernel replay.
+The cumulative clock receipts cover 522 core and 1,124 Mathlib queries.
+
+[PR #72](https://github.com/vkuncak/collatz/pull/72) opened with
+[the distinct count](https://github.com/vkuncak/collatz/commit/ce6b44426149daa12edcec4a303a555c225e4a31).
+At opening it targeted the frozen #71 head for a focused review.
+
+### Two long climbs
+
+The [growing window theorem](research_report/wide_peaks.md)
+computes a start beating every rival within $2^m$ by a factor
+greater than three at times $k-1,k$ in the $k$-bit band for
+$k\ge15m+122$. The same start is within factors 6 and 18 of
+the respective maxima. Both radius and comparison factor can
+grow together. A [near multiple](lean/Collatz/FewFalls.lean)
+with few falls gives an exact equation. The first climb forces
+the equation, the fall creates a positive error, and the second
+climb excludes it. [TwoLongRuns](lean/Collatz/TwoLongRuns.lean)
+handles all continuations within a fall budget, and
+[WidePeaks](lean/Collatz/WidePeaks.lean) supplies the witness.
+All three modules passed kernel replay. The core receipt now
+covers 554 queries.
+
+### Almost every high start
+
+The [two-time result](https://github.com/vkuncak/collatz/commit/b9e4ef4f9bd0a7df94bf7e413e4f959a4bd44841)
+led to the [finite proportion bound](research_report/many_peaks.md).
+At time $t$ in the $(t+1)$-bit band the threshold $3^{t-d}$
+detects at most $d$ falls for $d<t$. Insert two long runs
+into shorter parity words. This gives a lower bound on the
+number of high starts with unique heights and a full window
+of smaller neighbors. The exceptional proportion tends to
+zero even for some growing fall budgets, factors and radii.
+[Core injection](lean/Collatz/PadClimbs.lean) and
+[Mathlib proofs](lean-mathlib/README.md#the-share-of-high-starts)
+passed replay. The cumulative receipts cover 573 core and
+1,147 Mathlib queries.
+
+### Exact counts for fixed falls
+
+After [the proportion bound](https://github.com/vkuncak/collatz/commit/6672324717d1e2609581c6b3a3b3d4bd887ae55d),
+[the exact counting theorem](research_report/fixed_falls.md)
+settles the question for fixed $d$. For $(t+1)$-bit starts
+at $t=h+d$ with $d$ falls, the number of different heights
+and the full multiplicity histogram are polynomials in $h$
+from $(d+1)^2(d+2)$ onward. [Chapter 16](lean/book/Chapter16.html)
+explains the carry test and stability in every long block.
+[Lean and Mathlib](lean-mathlib/README.md#fixed-fall-counts)
+passed replay. The receipts cover 619 and 1,183 queries.
+
+### The last step
+
+After the [polynomial proof](https://github.com/vkuncak/collatz/commit/7d167105a5eb0bb72d584357256518e3d2e27bf9),
+the [last-step correction](research_report/last_step_counts.md)
+gives a bound for every $d\ge1,h\ge0$ with a complete equality
+criterion. The [two-fall histogram](lean-mathlib/CollatzAnalysis/DoubleHeights.lean)
+is formal. One core module and three Mathlib modules passed
+replay. Updated receipts cover 636 and 1,209 queries.
+
+### One degree per four additional falls
+
+The [last-step recurrence](https://github.com/vkuncak/collatz/commit/86842e3ac2038737775e72f2ba7bc9a2bfb8fb1b)
+led to the [exact degree](research_report/loop_spacing.md)
+$\lfloor(d-2)/4\rfloor$ for the intersection at $d\ge2$.
+A pair of histories has at most one more loop than this.
+[Lean proves](lean-mathlib/README.md#the-distance-between-loops)
+the four-unit separation, a transition attaining that spacing
+and the uniform witness bound. Two core and five Mathlib
+modules passed replay. Receipts cover 660 and 1,250 queries.
+The independent generating functions match direct iteration
+on 99 layers through 16 steps.
+
+### Exact degree formalized
+
+The [loop argument](https://github.com/vkuncak/collatz/commit/19b9ac777ce5923adaf3c578c74fb7d8e422251a)
+is now complete in Lean. [IntersectionDegree](lean-mathlib/CollatzAnalysis/IntersectionDegree.lean)
+proves that the shared height count with $b+2$ falls and
+$1+(b+3)^2(b+4)+n$ rises is a polynomial in $n$ of degree
+$\lfloor b/4\rfloor$ with positive leading coefficient.
+See the [formal proof map](research_report/loop_spacing.md#verification-in-lean).
+Five new Mathlib modules passed replay. The receipts
+cover 660 core and 1,286 Mathlib queries.
+
+### Comparing the layers
+
+After the [degree proof](https://github.com/vkuncak/collatz/commit/11cb65470a4826e543d0da9de62d4a8979a97575)
+and its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49339732623),
+the [comparison theorem](research_report/shortfall.md) gives
+a sharp layer threshold $\lceil4j/3\rceil$. For $d\ge4$ the
+shortfall from the binomial bound has eventual degree $d-3$
+and leading coefficient $1/(d-3)!$. Its lower bound with
+the same leading term works from the third rise. One core
+module and four Mathlib modules passed replay. The receipts
+cover 675 core and 1,309 Mathlib queries.
+
+After [the layer comparison](https://github.com/vkuncak/collatz/commit/fb84357acd2544bb479b9d175dcd7f85972d4169)
+and its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49341919338),
+the [whole threshold](research_report/high_losses.md) has
+relative loss asymptotic to $d/t$ for fixed $d\ge2$, with
+a correction to the binomial prediction of relative order
+$t^{-3}$ for $d\ge4$. One core and three Mathlib modules
+passed replay with 677 and 1,346 axiom queries in the two
+receipts. [Chapter 17](lean/book/Chapter17.html) gives the
+example at $t=16$.
+
+After the [loss formula](https://github.com/vkuncak/collatz/commit/7d757f82a1b9658fb8bb47524274c0aa44e7c961)
+and its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49345111633),
+[the odd-start theorem](research_report/six_exceptions.md)
+classifies all missing heights in a positive aligned block.
+At $t\ge1$ their number is $\min(t,6)$. Every word with
+at least five falls and two rises has an odd representative
+of the same height, fall count and block, even in block
+zero. Four core modules and one Mathlib module passed
+replay with 721 and 1,357 axiom queries respectively
+in the cumulative receipts.
+
+After the [six exceptions](https://github.com/vkuncak/collatz/commit/ff53b4fa70a03fbcd91bdf5e99432e640713fe99)
+and the [Pages check](https://github.com/vkuncak/collatz/actions/runs/49348870601),
+[the initial block](research_report/three_exceptions.md)
+loses exactly three positive values from time five on.
+An odd start reaching $-1\bmod9$ after at least four
+steps either ended in a rise or had four final falls.
+The two core modules and one Mathlib module passed replay.
+The cumulative receipts cover 750 and 1,362 queries.
+
+After [the first-block proof](https://github.com/vkuncak/collatz/commit/539586dd3a00983491a16634fa0aa79a38cf9b2b)
+and its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49350615595),
+[exact inverse costs](research_report/inverse_lengths.md)
+for $h\ge2$ rises from odd starts have no gaps after the
+minimum except exactly delays one and three for two target
+classes. [Chapter 18](lean/book/Chapter18.html) proves the
+same result for total divisions in the odd-to-odd map.
+Four new modules passed core replay. There are 795 clock
+queries in the core receipt. The $4h$ bound uses Alhawarat
+and Schimmelpfennig's proof of Theorem 3.1.
+
+After [the odd-source result](https://github.com/vkuncak/collatz/commit/622e4ab1709a7c305ae9e9987e504161d1b7da62)
+and [its Pages check](https://github.com/vkuncak/collatz/actions/runs/49353359794),
+the [coprimality condition](research_report/inverse_lengths.md#exact-costs-with-a-coprime-odd-source)
+leaves only six costs to test from the first odd arrival
+for $h\ge3$, or ten for $h=2$. Both bounds are sharp even
+relative to the coprime minimum. After a successful cost
+the delay five fails only in two classes modulo $3^{h+1}$
+at depth at least three. Two new modules passed core replay.
+There are 829 core and 1,362 Mathlib queries in the receipts.
+The proof changes only the prefix through the third rise.
+
+The [sharp six-step bound](https://github.com/vkuncak/collatz/commit/fc50bd3a07a0076ebc50f8cf896deb197e3a10a3)
+passed its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49356343221).
+[Binary extensions](research_report/binary_delays.md)
+can preserve the high bits of each shortest odd source
+and each strict record winner. The same Hercher merger
+used in the landing argument supplies the next possible
+source. A late strict record winner always takes a rise
+after its first fall. For every even delay from six
+onwards its extensions cover all residues modulo three.
+The extra tests distinguish the shortest-time hypothesis
+from the record hypothesis. The four modules passed core
+replay. The clock receipts now cover 877 and 1,362 queries.
+
+### Comparing all arrival times
+
+[The record checkpoint](https://github.com/vkuncak/collatz/commit/6df183b71b38d4a9ed8cf1c37e67aa299038c4a1)
+passed its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49360199014).
+[The multiplier order](research_report/multiplier_order.md)
+uses the same high-arc estimate to select one representative
+per escaping component after resolving ties. See the
+comparison to Alhawarat and Schimmelpfennig in the report.
+[Chapter 19](lean/book/Chapter19.html) gives two equivalent
+tests for boundedness, each determined on a finite prefix
+by its parity word. The test with tie breaking is the
+asymptotic selection of rStation 167. The six modules
+passed core replay. The clock receipts cover 951 core and
+1,362 Mathlib queries.
+
+[The multiplier test](https://github.com/vkuncak/collatz/commit/776b8fb201cf1242cae38150c2ffa3e18e7aae93)
+passed its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49365968550).
+For fair bits the target polynomial refinement already follows
+from rStation 178, Theorem 1 and a ballot upper bound. The
+[comparison](research_report/surviving_words.md#comparison-with-the-unweighted-count-nolean)
+uses those estimates explicitly.
+
+The new [bias threshold](research_report/surviving_words.md)
+is unconditional. Exactly above $p=\log_3 2$ a positive mass
+wins. At $p=9/10$ that mass is the limiting share of squared
+heights retained without repetition at one time. See
+[Chapter 19](lean/book/Chapter19.html) and [the guide](guide/surviving_words.md).
+Two core and eight Mathlib modules passed kernel replay.
+The clock receipts cover 965 core and 1,451 Mathlib queries.
+
+[The threshold and limiting share](https://github.com/vkuncak/collatz/commit/3ed6e897c7c67384bbda3a9a36575ba63a465a23)
+passed the [Pages check](https://github.com/vkuncak/collatz/actions/runs/49371513976).
+The [first-meeting theorem](research_report/late_rivals.md)
+gives a uniform exponential estimate at positive drift.
+It uses two remaining rise counts and the signed offset.
+See [the guide](guide/late_rivals.md) and [the finite checks](research_directions/isolated-peaks-2026-12-14/first_pairs.txt).
+The core changes and six analysis modules passed replay.
+The clock receipts cover 985 core and 1,502 Mathlib queries.
+
+[The first-meeting estimate](https://github.com/vkuncak/collatz/commit/f1178a9c9e57410dd2ddb1a48e202204ad682bd4)
+passed its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49375674099).
+The [transfer](research_report/late_rivals.md#from-first-meetings-to-first-losses)
+now has an unconditional Lean proof, including the analytic
+extension and failure of analyticity through the threshold.
+The [integer approximation](lean/Collatz/WinningMass.lean)
+and [accuracy theorem](lean-mathlib/CollatzAnalysis/WinningBits.lean)
+give a computable modulus at odds nine to one. Its size
+precludes running the full program. Only the four-step
+numerator is evaluated by the kernel. The core and analysis
+changes passed replay. The receipts cover 988 core and 1,561
+Mathlib queries.
+
+[Chapter 20](lean/book/Chapter20.html) now has the
+[critical estimate](research_report/critical_words.md) and
+[guide](guide/critical_words.md). At zero drift the winning
+mass has order $n^{-1/2}$ and the total winning score has
+a positive limit $\Lambda$. A summable estimate for low
+visits replaces the assumption of positive drift.
+The new core and nine analysis modules passed replay.
+The clock receipts cover 990 core and 1,611 Mathlib queries.
+
+The [exact constant](research_report/critical_words.md#the-exact-constant)
+now follows in Lean. At the threshold write $v=\log_2 3-1$ and
+$c=\Lambda/\sqrt{\pi v/2}$. The winning mass satisfies
+$\sqrt n W_n\to c$. Conditional on winning at $n$, survival
+to $\lfloor an\rfloor$ has limiting probability $1/\sqrt a$
+for $a\ge1$. The mean score divided by $\sqrt n$ among winners
+tends to $\sqrt{\pi v/2}$. The [capped clock](lean/Collatz/WaitingRows.lean)
+and [analysis](lean-mathlib/README.md#waiting-for-a-first-loss)
+passed replay including the special case of Karamata's theorem.
+There are 993 core and 1,688 Mathlib queries in the two receipts.
+
+[Height powers](research_report/height_powers.md) give the
+transition at $s_*=\log_3(1/v)<1/2$. Even square roots have
+a positive limiting winning share. The new Lemma
+`conditional_limit` tests only through $n-k$ with $k$ fixed,
+then uses $W_{n-k}/W_n\to1$. Thus the weighted source and
+endpoint each remain uniform at the threshold. See the
+[guide](guide/height_powers.md) and
+[proofs](lean-mathlib/README.md#powers-of-winning-heights).
+After replay the two receipts cover 995 core and 1,729 Mathlib queries.
+
+[First appearances](research_report/first_winners.md) are now
+an exact test on winners for $M$ full periods. In units of
+$2^{-n}$ let $B$ be the earlier profile. A winner with least
+endpoint $Y$ and $h$ rises is first in copy $j$ exactly when
+$MB\le Y+3^h j$. The last copy works for all winners when
+$M=2^n+1$ or, under `RhinTwo`, $M=2+n^{14}$. At 19 steps
+the minimum is 75. See [Chapter 21](lean/book/Chapter21.html)
+and [the guide](guide/first_winners.md). The receipts now
+cover 1,023 core and 1,732 Mathlib queries after replay.
+
+[The ratio law](research_report/ratio_law.md) controls
+all late changes. Set $b=B/3^h$ on winners and one elsewhere.
+Then $2/3\le b\le1$ for nonempty words. Late changes have
+an exponential bound at positive drift even when the winner
+never loses. At most $m+1$ values carry all but exponentially
+small limiting mass. See [the guide](guide/ratio_law.md)
+and [Mathlib proofs](lean-mathlib/README.md#when-the-earlier-ratio-stops-changing).
+The receipts now cover 1,044 core and 1,777 Mathlib queries.
+
+[The last rows](research_report/corner_records.md) suffice to
+correct either the cumulative prediction or its first date.
+Their error vanishes on the normalized power scale for
+$N\ge c2^n$, $c>0$. For records the approximation is dangerous.
+[The guide](guide/corner_records.md) illustrates 54 permanent
+errors from 27. [The analysis](lean-mathlib/README.md#partial-periods-and-hidden-records)
+excludes a predicted record in its smallest table for almost
+every bit length. The receipts now cover 1,086 core and 1,800
+Mathlib queries.
+
+**Other questions.** For subcritical powers use the centered score
+and the estimates in [the fair-bit comparison](research_report/surviving_words.md#comparison-with-the-unweighted-count-nolean).
+Stop the exponential average after $n$ to get a Laplace
+transform for the conditional score. At the threshold, is there a corner? Compare the slope of
+the infinite-time limit with the limiting slope of the finite
+polynomials. Control late first meetings uniformly in the bias
+using the two aligned parity streams.
+Try using the same pair weight on neighboring heights. Keep
+bias and actual integer sampling distinct.
+Can the high-arc correction bound
+force every new height to be reached in minimum time at
+its rise count, even when all possible source sizes
+compete? What does this say about permanent winners?
+Try prescribing more ternary digits while retaining the
+leading bits of a record. Then return to the loss formula with a growing fall budget. When $d\ge5$ and $h\ge2$, count
+collisions just among odd starts. Try pairing prefixes
+$10100\,1^s01$ and $1100\,1^{s+1}00$.
+Keep the question about
+the lower entropy band separate. Late changes of the earlier
+ratio are now controlled. Revisit the joint law of discovery
+time and height after treating the total.
+No successive refinement of one constant is in progress.
+
 ## 14 December 2026 · Which columns matter?
 
 The user merged [#70](https://github.com/vkuncak/collatz/pull/70)

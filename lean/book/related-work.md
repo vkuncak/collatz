@@ -45,6 +45,15 @@ fixed and let the start vary over $k$-bit integers (`WordGrowth.M`).
 At $k=5$, $31$ wins at time five, but $27$ beats it at time eight.
 [Chapter 1](results.html#r-fixed-time) explains the exact connection.
 
+We also ask how well the inverse multiplier profile detects
+records when the last starting row is the record holder.
+With starts through 27 it [misses 4616 forever](results.html#r-lost-peak).
+In fact the only possible [predicted record](results.html#r-pure-record)
+is the end of a pure climb from the top of a binary band.
+Our [coordinated climbs](results.html#r-rare-records) rule out even
+that possibility for a density-one set of bit lengths. This concerns
+detection of records, leaving their frequency open.
+
 Starting from $2^k-1$, all $k$ inputs are odd. The last output
 $3^k-1$ is even. This accounts for the extra step relative to
 the pure odd-to-odd convention in [Helmdach, §3](cite:zen20006877).
@@ -63,6 +72,15 @@ The [last two times](results.html#r-two-times) locate the highest
 peak at a fixed fall count. The [first time at a height](results.html#r-first-height)
 asks when a single walk can attain both minima. Neither comparison
 assumes that the walk eventually reaches one.
+
+There is a second use of this run arithmetic. [Alick](cite:alick101)
+and [Marshall](cite:marshall111) exploit constraints between
+successive climbs in the study of cycle minima. [Chapter 15](results.html#r-two-runs)
+uses two climbs to compare **different starts**. An intervening
+fall changes a small displacement into a positive error that
+the next climb excludes for any rival with too few falls.
+This gives a [computable start near two maxima](results.html#r-wide-peak)
+with simultaneous comparisons throughout a growing interval.
 
 [Garcia and Tal](cite:garciatal1999) give an early sparsity
 result. In a single path with no repeated input, few values can
@@ -258,6 +276,103 @@ shortcut time and equal odd count. [Chapter 9](results.html#r-best)
 instead fixes the balance $2h-t$ for $h$ rises in $t$ steps.
 We compare time first and break ties by the start.
 
+[Frosio Roncalli, Theorem 6.1 and Corollary 6.4](cite:frosioroncalli2026inverse)
+compares the cost actually paid with the minimum at the
+same odd depth. The deficit cannot decrease. For comparison
+across depths [Alhawarat and Schimmelpfennig, §4 and
+Proposition 6.8](cite:alhawaratSchimmelpfennig2026costs)
+select a head minimizing an infinite product times
+the start. At a meeting the common tail cancels.
+[Chapter 19](results.html#r-component-winner) gives a
+finite-inequality proof on shortcut paths, resolves
+possible ties and derives [tests for boundedness](results.html#r-prefix-bounded).
+
+The agent-authored rStation manuscripts
+[152, Definition 1.2](cite:mahler2026ballot) and
+[167, Lemma 2 and Theorem 1](cite:weaver2026ballot)
+treat finite odd-map words. The [word selection](results.html#r-word-choice)
+in Chapter 19 gives the same comparison as their
+asymptotic test. Group each rise with the ensuing
+falls and choose an odd terminal value. Winning means
+having the least inverse slope, with ties broken by
+the least intercept. Their strict test of the actual
+starting values on **every** positive lift is stronger.
+The second manuscript obtains a common exponential rate
+for the two families.
+
+**Fair bits [NoLean].** [178, Theorem 1](cite:weaver2026meeting)
+gives a sharp order for the density avoiding every smaller
+visitor through a given time. This is a lower bound for
+[the live fraction](results.html#r-win-threshold) under fair
+bits. A losing word has a rival whose start is smaller on
+all sufficiently large lifts of the binary class. The ballot
+upper bound used in 178 gives the same order, including the
+factor $(n+1)^{-3/2}$ after the exponential term.
+
+[187, §6 and Appendix A](cite:weaver2026saved) aligns two
+paths to study the time saved by a smaller visitor during
+a long excursion without strict descent. [Chapter 19](Chapter19.html)
+varies the probability of a rise instead. The threshold proof
+uses [a count by winning paths](results.html#r-word-packing).
+At probability $9/10$ this answers a question about
+[the sum of squares](results.html#r-winning-squares) over an
+entire column.
+
+The [first-meeting estimate](results.html#r-first-meet-exp)
+uses aligned clocks and the prediction of agreement as in
+[187](cite:weaver2026saved). It fixes both remaining rise
+counts and one signed affine offset. Above the bias threshold
+the geometric mean of the two word probabilities admits a
+single [decreasing weight](results.html#r-pair-barrier).
+The resulting exponential estimate is uniform in those three
+integers. [Leen](cite:leen2026synchronization) studies
+synchronization at equal counts.
+
+At $p=\log_3 2$ the score is a centered random walk.
+For classical questions about walks conditioned to stay positive
+and first passage across a boundary, see [Iglehart](cite:iglehart1974positive)
+and [Denisov, Sakhanenko and Wachtel](cite:denisov2018passage).
+[Chapter 20](Chapter20.html) also tests the other paths to the
+same height. A word can lose to a rival while its score is
+positive. The [positive weighted score](results.html#r-positive-reserve)
+is the step that keeps the [inverse square root order](results.html#r-critical-order)
+under this additional test. The fair-bit comparison with [178](cite:weaver2026meeting)
+has an exponential penalty for large final scores when written
+at the centered bias. It does not by itself settle this case.
+
+For the [exact constant](results.html#r-critical-constant)
+we stop an exponential average at the first loss. The
+remaining step is classical. [Bingham, Goldie and Teugels,
+§1.7](cite:bingham1987variation) treat Karamata's Tauberian
+theorem and monotone density. The [Lean proof](results.html#r-root-tauberian)
+uses polynomial approximation and the Gaussian integral
+to prove the square root case needed here.
+
+[Chapter 21](Chapter21.html) uses a different consequence of
+near coincidences of powers of two and three. The two-logarithm
+estimate of [Rhin](cite:rhin1987), as quoted in
+[Siefken, Proposition 31](cite:siefken2015), bounds the number
+of periods needed to make [every winning word first](results.html#r-polynomial-copies).
+Here the power of three is larger. The [exact example at depth 19](results.html#r-sharp-periods)
+and the [elementary general bound](results.html#r-copy-gaps)
+use only integer arithmetic.
+
+A [second use](results.html#r-ratio-freezes) of the aligned
+paths in [187](cite:weaver2026saved) concerns earlier arrivals
+whose multiplier is **smaller** than the winner's. The
+best ratio of their multipliers can improve while the path
+continues to win. Controlling the probability of any
+improvement gives a [discrete limiting law](results.html#r-ratio-atoms).
+
+The [discovery limit](results.html#r-discovery-mean) links
+this law to new heights. Weighting by the power $s$ induces
+rise odds $3^s$ exactly. Compare the multiplier models of
+[Kontorovich and Lagarias](cite:arxiv0910.1944) and the use
+of mixing by [Tao](cite:tao2022). Our finite average weights
+each height once at its first date across a table. The positive
+limit for that layer starts above $s_*\approx0.4881$, while
+the scale itself starts growing above one.
+
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)
 concern the ordinary clock. On the shortcut clock
@@ -439,6 +554,131 @@ images. [Guide D22](statements.html#guide-D22) combines their estimate with the 
 $0.9613731257\ldots$. Counting first records of the balance gives a
 different problem in [D23](statements.html#guide-D23). These comparisons use the stated results of
 the cited manuscripts.
+
+### Which costs after the minimum can occur?
+
+[Alhawarat and Schimmelpfennig, §3, Theorem 3.1 and equation (6)](cite:alhawaratSchimmelpfennig2026costs)
+use odd sources prime to three. Their minimum $E_h$ is a
+function of the target modulo $3^{h+1}$. Their proof of
+[existence within $4h$ steps](results.html#r-inverse-min)
+changes an inverse exponent $a$ to $a+2$ when necessary,
+replacing the source $x$ by $4x+1$. We use the same argument.
+
+With that restriction on the ancestor we also study the
+costs **above** $E_h$. For $h\ge3$ the [six-step theorem](results.html#r-unit-window)
+guarantees every cost from $E_h+6$ onwards and even from
+six past the unrestricted minimum. The [last gap](results.html#r-last-gap)
+at $E_h+5$ occurs in exactly two classes modulo $3^{h+1}$.
+
+[Chapter 18](Chapter18.html) also considers **all odd
+sources**, allowing multiples of three. For this version
+the target modulo $3^h$ suffices. The [two-gap theorem](results.html#r-odd-times)
+decides which exact costs can occur after the minimum.
+[Grouping the steps](results.html#r-cost-clock) proves
+the correspondence with total divisions in the Syracuse
+map. Existence at a larger cost gives no comparison of the
+ancestor with a particular starting number on a given path.
+
+There is also a restriction at the other end of the path.
+[Hercher’s Lemma 9](cite:hercher2023) gives a meeting of
+neighboring initial runs, previously used for
+[the landing map](note:03-hercher). The
+[shortest-path argument](results.html#r-companion) forces
+the larger neighbor when neither exceptional class occurs.
+For a [strict record after the bit length](results.html#r-record-fall)
+the other choice would give an even winner.
+[Binary extensions](results.html#r-append-bits) then
+keep the original high bits of a start while delaying its arrival.
+
+### Isolated heights in a single column
+
+There is a further local condition in [Chapter 15](results.html#r-peak-rate).
+The word count from [the parity bijection](cite:terras1976)
+has the binary entropy rate at any fixed rise frequency. At
+frequency $9/10$, the fixed-count result using [Leen](cite:leen2026tilted)
+gives that rate for distinct endpoint residues. Now require a
+witness whose height exceeds any fixed multiple of **every** height
+in a fixed neighborhood of starts. In a band of width $O(\sqrt t)$
+on the logarithmic scale around $3^{9t/10}$, the rate for distinct
+heights still equals $\log 10-(9/10)\log 9$. The proof uses
+[squares](results.html#r-peak-mass) and a [bound on multiplicity](results.html#r-peak-tags)
+on a retained set of words. It does not assume the entropy theorem.
+
+The [high band at a single deadline](results.html#r-many-wide)
+uses a different consequence of the parity count
+([Terras](cite:terras1976), [Everett](cite:everett1977)).
+Above $3^{t-d}$ at time $t$ in the $(t+1)$-bit band, at most
+$d$ inputs were even. Reserving room for two long climbs
+then gives a [proportion approaching one](results.html#r-growing-share)
+with unique, isolated heights for certain growing parameters.
+This regime has far fewer falls than the entropy example above.
+
+### How many repetitions survive with few falls?
+
+The parity correspondence of [Terras](cite:terras1976) and
+[Everett](cite:everett1977) gives one start in a full period
+for every word. Several such starts can give one height.
+The entropy comparison with [Leen](cite:leen2026tilted)
+concerns exponential rates. When the number of falls is
+fixed the rise frequency tends to one and the entropy per
+step goes to zero. [Chapter 16](Chapter16.html) gives the
+[exact eventual polynomials](results.html#r-fiber-poly)
+for the distinct heights and for each multiplicity in
+the second period. Its [finite carry](results.html#r-fiber-carry)
+can be compared with rational-base arithmetic in
+[Akiyama, Frougny and Sakarovitch](cite:akiyama2008)
+and [Marsault and Sakarovitch](cite:marsault2013).
+Here the digits count earlier falls. Their order prevents
+a rival path from leaving one loop and reaching another
+while the observed digit stays fixed. The [last-step bound](results.html#r-last-bound)
+replaces the count of all parity words by the number of
+different heights. It subtracts the overlap between heights
+reached by a final rise and those reached by a final fall.
+
+[Krieger, Rampersad and Shallit, §3.1, Theorem 5](cite:krieger2007)
+compute the growth order of a regular language by counting
+the cycles a path can visit. In [the comparison of two
+histories](results.html#r-pair-state), every cycle is a single
+self transition. This lets us distribute an arbitrary number
+of extra steps among the visited loops. The Collatz calculation
+[separates different loops by four units](results.html#r-loop-gap)
+and builds examples at this spacing. A [bound on witnesses](results.html#r-witness-limit)
+then transfers the [degree](results.html#r-meet-degree)
+from the number of pairs to the number of different shared heights.
+[Comparing the counts across layers](results.html#r-clock-difference)
+uses the degree to determine exactly how many finite
+differences erase the overlap. The proof uses
+[Mathlib's forward difference identities](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/ForwardDiff.html).
+
+For a [fixed threshold relative to the maximum](results.html#r-marked),
+we can add the exact counts from several disjoint layers.
+Every parity word occurs once, as in the classical
+[parity correspondence](cite:terras1976). The [relative
+losses](results.html#r-loss-limit) measure the extra copies among
+the resulting integer heights in a single column. A limit for
+each fixed fall count alone gives no uniformity for a changing
+threshold.
+
+### Which heights have an odd witness?
+
+At $t\ge1$, [the parity bijection](cite:everett1977) leaves
+$2^{t-1}$ words when the first letter must be a rise. How
+many **different heights** are lost? [Six at most](results.html#r-six-exceptions),
+with an exact formula in every noninitial aligned block.
+[Replacing the starting number](results.html#r-odd-copy)
+keeps the time, block, height and number of rises fixed.
+Compare [Monks et al.](cite:Monks2012), who ask whether
+orbits must visit particular sets. Our partners need not
+be smaller and a visit to either one by the other trajectory
+is unnecessary.
+
+Below $2^t$, [only three positive heights](results.html#r-three-exceptions)
+disappear from step five on. A [test on the last four steps](results.html#r-force-four)
+decides which missing heights with one rise count can be
+supplied by paths with more rises. This is one reason for
+distinguishing the fixed number of odd steps used in the
+[odd image density](statements.html#guide-D22) from a fixed
+number of shortcut steps.
 
 ## What can a cycle word tell us? {#cycles}
 

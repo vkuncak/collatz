@@ -1,0 +1,40 @@
+{
+  "chapter": 21,
+  "title": "When does a winning path discover its height?",
+  "subtitle": "Compare a path with the best earlier arrival. How many starts let it become first?",
+  "modules": [
+    {
+      "path": "Collatz/FirstWinner.lean",
+      "title": "First appearances in complete binary periods"
+    },
+    {
+      "path": "Collatz/CopyGap.lean",
+      "title": "Near ties and a sharp table size"
+    },
+    {
+      "path": "Collatz/RisingFloor.lean",
+      "title": "The ratio of the best earlier multiplier to the winner"
+    },
+    {
+      "path": "Collatz/MarginCode.lean",
+      "title": "Two ways to count close rivals"
+    },
+    {
+      "path": "Collatz/PartialPeriod.lean",
+      "title": "The last few rows of an arbitrary table"
+    },
+    {
+      "path": "Collatz/OnlyVisit.lean",
+      "title": "A permanent error at the unique peak"
+    },
+    {
+      "path": "Collatz/CornerRule.lean",
+      "title": "When the prediction misses a record"
+    }
+  ],
+  "expected_exercises": [
+    "21.1",
+    "21.2",
+    "21.3"
+  ]
+}

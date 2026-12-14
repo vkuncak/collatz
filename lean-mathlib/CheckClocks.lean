@@ -121,6 +121,105 @@ import CollatzAnalysis.ShiftEnergy
 import CollatzAnalysis.EqualHeights
 import CollatzAnalysis.RelativeHeight
 import CollatzAnalysis.IsolatedPeaks
+import CollatzAnalysis.RiseWindow
+import CollatzAnalysis.PeakInterior
+import CollatzAnalysis.PeakWords
+import CollatzAnalysis.PeakTags
+import CollatzAnalysis.PeakBand
+import CollatzAnalysis.DistinctPeaks
+import CollatzAnalysis.PeakRate
+import CollatzAnalysis.PeakTest
+import CollatzAnalysis.HighBand
+import CollatzAnalysis.PeakShare
+import CollatzAnalysis.GrowingShare
+import CollatzAnalysis.DigitLists
+import CollatzAnalysis.BandFibers
+import CollatzAnalysis.FiberWeights
+import CollatzAnalysis.CountInterpolation
+import CollatzAnalysis.ShiftedCounts
+import CollatzAnalysis.FiberPolynomial
+import CollatzAnalysis.LastStepSets
+import CollatzAnalysis.LastStepBound
+import CollatzAnalysis.DoubleHeights
+import CollatzAnalysis.DropFractions
+import CollatzAnalysis.DropLength
+import CollatzAnalysis.DroppedPowers
+import CollatzAnalysis.LoopDistance
+import CollatzAnalysis.WitnessBound
+import CollatzAnalysis.PathCounts
+import CollatzAnalysis.LoopCounts
+import CollatzAnalysis.LoopFamily
+import CollatzAnalysis.DegreeFromCounts
+import CollatzAnalysis.IntersectionDegree
+import CollatzAnalysis.FourthLayer
+import CollatzAnalysis.CountLeading
+import CollatzAnalysis.AdjacentCounts
+import CollatzAnalysis.Shortfall
+import CollatzAnalysis.HighValues
+import CollatzAnalysis.HighShortfall
+import CollatzAnalysis.HighLossRatio
+import CollatzAnalysis.SixExceptions
+import CollatzAnalysis.FirstExceptions
+import CollatzAnalysis.WordPacking
+import CollatzAnalysis.WalkRisk
+import CollatzAnalysis.WalkTilt
+import CollatzAnalysis.FadingWeights
+import CollatzAnalysis.PositiveDrift
+import CollatzAnalysis.CriticalDrift
+import CollatzAnalysis.PrefixLimit
+import CollatzAnalysis.LiveHeights
+import CollatzAnalysis.ExitMark
+import CollatzAnalysis.PairPrices
+import CollatzAnalysis.PairBarrier
+import CollatzAnalysis.PairLabel
+import CollatzAnalysis.PairMass
+import CollatzAnalysis.SquarePrice
+import CollatzAnalysis.LossByTime
+import CollatzAnalysis.AlignedCount
+import CollatzAnalysis.SavingSplit
+import CollatzAnalysis.GeometricTail
+import CollatzAnalysis.SquareTail
+import CollatzAnalysis.LossSeries
+import CollatzAnalysis.WinningBits
+import CollatzAnalysis.CriticalScore
+import CollatzAnalysis.LowVisits
+import CollatzAnalysis.CriticalBudget
+import CollatzAnalysis.ScorePacking
+import CollatzAnalysis.SeriesTransfer
+import CollatzAnalysis.PositiveReserve
+import CollatzAnalysis.CriticalUpper
+import CollatzAnalysis.CriticalVariance
+import CollatzAnalysis.CriticalOrder
+import CollatzAnalysis.WinningSlope
+import CollatzAnalysis.DiscountScore
+import CollatzAnalysis.DiscountSeries
+import CollatzAnalysis.CriticalTilt
+import CollatzAnalysis.SeriesSamples
+import CollatzAnalysis.GaussianPolys
+import CollatzAnalysis.IntervalPolys
+import CollatzAnalysis.RootPartial
+import CollatzAnalysis.RootDensity
+import CollatzAnalysis.CriticalConstant
+import CollatzAnalysis.LossClock
+import CollatzAnalysis.LateTest
+import CollatzAnalysis.UnitPowers
+import CollatzAnalysis.ColumnPowers
+import CollatzAnalysis.PowerThreshold
+import CollatzAnalysis.PolynomialCopies
+import CollatzAnalysis.RivalCount
+import CollatzAnalysis.ChangeCost
+import CollatzAnalysis.FixedRatio
+import CollatzAnalysis.RatioTests
+import CollatzAnalysis.RatioAtoms
+import CollatzAnalysis.HiddenRecords
+import CollatzAnalysis.CutError
+import CollatzAnalysis.CutScale
+import CollatzAnalysis.CopyGrid
+import CollatzAnalysis.GridCount
+import CollatzAnalysis.CutCurve
+import CollatzAnalysis.GridPowers
+import CollatzAnalysis.MovingGrid
+import CollatzAnalysis.DiscoveryMean
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1191,3 +1290,772 @@ import CollatzAnalysis.IsolatedPeaks
 #print axioms CollatzAnalysis.Pairs.excluded_limit
 #print axioms CollatzAnalysis.Pairs.excluded_bound
 #print axioms CollatzAnalysis.Pairs.isolated_lower
+#print axioms CollatzAnalysis.Pairs.centered_fall
+#print axioms CollatzAnalysis.Pairs.centered_rise
+#print axioms CollatzAnalysis.Pairs.centered_second
+#print axioms CollatzAnalysis.Pairs.loss_mean
+#print axioms CollatzAnalysis.Pairs.loss_nonneg
+#print axioms CollatzAnalysis.Pairs.loss_covers
+#print axioms CollatzAnalysis.Pairs.inject_sum
+#print axioms CollatzAnalysis.Pairs.boundary_small
+#print axioms CollatzAnalysis.Pairs.one_square
+#print axioms CollatzAnalysis.Pairs.boundary_count
+#print axioms CollatzAnalysis.Pairs.move_center
+#print axioms CollatzAnalysis.Pairs.inside_lower
+#print axioms CollatzAnalysis.Pairs.paid_nonneg
+#print axioms CollatzAnalysis.Pairs.paid_row
+#print axioms CollatzAnalysis.Pairs.center_split
+#print axioms CollatzAnalysis.Pairs.retained_mass
+#print axioms CollatzAnalysis.Pairs.retained_data
+#print axioms CollatzAnalysis.Pairs.retained_band
+#print axioms CollatzAnalysis.Pairs.short_rise_gap
+#print axioms CollatzAnalysis.Pairs.same_rises
+#print axioms CollatzAnalysis.Pairs.inside_alone
+#print axioms CollatzAnalysis.Pairs.tag_order
+#print axioms CollatzAnalysis.Pairs.tag_injective
+#print axioms CollatzAnalysis.Pairs.pay_tags
+#print axioms CollatzAnalysis.Pairs.distinct_lower
+#print axioms CollatzAnalysis.Pairs.distinct_upper
+#print axioms CollatzAnalysis.Pairs.rise_interval
+#print axioms CollatzAnalysis.Pairs.window_from_word
+#print axioms CollatzAnalysis.Pairs.destination_window
+#print axioms CollatzAnalysis.Pairs.square_rpow
+#print axioms CollatzAnalysis.Pairs.paid_interval
+#print axioms CollatzAnalysis.Pairs.count_by_mass
+#print axioms CollatzAnalysis.Pairs.peak_iff
+#print axioms CollatzAnalysis.Pairs.inside_restrict
+#print axioms CollatzAnalysis.Pairs.included
+#print axioms CollatzAnalysis.Pairs.peak_mass
+#print axioms CollatzAnalysis.Pairs.peak_upper
+#print axioms CollatzAnalysis.Pairs.peak_count
+#print axioms CollatzAnalysis.Pairs.log_bounds
+#print axioms CollatzAnalysis.Pairs.root_rate
+#print axioms CollatzAnalysis.Pairs.rate_from_counts
+#print axioms CollatzAnalysis.Pairs.peak_rate
+#print axioms CollatzAnalysis.Pairs.exponent_positive
+#print axioms CollatzAnalysis.Pairs.count_grows
+#print axioms CollatzAnalysis.Pairs.fraction_mem
+#print axioms CollatzAnalysis.Pairs.central_iff
+#print axioms CollatzAnalysis.Pairs.window_test
+#print axioms CollatzAnalysis.Pairs.found_iff
+#print axioms CollatzAnalysis.Pairs.kept_in_test
+#print axioms CollatzAnalysis.Pairs.test_in_band
+#print axioms CollatzAnalysis.Pairs.found_mass
+#print axioms CollatzAnalysis.Pairs.found_card
+#print axioms CollatzAnalysis.Pairs.list_bounds
+#print axioms CollatzAnalysis.Pairs.list_rate
+#print axioms CollatzAnalysis.Pairs.list_squares
+#print axioms CollatzAnalysis.Peaks.mem_high
+#print axioms CollatzAnalysis.Peaks.high_by_budget
+#print axioms CollatzAnalysis.Peaks.mem_point
+#print axioms CollatzAnalysis.Peaks.high_inj
+#print axioms CollatzAnalysis.Peaks.height_count
+#print axioms CollatzAnalysis.Peaks.at_most_rows
+#print axioms CollatzAnalysis.Peaks.layer
+#print axioms CollatzAnalysis.Peaks.layer_size
+#print axioms CollatzAnalysis.Peaks.high_count
+#print axioms CollatzAnalysis.Peaks.padded_count
+#print axioms CollatzAnalysis.Peaks.sum_le_one
+#print axioms CollatzAnalysis.Peaks.high_upper
+#print axioms CollatzAnalysis.Peaks.delete_cost
+#print axioms CollatzAnalysis.Peaks.relative_delete
+#print axioms CollatzAnalysis.Peaks.compare_counts
+#print axioms CollatzAnalysis.Peaks.finite_share
+#print axioms CollatzAnalysis.Peaks.rows_pos
+#print axioms CollatzAnalysis.Peaks.share_bounds
+#print axioms CollatzAnalysis.Peaks.share_tends_one
+#print axioms CollatzAnalysis.Peaks.reserve_power
+#print axioms CollatzAnalysis.Peaks.growing_error
+#print axioms CollatzAnalysis.Peaks.growing_share
+#print axioms CollatzAnalysis.Peaks.growing_limit
+#print axioms CollatzAnalysis.Collisions.mem_lists
+#print axioms CollatzAnalysis.Collisions.sum_lists
+#print axioms CollatzAnalysis.Collisions.sum_step
+#print axioms CollatzAnalysis.Collisions.count_routes
+#print axioms CollatzAnalysis.Collisions.mult_eq
+#print axioms CollatzAnalysis.Collisions.mult_pos
+#print axioms CollatzAnalysis.Collisions.row_length
+#print axioms CollatzAnalysis.Collisions.mem_bandRows
+#print axioms CollatzAnalysis.Collisions.actual_height
+#print axioms CollatzAnalysis.Collisions.row_in_band
+#print axioms CollatzAnalysis.Collisions.row_unique
+#print axioms CollatzAnalysis.Collisions.every_row
+#print axioms CollatzAnalysis.Collisions.all_heights
+#print axioms CollatzAnalysis.Collisions.all_witnesses
+#print axioms CollatzAnalysis.Collisions.by_witness
+#print axioms CollatzAnalysis.Collisions.total_histogram
+#print axioms CollatzAnalysis.Collisions.total_distinct
+#print axioms CollatzAnalysis.Collisions.score_stable
+#print axioms CollatzAnalysis.Collisions.diff_zero
+#print axioms CollatzAnalysis.Collisions.diff_step
+#print axioms CollatzAnalysis.Collisions.shift_add
+#print axioms CollatzAnalysis.Collisions.propagate
+#print axioms CollatzAnalysis.Collisions.higher_zero
+#print axioms CollatzAnalysis.Collisions.interpolate
+#print axioms CollatzAnalysis.Collisions.formula_degree
+#print axioms CollatzAnalysis.Collisions.formula_eval
+#print axioms CollatzAnalysis.Collisions.prefix_add
+#print axioms CollatzAnalysis.Collisions.prefix_zero
+#print axioms CollatzAnalysis.Collisions.prefix_stable
+#print axioms CollatzAnalysis.Collisions.in_run
+#print axioms CollatzAnalysis.Collisions.prefix_diff
+#print axioms CollatzAnalysis.Collisions.total_diff
+#print axioms CollatzAnalysis.Collisions.total_formula
+#print axioms CollatzAnalysis.Collisions.distinct_formula
+#print axioms CollatzAnalysis.Collisions.histogram_formula
+#print axioms CollatzAnalysis.Collisions.actual_formula
+#print axioms CollatzAnalysis.Collisions.same_images
+#print axioms CollatzAnalysis.Collisions.fall_card
+#print axioms CollatzAnalysis.Collisions.rise_card
+#print axioms CollatzAnalysis.Collisions.last_union
+#print axioms CollatzAnalysis.Collisions.count_last
+#print axioms CollatzAnalysis.Collisions.in_overlap
+#print axioms CollatzAnalysis.Collisions.shared
+#print axioms CollatzAnalysis.Collisions.shared_pos
+#print axioms CollatzAnalysis.Collisions.shared_unique
+#print axioms CollatzAnalysis.Collisions.list_size
+#print axioms CollatzAnalysis.Collisions.at_zero
+#print axioms CollatzAnalysis.Collisions.one_count
+#print axioms CollatzAnalysis.Collisions.ceiling_zero
+#print axioms CollatzAnalysis.Collisions.ceiling_step
+#print axioms CollatzAnalysis.Collisions.last_bound
+#print axioms CollatzAnalysis.Collisions.through_three
+#print axioms CollatzAnalysis.Collisions.residues_card
+#print axioms CollatzAnalysis.Collisions.small_corners
+#print axioms CollatzAnalysis.Collisions.one_rise_size
+#print axioms CollatzAnalysis.Collisions.ceiling_back
+#print axioms CollatzAnalysis.Collisions.ceiling_iff
+#print axioms CollatzAnalysis.Collisions.mult_sum
+#print axioms CollatzAnalysis.Collisions.two_mult
+#print axioms CollatzAnalysis.Collisions.two_loss
+#print axioms CollatzAnalysis.Collisions.double_count
+#print axioms CollatzAnalysis.Collisions.single_count
+#print axioms CollatzAnalysis.Collisions.decay_pos
+#print axioms CollatzAnalysis.Collisions.decay_le
+#print axioms CollatzAnalysis.Collisions.odd_one
+#print axioms CollatzAnalysis.Collisions.odd_nine
+#print axioms CollatzAnalysis.Collisions.odd_power
+#print axioms CollatzAnalysis.Collisions.odd_step
+#print axioms CollatzAnalysis.Collisions.odd_not_even
+#print axioms CollatzAnalysis.Collisions.same_twos
+#print axioms CollatzAnalysis.Collisions.odd_scale
+#print axioms CollatzAnalysis.Collisions.scaled_odd
+#print axioms CollatzAnalysis.Collisions.step_unique
+#print axioms CollatzAnalysis.Collisions.drop_odd
+#print axioms CollatzAnalysis.Collisions.drop_bounds
+#print axioms CollatzAnalysis.Collisions.step_larger
+#print axioms CollatzAnalysis.Collisions.drop_unique
+#print axioms CollatzAnalysis.Collisions.drop_nine
+#print axioms CollatzAnalysis.Collisions.drop_four
+#print axioms CollatzAnalysis.Collisions.drop_one
+#print axioms CollatzAnalysis.Collisions.drop_gap_one
+#print axioms CollatzAnalysis.Collisions.drop_gap
+#print axioms CollatzAnalysis.Collisions.dropped_one
+#print axioms CollatzAnalysis.Collisions.dropped_more
+#print axioms CollatzAnalysis.Collisions.dropped_decay
+#print axioms CollatzAnalysis.Collisions.dropped_step
+#print axioms CollatzAnalysis.Collisions.drop_scale_pos
+#print axioms CollatzAnalysis.Collisions.dropped_eq_zero
+#print axioms CollatzAnalysis.Collisions.dropped_gap
+#print axioms CollatzAnalysis.Collisions.dropped_min
+#print axioms CollatzAnalysis.Collisions.deficit_step
+#print axioms CollatzAnalysis.Collisions.deficit_zero
+#print axioms CollatzAnalysis.Collisions.accumulated
+#print axioms CollatzAnalysis.Collisions.loop_separation
+#print axioms CollatzAnalysis.Collisions.room_first
+#print axioms CollatzAnalysis.Collisions.room_move
+#print axioms CollatzAnalysis.Collisions.room_pos
+#print axioms CollatzAnalysis.Collisions.room_spent
+#print axioms CollatzAnalysis.Collisions.correction_window
+#print axioms CollatzAnalysis.Collisions.digits_inj
+#print axioms CollatzAnalysis.Collisions.mult_window
+#print axioms CollatzAnalysis.Collisions.uniform_mult
+#print axioms CollatzAnalysis.Collisions.positive_mult_bound
+#print axioms CollatzAnalysis.Collisions.mem_children
+#print axioms CollatzAnalysis.Collisions.cont_zero
+#print axioms CollatzAnalysis.Collisions.add_pair
+#print axioms CollatzAnalysis.Collisions.cont_succ
+#print axioms CollatzAnalysis.Collisions.matching_size
+#print axioms CollatzAnalysis.Collisions.matching_image
+#print axioms CollatzAnalysis.Collisions.overlap_le_pairs
+#print axioms CollatzAnalysis.Collisions.pairs_witnesses
+#print axioms CollatzAnalysis.Collisions.pairs_le_overlap
+#print axioms CollatzAnalysis.Collisions.grows_prefix
+#print axioms CollatzAnalysis.Collisions.grows_zero
+#print axioms CollatzAnalysis.Collisions.grows_add
+#print axioms CollatzAnalysis.Collisions.grows_sum
+#print axioms CollatzAnalysis.Collisions.grows_next
+#print axioms CollatzAnalysis.Collisions.grows_repeat
+#print axioms CollatzAnalysis.Collisions.path_bound
+#print axioms CollatzAnalysis.Collisions.matching_grows
+#print axioms CollatzAnalysis.Collisions.overlap_upper
+#print axioms CollatzAnalysis.Collisions.cont_move
+#print axioms CollatzAnalysis.Collisions.wait_step
+#print axioms CollatzAnalysis.Collisions.wait_switch
+#print axioms CollatzAnalysis.Collisions.wait_always
+#print axioms CollatzAnalysis.Collisions.many_loops
+#print axioms CollatzAnalysis.Collisions.first_choices
+#print axioms CollatzAnalysis.Collisions.matching_lower
+#print axioms CollatzAnalysis.Collisions.overlap_lower
+#print axioms CollatzAnalysis.Collisions.positive_leading
+#print axioms CollatzAnalysis.Collisions.eval_degree_le
+#print axioms CollatzAnalysis.Collisions.degree_from_bounds
+#print axioms CollatzAnalysis.Collisions.threshold_mono
+#print axioms CollatzAnalysis.Collisions.threshold_enough
+#print axioms CollatzAnalysis.Collisions.translated_eval
+#print axioms CollatzAnalysis.Collisions.distinct_from
+#print axioms CollatzAnalysis.Collisions.shared_polynomial
+#print axioms CollatzAnalysis.Collisions.lower_from
+#print axioms CollatzAnalysis.Collisions.intersection_degree
+#print axioms CollatzAnalysis.Collisions.two_shared
+#print axioms CollatzAnalysis.Collisions.overlap_four
+#print axioms CollatzAnalysis.Collisions.deficit_recurrence
+#print axioms CollatzAnalysis.Collisions.fourth_shortfall
+#print axioms CollatzAnalysis.Collisions.deficit_add
+#print axioms CollatzAnalysis.Collisions.shortfall_lower
+#print axioms CollatzAnalysis.Collisions.eval_diff
+#print axioms CollatzAnalysis.Collisions.diff_beyond
+#print axioms CollatzAnalysis.Collisions.diff_leading
+#print axioms CollatzAnalysis.Collisions.leading_from_diff
+#print axioms CollatzAnalysis.Collisions.count_difference
+#print axioms CollatzAnalysis.Collisions.collapse_layer
+#print axioms CollatzAnalysis.Collisions.top_positive
+#print axioms CollatzAnalysis.Collisions.diff_later
+#print axioms CollatzAnalysis.Collisions.adjacent_iff
+#print axioms CollatzAnalysis.Collisions.adjacent_clock
+#print axioms CollatzAnalysis.Collisions.same_clock
+#print axioms CollatzAnalysis.Collisions.universal_clock
+#print axioms CollatzAnalysis.Collisions.shortfall_rule
+#print axioms CollatzAnalysis.Collisions.rise_difference
+#print axioms CollatzAnalysis.Collisions.excess_zero
+#print axioms CollatzAnalysis.Collisions.shortfall_diff
+#print axioms CollatzAnalysis.Collisions.shortfall_polynomial
+#print axioms CollatzAnalysis.Collisions.top_first
+#print axioms CollatzAnalysis.Collisions.top_step
+#print axioms CollatzAnalysis.Collisions.top_apart
+#print axioms CollatzAnalysis.Collisions.top_size
+#print axioms CollatzAnalysis.Collisions.zero_layer
+#print axioms CollatzAnalysis.Collisions.value_le_rows
+#print axioms CollatzAnalysis.Collisions.loss_plus
+#print axioms CollatzAnalysis.Collisions.zero_loss
+#print axioms CollatzAnalysis.Collisions.step_loss
+#print axioms CollatzAnalysis.Collisions.top_losses
+#print axioms CollatzAnalysis.Collisions.excess_zero_iff
+#print axioms CollatzAnalysis.Collisions.least_loss
+#print axioms CollatzAnalysis.Collisions.least_loss_iff
+#print axioms CollatzAnalysis.Collisions.excess_lower
+#print axioms CollatzAnalysis.Collisions.start_increases
+#print axioms CollatzAnalysis.Collisions.start_late
+#print axioms CollatzAnalysis.Collisions.abundance_rows
+#print axioms CollatzAnalysis.Collisions.abundance_step
+#print axioms CollatzAnalysis.Collisions.diff_succ_eq
+#print axioms CollatzAnalysis.Collisions.abundance_top
+#print axioms CollatzAnalysis.Collisions.diff_ext_tail
+#print axioms CollatzAnalysis.Collisions.diff_additive
+#print axioms CollatzAnalysis.Collisions.bandExcess_three
+#print axioms CollatzAnalysis.Collisions.add_last
+#print axioms CollatzAnalysis.Collisions.short_difference
+#print axioms CollatzAnalysis.Collisions.excess_top
+#print axioms CollatzAnalysis.Collisions.excess_polynomial
+#print axioms CollatzAnalysis.Collisions.band_excess_high
+#print axioms CollatzAnalysis.Collisions.loss_decompose
+#print axioms CollatzAnalysis.Collisions.loss_top
+#print axioms CollatzAnalysis.Collisions.loss_polynomial
+#print axioms CollatzAnalysis.Collisions.equal_degree_limit
+#print axioms CollatzAnalysis.Collisions.ratio_limit
+#print axioms CollatzAnalysis.Collisions.high_polynomial
+#print axioms CollatzAnalysis.Collisions.normalized_loss
+#print axioms CollatzAnalysis.Collisions.loss_limit
+#print axioms CollatzAnalysis.Collisions.excess_limit
+#print axioms CollatzAnalysis.Collisions.mem_starts
+#print axioms CollatzAnalysis.Collisions.mem_block_heights
+#print axioms CollatzAnalysis.Collisions.mem_odd_heights
+#print axioms CollatzAnalysis.Collisions.mem_removed_layers
+#print axioms CollatzAnalysis.Collisions.removed_heights
+#print axioms CollatzAnalysis.Collisions.missing_inj
+#print axioms CollatzAnalysis.Collisions.removed_layers_size
+#print axioms CollatzAnalysis.Collisions.six_exceptions
+#print axioms CollatzAnalysis.Collisions.in_one
+#print axioms CollatzAnalysis.Collisions.lost_at_top
+#print axioms CollatzAnalysis.Collisions.four_at_top
+#print axioms CollatzAnalysis.Collisions.first_losses
+#print axioms CollatzAnalysis.Collisions.initial_size
+#print axioms CollatzAnalysis.Collisions.three_exceptions
+#print axioms CollatzAnalysis.Collisions.removed_initial
+#print axioms CollatzAnalysis.Collisions.four_initial
+#print axioms CollatzAnalysis.Survival.mem_pool
+#print axioms CollatzAnalysis.Survival.wt_nonneg
+#print axioms CollatzAnalysis.Survival.mass_nonneg
+#print axioms CollatzAnalysis.Survival.score_nonneg
+#print axioms CollatzAnalysis.Survival.score_split
+#print axioms CollatzAnalysis.Survival.wt_split
+#print axioms CollatzAnalysis.Survival.charging
+#print axioms CollatzAnalysis.Survival.decode
+#print axioms CollatzAnalysis.Survival.enough_slips
+#print axioms CollatzAnalysis.Survival.total_fee
+#print axioms CollatzAnalysis.Survival.packing
+#print axioms CollatzAnalysis.Survival.packing_interval
+#print axioms CollatzAnalysis.Survival.score_append
+#print axioms CollatzAnalysis.Survival.factor_append
+#print axioms CollatzAnalysis.Survival.factor_pos
+#print axioms CollatzAnalysis.Survival.risk_nonneg
+#print axioms CollatzAnalysis.Survival.risk_append
+#print axioms CollatzAnalysis.Survival.factor_two
+#print axioms CollatzAnalysis.Survival.risk_exact
+#print axioms CollatzAnalysis.Survival.score_iff
+#print axioms CollatzAnalysis.Survival.risk_prefix
+#print axioms CollatzAnalysis.Survival.small_end
+#print axioms CollatzAnalysis.Survival.small_budget
+#print axioms CollatzAnalysis.Survival.tilt_pos
+#print axioms CollatzAnalysis.Survival.mass_mono
+#print axioms CollatzAnalysis.Survival.mass_mean
+#print axioms CollatzAnalysis.Survival.mass_le_one
+#print axioms CollatzAnalysis.Survival.wins_le
+#print axioms CollatzAnalysis.Survival.factor_mean
+#print axioms CollatzAnalysis.Survival.risk_mean
+#print axioms CollatzAnalysis.Survival.capped_mean
+#print axioms CollatzAnalysis.Survival.front_le
+#print axioms CollatzAnalysis.Survival.subcritical_le
+#print axioms CollatzAnalysis.Survival.prepend
+#print axioms CollatzAnalysis.Survival.initial_risk
+#print axioms CollatzAnalysis.Survival.safe_mass
+#print axioms CollatzAnalysis.Survival.smooth_step
+#print axioms CollatzAnalysis.Survival.smooth_nonneg
+#print axioms CollatzAnalysis.Survival.partial_step
+#print axioms CollatzAnalysis.Survival.smooth_total
+#print axioms CollatzAnalysis.Survival.smooth_bound
+#print axioms CollatzAnalysis.Survival.twice_bound
+#print axioms CollatzAnalysis.Survival.tail_upper
+#print axioms CollatzAnalysis.Survival.tail_lower
+#print axioms CollatzAnalysis.Survival.transfer
+#print axioms CollatzAnalysis.Survival.shrink_pos
+#print axioms CollatzAnalysis.Survival.smooth_packing
+#print axioms CollatzAnalysis.Survival.positive_floor
+#print axioms CollatzAnalysis.Survival.drift_eq
+#print axioms CollatzAnalysis.Survival.tilt_zero
+#print axioms CollatzAnalysis.Survival.tilt_deriv
+#print axioms CollatzAnalysis.Survival.two_costs
+#print axioms CollatzAnalysis.Survival.positive_share
+#print axioms CollatzAnalysis.Survival.negative_drift
+#print axioms CollatzAnalysis.Survival.snoc_ballot
+#print axioms CollatzAnalysis.Survival.value_mean
+#print axioms CollatzAnalysis.Survival.pot_nonneg
+#print axioms CollatzAnalysis.Survival.value_nonneg
+#print axioms CollatzAnalysis.Survival.pot_step
+#print axioms CollatzAnalysis.Survival.mean_step
+#print axioms CollatzAnalysis.Survival.value_step
+#print axioms CollatzAnalysis.Survival.value_zero
+#print axioms CollatzAnalysis.Survival.tilt_critical
+#print axioms CollatzAnalysis.Survival.potential_bound
+#print axioms CollatzAnalysis.Survival.endpoint_upper
+#print axioms CollatzAnalysis.Survival.critical_vanish
+#print axioms CollatzAnalysis.Survival.threshold
+#print axioms CollatzAnalysis.Survival.squares_survive
+#print axioms CollatzAnalysis.Survival.flag_prefix
+#print axioms CollatzAnalysis.Survival.probability_anti
+#print axioms CollatzAnalysis.Survival.probability_limit
+#print axioms CollatzAnalysis.Survival.early_limit
+#print axioms CollatzAnalysis.Survival.early_bounds
+#print axioms CollatzAnalysis.Survival.prefix_limit
+#print axioms CollatzAnalysis.Survival.restrict_uniform
+#print axioms CollatzAnalysis.Survival.live_closed
+#print axioms CollatzAnalysis.Survival.share_pos
+#print axioms CollatzAnalysis.Survival.live_start
+#print axioms CollatzAnalysis.Survival.live_end
+#print axioms CollatzAnalysis.Survival.live_square
+#print axioms CollatzAnalysis.Survival.mem_rows
+#print axioms CollatzAnalysis.Survival.winning_injective
+#print axioms CollatzAnalysis.Survival.winning_count
+#print axioms CollatzAnalysis.Survival.winning_sum
+#print axioms CollatzAnalysis.Survival.normalized_winners
+#print axioms CollatzAnalysis.Survival.squared_share
+#print axioms CollatzAnalysis.Survival.positive_square_limit
+#print axioms CollatzAnalysis.Survival.two_rises_only
+#print axioms CollatzAnalysis.Survival.share_bounds
+#print axioms CollatzAnalysis.Survival.mark_high
+#print axioms CollatzAnalysis.Survival.mark_range
+#print axioms CollatzAnalysis.Survival.mark_step
+#print axioms CollatzAnalysis.Survival.mark_low
+#print axioms CollatzAnalysis.Survival.mark_up
+#print axioms CollatzAnalysis.Survival.mark_down
+#print axioms CollatzAnalysis.Survival.mark_uniform
+#print axioms CollatzAnalysis.Survival.favored
+#print axioms CollatzAnalysis.Survival.cross_gap
+#print axioms CollatzAnalysis.Survival.pair_tilt
+#print axioms CollatzAnalysis.Survival.pair_powers
+#print axioms CollatzAnalysis.Survival.prices
+#print axioms CollatzAnalysis.Survival.rebate_range
+#print axioms CollatzAnalysis.Survival.prices_exist
+#print axioms CollatzAnalysis.Survival.outer_small
+#print axioms CollatzAnalysis.Survival.outer_range
+#print axioms CollatzAnalysis.Survival.signal_range
+#print axioms CollatzAnalysis.Survival.shield_range
+#print axioms CollatzAnalysis.Survival.shield_pos
+#print axioms CollatzAnalysis.Survival.speed_range
+#print axioms CollatzAnalysis.Survival.shield_pay
+#print axioms CollatzAnalysis.Survival.large_shift
+#print axioms CollatzAnalysis.Survival.shift_cost
+#print axioms CollatzAnalysis.Survival.pay_mismatch
+#print axioms CollatzAnalysis.Survival.pay_high
+#print axioms CollatzAnalysis.Survival.signal_mean
+#print axioms CollatzAnalysis.Survival.pay_match
+#print axioms CollatzAnalysis.Survival.label_cons
+#print axioms CollatzAnalysis.Survival.extend_injective
+#print axioms CollatzAnalysis.Survival.imbalance_bound
+#print axioms CollatzAnalysis.Survival.imbalance_gap
+#print axioms CollatzAnalysis.Survival.label_valid
+#print axioms CollatzAnalysis.Survival.step_even
+#print axioms CollatzAnalysis.Survival.step_odd
+#print axioms CollatzAnalysis.Survival.step_different
+#print axioms CollatzAnalysis.Survival.unit_pos
+#print axioms CollatzAnalysis.Survival.bridge_cons
+#print axioms CollatzAnalysis.Survival.joint_sum
+#print axioms CollatzAnalysis.Survival.joint_step
+#print axioms CollatzAnalysis.Survival.branch_wrong
+#print axioms CollatzAnalysis.Survival.branch_bound
+#print axioms CollatzAnalysis.Survival.branch_cases
+#print axioms CollatzAnalysis.Survival.estimate_start
+#print axioms CollatzAnalysis.Survival.branch_price
+#print axioms CollatzAnalysis.Survival.step_match_bound
+#print axioms CollatzAnalysis.Survival.step_mismatch_bound
+#print axioms CollatzAnalysis.Survival.joint_decay
+#print axioms CollatzAnalysis.Survival.first_meet_exp
+#print axioms CollatzAnalysis.Survival.square_slope
+#print axioms CollatzAnalysis.Survival.square_speed
+#print axioms CollatzAnalysis.Survival.square_meeting
+#print axioms CollatzAnalysis.Survival.fresh_flag
+#print axioms CollatzAnalysis.Survival.first_change
+#print axioms CollatzAnalysis.Survival.first_cover
+#print axioms CollatzAnalysis.Survival.first_upper
+#print axioms CollatzAnalysis.Survival.have_ticket
+#print axioms CollatzAnalysis.Survival.paid_tickets
+#print axioms CollatzAnalysis.Survival.large_saving
+#print axioms CollatzAnalysis.Survival.cover_sum
+#print axioms CollatzAnalysis.Survival.wt_cancel
+#print axioms CollatzAnalysis.Survival.bridge_pays
+#print axioms CollatzAnalysis.Survival.words_card
+#print axioms CollatzAnalysis.Survival.count_addresses
+#print axioms CollatzAnalysis.Survival.have_address
+#print axioms CollatzAnalysis.Survival.small_saving
+#print axioms CollatzAnalysis.Survival.small_factor
+#print axioms CollatzAnalysis.Survival.big_factor
+#print axioms CollatzAnalysis.Survival.saving_rate
+#print axioms CollatzAnalysis.Survival.SavingRate.positive
+#print axioms CollatzAnalysis.Survival.saving_bound
+#print axioms CollatzAnalysis.Survival.first_loss_bound
+#print axioms CollatzAnalysis.Survival.first_step_error
+#print axioms CollatzAnalysis.Survival.geom_point
+#print axioms CollatzAnalysis.Survival.absorb_poly
+#print axioms CollatzAnalysis.Survival.tail_sequence
+#print axioms CollatzAnalysis.Survival.survival_error
+#print axioms CollatzAnalysis.Survival.exponential_error
+#print axioms CollatzAnalysis.Survival.base_bounds
+#print axioms CollatzAnalysis.Survival.pay_addresses
+#print axioms CollatzAnalysis.Survival.pair_span
+#print axioms CollatzAnalysis.Survival.span_large
+#print axioms CollatzAnalysis.Survival.square_interval
+#print axioms CollatzAnalysis.Survival.square_error_zero
+#print axioms CollatzAnalysis.Survival.squared_share_interval
+#print axioms CollatzAnalysis.Survival.odds_pos
+#print axioms CollatzAnalysis.Survival.one_odds
+#print axioms CollatzAnalysis.Survival.odds_rise
+#print axioms CollatzAnalysis.Survival.wt_odds
+#print axioms CollatzAnalysis.Survival.loss_at_real
+#print axioms CollatzAnalysis.Survival.wins_zero
+#print axioms CollatzAnalysis.Survival.losses_sum
+#print axioms CollatzAnalysis.Survival.survived_real
+#print axioms CollatzAnalysis.Survival.loss_poly_entire
+#print axioms CollatzAnalysis.Survival.patch_open
+#print axioms CollatzAnalysis.Survival.patch_mem
+#print axioms CollatzAnalysis.Survival.patch_bound
+#print axioms CollatzAnalysis.Survival.patch_control
+#print axioms CollatzAnalysis.Survival.patch_summable
+#print axioms CollatzAnalysis.Survival.analytic_extension
+#print axioms CollatzAnalysis.Survival.survival_analytic
+#print axioms CollatzAnalysis.Survival.survival_exact
+#print axioms CollatzAnalysis.Survival.survival_zero
+#print axioms CollatzAnalysis.Survival.not_analytic_threshold
+#print axioms CollatzAnalysis.Survival.mass_fraction
+#print axioms CollatzAnalysis.Survival.block_formula
+#print axioms CollatzAnalysis.Survival.block_half
+#print axioms CollatzAnalysis.Survival.block_error
+#print axioms CollatzAnalysis.Survival.rounded_wins
+#print axioms CollatzAnalysis.Survival.winning_bits
+#print axioms CollatzAnalysis.Survival.limit_with_bits
+#print axioms CollatzAnalysis.Survival.assets_mean
+#print axioms CollatzAnalysis.Survival.credit_nonneg
+#print axioms CollatzAnalysis.Survival.score_mean
+#print axioms CollatzAnalysis.Survival.prefix_price
+#print axioms CollatzAnalysis.Survival.credit_mean
+#print axioms CollatzAnalysis.Survival.assets_anti
+#print axioms CollatzAnalysis.Survival.capital_anti
+#print axioms CollatzAnalysis.Survival.capital_nonneg
+#print axioms CollatzAnalysis.Survival.capital_limit
+#print axioms CollatzAnalysis.Survival.ballot_closed
+#print axioms CollatzAnalysis.Survival.ballot_step
+#print axioms CollatzAnalysis.Survival.ballot_mono
+#print axioms CollatzAnalysis.Survival.ballot_start
+#print axioms CollatzAnalysis.Survival.ballot_assets
+#print axioms CollatzAnalysis.Survival.low_exact
+#print axioms CollatzAnalysis.Survival.low_nonneg
+#print axioms CollatzAnalysis.Survival.visits_mean
+#print axioms CollatzAnalysis.Survival.visits_nonneg
+#print axioms CollatzAnalysis.Survival.visits_drop
+#print axioms CollatzAnalysis.Survival.visits_sum
+#print axioms CollatzAnalysis.Survival.visits_front
+#print axioms CollatzAnalysis.Survival.critical_rates
+#print axioms CollatzAnalysis.Survival.risk_increment
+#print axioms CollatzAnalysis.Survival.decay_line
+#print axioms CollatzAnalysis.Survival.risk_charge
+#print axioms CollatzAnalysis.Survival.burden_price
+#print axioms CollatzAnalysis.Survival.total_burden
+#print axioms CollatzAnalysis.Survival.capped_credit
+#print axioms CollatzAnalysis.Survival.budget_floor
+#print axioms CollatzAnalysis.Survival.recover_record
+#print axioms CollatzAnalysis.Survival.total_price
+#print axioms CollatzAnalysis.Survival.score_packing
+#print axioms CollatzAnalysis.Survival.spread_nonneg
+#print axioms CollatzAnalysis.Survival.spread_total
+#print axioms CollatzAnalysis.Survival.spread_bound
+#print axioms CollatzAnalysis.Survival.spread_transfer
+#print axioms CollatzAnalysis.Survival.capital_packing
+#print axioms CollatzAnalysis.Survival.reserve_pos
+#print axioms CollatzAnalysis.Survival.tilt_quadratic
+#print axioms CollatzAnalysis.Survival.tilted_bound
+#print axioms CollatzAnalysis.Survival.critical_upper
+#print axioms CollatzAnalysis.Survival.step_variance
+#print axioms CollatzAnalysis.Survival.conditional_square
+#print axioms CollatzAnalysis.Survival.capital_second
+#print axioms CollatzAnalysis.Survival.finite_cauchy
+#print axioms CollatzAnalysis.Survival.capital_square
+#print axioms CollatzAnalysis.Survival.sqrt_sum
+#print axioms CollatzAnalysis.Survival.critical_second
+#print axioms CollatzAnalysis.Survival.critical_lower
+#print axioms CollatzAnalysis.Survival.critical_order
+#print axioms CollatzAnalysis.Survival.monomial_slope
+#print axioms CollatzAnalysis.Survival.pattern_slope
+#print axioms CollatzAnalysis.Survival.finite_slope
+#print axioms CollatzAnalysis.Survival.limiting_slope
+#print axioms CollatzAnalysis.Survival.trunc_bounds
+#print axioms CollatzAnalysis.Survival.trunc_limit
+#print axioms CollatzAnalysis.Survival.retained_limit
+#print axioms CollatzAnalysis.Survival.retained_mean
+#print axioms CollatzAnalysis.Survival.retained_bounds
+#print axioms CollatzAnalysis.Survival.child_cost
+#print axioms CollatzAnalysis.Survival.discount_mean
+#print axioms CollatzAnalysis.Survival.mean_cost
+#print axioms CollatzAnalysis.Survival.retained_step
+#print axioms CollatzAnalysis.Survival.discount_range
+#print axioms CollatzAnalysis.Survival.running_change
+#print axioms CollatzAnalysis.Survival.running_range
+#print axioms CollatzAnalysis.Survival.running_anti
+#print axioms CollatzAnalysis.Survival.running_floor
+#print axioms CollatzAnalysis.Survival.power_sum
+#print axioms CollatzAnalysis.Survival.running_limit
+#print axioms CollatzAnalysis.Survival.discount_one
+#print axioms CollatzAnalysis.Survival.discount_deriv
+#print axioms CollatzAnalysis.Survival.discount_at_zero
+#print axioms CollatzAnalysis.Survival.rate_zero
+#print axioms CollatzAnalysis.Survival.running_fixed
+#print axioms CollatzAnalysis.Survival.discounted_limit
+#print axioms CollatzAnalysis.Survival.exp_remainder
+#print axioms CollatzAnalysis.Survival.tilt_second
+#print axioms CollatzAnalysis.Survival.discount_second
+#print axioms CollatzAnalysis.Survival.remove_discount
+#print axioms CollatzAnalysis.Survival.critical_series
+#print axioms CollatzAnalysis.Survival.unit_node
+#print axioms CollatzAnalysis.Survival.inverse_scale
+#print axioms CollatzAnalysis.Survival.sample_lt
+#print axioms CollatzAnalysis.Survival.sample_limit
+#print axioms CollatzAnalysis.Survival.sample_rate
+#print axioms CollatzAnalysis.Survival.root_sample
+#print axioms CollatzAnalysis.Survival.node_power
+#print axioms CollatzAnalysis.Survival.model_add
+#print axioms CollatzAnalysis.Survival.gaussian_monomial
+#print axioms CollatzAnalysis.Survival.sample_monomial
+#print axioms CollatzAnalysis.Survival.model_monomial
+#print axioms CollatzAnalysis.Survival.polynomial_model
+#print axioms CollatzAnalysis.Survival.timeCut_node
+#print axioms CollatzAnalysis.Survival.timeCut_gaussian
+#print axioms CollatzAnalysis.Survival.timeCut_integrable
+#print axioms CollatzAnalysis.Survival.timeCut_integral
+#print axioms CollatzAnalysis.Survival.smoothCut_continuous
+#print axioms CollatzAnalysis.Survival.smoothCut_bounds
+#print axioms CollatzAnalysis.Survival.polynomial_cut
+#print axioms CollatzAnalysis.Survival.bracket_cut
+#print axioms CollatzAnalysis.Survival.cut_integrals
+#print axioms CollatzAnalysis.Survival.cut_sum
+#print axioms CollatzAnalysis.Survival.upper_partial
+#print axioms CollatzAnalysis.Survival.lower_partial
+#print axioms CollatzAnalysis.Survival.root_partial
+#print axioms CollatzAnalysis.Survival.scaledTime_top
+#print axioms CollatzAnalysis.Survival.scaledTime_ratio
+#print axioms CollatzAnalysis.Survival.scaled_partial
+#print axioms CollatzAnalysis.Survival.partial_secant
+#print axioms CollatzAnalysis.Survival.normalized_secant
+#print axioms CollatzAnalysis.Survival.secant_limit
+#print axioms CollatzAnalysis.Survival.root_density
+#print axioms CollatzAnalysis.Survival.root_tauberian
+#print axioms CollatzAnalysis.Survival.variance_factor
+#print axioms CollatzAnalysis.Survival.rootConstant_pos
+#print axioms CollatzAnalysis.Survival.amplitude_to_constant
+#print axioms CollatzAnalysis.Survival.critical_exact
+#print axioms CollatzAnalysis.Survival.critical_cumulative
+#print axioms CollatzAnalysis.Survival.totalScore_eq
+#print axioms CollatzAnalysis.Survival.score_limit
+#print axioms CollatzAnalysis.Survival.mean_score
+#print axioms CollatzAnalysis.Survival.elapsed_split
+#print axioms CollatzAnalysis.Survival.loss_certain
+#print axioms CollatzAnalysis.Survival.elapsed_limit
+#print axioms CollatzAnalysis.Survival.mean_loss_infinite
+#print axioms CollatzAnalysis.Survival.continued_survival
+#print axioms CollatzAnalysis.Survival.positive_slow
+#print axioms CollatzAnalysis.Survival.root_slow
+#print axioms CollatzAnalysis.Survival.live_slow
+#print axioms CollatzAnalysis.Survival.early_interval
+#print axioms CollatzAnalysis.Survival.conditional_limit
+#print axioms CollatzAnalysis.Survival.conditional_uniform
+#print axioms CollatzAnalysis.Survival.conditional_source
+#print axioms CollatzAnalysis.Survival.conditional_endpoint
+#print axioms CollatzAnalysis.Survival.layer_integrable
+#print axioms CollatzAnalysis.Survival.layer_area
+#print axioms CollatzAnalysis.Survival.layer_cut
+#print axioms CollatzAnalysis.Survival.unit_curve
+#print axioms CollatzAnalysis.Survival.levels_int
+#print axioms CollatzAnalysis.Survival.levels_area
+#print axioms CollatzAnalysis.Survival.levels_cut
+#print axioms CollatzAnalysis.Survival.power_error
+#print axioms CollatzAnalysis.Survival.uniform_power
+#print axioms CollatzAnalysis.Survival.full_power
+#print axioms CollatzAnalysis.Survival.conditional_power
+#print axioms CollatzAnalysis.Survival.odds_positive
+#print axioms CollatzAnalysis.Survival.powerScale_pos
+#print axioms CollatzAnalysis.Survival.power_row
+#print axioms CollatzAnalysis.Survival.full_normalized
+#print axioms CollatzAnalysis.Survival.won_normalized
+#print axioms CollatzAnalysis.Survival.full_moment
+#print axioms CollatzAnalysis.Survival.won_moment
+#print axioms CollatzAnalysis.Survival.column_limit
+#print axioms CollatzAnalysis.Survival.share_ratio
+#print axioms CollatzAnalysis.Survival.critical_column
+#print axioms CollatzAnalysis.Survival.criticalPower_pos
+#print axioms CollatzAnalysis.Survival.powerOdds_cut
+#print axioms CollatzAnalysis.Survival.power_drift
+#print axioms CollatzAnalysis.Survival.zero_power_drift
+#print axioms CollatzAnalysis.Survival.below_power_drift
+#print axioms CollatzAnalysis.Survival.above_power_drift
+#print axioms CollatzAnalysis.Survival.column_upper
+#print axioms CollatzAnalysis.Survival.subcritical_column
+#print axioms CollatzAnalysis.Survival.threshold_column
+#print axioms CollatzAnalysis.Survival.positive_column
+#print axioms CollatzAnalysis.Survival.criticalPower_lt_half
+#print axioms CollatzAnalysis.Survival.root_column
+#print axioms CollatzAnalysis.Survival.reverse_gap
+#print axioms CollatzAnalysis.Survival.polynomial_covers
+#print axioms CollatzAnalysis.Survival.polynomial_copies
+#print axioms CollatzAnalysis.Survival.close_bridge
+#print axioms CollatzAnalysis.Survival.rival_address
+#print axioms CollatzAnalysis.Survival.short_save
+#print axioms CollatzAnalysis.Survival.rival_decode
+#print axioms CollatzAnalysis.Survival.rival_ticket
+#print axioms CollatzAnalysis.Survival.rival_paid
+#print axioms CollatzAnalysis.Survival.long_save
+#print axioms CollatzAnalysis.Survival.rival_rate
+#print axioms CollatzAnalysis.Survival.improved_bound
+#print axioms CollatzAnalysis.Survival.change_bound
+#print axioms CollatzAnalysis.Survival.barrier_mem
+#print axioms CollatzAnalysis.Survival.below_one
+#print axioms CollatzAnalysis.Survival.barrier_le
+#print axioms CollatzAnalysis.Survival.barrier_changed
+#print axioms CollatzAnalysis.Survival.frozen_short
+#print axioms CollatzAnalysis.Survival.frozen_closed
+#print axioms CollatzAnalysis.Survival.frozen_drop
+#print axioms CollatzAnalysis.Survival.frozen_step
+#print axioms CollatzAnalysis.Survival.frozen_error
+#print axioms CollatzAnalysis.Survival.frozen_later
+#print axioms CollatzAnalysis.Survival.freeze_rate
+#print axioms CollatzAnalysis.Survival.frozen_limit
+#print axioms CollatzAnalysis.Survival.prefix_mean
+#print axioms CollatzAnalysis.Survival.stable_test
+#print axioms CollatzAnalysis.Survival.test_cost
+#print axioms CollatzAnalysis.Survival.dead_frozen
+#print axioms CollatzAnalysis.Survival.frozen_winners
+#print axioms CollatzAnalysis.Survival.vanishing_wins
+#print axioms CollatzAnalysis.Survival.always_frozen
+#print axioms CollatzAnalysis.Survival.test_converges
+#print axioms CollatzAnalysis.Survival.uniform_error
+#print axioms CollatzAnalysis.Survival.ratio_pair
+#print axioms CollatzAnalysis.Survival.RatioPair.unique
+#print axioms CollatzAnalysis.Survival.candidate_count
+#print axioms CollatzAnalysis.Survival.barrier_candidate
+#print axioms CollatzAnalysis.Survival.point_test
+#print axioms CollatzAnalysis.Survival.atom_nonneg
+#print axioms CollatzAnalysis.Survival.atom_one
+#print axioms CollatzAnalysis.Survival.finite_atoms
+#print axioms CollatzAnalysis.Survival.test_clip
+#print axioms CollatzAnalysis.Survival.atoms_limit
+#print axioms CollatzAnalysis.Survival.atoms_total
+#print axioms CollatzAnalysis.Survival.live_atom
+#print axioms CollatzAnalysis.Survival.test_pos
+#print axioms CollatzAnalysis.Survival.test_dead
+#print axioms CollatzAnalysis.Survival.climb_exclusion
+#print axioms CollatzAnalysis.Survival.coordinated_exclusion
+#print axioms CollatzAnalysis.Survival.hidden_records
+#print axioms CollatzAnalysis.Survival.mem_predicted
+#print axioms CollatzAnalysis.Survival.mem_due
+#print axioms CollatzAnalysis.Survival.mem_actual
+#print axioms CollatzAnalysis.Survival.mem_edge
+#print axioms CollatzAnalysis.Survival.edge_count
+#print axioms CollatzAnalysis.Survival.cumulative_outside
+#print axioms CollatzAnalysis.Survival.date_outside
+#print axioms CollatzAnalysis.Survival.edge_below
+#print axioms CollatzAnalysis.Survival.AgreeOff.bound
+#print axioms CollatzAnalysis.Survival.prediction_count
+#print axioms CollatzAnalysis.Survival.AgreeOff.mass
+#print axioms CollatzAnalysis.Survival.edge_power
+#print axioms CollatzAnalysis.Survival.prediction_error
+#print axioms CollatzAnalysis.Survival.restore
+#print axioms CollatzAnalysis.Survival.periods_pos
+#print axioms CollatzAnalysis.Survival.periods_factor
+#print axioms CollatzAnalysis.Survival.layerScale_pos
+#print axioms CollatzAnalysis.Survival.layerScale_eq
+#print axioms CollatzAnalysis.Survival.relative_error
+#print axioms CollatzAnalysis.Survival.scaled_strip
+#print axioms CollatzAnalysis.Survival.due_image
+#print axioms CollatzAnalysis.Survival.choices_inj
+#print axioms CollatzAnalysis.Survival.coordinate
+#print axioms CollatzAnalysis.Survival.selected_iff
+#print axioms CollatzAnalysis.Survival.copy_power
+#print axioms CollatzAnalysis.Survival.grid_identity
+#print axioms CollatzAnalysis.Survival.shifted_count
+#print axioms CollatzAnalysis.Survival.mean_count
+#print axioms CollatzAnalysis.Survival.count_le
+#print axioms CollatzAnalysis.Survival.mean_band
+#print axioms CollatzAnalysis.Survival.piece_bounds
+#print axioms CollatzAnalysis.Survival.grid_mem
+#print axioms CollatzAnalysis.Survival.clipped_test
+#print axioms CollatzAnalysis.Survival.gap_int
+#print axioms CollatzAnalysis.Survival.gap_area
+#print axioms CollatzAnalysis.Survival.clipped_int
+#print axioms CollatzAnalysis.Survival.clipped_area
+#print axioms CollatzAnalysis.Survival.piece_layer
+#print axioms CollatzAnalysis.Survival.grid_integrable
+#print axioms CollatzAnalysis.Survival.grid_area
+#print axioms CollatzAnalysis.Survival.grid_cut
+#print axioms CollatzAnalysis.Survival.grid_error
+#print axioms CollatzAnalysis.Survival.grid_freeze
+#print axioms CollatzAnalysis.Survival.grid_independent
+#print axioms CollatzAnalysis.Survival.moving_error
+#print axioms CollatzAnalysis.Survival.grid_uniform
+#print axioms CollatzAnalysis.Survival.periods_le
+#print axioms CollatzAnalysis.Survival.start_positive
+#print axioms CollatzAnalysis.Survival.predicted_mean
+#print axioms CollatzAnalysis.Survival.discovery_limit
+#print axioms CollatzAnalysis.Survival.first_positive
+#print axioms CollatzAnalysis.Survival.first_zero
+#print axioms CollatzAnalysis.Survival.first_rate
+#print axioms CollatzAnalysis.Survival.finite_tendsto
+#print axioms CollatzAnalysis.Survival.finite_mem
+#print axioms CollatzAnalysis.Survival.finite_anti
+#print axioms CollatzAnalysis.Survival.first_le_finite
+#print axioms CollatzAnalysis.Survival.finite_start

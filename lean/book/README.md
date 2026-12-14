@@ -31,6 +31,13 @@ and see how to [certify a record among 64-bit starts](Chapter04.html#module-coll
 For a different view, [Chapter 13](Chapter13.html) counts each number once across all paths.
 [Chapter 14](Chapter14.html) returns to the upper end of the same table.
 [Chapter 15](Chapter15.html) compares neighboring rows, isolated heights and differences in a single column.
+[Chapter 16](Chapter16.html) counts the different heights and their multiplicities at fixed fall counts.
+[Chapter 17](Chapter17.html) counts repetitions near the maximum and explains why [only six heights](results.html#r-six-exceptions) disappear on deleting half the starts.
+[Chapter 18](Chapter18.html) fixes the target and number of rises, then finds all possible lengths from an odd start.
+[Chapter 19](Chapter19.html) compares multipliers at a meeting and gives a criterion for escape.
+[Chapter 20](Chapter20.html) counts winning words at the bias where the log multiplier has mean zero.
+[Chapter 21](Chapter21.html) asks when a winning path first discovers a height in a finite table.
+[Chapter 22](Chapter22.html) sums the powers of new heights at their first visit.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -48,7 +55,14 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
 | [13](Chapter13.html) | How many high values appear, and when? | [FirstRows](../Collatz/FirstRows.lean), [InverseProfile](../Collatz/InverseProfile.lean), [HeightTable](../Collatz/HeightTable.lean), [BestCut](../Collatz/BestCut.lean) |
 | [14](Chapter14.html) | How many values lie near the maximum? | [OnePeriod](../Collatz/OnePeriod.lean), [ThreeHigh](../Collatz/ThreeHigh.lean), [HighWindow](../Collatz/HighWindow.lean), [BoundaryTime](../Collatz/BoundaryTime.lean), [HighSplit](../Collatz/HighSplit.lean), [HeightFactors](../Collatz/HeightFactors.lean), [TimeAndHeight](../Collatz/TimeAndHeight.lean), [PowerSample](../Collatz/PowerSample.lean), [PrefixOrder](../Collatz/PrefixOrder.lean), [SourceDigits](../Collatz/SourceDigits.lean), [PowerLimit](../Collatz/PowerLimit.lean) |
-| [15](Chapter15.html) | How similar are neighboring trajectories? | [BalancedRows](../Collatz/BalancedRows.lean), [QuietRows](../Collatz/QuietRows.lean), [PairWeights](../Collatz/PairWeights.lean), [HeightNeighbors](../Collatz/HeightNeighbors.lean), [ReachRight](../Collatz/ReachRight.lean), [IsolatedRows](../Collatz/IsolatedRows.lean), [HeightFilters](../Collatz/HeightFilters.lean) |
+| [15](Chapter15.html) | How similar are neighboring trajectories? | [BalancedRows](../Collatz/BalancedRows.lean), [QuietRows](../Collatz/QuietRows.lean), [PairWeights](../Collatz/PairWeights.lean), [HeightNeighbors](../Collatz/HeightNeighbors.lean), [ReachRight](../Collatz/ReachRight.lean), [IsolatedRows](../Collatz/IsolatedRows.lean), [HeightFilters](../Collatz/HeightFilters.lean), [PeakValues](../Collatz/PeakValues.lean), [FewFalls](../Collatz/FewFalls.lean), [TwoLongRuns](../Collatz/TwoLongRuns.lean), [WidePeaks](../Collatz/WidePeaks.lean), [PadClimbs](../Collatz/PadClimbs.lean) |
+| [16](Chapter16.html) | How often is a height repeated? | [FallDigits](../Collatz/FallDigits.lean), [FiberCarry](../Collatz/FiberCarry.lean), [CarryRank](../Collatz/CarryRank.lean), [LongDigit](../Collatz/LongDigit.lean), [MeetingDigits](../Collatz/MeetingDigits.lean), [PairedCarries](../Collatz/PairedCarries.lean), [LoopSpacing](../Collatz/LoopSpacing.lean), [FourFalls](../Collatz/FourFalls.lean) |
+| [17](Chapter17.html) | How many high entries are repeats? | [TopFraction](../Collatz/TopFraction.lean), [ZeroDigit](../Collatz/ZeroDigit.lean), [HiddenDigits](../Collatz/HiddenDigits.lean), [BlockSources](../Collatz/BlockSources.lean), [MissingValues](../Collatz/MissingValues.lean), [ForcedEnd](../Collatz/ForcedEnd.lean), [FirstLoss](../Collatz/FirstLoss.lean) |
+| [18](Chapter18.html) | Which arrival times are possible? | [InverseLengths](../Collatz/InverseLengths.lean), [FirstTime](../Collatz/FirstTime.lean), [ArrivalGaps](../Collatz/ArrivalGaps.lean), [SyracuseCost](../Collatz/SyracuseCost.lean), [ExactCosts](../Collatz/ExactCosts.lean), [LastGap](../Collatz/LastGap.lean), [FirstCompanion](../Collatz/FirstCompanion.lean), [BinaryDelays](../Collatz/BinaryDelays.lean), [DelayedRecords](../Collatz/DelayedRecords.lean), [RecordCompanion](../Collatz/RecordCompanion.lean) |
+| [19](Chapter19.html) | Can one start always have the best multiplier? | [PathOrder](../Collatz/PathOrder.lean), [BestSource](../Collatz/BestSource.lean), [BestProfile](../Collatz/BestProfile.lean), [WordTest](../Collatz/WordTest.lean), [FreeTest](../Collatz/FreeTest.lean), [WordChoice](../Collatz/WordChoice.lean), [WinnerWord](../Collatz/WinnerWord.lean), [WinningColumn](../Collatz/WinningColumn.lean), [NewRival](../Collatz/NewRival.lean), [PairOffset](../Collatz/PairOffset.lean), [WinningMass](../Collatz/WinningMass.lean) |
+| [20](Chapter20.html) | What happens at the threshold? | [WinningRows](../Collatz/WinningRows.lean), [WaitingRows](../Collatz/WaitingRows.lean), [PowerRows](../Collatz/PowerRows.lean) |
+| [21](Chapter21.html) | When does a winning path discover its height? | [FirstWinner](../Collatz/FirstWinner.lean), [CopyGap](../Collatz/CopyGap.lean), [RisingFloor](../Collatz/RisingFloor.lean), [MarginCode](../Collatz/MarginCode.lean), [PartialPeriod](../Collatz/PartialPeriod.lean), [OnlyVisit](../Collatz/OnlyVisit.lean), [CornerRule](../Collatz/CornerRule.lean) |
+| [22](Chapter22.html) | How much comes from the last column? | [DueCopies](../Collatz/DueCopies.lean), [FirstSquares](../Collatz/FirstSquares.lean) |
 
 ### Reading path for cycle bounds
 
@@ -143,6 +157,22 @@ compare the first and last columns. [The sum of squares](results.html#r-square-s
 has particularly simple bounds. The [exact limiting share of the last column](results.html#r-power-limit)
 uses a [comparison of competing words](results.html#r-preferred-word)
 and [the distribution of their sources](results.html#r-biased-source).
+
+### Reading path from records to discoveries
+
+Start with [a peak near two maxima](results.html#r-wide-peak).
+[Counting repeated heights](results.html#r-fiber-poly) and
+[removing even starts](results.html#r-six-exceptions) explain
+why a peak may have many witnesses. [Arrival times](results.html#r-odd-times)
+compare paths of different lengths. To keep only the first,
+study the [winning comparison](results.html#r-first-wins).
+A [threshold for survival](results.html#r-critical-constant)
+reappears in the [power of new heights](results.html#r-discovery-mean).
+[Chapter 22](Chapter22.html) gives a worked example and the
+limit. For a **single** maximum, see how the same approximation
+[misses the peak from 27](results.html#r-lost-peak). For a
+**single** trajectory, [boundedness](results.html#r-prefix-bounded)
+requires a statement for every fixed positive start.
 
 ### Returning to competing starts
 

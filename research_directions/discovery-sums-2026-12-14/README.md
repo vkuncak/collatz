@@ -84,3 +84,29 @@ correction estimate and the rigidity of offsets on an escaping
 path. The next checkpoint should either prove this reduction
 or explain the obstruction. The question of nontrivial cycles
 remains separate.
+
+## 4. From averages back to one fixed integer
+
+[Checkpoint 3](https://github.com/vkuncak/collatz/commit/102895634d7f51c4b0a60778fe806288cb3333fd)
+passed [the Pages check](https://github.com/vkuncak/collatz/actions/runs/49407479556).
+The new [fixed-copy theorem](../../research_report/fixed_copies.md)
+combines Chapters 3, 19 and 21. An escaping path has a finite
+pool of relevant earlier rivals, each with a rigid lead. This
+forces its earlier multiplier ratio to become exactly constant.
+Quantization then decides all period counts simultaneously.
+[One failure per pair](../../research_report/fixed_copies.md#one-finite-failure-per-pair)
+is necessary and sufficient for boundedness.
+
+The kernel checks the visits from 34 starts through step 58.
+They imply a complete description of all copies of 27 from
+depth 8 on. See [the example](../../guide/fixed_copies.md).
+All four new modules of Chapter 23 passed build and kernel replay.
+
+**Reassessment.** The fixed integer is now present in the
+theorem at every depth. This addresses a limitation of the
+averaging approach while leaving an infinite family of pairs.
+The remaining obstacle is when rivals meet. Before attacking
+that question, seek an effective pool of competitors valid for
+every deadline, without an escape hypothesis. The high arc
+estimate and a shortest arrival from an interval suggest a
+route. Keep the problem of ruling out nontrivial cycles separate.

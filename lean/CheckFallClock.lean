@@ -119,6 +119,10 @@ import Collatz.FirstSquares
 import Collatz.WholeLayers
 import Collatz.ProfileSums
 import Collatz.ThreeSums
+import Collatz.FixedRivals
+import Collatz.CopyCutoff
+import Collatz.CopyPrefix
+import Collatz.ScreenRivals
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1221,4 +1225,46 @@ import Collatz.ThreeSums
 #print axioms Collatz.Multiplier.two_profile_steps
 #print axioms Collatz.Multiplier.small_moments
 #print axioms Collatz.Multiplier.two_step_lower
+#print axioms Collatz.Multiplier.Ahead.later
+#print axioms Collatz.Multiplier.finite_arrivals
+#print axioms Collatz.Multiplier.equal_dates
+#print axioms Collatz.Multiplier.fixed_offset
+#print axioms Collatz.Multiplier.has_earlier
+#print axioms Collatz.Multiplier.best_before
+#print axioms Collatz.Multiplier.high_after
+#print axioms Collatz.Multiplier.finite_earlier_sources
+#print axioms Collatz.Multiplier.earlier_ready
+#print axioms Collatz.Multiplier.carry_equation
+#print axioms Collatz.Multiplier.carry_previous
+#print axioms Collatz.Multiplier.stable_previous
+#print axioms Collatz.Multiplier.stable_ratio
+#print axioms Collatz.Multiplier.bounded_correction
+#print axioms Collatz.Multiplier.tiny_endpoint
+#print axioms Collatz.Multiplier.grid_round
+#print axioms Collatz.Multiplier.AlwaysWins.escapes
+#print axioms Collatz.Multiplier.cutoff_at_winner
+#print axioms Collatz.Multiplier.lost_copy
+#print axioms Collatz.Multiplier.cutoff_at_loss
+#print axioms Collatz.Multiplier.previous_lower
+#print axioms Collatz.Multiplier.copy_cutoff
+#print axioms Collatz.Multiplier.CopyCutoff.persists
+#print axioms Collatz.Multiplier.fixed_last_copy
+#print axioms Collatz.Multiplier.bounded_fixed_copies
+#print axioms Collatz.Multiplier.fixed_component
+#print axioms Collatz.Multiplier.cut_compare
+#print axioms Collatz.Multiplier.CopyCutoff.unique
+#print axioms Collatz.Multiplier.suffix_ceiling
+#print axioms Collatz.Multiplier.FirstCopy.prefix
+#print axioms Collatz.Multiplier.all_depths_copy
+#print axioms Collatz.Multiplier.bounded_one_failure
+#print axioms Collatz.Multiplier.win_example
+#print axioms Collatz.Multiplier.copy_example
+#print axioms Collatz.Multiplier.rival_cap
+#print axioms Collatz.Multiplier.Screen.bounds
+#print axioms Collatz.Multiplier.arrivals_at_46
+#print axioms Collatz.Multiplier.screen27
+#print axioms Collatz.Multiplier.last_win27
+#print axioms Collatz.Multiplier.copies_at_58
+#print axioms Collatz.Multiplier.copies_at_8
+#print axioms Collatz.Multiplier.copies27
 #print axioms Collatz.Modification.count_by_weight

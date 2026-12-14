@@ -163,5 +163,10 @@
     "id":"newpowers","chapter":22,"title":"Power sums at the first visit",
     "report":"","guide":"",
     "intro":"Which heights first appear at the last step? A [grid of copies](results.html#r-copy-grid) counts each predicted discovery once. Even one shifted point per word suffices for a [uniform estimate](results.html#r-grid-error). The [limit for actual discoveries](results.html#r-discovery-mean) has the winning threshold and [decreasing finite approximations](results.html#r-first-rate). A [sum read backwards](results.html#r-whole-comparison) controls the accumulated error even when the last scale shrinks."
+  },
+  {
+    "id":"fixedcopies","chapter":23,"title":"First arrivals with fixed low bits",
+    "report":"","guide":"",
+    "intro":"Keep the same positive $x$ while the number of steps grows. A [single rational cutoff](results.html#r-fixed-cutoff) eventually decides the first arrivals from copies of $x$ for every number of periods. [One failure per pair](results.html#r-one-failure) would prove boundedness. The [plateau for 27](results.html#r-copies-27) shows why finite success alone is inconclusive."
   }
 ]

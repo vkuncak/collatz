@@ -364,6 +364,18 @@ best ratio of their multipliers can improve while the path
 continues to win. Controlling the probability of any
 improvement gives a [discrete limiting law](results.html#r-ratio-atoms).
 
+[Chapter 23](Chapter23.html) asks what happens at **one
+fixed start** as the deadline grows. Compare the component
+argument of [Alhawarat and Schimmelpfennig](cite:alhawaratSchimmelpfennig2026costs)
+and the finite comparisons of [152](cite:mahler2026ballot) and
+[167](cite:weaver2026ballot). A [bound for simple high paths](results.html#r-arc-charge)
+leaves finitely many relevant earlier competitors on an escaping
+trajectory. Each has just one possible time offset. This yields
+[exact stabilization](results.html#r-fixed-ratio) and a
+[simultaneous cutoff](results.html#r-fixed-cutoff) for all
+numbers of periods. The proof works for fixed integers without
+any random-word assumption.
+
 The [discovery limit](results.html#r-discovery-mean) links
 this law to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

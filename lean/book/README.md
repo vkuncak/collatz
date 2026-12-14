@@ -38,6 +38,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 20](Chapter20.html) counts winning words at the bias where the log multiplier has mean zero.
 [Chapter 21](Chapter21.html) asks when a winning path first discovers a height in a finite table.
 [Chapter 22](Chapter22.html) sums the powers of new heights at their first visit.
+[Chapter 23](Chapter23.html) returns to one fixed start and gives an equivalent test for boundedness.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -63,6 +64,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [20](Chapter20.html) | What happens at the threshold? | [WinningRows](../Collatz/WinningRows.lean), [WaitingRows](../Collatz/WaitingRows.lean), [PowerRows](../Collatz/PowerRows.lean) |
 | [21](Chapter21.html) | When does a winning path discover its height? | [FirstWinner](../Collatz/FirstWinner.lean), [CopyGap](../Collatz/CopyGap.lean), [RisingFloor](../Collatz/RisingFloor.lean), [MarginCode](../Collatz/MarginCode.lean), [PartialPeriod](../Collatz/PartialPeriod.lean), [OnlyVisit](../Collatz/OnlyVisit.lean), [CornerRule](../Collatz/CornerRule.lean) |
 | [22](Chapter22.html) | How much comes from the last column? | [DueCopies](../Collatz/DueCopies.lean), [FirstSquares](../Collatz/FirstSquares.lean), [WholeLayers](../Collatz/WholeLayers.lean), [ProfileSums](../Collatz/ProfileSums.lean), [ThreeSums](../Collatz/ThreeSums.lean) |
+| [23](Chapter23.html) | Can a fixed copy keep making first appearances? | [FixedRivals](../Collatz/FixedRivals.lean), [CopyCutoff](../Collatz/CopyCutoff.lean), [CopyPrefix](../Collatz/CopyPrefix.lean), [ScreenRivals](../Collatz/ScreenRivals.lean) |
 
 ### Reading path for cycle bounds
 
@@ -177,6 +179,8 @@ below one. For a **single** maximum, see how the same approximation
 [misses the peak from 27](results.html#r-lost-peak). For a
 **single** trajectory, [boundedness](results.html#r-prefix-bounded)
 requires a statement for every fixed positive start.
+In [Chapter 23](Chapter23.html), see [a plateau lasting 51 depths](results.html#r-copies-27)
+and [the cutoff for all copies](results.html#r-fixed-cutoff).
 
 ### Returning to competing starts
 

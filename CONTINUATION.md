@@ -48,13 +48,19 @@ within a binary table. It supplements the inverse test. The
 four rows can be insufficient. The receipts now cover 1,203 core
 and 1,922 analysis queries.
 
-**Next.** At fixed deadline, shift the target by a power of
-three. All inverse paths persist but their sources move at
-different speeds. Can we locate exactly where the smallest
-source must have the largest multiplier? Then return to the
-changes of leading rival and to what an escaping component
-would have to supply in large starting intervals.
-Keep the [three questions](#keep-the-three-questions-together)
+[Chapter 25](lean/book/Chapter25.html) answers the question
+of [moving the target](research_report/target_shifts.md).
+After one ternary period the minimum always attains the
+best multiplier. The additive error is then exactly
+periodic. See [27 at time five](guide/target_shifts.md)
+and the [three-period checks](research_directions/rival-ranges-2026-12-14/shift.txt).
+The core receipt now covers 1,249 queries.
+
+**Next.** Shift the start by one binary period. Can we
+recognize the word test directly in the true minima, with
+no multiplier comparison? Then return to a whole escaping
+component and to changes of leading rival. Keep the
+[three questions](#keep-the-three-questions-together)
 separate. No repeated refinement of one constant is in progress.
 
 ## 14 December 2026 · Closing review of PR #73

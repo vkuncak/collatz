@@ -40,6 +40,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 22](Chapter22.html) sums the powers of new heights at their first visit.
 [Chapter 23](Chapter23.html) returns to one fixed start and gives an equivalent test for boundedness.
 [Chapter 24](Chapter24.html) bounds the starting values of rivals at every deadline.
+[Chapter 25](Chapter25.html) asks when the best multiplier gives the smallest possible start.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -67,6 +68,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [22](Chapter22.html) | How much comes from the last column? | [DueCopies](../Collatz/DueCopies.lean), [FirstSquares](../Collatz/FirstSquares.lean), [WholeLayers](../Collatz/WholeLayers.lean), [ProfileSums](../Collatz/ProfileSums.lean), [ThreeSums](../Collatz/ThreeSums.lean) |
 | [23](Chapter23.html) | Can a fixed copy keep making first appearances? | [FixedRivals](../Collatz/FixedRivals.lean), [CopyCutoff](../Collatz/CopyCutoff.lean), [CopyPrefix](../Collatz/CopyPrefix.lean), [ScreenRivals](../Collatz/ScreenRivals.lean) |
 | [24](Chapter24.html) | How many rival starts must we check? | [RivalRange](../Collatz/RivalRange.lean), [SmallRivals](../Collatz/SmallRivals.lean), [TestCopies](../Collatz/TestCopies.lean), [RelativeCost](../Collatz/RelativeCost.lean), [RecoveryRows](../Collatz/RecoveryRows.lean), [ProfileCheck](../Collatz/ProfileCheck.lean) |
+| [25](Chapter25.html) | When does the best multiplier find the least start? | [StrideGap](../Collatz/StrideGap.lean), [LeastShift](../Collatz/LeastShift.lean), [MissIntervals](../Collatz/MissIntervals.lean) |
 
 ### Reading path for cycle bounds
 
@@ -190,6 +192,10 @@ and [checks both sides of the cutoff](results.html#r-test-copy) without being to
 The [correction list](results.html#r-recovery-list) finds a missed
 record at five bits. At 46 bits [the last four rows](results.html#r-last-four)
 are no longer enough to correct all misses.
+In [Chapter 25](Chapter25.html), return to
+[the path from 27 to 71](results.html#r-worst-five) to see why
+[one shift](results.html#r-one-shift) can settle which path
+to choose while [the error persists](results.html#r-repeat-five).
 
 ### Returning to competing starts
 

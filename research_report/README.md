@@ -66,6 +66,8 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [One correction list for every deadline](recovery_rows.md) repairs the inverse profile in a binary table and recovers all first dates and running maxima. In a table of $2^{46}$ rows, checking the last four alone misses a height.
 
+[Moving the target](target_shifts.md) makes the best multiplier select the true minimum after just one ternary period. The remaining error repeats. At five steps the path from 27 to 71 has the largest possible error.
+
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).

@@ -77,3 +77,34 @@ constants. Seek a theorem about its dependence on the target
 at a fixed deadline. The profile repeats every $3^n$ targets
 and inverse paths advance by integer increments. Then ask
 which such comparisons persist along a single forward path.
+
+## 3. A finite test at each deadline
+
+[Checkpoint 2](https://github.com/vkuncak/collatz/commit/6f34df2327339793d98d4ea9afd2d506c52f307f)
+passed the [Pages check](https://github.com/vkuncak/collatz/actions/runs/49416270967).
+[Chapter 25](../../lean/book/Chapter25.html) answers its question
+on shifting the target. The stride is the period divided by the
+path multiplier. Distinct strides always differ by more than
+the possible error. For every $y\ge3^n$ the least start
+therefore [attains the best multiplier](../../research_report/target_shifts.md).
+The error then repeats exactly. Even below the threshold
+the two choices agree in every [short table](shift.txt)
+checked by `python3 shift.py` here.
+
+At time five the [path from 27 to 71](../../guide/target_shifts.md)
+has the largest possible error. The five-row example
+at depth 57 gives infinitely many examples, with the
+same first date. These statements and the general
+formulas have kernel proofs. The small forward enumeration
+is a separate check. The receipts cover 1,249 core and
+1,922 analysis queries.
+
+**Reassessment.** Fixed deadlines now give a finite search
+for the worst error. Increasing that search alone does not
+address an unbounded deadline. Try shifting the source by
+one binary period. Does the word test decide whether that
+row is the smallest possible source for its actual endpoint?
+The distinction between the first time and the smallest
+source matters. Then use the fixed lists from checkpoint 1
+to return to individual trajectories. No constant tuning
+is in progress.

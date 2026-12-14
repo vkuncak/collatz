@@ -346,5 +346,10 @@
   {"ids":"N341","related":"miss-bits","lean":"Multiplier.by_blocks Multiplier.dyadic_strip Multiplier.enough_bits Multiplier.strip_source Multiplier.full_prediction Multiplier.recovery_inside Multiplier.end_remainder Multiplier.unpredicted_first"},
   {"ids":"N342","related":"recovery-list","lean":"Multiplier.active_size Multiplier.recovery_size Multiplier.recovery_power Multiplier.recovered_iff Multiplier.recovery_maximum Multiplier.recovery_date Multiplier.missing_record"},
   {"ids":"N343","related":"profile-bound","lean":"Multiplier.profileLe_iff"},
-  {"ids":"N344","related":"last-four","lean":"Multiplier.cap46 Multiplier.check46 Multiplier.profile46 Multiplier.estimate46 Multiplier.strip46 Multiplier.only46 Multiplier.least46"}
+  {"ids":"N344","related":"last-four","lean":"Multiplier.cap46 Multiplier.check46 Multiplier.profile46 Multiplier.estimate46 Multiplier.strip46 Multiplier.only46 Multiplier.least46"},
+  {"ids":"N345","related":"stride-gap","lean":"Multiplier.two_three Multiplier.distant_products Multiplier.stride_gap Multiplier.stride_score Multiplier.stride_lift Multiplier.stride_down Multiplier.stride_eq Multiplier.stride_min Multiplier.AtProfile.stride_value Multiplier.stride_exact Multiplier.stride_le Multiplier.profileStart_step Multiplier.AtProfile.step Multiplier.stride_separation"},
+  {"ids":"N346","related":"one-shift","lean":"Multiplier.least_seen Multiplier.least_spec Multiplier.input_le Multiplier.estimate_le Multiplier.input_bounds Multiplier.Preferred.unique Multiplier.shifted_origin Multiplier.preferred_exists Multiplier.Preferred.step Multiplier.one_shift Multiplier.one_shift_preferred"},
+  {"ids":"N347","related":"error-period","lean":"Multiplier.Preferred.excess_step Multiplier.excess_decreases Multiplier.excess_stable Multiplier.excess_eq_iff Multiplier.excess_mod Multiplier.excess_bound Multiplier.profileStride_step Multiplier.Preferred.next Multiplier.Preferred.progression"},
+  {"ids":"N348","related":"worst-five","lean":"Multiplier.error71 Multiplier.worst_five"},
+  {"ids":"N349","related":"repeat-five","lean":"Multiplier.miss_iff Multiplier.miss_period Multiplier.preferred_of_least Multiplier.preferred46 Multiplier.stride46 Multiplier.repeat46 Multiplier.misses46 Multiplier.early_down Multiplier.only46_step Multiplier.first46_step"}
 ]

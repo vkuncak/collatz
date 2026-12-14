@@ -1,0 +1,12 @@
+deadline, targets, largest error, first witness, strict decreases
+0 3 0 0 0
+1 9 0 0 0
+2 27 0 0 0
+3 81 0 0 0
+4 243 0 0 0
+5 729 1 71 0
+6 2187 1 71 0
+7 6561 1 71 0
+8 19683 1 71 0
+9 59049 1 71 0
+10 177147 1 71 0

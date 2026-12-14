@@ -394,6 +394,16 @@ inverse estimate at all deadlines. This is a bound on the
 number of extra trajectories. The cost of evaluating the
 profile remains a separate question.
 
+[Chapter 25](Chapter25.html) uses the classical
+[affine lift](results.html#r-lift) of a parity word,
+as in [Terras](cite:terras1976). Fix the deadline
+and translate every inverse path by one ternary period.
+[Separation of the strides](results.html#r-stride-gap)
+makes the [least possible starting value](results.html#r-one-shift)
+attain the best multiplier at all sufficiently large targets.
+Even there, discarding additions can produce [a persistent
+error](results.html#r-repeat-five).
+
 The [discovery limit](results.html#r-discovery-mean) links
 this law to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

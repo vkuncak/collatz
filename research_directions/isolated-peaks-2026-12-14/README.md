@@ -152,3 +152,33 @@ A bound for the number of independently variable lengths
 would give a degree bound for the overlap and hence a way
 to compute the first terms of $U_d$ for large $d$ from
 small cases.
+
+## 11. One degree per four additional falls
+
+The [new degree theorem](../../research_report/loop_spacing.md)
+uses paths of two histories. All cycles are self transitions.
+From one such state to the next different one, the smaller
+digit must drop by at least four. To prove it, accumulate the
+drops in the powers of two, discounted by $2/3$. A loop means
+the two accumulated sums agree. The normalized expansions can
+be recovered from their values, and if either length is too
+short the initial digits must have been equal. The pair
+$(5,4,16)$ to $(0,1,-1)$ realizes the gap and can be repeated
+after shifting and interchanging the digits. A height has at
+most $2^d-1$ witnesses when $d>0$. The transfer to the exact
+degree is a written proof.
+
+```sh
+python3 -I -S overlap.py | diff -u overlap.txt -
+```
+
+The new script reads the generating functions of the earlier
+counter, derives the overlap series for $2\le d\le10$ and
+checks 99 layers against actual last steps through $t=16$.
+
+**Reassessment.** The overlap has much lower degree than the
+total count. Each additional degree needs four more falls.
+This is a constraint on the structure of repetitions,
+not a refinement of a numerical cutoff. Formalize the
+passage to the degree and examine the consequences for
+the top coefficients of the total count.

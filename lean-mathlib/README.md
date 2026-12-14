@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [1,209 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,250 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -483,6 +483,25 @@ single and double heights with two falls and excludes triples.
 ```sh
 lake build CollatzAnalysis.DoubleHeights
 lake env leanchecker -v CollatzAnalysis.LastStepSets CollatzAnalysis.LastStepBound CollatzAnalysis.DoubleHeights
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The distance between loops
+
+[DropFractions](CollatzAnalysis/DropFractions.lean) cancels powers of
+two in fractions with odd numerators and denominators.
+[DropLength](CollatzAnalysis/DropLength.lean) gives the length test.
+[DroppedPowers](CollatzAnalysis/DroppedPowers.lean) applies it to
+accumulated drops. [LoopDistance](CollatzAnalysis/LoopDistance.lean)
+proves the four-unit rule along paths of [paired carries](../lean/Collatz/PairedCarries.lean).
+[WitnessBound](CollatzAnalysis/WitnessBound.lean) bounds multiplicity
+uniformly in the number of rises. See the
+[degree argument](../research_report/loop_spacing.md) for how
+these facts combine.
+
+```sh
+lake build CollatzAnalysis.LoopDistance CollatzAnalysis.WitnessBound
+lake env leanchecker -v CollatzAnalysis.DropFractions CollatzAnalysis.DropLength CollatzAnalysis.DroppedPowers CollatzAnalysis.LoopDistance CollatzAnalysis.WitnessBound
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

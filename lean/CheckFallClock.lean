@@ -73,6 +73,8 @@ import Collatz.FiberCarry
 import Collatz.CarryRank
 import Collatz.LongDigit
 import Collatz.MeetingDigits
+import Collatz.PairedCarries
+import Collatz.LoopSpacing
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -709,4 +711,28 @@ import Collatz.MeetingDigits
 #print axioms Collatz.Fibers.lower_or_two
 #print axioms Collatz.Fibers.both_two
 #print axioms Collatz.Fibers.triple_two
+#print axioms Collatz.Fibers.loop_iff
+#print axioms Collatz.Fibers.move_iff
+#print axioms Collatz.Fibers.move_bound
+#print axioms Collatz.Fibers.move_rank
+#print axioms Collatz.Fibers.times_three
+#print axioms Collatz.Fibers.pow_div
+#print axioms Collatz.Fibers.raised_div
+#print axioms Collatz.Fibers.move_aligned
+#print axioms Collatz.Fibers.odd_gap
+#print axioms Collatz.Fibers.move_zero
+#print axioms Collatz.Fibers.travels_then
+#print axioms Collatz.Fibers.travels_bound
+#print axioms Collatz.Fibers.travels_rank
+#print axioms Collatz.Fibers.travels_different
+#print axioms Collatz.Fibers.unequal_loop
+#print axioms Collatz.Fibers.first_move
+#print axioms Collatz.Fibers.translated_move
+#print axioms Collatz.Fibers.turned_move
+#print axioms Collatz.Fibers.orient_move
+#print axioms Collatz.Fibers.entrance_start
+#print axioms Collatz.Fibers.entrance_move
+#print axioms Collatz.Fibers.ledge_loops
+#print axioms Collatz.Fibers.ledge_floor
+#print axioms Collatz.Fibers.switch_loop
 #print axioms Collatz.Modification.count_by_weight

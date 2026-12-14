@@ -73,5 +73,6 @@ happens for sufficiently many rises. The last-step rule
 works all the way down to the boundary. It also gives
 a way to study the coefficients of those polynomials.
 
-**Open question** With many rises, which shared heights
-make the largest contribution to repetitions?
+The [next calculation](loop_spacing.md) explains why the
+number of shared heights grows one degree faster with each
+group of four additional falls.

@@ -141,6 +141,11 @@ import CollatzAnalysis.FiberPolynomial
 import CollatzAnalysis.LastStepSets
 import CollatzAnalysis.LastStepBound
 import CollatzAnalysis.DoubleHeights
+import CollatzAnalysis.DropFractions
+import CollatzAnalysis.DropLength
+import CollatzAnalysis.DroppedPowers
+import CollatzAnalysis.LoopDistance
+import CollatzAnalysis.WitnessBound
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1351,3 +1356,44 @@ import CollatzAnalysis.DoubleHeights
 #print axioms CollatzAnalysis.Collisions.two_loss
 #print axioms CollatzAnalysis.Collisions.double_count
 #print axioms CollatzAnalysis.Collisions.single_count
+#print axioms CollatzAnalysis.Collisions.decay_pos
+#print axioms CollatzAnalysis.Collisions.decay_le
+#print axioms CollatzAnalysis.Collisions.odd_one
+#print axioms CollatzAnalysis.Collisions.odd_nine
+#print axioms CollatzAnalysis.Collisions.odd_power
+#print axioms CollatzAnalysis.Collisions.odd_step
+#print axioms CollatzAnalysis.Collisions.odd_not_even
+#print axioms CollatzAnalysis.Collisions.same_twos
+#print axioms CollatzAnalysis.Collisions.odd_scale
+#print axioms CollatzAnalysis.Collisions.scaled_odd
+#print axioms CollatzAnalysis.Collisions.step_unique
+#print axioms CollatzAnalysis.Collisions.drop_odd
+#print axioms CollatzAnalysis.Collisions.drop_bounds
+#print axioms CollatzAnalysis.Collisions.step_larger
+#print axioms CollatzAnalysis.Collisions.drop_unique
+#print axioms CollatzAnalysis.Collisions.drop_nine
+#print axioms CollatzAnalysis.Collisions.drop_four
+#print axioms CollatzAnalysis.Collisions.drop_one
+#print axioms CollatzAnalysis.Collisions.drop_gap_one
+#print axioms CollatzAnalysis.Collisions.drop_gap
+#print axioms CollatzAnalysis.Collisions.dropped_one
+#print axioms CollatzAnalysis.Collisions.dropped_more
+#print axioms CollatzAnalysis.Collisions.dropped_decay
+#print axioms CollatzAnalysis.Collisions.dropped_step
+#print axioms CollatzAnalysis.Collisions.drop_scale_pos
+#print axioms CollatzAnalysis.Collisions.dropped_eq_zero
+#print axioms CollatzAnalysis.Collisions.dropped_gap
+#print axioms CollatzAnalysis.Collisions.dropped_min
+#print axioms CollatzAnalysis.Collisions.deficit_step
+#print axioms CollatzAnalysis.Collisions.deficit_zero
+#print axioms CollatzAnalysis.Collisions.accumulated
+#print axioms CollatzAnalysis.Collisions.loop_separation
+#print axioms CollatzAnalysis.Collisions.room_first
+#print axioms CollatzAnalysis.Collisions.room_move
+#print axioms CollatzAnalysis.Collisions.room_pos
+#print axioms CollatzAnalysis.Collisions.room_spent
+#print axioms CollatzAnalysis.Collisions.correction_window
+#print axioms CollatzAnalysis.Collisions.digits_inj
+#print axioms CollatzAnalysis.Collisions.mult_window
+#print axioms CollatzAnalysis.Collisions.uniform_mult
+#print axioms CollatzAnalysis.Collisions.positive_mult_bound

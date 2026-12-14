@@ -150,9 +150,6 @@ The fixed-count entropy comparison in [the earlier note](../research_directions/
 does not determine this correction. We have no priority
 claim for this refinement.
 
-**Open question** What is the degree of the eventual
-polynomial for $B_d(h)$? The recurrence and the
-[counting theorem](fixed_falls.md) give a polynomial.
-A bound on its growth would tell us how much of the loss
-at large $h$ comes from collisions already visible with
-fewer falls.
+The [loop spacing theorem](loop_spacing.md) now determines
+the exact degree of the eventual polynomial for $B_d(h)$.
+The effect on the coefficients of $U_d$ is the next question.

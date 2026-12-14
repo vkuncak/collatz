@@ -223,5 +223,12 @@
   {"ids":"N218","related":"last-bound","lean":"CollatzAnalysis.Collisions.last_bound CollatzAnalysis.Collisions.ceiling_iff"},
   {"ids":"N219","related":"meet-rec","lean":"CollatzAnalysis.Collisions.count_last CollatzAnalysis.Collisions.in_overlap"},
   {"ids":"N220","related":"shared-height","lean":"Fibers.bridge Fibers.cross_two Fibers.cross_three CollatzAnalysis.Collisions.shared_pos CollatzAnalysis.Collisions.shared_unique"},
-  {"ids":"N221","related":"last-bound","lean":"CollatzAnalysis.Collisions.ceiling_back CollatzAnalysis.Collisions.small_corners"}
+  {"ids":"N221","related":"last-bound","lean":"CollatzAnalysis.Collisions.ceiling_back CollatzAnalysis.Collisions.small_corners"},
+  {"ids":"N222","related":"meet-degree"},
+  {"ids":"N223","related":"pair-state","lean":"Fibers.move_rank Fibers.move_aligned Fibers.move_zero Fibers.travels_different"},
+  {"ids":"N224","related":"drop-length","lean":"CollatzAnalysis.Collisions.drop_unique CollatzAnalysis.Collisions.drop_nine CollatzAnalysis.Collisions.drop_gap"},
+  {"ids":"N225","related":"loop-gap","lean":"CollatzAnalysis.Collisions.loop_separation CollatzAnalysis.Collisions.room_first CollatzAnalysis.Collisions.room_spent"},
+  {"ids":"N226","related":"loop-switch","lean":"Fibers.translated_move Fibers.turned_move Fibers.ledge_loops Fibers.switch_loop"},
+  {"ids":"N227","related":"witness-limit","lean":"CollatzAnalysis.Collisions.correction_window CollatzAnalysis.Collisions.digits_inj CollatzAnalysis.Collisions.positive_mult_bound"},
+  {"ids":"N228","related":"meet-degree"}
 ]

@@ -471,6 +471,14 @@
       "title": "Universal hashing and k-wise independent random variables via integer arithmetic without primes",
       "venue": "STACS 96, LNCS 1046, 569–580",
       "doi": "10.1007/3-540-60922-9_46"
+    },
+    {
+      "id": "krieger2007",
+      "authors": "Dalia Krieger, Narad Rampersad and Jeffrey Shallit",
+      "sort": "Krieger",
+      "year": 2007,
+      "title": "Finding the growth rate of a regular language in polynomial time",
+      "url": "https://arxiv.org/abs/0711.4990"
     }
   ]
 }

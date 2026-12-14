@@ -492,6 +492,17 @@ replaces the count of all parity words by the number of
 different heights. It subtracts the overlap between heights
 reached by a final rise and those reached by a final fall.
 
+[Krieger, Rampersad and Shallit, §3.1, Theorem 5](cite:krieger2007)
+compute the growth order of a regular language by counting
+the cycles a path can visit. In [the comparison of two
+histories](results.html#r-pair-state), every cycle is a single
+self transition. This lets us distribute an arbitrary number
+of extra steps among the visited loops. The Collatz calculation
+[separates different loops by four units](results.html#r-loop-gap)
+and builds examples at this spacing. A [bound on witnesses](results.html#r-witness-limit)
+then transfers the [degree](results.html#r-meet-degree)
+from the number of pairs to the number of different shared heights.
+
 ## What can a cycle word tell us? {#cycles}
 
 [Böhm and Sontacchi, Propositions 4–5](cite:bohm1978) write down the

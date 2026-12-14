@@ -24,6 +24,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [Splitting by the last step](last_step_counts.md) bounds the number of distinct heights by $1+\binom{h+d-1}d$ for $d\ge1$ falls and $h$ rises. Equality holds exactly for $d\le3$, $h\le1$, or $(d,h)=(4,2)$.
 
+[One degree per four additional falls](loop_spacing.md) gives the exact degree $\lfloor(d-2)/4\rfloor$ for the overlap of the two last-step groups at fixed $d\ge2$. Lean verifies the loop spacing, construction and witness bound. The final counting argument is written [NoLean].
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

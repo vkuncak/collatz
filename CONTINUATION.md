@@ -90,11 +90,25 @@ criterion. The [two-fall histogram](lean-mathlib/CollatzAnalysis/DoubleHeights.l
 is formal. One core module and three Mathlib modules passed
 replay. Updated receipts cover 636 and 1,209 queries.
 
-**Next question.** At a fixed fall count study the number
-$B_d(h)$ of heights reached both by a last rise and by a last
-fall. How many long blocks can a pair with different last
-letters share? This should constrain the degree of $B_d$
-and the leading coefficients of $U_d$. Keep the question about
+### One degree per four additional falls
+
+The [last-step recurrence](https://github.com/vkuncak/collatz/commit/86842e3ac2038737775e72f2ba7bc9a2bfb8fb1b)
+led to the [exact degree](research_report/loop_spacing.md)
+$\lfloor(d-2)/4\rfloor$ for the intersection at $d\ge2$.
+A pair of histories has at most one more loop than this.
+[Lean proves](lean-mathlib/README.md#the-distance-between-loops)
+the four-unit separation, a transition attaining that spacing
+and the uniform witness bound. Two core and five Mathlib
+modules passed replay. Receipts cover 660 and 1,250 queries.
+The independent generating functions match direct iteration
+on 99 layers through 16 steps.
+
+**Next question.** Formalize the passage from the loop
+lemmas to the degree. The exact path count satisfies a
+finite recurrence on digit pairs and integer carries.
+Use `room_spent` to count the loops left. Then determine
+the effect on the leading coefficients of $U_d$.
+Keep the question about
 the lower entropy band separate. The earlier
 question about late competitors in the distinct sum is still open.
 No successive refinement of one constant is in progress.

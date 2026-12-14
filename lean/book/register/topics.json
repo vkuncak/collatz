@@ -132,6 +132,6 @@
   {
     "id":"fibers","chapter":16,"title":"Exact counts with a fixed number of falls",
     "report":"","guide":"",
-    "intro":"Fix the number $d$ of falls among $t=h+d$ steps and use the $(t+1)$-bit starts. Count each height once and also count its witnesses. Read one [digit per rise](results.html#r-fall-digits), compare two lists by [an integer carry](results.html#r-fiber-carry) and use [stability in long blocks](results.html#r-long-digit) to get [exact polynomials](results.html#r-fiber-poly) in the number of rises $h$. Splitting by the last step gives a [bound with exact equality cases](results.html#r-last-bound) at every length."
+    "intro":"Fix the number $d$ of falls among $t=h+d$ steps and use the $(t+1)$-bit starts. Count each height once and also count its witnesses. Read one [digit per rise](results.html#r-fall-digits), compare two lists by [an integer carry](results.html#r-fiber-carry) and use [stability in long blocks](results.html#r-long-digit) to get [exact polynomials](results.html#r-fiber-poly) in the number of rises $h$. Splitting by the last step gives a [bound with exact equality cases](results.html#r-last-bound) at every length. The [four-unit separation](results.html#r-loop-gap) explains the [degree of the overlap](results.html#r-meet-degree)."
   }
 ]

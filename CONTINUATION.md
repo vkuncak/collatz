@@ -35,14 +35,24 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-The six core modules through `BandRecord` and `TwoLandings` passed
-kernel replay, including 44 [axiom checks](lean/fall_clock_verification.txt).
+Ten modules through `TimeEnvelope` and `TwoLandings` passed
+kernel replay, including 73 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
 this separate from the height at a fixed landing depth. In
 particular $F^2(83+128\mathbb N_0)=\mathbb N_0$. The size
 restriction on an initial source still matters.
+
+The [time envelope](research_report/fall_clock.md#a-time-estimate-for-height-at-every-deadline)
+bounds the running maximum from just the latest times $S_j(k)$ at
+every deadline. For $k\ge500$, Lean proves the bound, simultaneous
+minima at all budgets, and the two-time rule at new peak records.
+The earlier written simple-path estimate lowers this threshold
+to 71 bits. [The exponent criterion](research_report/fall_clock.md#the-exponent-question-in-terms-of-time-nolean)
+uses the surplus $S_j(k)-k-\rho j$ with $\rho=\log_{3/2}3$.
+Study how $S_j$ grows for a fixed band as well as across bands.
+There is no ongoing attempt to lower either threshold.
 
 ## Reading, resuming and publishing
 

@@ -18,10 +18,18 @@ compares the first successful time with the fewest falls for a given
 height. [TwoLandings](Collatz/TwoLandings.lean) handles the landing
 index, the full two-step image and maxima on that clock.
 
+[HighArc](Collatz/HighArc.lean) removes the fall limit at strict
+records given an explicit correction bound. [ArcCount](Collatz/ArcCount.lean)
+and [ArcBudget](Collatz/ArcBudget.lean) discharge it at $2^{500}$.
+[TimeEnvelope](Collatz/TimeEnvelope.lean) estimates the running
+maximum at every deadline from the table of times alone.
+The written $2^{71}$ estimate and the limsup reformulation are
+separate [report results](../research_report/fall_clock.md).
+
 ```sh
-lake build Collatz.BandRecord Collatz.TwoLandings
+lake build Collatz.TimeEnvelope Collatz.TwoLandings
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
-lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings
+lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 ```
 
 ## Counting small cycle values

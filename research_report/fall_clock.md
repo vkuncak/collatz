@@ -143,3 +143,146 @@ surplus in $k$ remains open. The [word cost](../research_directions/word-growth-
 and [bounded landing results](coordinated_climbs.md#a-uniform-bound-for-finitely-many-visits)
 constrain which starts and schedules could realize such a surplus.
 They do not follow from a large count of abstract words alone.
+
+## Removing the budget restriction
+
+**All fall counts.** For $k\ge500$ every strict record winner
+uses the minimum number of falls in that column. Consequently
+both conclusions of [simultaneous minima](#simultaneous-minima)
+hold for every $b$. If $P_b$ strictly beats every earlier peak
+column, then the first time $t$ reaching $P_b$ has
+$M(k,t)=P_b$ and $t\in\{S_b-1,S_b\}$. In particular **all**
+starts realizing this peak do so at one of those two times.
+There is no record requirement for the original two-time rule
+in its stated range.
+
+Here is the proof. On a simple path (no repeated inputs) above
+a floor $X$, let $h$ count rises. Assume that
+$$
+               9\cdot2^t T^t x\le10\cdot3^h x .
+$$
+The path to a record is simple. Its inputs after the first are
+at least $2^k$, so take $X\le2^k$. For $k\ge6$ the first
+input is at least 32 and, if $t>0$, must be odd. Its extra
+factor is $1+1/(3x)\le97/96<81/80$. Thus
+$$
+               8\cdot2^t T^t x<9\cdot3^h x
+$$
+on a record winner, including $t=0$. A rival with one fewer
+fall would have at least one more rise and would therefore
+win, since $3>2\cdot9/8$. This proves the claimed minimum.
+Use the first-hit argument as before. At the new peak record
+the winner has $b$ falls and hence cannot exceed $P_b$.
+A path realizing $S_b\ge t+2$ would have a multiplier at
+least $9/4$ times as great at the same fall count, also
+impossible since $x<2z$ for any two starts in the band.
+See [HighArc](../lean/Collatz/HighArc.lean), including the
+explicit hypothesis `BandRecord.ArcBound`.
+
+**Two ways to discharge the hypothesis.**
+
+* For $X=2^{500}$ the integer proof below is
+  [checked in Lean](../lean/Collatz/ArcBudget.lean). It needs
+  neither a verification interval nor a table of constants.
+* For $X=2^{71}$ the [previous written bound](../research_directions/inverse-competition-2026-12-13/CORRECTION.md)
+  gives $\exp S<10/9$, including the possible first odd multiple
+  of three. Here $\exp S=2^t T^t x/(3^h x)$ exactly. Thus the
+  same results hold from $k=71$. The rational summation is
+  [checked separately](../research_directions/inverse-competition-2026-12-13/check_correction.py),
+  outside Lean. The height condition follows from the record
+  property itself. It needs no appeal to interval verification.
+
+### A short integer proof for long walks
+
+The [earlier orbit estimate](sections/orbit_sparsity_proof.tex)
+counts distinct states in an interval. Here we only need a
+simple segment and the interval $[0,32^m)$. The
+[Lean count](../lean/Collatz/ArcCount.lean) gives $4\cdot29^m$.
+Set aside the final $5m$ inputs. For each remaining small input,
+inspect the next $5m$ steps. At most $3m$ rises give a distinct
+endpoint below $2\cdot27^m$ by the word estimate. At least $3m$
+rises give weight $3^h2^{5m-h}\ge108^m$. The total weight over
+the $32^m$ possible inputs is $5^{5m}=3125^m$ by the binary
+parity bijection. Thus at most $29^m$ inputs are in this second
+case, and $5m\le29^m$ covers the discarded tail. This is a
+special case of the sparsity phenomenon studied by
+[Garcia and Tal](https://doi.org/10.4064/aa-90-3-245-250).
+The application here concerns accumulated arithmetic error on
+a single record path.
+
+Write $x_i=T^i x$, $h_i$ for the number of remaining rises,
+$A_i=2^i3^{h_i}x_i$, $B=A_t$. Then $c_i=A_{i+1}-A_i\ge0$,
+$x_i c_i\le B$. The shell $[32^r,32^{r+1})$ costs at most
+$116(29/32)^r B$. Summing from $r=m$ gives
+$$
+           3\cdot32^m(B-3^h x)\le3712\cdot29^m B
+           \qquad(x_i\ge32^m,\ i<t).
+$$
+At $m=100$ this implies the desired $9B\le10\cdot3^h x$.
+Only the finitely many occupied shells are needed.
+
+## A time estimate for height at every deadline
+
+For $u\ge0$ put $s_j=\min\{u,S_j(k)\}$ (here $s_j$ is a
+truncated band time, distinct from the individual $s_j(x)$).
+Write $R(k,u)=\max_{t\le u}M(k,t)$. Then for $k\ge500$
+(and for $k\ge71$ by the written estimate)
+$$
+ \frac12 E\ \le\ R(k,u)\ <\ \frac98 E,\qquad
+ E=\max_{0\le j\le u} 2^k\,3^{s_j-j}/2^{s_j}.
+$$
+At time $s_j$ some start has at most $j$ falls. It is at
+least $2^{k-1}$, so its endpoint supplies the lower bound
+for this term. For the upper bound take the first time
+$t\le u$ attaining the running maximum. Let $j$ count the
+winner's falls. By the record estimate, the height is less
+than $9/8$ times $2^k3^{t-j}/2^t$. Increase $t$ to $s_j$
+in this expression. Each step increases it by $3/2$.
+The estimate controls a **running** maximum. Even after
+convergence it remembers an earlier high value.
+
+For $u=S_b(k)$ the maximum in $E$ can be restricted to
+$j\le b$ with $s_j=S_j(k)$. Indeed $S_j$ is increasing and
+the record uses at most $b$ falls by the preceding theorem.
+The integer versions are `BandRecord.time_envelope` and
+`BandRecord.by_budget` with `BandRecord.record_bound_500` in
+[TimeEnvelope](../lean/Collatz/TimeEnvelope.lean).
+
+## The exponent question in terms of time [NoLean]
+
+Write $\kappa=\log_2 3$, $\rho=\log_{3/2}3=\kappa/(\kappa-1)$,
+$L_k=\sup_{j\ge0}(S_j(k)-k-\rho j)$ and
+$H_k=\sup_{t\ge0} M(k,t)$. We allow infinity. Since $S_b\ge b$,
+the last two-sided estimate gives
+$$
+ \tfrac12\,3^k(3/2)^{L_k}\le H_k\le
+ \tfrac98\,3^k(3/2)^{L_k}.
+$$
+Taking logarithms and dividing by $k$ proves
+$$
+ \limsup_{k\to\infty}\frac{\log_2 H_k}{k}
+  =\kappa+(\kappa-1)\limsup_{k\to\infty}\frac{L_k}{k}.
+$$
+In particular, for a fixed $\alpha\ge\kappa$, there are
+arbitrarily large starts reaching $x^{\alpha+\epsilon}$
+for **some fixed** $\epsilon>0$ iff
+$$
+             \limsup_{k\to\infty} L_k/k
+                      >(\alpha-\kappa)/(\kappa-1).
+$$
+In one direction use $\log_2 x\ge k-1$. In the other, leave
+strict slack in the exponent and use $x<2^k$ to select a
+finite witness, even when a band supremum is infinite.
+For $\alpha=1.585$ the threshold is approximately $0.00006410544$.
+For the much studied exponent 2 the threshold is $\rho-2$.
+The latter comparison is with the
+[stochastic model](https://arxiv.org/abs/0910.1944), not an
+assumption about the actual map.
+
+This equivalence permits arbitrary fall budgets. The old line
+$S_b\ge k+3b$ is a sufficient route at suitable linear $b$.
+An actual improvement need not lie on that line. The known
+density-one construction gives a surplus of at least
+$(5-\rho)\lfloor(\log_2 k)/20\rfloor$ at almost every bit
+length. This lower bound divided by $k$ vanishes.
+**Open question** Is the limsup strictly positive?

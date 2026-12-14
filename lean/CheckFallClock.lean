@@ -1,5 +1,9 @@
 import Collatz.BandRecord
 import Collatz.TwoLandings
+import Collatz.HighArc
+import Collatz.ArcCount
+import Collatz.ArcBudget
+import Collatz.TimeEnvelope
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -37,6 +41,9 @@ import Collatz.TwoLandings
 #print axioms Collatz.BandRecord.window
 #print axioms Collatz.BandRecord.first_hit
 #print axioms Collatz.BandRecord.fresh_falls
+#print axioms Collatz.BandRecord.Aligned
+#print axioms Collatz.BandRecord.Aligned
+#print axioms Collatz.BandRecord.aligned
 #print axioms Collatz.BandRecord.running
 #print axioms Collatz.BandRecord.simultaneous
 #print axioms Collatz.ClassImage.predecessor
@@ -45,3 +52,29 @@ import Collatz.TwoLandings
 #print axioms Collatz.ClassImage.point_bits
 #print axioms Collatz.ClassImage.max_witness
 #print axioms Collatz.ClassImage.five_bit_index
+#print axioms Collatz.BandRecord.simple
+#print axioms Collatz.BandRecord.record_bound
+#print axioms Collatz.BandRecord.fewest
+#print axioms Collatz.BandRecord.all_budgets
+#print axioms Collatz.BandRecord.aligned_all
+#print axioms Collatz.BandRecord.simultaneous_all
+#print axioms Collatz.BandRecord.first_peak
+#print axioms Collatz.BandRecord.few_rises
+#print axioms Collatz.BandRecord.many_rises
+#print axioms Collatz.BandRecord.Simple
+#print axioms Collatz.BandRecord.count_small
+#print axioms Collatz.BandRecord.charge_le
+#print axioms Collatz.BandRecord.charges
+#print axioms Collatz.BandRecord.geometric
+#print axioms Collatz.BandRecord.total_charge
+#print axioms Collatz.BandRecord.arc_at_500
+#print axioms Collatz.BandRecord.all_depths
+#print axioms Collatz.BandRecord.first_peak_any_depth
+#print axioms Collatz.BandRecord.enough_time
+#print axioms Collatz.BandRecord.time_lower
+#print axioms Collatz.BandRecord.later
+#print axioms Collatz.BandRecord.time_upper
+#print axioms Collatz.BandRecord.time_envelope
+#print axioms Collatz.BandRecord.latest_mono
+#print axioms Collatz.BandRecord.by_budget
+#print axioms Collatz.BandRecord.record_bound_500

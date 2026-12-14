@@ -278,14 +278,18 @@ theorem fresh_falls {k t b x : Nat} (hk : 0 < k) (record : Fresh k t)
     fun i lt _ => outside hk record size win (i+1) (by omega) lt
   rw [high_budget hk size high room,win,fresh_budget hk record room]
 
-theorem running {k b : Nat} (hk : 0 < k) (room : 3*b < 2*2^k) (B : Nat) :
+/-- A winner at a record time knows whether the given fall budget suffices. -/
+def Aligned (k b : Nat) : Prop :=
+  ∀ t x, Fresh k t → bits k x → walk t x = M k t → (falls t x ≤ b ↔ t ≤ latest k b)
+
+theorem Aligned.running {k b : Nat} (ok : Aligned k b) (hk : 0 < k) (B : Nat) :
     (∃ u, u ≤ latest k b ∧ B ≤ M k u) ↔ ∃ j, j ≤ b ∧ B ≤ peakMax k j := by
   constructor
   · rintro ⟨u,hu,h⟩
     obtain ⟨t,le,hi,earlier⟩ := first_hit h
     have new : Fresh k t := fun i lt => Nat.lt_of_lt_of_le (earlier i lt) hi
     obtain ⟨x,size,e⟩ := (maximum hk t).1
-    have low := (fresh_falls hk new room size e.symm).mpr (Nat.le_trans le hu)
+    have low := (ok t x new size e.symm).mpr (Nat.le_trans le hu)
     exact ⟨_,low,Nat.le_trans (show B ≤ walk t x by omega) ((peak_spec hk _).2 x t size rfl)⟩
   · rintro ⟨j,hj,h⟩
     obtain ⟨x,size,e⟩ := (peak_spec hk j).1
@@ -293,21 +297,34 @@ theorem running {k b : Nat} (hk : 0 < k) (room : 3*b < 2*2^k) (B : Nat) :
     exact ⟨_,before,Nat.le_trans (show B ≤ walk (lastTime x j) x by omega)
       ((maximum hk _).2 x size)⟩
 
-theorem simultaneous {k b B : Nat} (hk : 0 < k) (room : 3*b < 2*2^k)
+theorem Aligned.simultaneous {k b B : Nat} (ok : Aligned k b) (hk : 0 < k)
     (reach : B ≤ peakMax k b) (least : ∀ j, j < b → peakMax k j < B) :
     ∃ t, t ≤ latest k b ∧ B ≤ M k t ∧ (∀ i, i < t → M k i < B) ∧
       ∀ x, bits k x → walk t x = M k t → falls t x = b := by
-  obtain ⟨u,le,hit⟩ := (running hk room B).mpr ⟨b,Nat.le_refl _,reach⟩
+  obtain ⟨u,le,hit⟩ := (ok.running hk B).mpr ⟨b,Nat.le_refl _,reach⟩
   obtain ⟨t,tu,hi,early⟩ := first_hit hit
   have new : Fresh k t := fun i lt => Nat.lt_of_lt_of_le (early i lt) hi
   refine ⟨t,by omega,hi,early,?_⟩
   intro x size win
-  have low := (fresh_falls hk new room size win).mpr (by omega)
+  have low := (ok t x new size win).mpr (by omega)
   apply Nat.le_antisymm low
   apply Nat.le_of_not_gt
   intro lt
   have := least _ lt
   have := (peak_spec hk _).2 _ _ size (rfl : falls t x = _)
   omega
+
+theorem aligned {k b : Nat} (hk : 0 < k) (room : 3*b < 2*2^k) : Aligned k b :=
+  fun _ _ h s w => fresh_falls hk h room s w
+
+theorem running {k b : Nat} (hk : 0 < k) (room : 3*b < 2*2^k) (B : Nat) :
+    (∃ u, u ≤ latest k b ∧ B ≤ M k u) ↔ ∃ j, j ≤ b ∧ B ≤ peakMax k j :=
+  (aligned hk room).running hk B
+
+theorem simultaneous {k b B : Nat} (hk : 0 < k) (room : 3*b < 2*2^k)
+    (reach : B ≤ peakMax k b) (least : ∀ j, j < b → peakMax k j < B) :
+    ∃ t, t ≤ latest k b ∧ B ≤ M k t ∧ (∀ i, i < t → M k i < B) ∧
+      ∀ x, bits k x → walk t x = M k t → falls t x = b :=
+  (aligned hk room).simultaneous hk reach least
 
 end Collatz.BandRecord

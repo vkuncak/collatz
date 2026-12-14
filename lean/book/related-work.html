@@ -124,19 +124,19 @@ that permutation. Its doubling conclusion cannot be applied directly to a cycle 
 <section class="topic" id="lit-growth"><h2><a href="#lit-growth">Which maximum are we trying to improve?</a></h2><p><a href="https://doi.org/10.1090/S0025-5718-99-01031-5">Oliveira e Silva</a><sup><a href="#ref-oliveira1999" title="Maximum excursion and stopping time record-holders for the 3x+1 problem: Computational results">112</a></sup> studies record holders.
 <a href="https://arxiv.org/abs/0910.1944">Kontorovich and Lagarias, Definitions 2.6–2.7</a><sup><a href="#ref-arxiv0910.1944" title="Stochastic Models for the 3x+1 and 5x+1 Problems">67</a></sup>
 let the time vary for one input. Write that maximum excursion as
-<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x0end-eeaedc0e9d" data-tex="H(x)=\sup_{t\ge0}T^t(x)">H(x)=\sup_{t\ge0}T^t(x)</span>, allowing infinity. We also hold time
-fixed and let the start vary over <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x1end-515d17851c" data-tex="k">k</span>-bit integers (<code><a href="Chapter01.html#decl-Collatz.WordGrowth.M" data-lemma="Collatz.WordGrowth.M">WordGrowth.M</a></code>).
-At <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x2end-c34aaf5349" data-tex="k=5">k=5</span>, <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x3end-1d7eb0d3c7" data-tex="31">31</span> wins at time five, but <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x4end-7f56527bd4" data-tex="27">27</span> beats it at time eight.
+<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x0end-10db998cff" data-tex="H(x)=\sup_{t\ge0}T^t(x)">H(x)=\sup_{t\ge0}T^t(x)</span>, allowing infinity. We also hold time
+fixed and let the start vary over <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x1end-9fea77afed" data-tex="k">k</span>-bit integers (<code><a href="Chapter01.html#decl-Collatz.WordGrowth.M" data-lemma="Collatz.WordGrowth.M">WordGrowth.M</a></code>).
+At <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x2end-e442693ef5" data-tex="k=5">k=5</span>, <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x3end-6d746af2b4" data-tex="31">31</span> wins at time five, but <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x4end-3df80192d2" data-tex="27">27</span> beats it at time eight.
 <a href="results.html#r-fixed-time">Chapter 1</a> explains the exact connection.</p>
-<p>Starting from <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x5end-93ea9758b1" data-tex="2^k-1">2^k-1</span>, all <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x6end-c51dd24c5b" data-tex="k">k</span> inputs are odd. The last output
-<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x7end-b7c97abb56" data-tex="3^k-1">3^k-1</span> is even. This accounts for the extra step relative to
+<p>Starting from <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x5end-93046cbd86" data-tex="2^k-1">2^k-1</span>, all <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x6end-945a0295a9" data-tex="k">k</span> inputs are odd. The last output
+<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x7end-76b4d74340" data-tex="3^k-1">3^k-1</span> is even. This accounts for the extra step relative to
 the pure odd-to-odd convention in <a href="https://doi.org/10.5281/zenodo.20006877">Helmdach, §3</a><sup><a href="#ref-zen20006877" title="Mersenne numbers generate maximal pure growth chains in the Collatz process">57</a></sup>.
 The shift by one gives the <a href="results.html#r-sharp">sharp bound in time</a>.
 The additional project result is a <a href="results.html#r-cut">test for later times</a>
 in terms of the number of even inputs. <a href="results.html#r-coverage">Coordinating the climbs</a>
-then gives an increasing gain over <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x8end-82791848f1" data-tex="x^{\log_2 3}">x^{\log_2 3}</span> at almost all bit lengths.</p>
+then gives an increasing gain over <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x8end-e455190c46" data-tex="x^{\log_2 3}">x^{\log_2 3}</span> at almost all bit lengths.</p>
 <p><a href="https://doi.org/10.1007/s11227-025-07337-0">Bařina</a><sup><a href="#ref-barina2025" title="Improved verification limit for the convergence of the Collatz conjecture">15</a></sup> batches a run of odd steps using the factors
-of two in <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x9end-c6797966ef" data-tex="x+1">x+1</span>, then batches the following halvings. See the
+of two in <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x9end-1633bf244d" data-tex="x+1">x+1</span>, then batches the following halvings. See the
 <a href="statements.html#note-N12">algorithm comparison</a>. Our <a href="results.html#r-fall-clock">fall clock</a>
 counts just <strong>one</strong> halving after such a run so that every tick has
 the same cost in falls. The arithmetic for the run is familiar.
@@ -145,8 +145,17 @@ The <a href="results.html#r-two-times">last two times</a> locate the highest
 peak at a fixed fall count. The <a href="results.html#r-first-height">first time at a height</a>
 asks when a single walk can attain both minima. Neither comparison
 assumes that the walk eventually reaches one.</p>
-<p class="open-question"><strong>Open question</strong> Do some unbounded starts reach <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x10end-3a24fcf0c4" data-tex="x^{1.585+\epsilon}">x^{1.585+\epsilon}</span>
-for a fixed <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath9d3e570016c03144x11end-326847a4d3" data-tex="\epsilon&gt;0">\epsilon&gt;0</span>? Exponent 2 in the repeated random walk model
+<p><a href="https://doi.org/10.4064/aa-90-3-245-250">Garcia and Tal</a><sup><a href="#ref-garciatal1999" title="A note on the generalized 3n+1 problem">54</a></sup> give an early sparsity
+result. In a single path with no repeated input, few values can
+be small. We <a href="results.html#r-arc-charge">count these inputs</a> by
+weighting parity words. Summing over sizes controls the added
+ones along a whole record path. This is why a <a href="results.html#r-time-envelope">table of times</a>
+suffices to estimate the largest height reached by any deadline.
+The <a href="statements.html#note-N99">power exponent interpretation</a>
+is about exceptional starts, a different statistic from a
+typical trajectory's maximum.</p>
+<p class="open-question"><strong>Open question</strong> Do some unbounded starts reach <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x10end-1aa7db674d" data-tex="x^{1.585+\epsilon}">x^{1.585+\epsilon}</span>
+for a fixed <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathbdbeb1c399fab3d1x11end-fb52f6690a" data-tex="\epsilon&gt;0">\epsilon&gt;0</span>? Exponent 2 in the repeated random walk model
 of Kontorovich and Lagarias is a theorem for that model. Their
 corresponding statement for the integers is Conjecture 4.2.</p></section>
 <section class="topic" id="lit-visits"><h2><a href="#lit-visits">How can a sparse set meet every possible exception?</a></h2><p><a href="https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf">Monks</a><sup><a href="#ref-monks2006" title="The sufficiency of arithmetic progressions for the 3x+1 conjecture">106</a></sup> studies sets on which convergence suffices.

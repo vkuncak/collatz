@@ -54,6 +54,22 @@
     {
       "path": "Collatz/BandRecord.lean",
       "title": "What a new record tells us about the starting number"
+    },
+    {
+      "path": "Collatz/HighArc.lean",
+      "title": "First passage beyond any fixed budget"
+    },
+    {
+      "path": "Collatz/ArcCount.lean",
+      "title": "How many small values can one path contain?"
+    },
+    {
+      "path": "Collatz/ArcBudget.lean",
+      "title": "Paying for an entire simple path at once"
+    },
+    {
+      "path": "Collatz/TimeEnvelope.lean",
+      "title": "Estimating record heights from times alone"
     }
   ],
   "expected_exercises": [

@@ -82,7 +82,9 @@ theorem binary_weight_sum (a b t : Nat) :
     rw [Nat.pow_succ 2,Nat.mul_two,← List.range'_append_1,List.map_append,
         List.sum_append,sum_pairs,ih,Nat.pow_succ]
 
-private theorem count_by_weight (P : Nat → Prop) [DecidablePred P]
+/-- If every selected entry has weight at least $m$, the total
+weight of the list bounds the selected count times $m$. -/
+theorem count_by_weight (P : Nat → Prop) [DecidablePred P]
     (W : Nat → Nat) (m : Nat) (lower : ∀ x, P x → m ≤ W x) (xs : List Nat) :
     (xs.filter (fun x => decide (P x))).length * m ≤ (xs.map W).sum := by
   induction xs with

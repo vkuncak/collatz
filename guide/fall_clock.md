@@ -95,6 +95,34 @@ the added ones have little effect. [The proof](../lean/Collatz/BandRecord.lean)
 also locates the winner to within $\lceil b/2\rceil$ possible
 integers when we know the largest start with the minimum count.
 
+## Can we forget the heights?
+
+Suppose we are given just the latest times $S_j$. For large
+starting bands there is a useful answer. For a deadline $u$,
+compute the following estimate for each $0\le j\le u$.
+
+1. Stop at $s=\min(u,S_j)$.
+2. Multiply $2^k$ by $3^{s-j}/2^s$. This prices $s-j$ rises
+   and $j$ falls, ignoring the added ones.
+3. Take the largest of these estimates. Call it $E$.
+
+**The largest value reached by the deadline lies between
+$E/2$ and $9E/8$.** The [integer proof](../lean/Collatz/TimeEnvelope.lean)
+works for every $k\ge500$ and every deadline. A
+[written estimate](../research_report/fall_clock.md#removing-the-budget-restriction)
+extends the same conclusion to $k\ge71$. In this range the
+first successful time and the least possible number of falls
+can be attained together at **every** target in reach. The
+two-time rule also holds at any budget that sets a new peak record.
+
+Why can we ignore the added ones for so long? Count them only on
+the first walk to the record. It stays high and visits each input
+at most once. The [small inputs](../lean/Collatz/ArcCount.lean)
+on this one walk become sparse, so their total relative contribution
+stays small regardless of how long the walk takes. The estimate can
+fail for the height **at** the deadline. A path that reached one
+long ago still contributes to the running record.
+
 ## Which clock should we use for landings?
 
 For $F$, start at the **index** $i$ of $27i+20$. Compare
@@ -129,3 +157,22 @@ $S_b(k)\ge k+3b$ with $k/4500\le b\le k-2$? This would give
 the fixed power gain in [the report](coordinated_climbs.md#why-three-saved-bits-matter).
 The relation between attainable time and peak height also matters
 at smaller budgets, where that exponent is out of reach.
+
+## A converse without prescribing the number of falls
+
+Set $\rho=\log_{3/2}3\approx2.70951$. Give $j$ falls a score
+$S_j(k)-k-\rho j$. A fall in place of a rise costs a factor
+of three in our estimate. An extra step at fixed fall count
+buys a factor of $3/2$. Hence we need $\rho$ extra steps
+per fall to break even. At $u=S_b$ the largest estimate is
+$$
+       3^k(3/2)^{\max_{0\le j\le b}(S_j(k)-k-\rho j)} .
+$$
+The [proof](../research_report/fall_clock.md#the-exponent-question-in-terms-of-time-nolean)
+shows that beating $x^{\log_2 3}$ by a fixed power infinitely
+often is **equivalent** to gaining a positive multiple of $k$
+in this score for arbitrarily large $k$. To beat the rounded
+$1.585$ by a fixed amount the limsup of the best score divided
+by $k$ must exceed $(1.585-\log_2 3)/(\log_2 3-1)$.
+This is a test for any proposed construction. It also lets us
+study smaller gains without guessing the right time in advance.

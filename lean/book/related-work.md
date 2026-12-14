@@ -64,6 +64,16 @@ peak at a fixed fall count. The [first time at a height](results.html#r-first-he
 asks when a single walk can attain both minima. Neither comparison
 assumes that the walk eventually reaches one.
 
+[Garcia and Tal](cite:garciatal1999) give an early sparsity
+result. In a single path with no repeated input, few values can
+be small. We [count these inputs](results.html#r-arc-charge) by
+weighting parity words. Summing over sizes controls the added
+ones along a whole record path. This is why a [table of times](results.html#r-time-envelope)
+suffices to estimate the largest height reached by any deadline.
+The [power exponent interpretation](statements.html#note-N99)
+is about exceptional starts, a different statistic from a
+typical trajectory's maximum.
+
 **Open question** Do some unbounded starts reach $x^{1.585+\epsilon}$
 for a fixed $\epsilon>0$? Exponent 2 in the repeated random walk model
 of Kontorovich and Lagarias is a theorem for that model. Their

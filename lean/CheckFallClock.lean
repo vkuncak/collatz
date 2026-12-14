@@ -26,6 +26,13 @@ import Collatz.BandFilter
 import Collatz.RecordTree
 import Collatz.RecordCount
 import Collatz.RecordNodes
+import Collatz.AboveBand
+import Collatz.FirstRows
+import Collatz.NewStates
+import Collatz.FirstBand
+import Collatz.VolumeHeight
+import Collatz.SameRate
+import Collatz.IndexRate
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -308,4 +315,87 @@ import Collatz.RecordNodes
 #print axioms Collatz.BandRecord.Below.weaken
 #print axioms Collatz.BandRecord.certificate_bound
 #print axioms Collatz.BandRecord.certified
+#print axioms Collatz.BandRecord.Growing.stay
+#print axioms Collatz.BandRecord.Growing.lift
+#print axioms Collatz.BandRecord.launch_spec
+#print axioms Collatz.BandRecord.launch_works
+#print axioms Collatz.BandRecord.mem_survivors
+#print axioms Collatz.BandRecord.mem_active
+#print axioms Collatz.BandRecord.active_eq
+#print axioms Collatz.BandRecord.survivors_lower
+#print axioms Collatz.BandRecord.survivors_upper
+#print axioms Collatz.FirstRows.initial
+#print axioms Collatz.FirstRows.First.prefix
+#print axioms Collatz.FirstRows.First.outside
+#print axioms Collatz.FirstRows.First.unique
+#print axioms Collatz.FirstRows.first_of
+#print axioms Collatz.FirstRows.Meet.refl
+#print axioms Collatz.FirstRows.Meet.symm
+#print axioms Collatz.FirstRows.Meet.trans
+#print axioms Collatz.FirstRows.Permanent.escapes
+#print axioms Collatz.FirstRows.Permanent.unique
+#print axioms Collatz.FirstRows.stable
+#print axioms Collatz.FirstRows.finite_bound
+#print axioms Collatz.FirstRows.finite_table
+#print axioms Collatz.FirstRows.representative
+#print axioms Collatz.FirstRows.Meet.escapes
+#print axioms Collatz.FirstRows.none_iff
+#print axioms Collatz.FirstRows.mem_rows
+#print axioms Collatz.FirstRows.mem_layer
+#print axioms Collatz.FirstRows.unique_rows
+#print axioms Collatz.FirstRows.unique_layer
+#print axioms Collatz.FirstRows.mem_seen
+#print axioms Collatz.FirstRows.all_seen
+#print axioms Collatz.FirstRows.unique_seen
+#print axioms Collatz.FirstRows.width_anti
+#print axioms Collatz.FirstRows.increment
+#print axioms Collatz.FirstRows.rate_exists
+#print axioms Collatz.FirstRows.Rate.unique
+#print axioms Collatz.FirstRows.Rate.affine
+#print axioms Collatz.FirstRows.Rate.permanent
+#print axioms Collatz.FirstRows.Rate.lower
+#print axioms Collatz.FirstRows.rate_zero
+#print axioms Collatz.FirstRows.flat_iff
+#print axioms Collatz.FirstRows.Rate.compare
+#print axioms Collatz.FirstRows.Rate.mono
+#print axioms Collatz.FirstRows.First.band
+#print axioms Collatz.FirstRows.First.above
+#print axioms Collatz.FirstRows.First.simple
+#print axioms Collatz.FirstRows.width_bound
+#print axioms Collatz.FirstRows.band_rate
+#print axioms Collatz.FirstRows.band_flat
+#print axioms Collatz.FirstRows.maximum_iff
+#print axioms Collatz.FirstRows.initial_volume
+#print axioms Collatz.FirstRows.volume_lower
+#print axioms Collatz.FirstRows.volume_upper
+#print axioms Collatz.FirstRows.width_height
+#print axioms Collatz.FirstRows.cover_size
+#print axioms Collatz.FirstRows.in_cover
+#print axioms Collatz.FirstRows.volume_cap
+#print axioms Collatz.FirstRows.volume_growth
+#print axioms Collatz.FirstRows.width_cap
+#print axioms Collatz.FirstRows.bounded_of_low
+#print axioms Collatz.FirstRows.low_iff
+#print axioms Collatz.FirstRows.Rate.forces_height
+#print axioms Collatz.FirstRows.fall_at
+#print axioms Collatz.FirstRows.follow_fall
+#print axioms Collatz.FirstRows.fall_meet
+#print axioms Collatz.FirstRows.fall_escape
+#print axioms Collatz.FirstRows.meet_reaches
+#print axioms Collatz.FirstRows.shortcut_zero
+#print axioms Collatz.FirstRows.landing_meet
+#print axioms Collatz.FirstRows.landing_escape
+#print axioms Collatz.FirstRows.same_rate
+#print axioms Collatz.FirstRows.three_clocks
+#print axioms Collatz.FirstRows.fall_hull
+#print axioms Collatz.FirstRows.landing_hull
+#print axioms Collatz.FirstRows.index_escape
+#print axioms Collatz.FirstRows.section_stop
+#print axioms Collatz.FirstRows.same_index
+#print axioms Collatz.FirstRows.index_meet
+#print axioms Collatz.FirstRows.index_upper
+#print axioms Collatz.FirstRows.unit_forward
+#print axioms Collatz.FirstRows.double_back
+#print axioms Collatz.FirstRows.section_mate
+#print axioms Collatz.FirstRows.index_lower
 #print axioms Collatz.Modification.count_by_weight

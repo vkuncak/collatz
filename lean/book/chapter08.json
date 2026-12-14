@@ -70,6 +70,30 @@
     {
       "path": "Collatz/PositiveCompetition.lean",
       "title": "Positive competition at every depth"
+    },
+    {
+      "path": "Collatz/FirstRows.lean",
+      "title": "Who got to this value first?"
+    },
+    {
+      "path": "Collatz/NewStates.lean",
+      "title": "How many different values have appeared?"
+    },
+    {
+      "path": "Collatz/FirstBand.lean",
+      "title": "A finite test using all first arrivals above the band"
+    },
+    {
+      "path": "Collatz/VolumeHeight.lean",
+      "title": "Relating the first-arrival count to maximum height"
+    },
+    {
+      "path": "Collatz/SameRate.lean",
+      "title": "The same slope on the shortcut, fall and landing clocks"
+    },
+    {
+      "path": "Collatz/IndexRate.lean",
+      "title": "Changing the starting set when we switch to indices"
     }
   ],
   "expected_exercises": [

@@ -80,6 +80,9 @@ check and what changes with an external delay input.
 [the prefix tests](results.html#r-record-filter) select starts.
 Follow [the resulting list](results.html#r-record-tree) to a
 [64-bit maximum](results.html#r-maximum-64) with an isolated native check.
+Count [new states](results.html#r-new-states) to measure the whole
+set visited by a band. Compare [height](results.html#r-volume-height),
+[clocks](results.html#r-same-rate) and [indices](results.html#r-index-rate).
 The [landing maximum](results.html#r-two-landings) uses the bit length
 of an index and measures a different set of endpoints.
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)

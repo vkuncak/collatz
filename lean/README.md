@@ -59,8 +59,18 @@ a row and proves the checker sound. The separate optional
 [ScoreNative](Collatz/ScoreNative.lean) runs it through 18 bits.
 See the [dedicated verification](../lean-mathlib/README.md#optional-native-check-for-the-uniform-counter).
 
+[FirstRows](Collatz/FirstRows.lean) and [NewStates](Collatz/NewStates.lean)
+give a general method for counting the union of many paths.
+[FirstBand](Collatz/FirstBand.lean) applies it to shortcut maxima,
+using [AboveBand](Collatz/AboveBand.lean) to bound the number of
+possible sources. [VolumeHeight](Collatz/VolumeHeight.lean)
+bounds the size of the union in terms of an earlier height.
+[SameRate](Collatz/SameRate.lean) compares the three clocks.
+[IndexRate](Collatz/IndexRate.lean) changes the starting set.
+
 ```sh
 lake build Collatz.RecordNodes Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
+lake build Collatz.VolumeHeight Collatz.IndexRate
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
@@ -68,6 +78,7 @@ lake env leanchecker -v Collatz.ClockLimits Collatz.EventualShift Collatz.ClockL
 lake env leanchecker -v Collatz.WordShape Collatz.PeakPosition Collatz.OneClimb
 lake env leanchecker -v Collatz.WordComparison Collatz.PeakRecords Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
 lake env leanchecker -v Collatz.DyadicPair Collatz.BandFilter Collatz.RecordTree Collatz.RecordCount Collatz.RecordNodes
+lake env leanchecker -v Collatz.AboveBand Collatz.FirstRows Collatz.NewStates Collatz.FirstBand Collatz.VolumeHeight Collatz.SameRate Collatz.IndexRate
 ```
 
 ### Checking the 64-bit record

@@ -531,3 +531,81 @@ to reach one. [Reproduce the other examples](../research_directions/fall-clock-2
 **Open question** How much further can one reduce the list
 for all deadlines by comparing the actual states on different
 rows, including arrivals at different times?
+
+## Who got there first?
+
+Two rows can reach the same state at different times. From that
+point on both follow the same path. For the running maximum we
+can discard the later arrival. For a tie keep the smaller start.
+If we have already seen a state on the **same** row we can also
+discard the new arrival. Try this with every start below 32,
+including zero.
+
+| Clock | Last step adding a new state | Number of different values at least 32 | Highest value |
+|---|---:|---:|---:|
+| Shortcut | 55 | 64 | 4616 |
+| One fall | 20 | 21 | 2308 |
+| Landing | 9 | 9 | 1154 |
+
+[Reproduce the table](../research_directions/fall-clock-2026-12-14/frontier.txt).
+The maximum and the last new state measure different things.
+On the shortcut clock, 31 reaches 4616 at time 42. There are
+still new states to discover on the way down. A single step
+with no new state would end the search. A whole stretch with
+no new **record** does not suffice.
+
+### Can we use all starts below the edge?
+
+Yes, for the shortcut and the running maximum. Anything below
+half the edge can at most double at the first step. Its next
+state is already present at time zero. Thus the [first arrivals](../lean/Collatz/FirstBand.lean)
+outside the initial interval all come from the top bit-length
+band. A surviving row at time $t$ has survived every earlier
+comparison. If a rival could beat it at any such comparison,
+that rival could follow the remaining steps too.
+
+At 20 bits, 14,990 starts pass the multiplier test for late
+records. Just 6,570 stay above the band through step 20,
+and only 3,786 contribute a new state then. The second test
+alone cannot improve the order of magnitude of the first.
+[Five initial rises](../lean/Collatz/AboveBand.lean) suffice to
+embed every active word of length $d$ in an example that passes
+the height test at $d+7$ bits.
+
+### One count, three clocks
+
+Let $V(t)$ count all distinct states seen through step $t$.
+The number added at each step never increases. It eventually
+becomes a constant $a$, so for some $s$ we have
+$$
+                    V(s+n)=V(s)+an .
+$$
+The [general proof](../lean/Collatz/NewStates.lean) works
+for every map on the natural numbers. Group escaping rows
+together if they ever meet, even at different times. There
+is exactly one permanent winner per group. These groups are
+what $a$ counts. In particular, $a=0$ means every row
+eventually repeats. This allows cycles other than the usual one.
+
+The [three clocks](../lean/Collatz/SameRate.lean) have **the
+same slope** for a common starting interval. The first fall
+after a meeting synchronizes the two fall-clock paths. Taking
+the next landing works the same way. The times of this meeting
+on the two rows may still be very different. Changing to
+indices $F$ also changes the starting set. See [how far we
+need to enlarge it](../lean/Collatz/IndexRate.lean).
+
+### How much height is needed for escape?
+
+If even one $k$-bit start escapes, then for **every** $m$ the
+band must reach at least $32^m$ by shortcut step
+$29^m+2\cdot27^m+1$. Missing just one of these deadlines proves
+the whole band bounded. The [proof](../lean/Collatz/VolumeHeight.lean)
+counts the possible images after $5m$ steps of **all** values
+below $32^m$. A small set of images cannot supply many new states.
+
+**Open question** As we let the starting interval grow, what
+fraction of its size do the additional states represent?
+For example, the shortcut searches through 20 bits suggest
+roughly 59 extra states per 100 starts. The infinite-horizon
+question is sensitive even to a single escaping start.

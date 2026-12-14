@@ -239,6 +239,14 @@ shortcut time and equal odd count. [Chapter 9](results.html#r-best)
 instead fixes the balance $2h-t$ for $h$ rises in $t$ steps.
 We compare time first and break ties by the start.
 
+For [first arrivals](results.html#r-new-states) from an interval we
+allow **all** times and odd counts. Count each endpoint once, even
+when several histories or a cycle revisit it. The elementary
+breadth-first search leaves one permanent row per escaping tail.
+The [height test](results.html#r-volume-height) then uses the sparse
+path estimates of [Chapter 3](results.html#r-above-band) to constrain the rate
+at which those rows discover new states.
+
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
 $1$ in any order. We obtain the [first two sources at fixed time](results.html#r-spaced-dominance)

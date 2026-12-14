@@ -988,3 +988,168 @@ finite question from verifying convergence through $2^{64}$.
 rows to each other, at costs lower than following all their
 continuations? The prefix count limits this particular list.
 It is not a lower bound on the number of actual record setters.
+
+## First arrivals above a band
+
+Use **all** starts $0\le x<N$ for a map $f$ on the natural
+numbers. Let $V_f(N,t)$ be the cardinality of the union of
+columns 0 through $t$. For $t\ge1$ let $w_f(N,t)$ be the
+number of new states at time $t$, and put $w_f(N,0)=N$.
+When $f=T$ and $N=2^k$, any start below $N/2$ takes its
+first step to a state already present at time zero. Thus the
+maximum of this union is exactly $R(k,t)$, including when the
+highest value occurs only at time zero.
+
+### The exact order of the height filter
+
+Write $U_k$ for the number of $k$-bit starts with
+$T^i x\ge 2^k$ at every $1\le i\le k$. Let $W_j$ count all
+active words of length $j$, including the empty word when $j=0$.
+[AboveBand](../lean/Collatz/AboveBand.lean) and
+[FirstBand](../lean/Collatz/FirstBand.lean) give, for $k\ge7$,
+$$
+ W_{k-7}\le U_k\le W_{k-1},\qquad
+ w_T(2^k,t)\le U_k \quad(t\ge k).
+$$
+The two upper bounds use the prefix test and the fact that
+every first arrival above the band stays above it after the start.
+
+For the lower bound put $d=k-7$ and $n=2^d$. For any active
+residue $y<n$ take $x=32q-1$ with $3n<q\le4n$ and
+$243q-1\equiv y\bmod n$. This is possible by odd invertibility.
+The first rise clears $128n=2^k$. After five rises we are at
+$243q-1>4\cdot 2^k$. The next $d$ steps follow the chosen
+word, staying above the value after the five rises. Even two
+halvings now leave at least $2^k$. We recover $y$ from the
+fifth state, so this construction is injective.
+
+By [the positive-prefix estimate](../research_directions/sparse-formalization-2026-12-12/VASILYEV.md#the-ballot-estimate)
+from [the earlier modification argument](sections/landing_modify.tex),
+$W_j=\Theta(2^{\theta j}/j^{3/2})$ for
+$\theta=H_2(\log_3 2)$, with $H_2$ the binary entropy.
+This is the strict positivity case of [Sparre Andersen's fluctuation
+identity](https://doi.org/10.7146/math.scand.a-10407), as derived in
+that argument. It follows that $U_k$ has this same order. The
+asymptotics are outside Lean. No matching lower bound for $w_T$
+or for actual winners follows.
+
+### One row per escaping component
+
+At each endpoint keep its earliest arrival and break ties by
+the smallest source. A row winning at time $t$ won at every
+earlier time along that path. A rival could append the same
+suffix. So the sets of winning **sources** decrease, and their
+sizes are exactly the numbers $w_f(N,t)$.
+
+The finite sets eventually stabilize. Each permanent winner
+escapes, since any repetition loses to an earlier appearance.
+Group two starts together if their orbits meet, allowing
+different times. Two permanent winners in one group would
+contradict uniqueness of the winner at a common state. Conversely,
+an escaping row eventually goes above the maximum of all entries
+up to stabilization. The first arrival to such a value must be
+a permanent winner in its group. Thus there is one permanent
+winner for each escaping component meeting $[0,N)$.
+
+Consequently, for some integers $s,a\ge0$,
+$$
+ V_f(N,s+n)=V_f(N,s)+an,\qquad a=a_f(N)
+     =\#\{\text{escaping components meeting }[0,N)\}.
+$$
+The slope is nondecreasing in the cutoff. Some increment
+vanishes exactly when the slope is zero. A single zero
+increment then certifies boundedness. This is a deterministic
+graph argument, not specific to Collatz. See
+[FirstRows](../lean/Collatz/FirstRows.lean) and
+[NewStates](../lean/Collatz/NewStates.lean). It is important
+to remove repetitions in addition to rows returning below the
+edge. A row entering a hypothetical cycle high above the band
+need never return below the edge.
+
+### Height versus the number of first arrivals
+
+Take $f=T$ and $N=2^k$, $k\ge1$, and suppress the cutoff.
+Distinctness immediately gives
+$$
+  N+t w(t)\le V(t)\le R(k,t)+1.
+$$
+A stronger constraint uses the [sparse image count](../lean/Collatz/ArcCount.lean)
+from the earlier work on [one orbit](sections/orbit_sparsity_proof.tex).
+If $R(k,t)<32^m$ then
+$$
+  a_T(N)t \le t w(t+5m)
+     \le V(t+5m)-V(5m)\le B_m,\qquad
+  B_m=29^m+2\cdot27^m .
+$$
+For any new value counted in this difference, look back $5m$
+steps. The old value is smaller than $32^m$. With at most $3m$
+rises the image is below $2\cdot27^m$ by the word envelope.
+For at least $3m$ rises the weighted binary count allows at
+most $29^m$ such old values. The image bound applies across
+all rows together, with no multiplicity for a shared endpoint.
+
+In particular **the entire band is bounded if and only if**
+$$
+             \exists m,\quad R(k,B_m+1)<32^m .
+$$
+For necessity choose a power of 32 larger than all attained
+values. For sufficiency the width must vanish by time
+$B_m+1+5m$. On escape with $a\ge1$ this forces
+$R(k,t)\ge32^m$ whenever $at>B_m$. Thus even without the
+slope we get an eventual lower bound of order
+$t^{\log_{29}32}$ on an escaping band's running height.
+[VolumeHeight](../lean/Collatz/VolumeHeight.lean) proves the
+integer statements. The last interpretation uses $B_m\le3\cdot29^m$.
+
+### Which count survives compression?
+
+For one common cutoff $N$ the three slopes satisfy
+$$
+ a_T(N)=a_D(N)=a_{\rm landing}(N).
+$$
+Both samplings preserve escape. They also preserve meetings
+at possibly different times. Take the first fall or the first
+landing after a common state. A subsampling which preserved
+escape but separated histories by phase would not justify
+this step. Even with equal slopes the initial increments and
+the sets of states can differ substantially.
+
+Let $A_f$ be the union over **all** times. For $y\ge N$,
+$$
+ y\in A_D\ \Longleftrightarrow\ 2y\in A_T,\qquad
+ y\in A_{\rm landing}\ \Longleftrightarrow\
+     y\in A_T\ \text{and}\ (y=1\text{ or }y\equiv20\bmod27).
+$$
+These are identities of sets with no boundedness assumption.
+See [SameRate](../lean/Collatz/SameRate.lean). The experiments
+in [frontier.py](../research_directions/fall-clock-2026-12-14/frontier.py)
+verify the identities in the finite examples as well.
+
+For the index map the starting interval changes. We have
+$$
+ a_F(K)\le a_T(27K),\qquad
+ a_T(N)\le a_F(\lfloor 2^{18}N/27\rfloor+1).
+$$
+An index $j<K$ represents $27j+20<27K$. The identification
+of 1 and 20 at index zero preserves meetings since both have
+the same next landing. Conversely, from $x>0$ strip the
+halvings and take one odd step to a unit $y\le 2x$ modulo three.
+One of $y,2y,\ldots,2^{17}y$ is 20 modulo 27. Its orbit meets
+that of $x$. See [IndexRate](../lean/Collatz/IndexRate.lean).
+Changing the cutoff by a constant factor is enough to count
+these components. It would not preserve the earlier maxima.
+
+### What the finite tables suggest
+
+At $N=2^{18},2^{19},2^{20}$, the [finite searches](../research_directions/fall-clock-2026-12-14/frontier.txt)
+find 154,401, 308,848 and 617,095 distinct shortcut states
+outside $[0,N)$. These are about $0.589N$. The last positive
+width at 20 bits occurs at step 182. The record was set at
+step 132. The search terminates at the first empty layer,
+without requiring that every row has been observed at one.
+
+**Open question** Is there a limiting ratio of distinct
+states to starts for the union over all times? A single
+escaping start would give an infinite union at every larger
+cutoff. For a separate question, consider only horizons that
+grow with the cutoff.

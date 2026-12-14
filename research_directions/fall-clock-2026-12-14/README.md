@@ -175,3 +175,24 @@ and a witness. Minimality of the witness among ties and the
 other large numerical examples are separate computations.
 The [axiom output](../../lean/record64_verification.txt)
 records the native dependency. See [the Lean commands](../../lean/README.md#checking-the-64-bit-record).
+
+## Distinct states and first discoveries [NoLean]
+
+```sh
+python3 -B frontier.py | diff -u frontier.txt -
+```
+
+[The table](frontier.txt) starts with all $0\le x<2^k$ present.
+Each layer keeps the smallest source for every unseen endpoint
+and discards the other rows. An empty layer ends the search.
+The first three counts after $k$ are the active words of length
+$k-1$, the starts staying above the band for $k$ steps and the
+surviving rows after merging at step $k$. Compare the
+[proofs about the search](../../research_report/fall_clock.md#first-arrivals-above-a-band).
+
+The script compares with all rows through ten bits for the shortcut
+and at five and eight bits for the other two maps. It also recovers
+the high values for both compressed maps directly from the shortcut
+union for each of the four common cutoffs. An exhausted search or
+landing budget raises an error. The stated finite values have no Lean
+dependency and no Lean verification.

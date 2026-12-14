@@ -134,6 +134,10 @@
     {
       "path": "Collatz/BandFilter.lean",
       "title": "Two tests before following a possible winner"
+    },
+    {
+      "path": "Collatz/AboveBand.lean",
+      "title": "How many starts can stay above the band?"
     }
   ],
   "expected_exercises": [

@@ -35,8 +35,8 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-Thirty-two core modules including `ClockExamples` and `TwoLandings` passed
-kernel replay, including 282 [axiom checks](lean/fall_clock_verification.txt).
+Thirty-nine core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 365 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
@@ -114,11 +114,19 @@ native upper certificate from the single witness. All these
 maxima use the unchanged map $T$. Reproduce the independent
 calculations with [records.py](research_directions/fall-clock-2026-12-14/records.py).
 
-Next distinguish a sharp count for a relaxation from the number of
-rows still able to win. Test earlier arrivals from the same band.
-Relate the longest time before the first return below the upper edge
-to escape, boundedness and height. This does not require assuming a
-finite first return for arbitrary individual starts.
+[First arrivals](research_report/fall_clock.md#first-arrivals-above-a-band)
+relate the size of the set visited to its height. The first $k$
+values staying above the band give the same order of magnitude
+as the active-word count, before deduplicating. For every fixed
+starting interval, the eventual number of new states per step
+counts escaping tails and is the same on all three clocks.
+[The finite table](research_directions/fall-clock-2026-12-14/frontier.txt)
+suggests about 59 distinct extra shortcut states per 100 starts.
+
+Next ask how many states appear by a deadline growing with the
+cutoff. Study the inverse tree of each destination for fixed
+deadlines and use the prefix estimate to control later discoveries.
+Keep this separate from counting the full infinite union.
 
 [Reassessment and next questions](research_directions/fall-clock-2026-12-14/PRIORITIES.md)
 separate how to choose candidate starts, what forces the length

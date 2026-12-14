@@ -347,6 +347,9 @@ numbers, a linked table of contents and bookmarks. Select a linked Lean
 name to visit the source at the corresponding line on GitHub. The HTML
 edition lets you open the proofs offline. Make content changes in the
 Lean comments, manifests or result entries, then rebuild the HTML first.
+The print edition puts the [Alick and Marshall credit](sources.html#gelfond-credit)
+at the end of Related work. It links to the notice and license at the
+same revision as the sources. The HTML source index embeds both texts.
 
 Only printing requires extra packages. From `lean/`, use Python 3.12
 in a virtual environment with [these dependencies](../scripts/requirements-print.txt).

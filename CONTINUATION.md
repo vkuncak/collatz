@@ -15,6 +15,32 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 14 December 2026 · How many high values appear by a deadline?
+
+The user merged [#69](https://github.com/vkuncak/collatz/pull/69)
+at `3ab35dea67da280c0ed7629c95f80444d49ea7bd`. The lead verified
+ancestry and tree equality with the published head
+`997bf6d5aafd8aca9e758e2e417e01659409fd33`.
+[Pages deployed the 13-chapter edition](https://github.com/vkuncak/collatz/actions/runs/49263522908).
+Only `research/height-front-2026-12-14` is active for research.
+It starts at this merge. No other heads were imported.
+
+The [new investigation](research_directions/height-front-2026-12-14/README.md)
+asks whether the transition for the inverse search survives
+when the cutoff and time increase together. Keep one count
+per distinct value in the table, including time zero. Compare
+this with the *sum* of the distinct values and the weight of
+the states discovered in the last column. Keep the maximum
+for a single exceptional source separate. No sequence of
+constant refinements is in progress.
+
+[The binomial comparison](research_report/fall_clock.md#what-lean-needs-from-the-binomial-law)
+now has a Lean proof. The two profile statistics have the
+same transition under the classical binomial limit as an
+explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
+and [262 checked statements](lean-mathlib/clock_verification.txt)
+including the preceding development.
+
 ## 14 December 2026 · Height and iteration depth
 
 The user merged [#68](https://github.com/vkuncak/collatz/pull/68)

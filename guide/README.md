@@ -4,7 +4,7 @@ Understanding the behavior of the iterates and their bounds is a research goal i
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).
 
-[Counting each visited state once](fall_clock.md#a-limit-we-can-prove-without-assuming-convergence) leads to a common limit for a growing number of shortcut steps. [Chapter 13](../lean/book/Chapter13.html) follows this count from eight starts to [two tail laws](fall_clock.md#why-there-really-is-a-tail) and [the time needed to see them](fall_clock.md#a-time-scale-for-seeing-high-values). Doubling a very high threshold roughly halves the limiting count above it per start.
+[Counting each visited state once](fall_clock.md#a-limit-we-can-prove-without-assuming-convergence) leads to a common limit for a growing number of shortcut steps. [Chapter 13](../lean/book/Chapter13.html) follows this count from eight starts to [two tail laws](fall_clock.md#why-there-really-is-a-tail) and [the time needed to see them](fall_clock.md#a-time-scale-for-seeing-high-values). Doubling a very high threshold roughly halves the limiting count above it per start. [The transition proof](fall_clock.md#the-precise-binomial-input) separates the classical binomial limit from the Collatz argument checked in Lean.
 
 [How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.
 
@@ -20,7 +20,7 @@ A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-fol
 
 [Can a trajectory climb higher by falling occasionally?](coordinated_climbs.md) The new supplement to the guide works through the twenty-step example, successive peaks and the question about a fixed power gain.
 
-[Collatz in Lean](../lean/book/README.md) is an offline HTML textbook. Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–12 connect the research to its Lean statements.
+[Collatz in Lean](../lean/book/README.md) is an offline HTML textbook. Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–13 connect the research to its Lean statements.
 
 [Read the guide](collatz_research_guide.md) · [Open the PDF](collatz_research_guide.pdf) · [Read the research report](../research_report/README.md) · [Run the Lean project](../lean/README.md) · [Resume the research](../CONTINUATION.md)
 

@@ -19,6 +19,10 @@ import CollatzAnalysis.TiltedOverlap
 import CollatzAnalysis.PositiveTail
 import CollatzAnalysis.DepthExcess
 import CollatzAnalysis.DepthRate
+import CollatzAnalysis.BinomialBounds
+import CollatzAnalysis.SplitWindow
+import CollatzAnalysis.Transition
+import CollatzAnalysis.BinomialExpansion
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -238,3 +242,47 @@ import CollatzAnalysis.DepthRate
 #print axioms CollatzAnalysis.Visits.Front.under
 #print axioms CollatzAnalysis.Visits.above_limits
 #print axioms CollatzAnalysis.Visits.below_limits
+#print axioms CollatzAnalysis.Visits.bin_succ
+#print axioms CollatzAnalysis.Visits.roll_cut
+#print axioms CollatzAnalysis.Visits.roll_le
+#print axioms CollatzAnalysis.Visits.roll_linear
+#print axioms CollatzAnalysis.Visits.roll_quadratic
+#print axioms CollatzAnalysis.Visits.bin_far
+#print axioms CollatzAnalysis.Visits.Front.missing
+#print axioms CollatzAnalysis.Visits.Front.gained
+#print axioms CollatzAnalysis.Visits.cut_nonneg
+#print axioms CollatzAnalysis.Visits.cut_le
+#print axioms CollatzAnalysis.Visits.Front.limit_le
+#print axioms CollatzAnalysis.Visits.Front.first
+#print axioms CollatzAnalysis.Visits.Front.last
+#print axioms CollatzAnalysis.Visits.width_pos
+#print axioms CollatzAnalysis.Visits.width_sq
+#print axioms CollatzAnalysis.Visits.width_top
+#print axioms CollatzAnalysis.Visits.rounded
+#print axioms CollatzAnalysis.Visits.shortPart_large
+#print axioms CollatzAnalysis.Visits.shortPart_small
+#print axioms CollatzAnalysis.Visits.split_deadline
+#print axioms CollatzAnalysis.Visits.longPart_full
+#print axioms CollatzAnalysis.Visits.longPart_top
+#print axioms CollatzAnalysis.Visits.long_width
+#print axioms CollatzAnalysis.Visits.short_width
+#print axioms CollatzAnalysis.Visits.margin_small
+#print axioms CollatzAnalysis.Visits.margin_large
+#print axioms CollatzAnalysis.Visits.far_shift
+#print axioms CollatzAnalysis.Visits.centered_shift
+#print axioms CollatzAnalysis.Visits.bin_nonneg
+#print axioms CollatzAnalysis.Visits.bin_small
+#print axioms CollatzAnalysis.Visits.height_top
+#print axioms CollatzAnalysis.Visits.early_limit
+#print axioms CollatzAnalysis.Visits.Front.surround
+#print axioms CollatzAnalysis.Visits.Front.transition
+#print axioms CollatzAnalysis.Visits.profile_transition
+#print axioms CollatzAnalysis.Visits.midpoint
+#print axioms CollatzAnalysis.Visits.mass_zero
+#print axioms CollatzAnalysis.Visits.mass_step
+#print axioms CollatzAnalysis.Visits.mass_end
+#print axioms CollatzAnalysis.Visits.mass_split
+#print axioms CollatzAnalysis.Visits.roll_sum
+#print axioms CollatzAnalysis.Visits.bin_sum
+#print axioms CollatzAnalysis.Visits.mass_nonneg
+#print axioms CollatzAnalysis.Visits.mass_sum

@@ -793,5 +793,22 @@ the dividing line. To get the shape we can expand the step
 comparison over many steps. It is the expansion that has
 binomial weights. The Collatz trajectories remain deterministic.
 
+## The precise binomial input
+
+Here is a way to read the [Lean theorem](../lean-mathlib/CollatzAnalysis/Transition.lean).
+Toss a coin $n$ times with a $3/4$ chance of heads.
+For $h$ heads the score is $h\log 3-n\log 2$.
+Suppose the chance of scoring at least
+$\gamma n+u\sqrt{n+1}+o(\sqrt n)$ tends to $q$.
+Lean proves that at this same scale of **log height**, each
+normalized statistic tends to $Kq$. We can even use a
+different small error in the requested height.
+
+The [classical binomial limit](../research_report/fall_clock.md#what-lean-needs-from-the-binomial-law)
+is the explicit premise `Visits.BinomialLimit`. At the
+center the premise asks only for $q=1/2$. The [finite comparison](../lean-mathlib/CollatzAnalysis/BinomialBounds.lean)
+uses no limit theorem. It accounts for the fact that different
+inverse paths can reach the same root.
+
 **Open question** What changes if we allow only $2^t$ starts
 for $t$ steps, so the time and size grow together?

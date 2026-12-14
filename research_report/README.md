@@ -2,7 +2,7 @@
 
 Understanding the behavior of the iterates and their bounds is a research goal in its own right, alongside the convergence question. [How high, and after how many steps?](fall_clock.md) compares shortcut time, the number of falls and landing depth. It gives an exact rule for the last two possible peak times and a theorem on reaching a height as early as possible with the fewest falls. The same time table estimates the running maximum at every deadline within a factor of $9/4$ for large starting bands. [The order of a word](fall_clock.md#the-cost-of-the-order-of-a-word) also bounds the peak between given endpoints. [A signed counter](fall_clock.md#when-the-word-orders-every-pair) selects one candidate per row in very long blocks for the running maximum.
 
-[First arrivals](fall_clock.md#first-arrivals-above-a-band) and the [inverse-tree limit law](fall_clock.md#a-limit-law-for-the-union-of-growing-columns) give two different ways to let time grow. At a fixed cutoff new states per step eventually count escaping tails. With $N,h\to\infty$ and $h^{20}/N\to0$, distinct states per start have a common computable limit. [The positive tail coefficient](fall_clock.md#why-the-common-coefficient-is-positive) determines two power laws. For the corresponding finite-depth profiles, [explicit error bounds](fall_clock.md#the-time-needed-to-see-a-high-state) locate the transition in time and [a written argument](fall_clock.md#the-normal-transition-between-the-two-regimes-nolean) gives its Gaussian shape.
+[First arrivals](fall_clock.md#first-arrivals-above-a-band) and the [inverse-tree limit law](fall_clock.md#a-limit-law-for-the-union-of-growing-columns) give two different ways to let time grow. At a fixed cutoff new states per step eventually count escaping tails. With $N,h\to\infty$ and $h^{20}/N\to0$, distinct states per start have a common computable limit. [The positive tail coefficient](fall_clock.md#why-the-common-coefficient-is-positive) determines two power laws. For the corresponding finite-depth profiles, [explicit error bounds](fall_clock.md#the-time-needed-to-see-a-high-state) locate the transition in time and [a written argument](fall_clock.md#the-normal-transition-between-the-two-regimes-nolean) gives its Gaussian shape. [The conditional transfer](fall_clock.md#what-lean-needs-from-the-binomial-law) is proved in Lean with the binomial limit as an explicit premise.
 
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).
 
@@ -20,7 +20,7 @@ A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a spars
 
 [Coordinated climbs of the shortcut map](coordinated_climbs.md) supplements the PDF with an almost-every-size theorem, upper and lower bounds on windows of initial climbs, a 238-bit witness and the precise scope of the Lean proofs.
 
-[Collatz in Lean](../lean/book/README.md) is an offline HTML textbook. Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–12 connect the research to its Lean statements.
+[Collatz in Lean](../lean/book/README.md) is an offline HTML textbook. Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–13 connect the research to its Lean statements.
 
 [Read the 609-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
 

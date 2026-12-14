@@ -141,6 +141,19 @@ standard normal distribution above $z$. Only the expansion
 of the two translations uses a binomial distribution. No
 independence assumption on Collatz paths is needed.
 
+## Which part needs probability?
+
+Imagine tossing a coin with a $3/4$ chance of heads and
+paying $\log(3/2)$ for heads and $-\log 2$ for tails.
+After $n$ tosses, $h$ heads have probability
+$\binom nh 3^h/4^n$. The [comparison checked in Lean](results.html#r-depth-transfer)
+proves that **if** the probability of reaching a given
+score near the mean tends to $q$, **then** each scaled
+height statistic at that offset tends to $Kq$.
+At the center we need only $q=1/2$.
+It is this ordinary binomial probability that Lean
+takes as an explicit input (`CollatzAnalysis.Visits.BinomialLimit`).
+
 These statements concern the profile at each deadline. To
 read it as a forward count, take a large starting interval
 first. The [maximum at one time](results.html#r-fixed-time)

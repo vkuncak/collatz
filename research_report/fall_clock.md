@@ -1777,6 +1777,50 @@ law enters in a linear comparison that controls the error
 between deadlines. We make no distributional assumption
 on the branches of a Collatz tree.
 
+## What Lean needs from the binomial law
+
+**Theorem (conditional transfer).** Let $q$ be the limit of
+$\Pr(S_n\ge y_n)$ whenever $n$ tends to infinity and
+$(y_n-\gamma n)/\sqrt{n+1}\to u$. Then for every sequence with
+$(x_t-\gamma t)/\sqrt{t+1}\to u$, both $F_t(x_t)$ tend to
+$Kq$. This is [profile_transition](../lean-mathlib/CollatzAnalysis/Transition.lean).
+The premise `Visits.BinomialLimit` is exclusively about a sum of
+two-valued independent variables. The [operator identity](../lean-mathlib/CollatzAnalysis/BinomialExpansion.lean)
+is a finite sum,
+$
+ L^n f(x)=\sum_{h=0}^n {n\choose h} \frac{3^h}{4^n}
+          f(x-h\log 3+n\log 2).
+$
+This also fixes the weak inequality in the tail at lattice points.
+
+Here is the finite comparison used by Lean. Set $p_n(y)=\Pr(S_n\ge y)$.
+For any $B\ge0$ and $a$ such that $G(y)\le B$ for $y\ge a$,
+and any $d>0$,
+$
+\begin{aligned}
+ F_{n+m}(x)-F_n(x)&\le B p_n(x-\gamma m-d)+p_n(x-a)+vm/d^2,\\
+ G(x)-F_{n+m}(x)&\le B(1-p_n(x-\gamma m+d))+p_n(x-a)+(4vm+32)/d^2.
+\end{aligned}
+$
+Indeed, for $Y=x-S_n$ use the upper quadratic estimate on
+$Y>\gamma m+d$ and the lower one on $Y\le\gamma m-d$. On the
+remaining parts of each comparison use $G\le B$ whenever
+$Y\ge a$, paying at most one extra unit on $Y\le a$.
+The [two inequalities](../lean-mathlib/CollatzAnalysis/BinomialBounds.lean)
+hold at every deadline.
+
+[Choose](../lean-mathlib/CollatzAnalysis/SplitWindow.lean)
+$m=\lfloor(t+1)^{3/4}\rfloor$, $n=t-m$ and
+$d=((m+1)(t+1))^{1/4}$. Then $m/\sqrt t\to\infty$ and
+$m/t\to0$. In particular $p_n(x_t-a)$ and $F_n(x_t)$ tend
+to zero by the quadratic bounds. Also $m/d^2\to0$ and
+$d/\sqrt t\to0$. For each $B>K$ we can choose a fixed $a$.
+The upper limiting bound is $Bq$ and the lower one is
+$K-B(1-q)$. Letting $B$ decrease to $K$ proves the transfer.
+At $u=z\sqrt v$, de Moivre–Laplace supplies $q=1-\Phi(z)$.
+Only that last identification is external. The midpoint
+needs only the single case $u=0$, $q=1/2$.
+
 **Open question** How closely do these profile averages
 describe the actual table at time $t$ if the initial interval
 has only $2^t$ entries?

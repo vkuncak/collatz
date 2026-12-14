@@ -60,12 +60,13 @@ both limits.
 improvements at two deadlines for a monotone observable of
 the best inverse multiplier. [DepthRate](CollatzAnalysis/DepthRate.lean)
 gives a pair of finite inequalities and two limiting regimes
-for both scaled statistics. The [normal transition](../research_report/fall_clock.md#the-normal-transition-between-the-two-regimes-nolean)
-between them is a separate written result.
+for both scaled statistics. The [normal curve](../research_report/fall_clock.md#the-normal-transition-between-the-two-regimes-nolean)
+uses an external classical limit. See the next section.
 
 ```sh
 lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake build CollatzAnalysis.DepthRate
+lake build CollatzAnalysis.BinomialExpansion CollatzAnalysis.Transition
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake env leanchecker -v CollatzAnalysis.VolumeTail CollatzAnalysis.VolumeLimit CollatzAnalysis.HeightSample
@@ -73,6 +74,22 @@ lake env leanchecker -v CollatzAnalysis.ProfileAverage CollatzAnalysis.ProfileEx
 lake env leanchecker -v CollatzAnalysis.ShiftExtrema CollatzAnalysis.ShiftSizes CollatzAnalysis.ShiftIntegral CollatzAnalysis.HighTail CollatzAnalysis.MultiplierTail
 lake env leanchecker -v CollatzAnalysis.TiltedWords CollatzAnalysis.TiltedOverlap CollatzAnalysis.PositiveTail
 lake env leanchecker -v CollatzAnalysis.DepthExcess CollatzAnalysis.DepthRate
+```
+
+### The transition at a growing height
+
+[BinomialBounds](CollatzAnalysis/BinomialBounds.lean) bounds the
+gains and losses from additional time, and [BinomialExpansion](CollatzAnalysis/BinomialExpansion.lean)
+computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
+checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
+takes the ordinary binomial upper-tail limit at the specified
+offset as an explicit hypothesis (`Visits.BinomialLimit`).
+The same transfer covers both statistics. The [262 axiom queries](clock_verification.txt)
+include these modules.
+
+```sh
+lake build CollatzAnalysis.BinomialExpansion CollatzAnalysis.Transition
+lake env leanchecker -v CollatzAnalysis.BinomialBounds CollatzAnalysis.BinomialExpansion CollatzAnalysis.SplitWindow CollatzAnalysis.Transition
 ```
 
 ### Optional native check for the uniform counter

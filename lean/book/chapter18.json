@@ -1,0 +1,27 @@
+{
+  "chapter": 18,
+  "title": "Which arrival times are possible?",
+  "subtitle": "Prescribe a destination and a number of rises. Find the gaps in the possible times from odd starts.",
+  "modules": [
+    {
+      "path": "Collatz/InverseLengths.lean",
+      "title": "A deadline or an exact time?"
+    },
+    {
+      "path": "Collatz/FirstTime.lean",
+      "title": "A first possible time always exists for eligible targets"
+    },
+    {
+      "path": "Collatz/ArrivalGaps.lean",
+      "title": "All the arrival times from odd starts"
+    },
+    {
+      "path": "Collatz/SyracuseCost.lean",
+      "title": "The same question for the odd map"
+    }
+  ],
+  "expected_exercises": [
+    "18.1",
+    "18.2"
+  ]
+}

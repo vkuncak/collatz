@@ -161,12 +161,22 @@ steps either ended in a rise or had four final falls.
 The two core modules and one Mathlib module passed replay.
 The cumulative receipts cover 750 and 1,362 queries.
 
-**Next questions.** Interpret the digit rule as a theorem
-about the exact possible lengths of an inverse path with
-a prescribed number of rises. Compare with minimum costs
-for odd-map paths, keeping any additional condition on
-the source modulo three explicit. Then return to the loss
-formula with a growing fall budget. When $d\ge5$ and $h\ge2$, count
+After [the first-block proof](https://github.com/vkuncak/collatz/commit/539586dd3a00983491a16634fa0aa79a38cf9b2b)
+and its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49350615595),
+[exact inverse costs](research_report/inverse_lengths.md)
+for $h\ge2$ rises from odd starts have no gaps after the
+minimum except exactly delays one and three for two target
+classes. [Chapter 18](lean/book/Chapter18.html) proves the
+same result for total divisions in the odd-to-odd map.
+Four new modules passed core replay. There are 795 clock
+queries in the core receipt. The $4h$ bound uses Alhawarat
+and Schimmelpfennig's proof of Theorem 3.1.
+
+**Next questions.** Determine which times have an odd
+ancestor prime to three. Test whether every delay from six
+on works for three or more rises, by replacing the prefix
+through three rises. Treat two rises separately. Then
+return to the loss formula with a growing fall budget. When $d\ge5$ and $h\ge2$, count
 collisions just among odd starts. Try pairing prefixes
 $10100\,1^s01$ and $1100\,1^{s+1}00$.
 Keep the question about

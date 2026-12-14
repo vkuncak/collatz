@@ -83,6 +83,10 @@ import Collatz.BlockSources
 import Collatz.MissingValues
 import Collatz.ForcedEnd
 import Collatz.FirstLoss
+import Collatz.InverseLengths
+import Collatz.FirstTime
+import Collatz.ArrivalGaps
+import Collatz.SyracuseCost
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -833,4 +837,49 @@ import Collatz.FirstLoss
 #print axioms Collatz.Fibers.initial_choice
 #print axioms Collatz.Fibers.initial_missing_iff
 #print axioms Collatz.Fibers.missing_decreases
+#print axioms Collatz.InverseTime.OddStart.any
+#print axioms Collatz.InverseTime.UnitStart.odd
+#print axioms Collatz.InverseTime.AnyStart.bound
+#print axioms Collatz.InverseTime.AnyStart.later
+#print axioms Collatz.InverseTime.by_deadline
+#print axioms Collatz.InverseTime.First.deadline
+#print axioms Collatz.InverseTime.OddStart.prime
+#print axioms Collatz.InverseTime.path_digits
+#print axioms Collatz.InverseTime.realize
+#print axioms Collatz.InverseTime.special_zero
+#print axioms Collatz.InverseTime.at_length
+#print axioms Collatz.InverseTime.lift_odd
+#print axioms Collatz.InverseTime.unit_nearby
+#print axioms Collatz.InverseTime.one_predecessor
+#print axioms Collatz.InverseTime.unit_predecessor
+#print axioms Collatz.InverseTime.unit_bound
+#print axioms Collatz.InverseTime.bounded_first
+#print axioms Collatz.InverseTime.first_exists
+#print axioms Collatz.InverseTime.top_residue
+#print axioms Collatz.InverseTime.half_residue
+#print axioms Collatz.InverseTime.gates_apart
+#print axioms Collatz.InverseTime.climb_source
+#print axioms Collatz.InverseTime.at_minimum_size
+#print axioms Collatz.InverseTime.half_source
+#print axioms Collatz.InverseTime.first_top
+#print axioms Collatz.InverseTime.first_half
+#print axioms Collatz.InverseTime.First.unique
+#print axioms Collatz.InverseTime.gap_cases
+#print axioms Collatz.InverseTime.odd_times
+#print axioms Collatz.InverseTime.odd_spectrum
+#print axioms Collatz.InverseTime.one_rise
+#print axioms Collatz.InverseTime.example_seventeen
+#print axioms Collatz.InverseTime.twos_split
+#print axioms Collatz.InverseTime.split_eq
+#print axioms Collatz.InverseTime.odd_map
+#print axioms Collatz.InverseTime.divisions_pos
+#print axioms Collatz.InverseTime.skip_halves
+#print axioms Collatz.InverseTime.division_step
+#print axioms Collatz.InverseTime.one_jump
+#print axioms Collatz.InverseTime.odd_clock
+#print axioms Collatz.InverseTime.next_rise
+#print axioms Collatz.InverseTime.cost_iff
+#print axioms Collatz.InverseTime.odd_map_cost
+#print axioms Collatz.InverseTime.unit_map_cost
+#print axioms Collatz.InverseTime.syracuse_spectrum
 #print axioms Collatz.Modification.count_by_weight

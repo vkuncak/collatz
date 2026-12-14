@@ -279,3 +279,25 @@ in the whole block. Now remove the restriction on the block
 and prescribe a target and a number of rises. An odd source
 at an exact time is a stricter requirement than a source at
 some earlier time. Can we describe the missing times exactly?
+
+## 17. Exact total divisions from odd starts
+
+[The two missing delays](../../research_report/inverse_lengths.md)
+follow from the digit test. At each fixed positive number
+of rises an odd source exists for every target prime to three.
+At two or more rises there are just two classes where a
+deadline is possible but the exact time may be impossible.
+[Direct inverse search](arrivals.py) tests the classification
+on 240 targets and depths in all. Each witness is checked by
+ordinary forward iteration of the shortcut map.
+
+```sh
+python3 -I -S arrivals.py | diff -u arrivals.txt -
+```
+
+**Reassessment.** This shifted the question from a list of
+exceptions in one column to an exact law across all times.
+The extra restriction on the ancestor in the minimum-cost
+literature changes the answer. Bound the delays in that
+setting by replacing the prefix through a fixed number
+of rises. Look for sharpness at unbounded depths.

@@ -253,5 +253,9 @@
   {"ids":"N248","related":"zero-digit","lean":"Fibers.hidden_iff Fibers.special_hidden"},
   {"ids":"N249","related":"three-exceptions","lean":"Fibers.initial_missing_iff CollatzAnalysis.Collisions.three_exceptions CollatzAnalysis.Collisions.four_initial"},
   {"ids":"N250","related":"force-four","lean":"Fibers.four_falls_or_rise Fibers.fourth_residue"},
-  {"ids":"N251","related":"odd-run-back","lean":"Fibers.three_back Fibers.fourth_residue Fibers.three_path"}
+  {"ids":"N251","related":"odd-run-back","lean":"Fibers.three_back Fibers.fourth_residue Fibers.three_path"},
+  {"ids":"N252","related":"odd-times","lean":"InverseTime.odd_times InverseTime.odd_spectrum InverseTime.one_rise"},
+  {"ids":"N253","related":"odd-deadline","lean":"InverseTime.by_deadline InverseTime.at_length"},
+  {"ids":"N254","related":"cost-clock","lean":"InverseTime.cost_iff InverseTime.syracuse_spectrum"},
+  {"ids":"N255","related":"inverse-min","lean":"InverseTime.unit_nearby InverseTime.unit_bound InverseTime.first_exists"}
 ]

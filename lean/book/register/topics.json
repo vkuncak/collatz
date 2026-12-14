@@ -138,5 +138,10 @@
     "id":"topvalues","chapter":17,"title":"Crossing out repeats near the maximum",
     "report":"","guide":"",
     "intro":"At step $t$ mark all entries at least $3^{t-d}$ in the column of $(t+1)$-bit starts. Measure this [cutoff against the maximum](results.html#r-marked). Each marked height comes from just one fall count. [Add the contributions](results.html#r-loss-formula) from Chapter 16 to predict how many copies to cross out. The [share removed](results.html#r-loss-limit) and the error of this prediction have different orders of magnitude. If we discard every even start, an [odd partner](results.html#r-odd-copy) takes over for all but [six distinct heights](results.html#r-six-exceptions) from step six on in positive blocks. For positive starts below $2^t$, different rise counts can coincide, leaving [three positive exceptions](results.html#r-three-exceptions)."
+  },
+  {
+    "id":"arrivals","chapter":18,"title":"Exact inverse costs and possible arrival times",
+    "report":"","guide":"",
+    "intro":"Prescribe the destination and number of rises. The [deadline](results.html#r-odd-deadline) can be met from an odd start if the same target can be hit on the dot with an arbitrary initial parity. From the earliest odd start onward, [exact times](results.html#r-odd-times) have either two gaps or none, for two or more rises. The [odd-to-odd clock](results.html#r-cost-clock) gives the same answer about total divisions for odd destinations."
   }
 ]

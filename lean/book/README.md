@@ -33,6 +33,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 15](Chapter15.html) compares neighboring rows, isolated heights and differences in a single column.
 [Chapter 16](Chapter16.html) counts the different heights and their multiplicities at fixed fall counts.
 [Chapter 17](Chapter17.html) counts repetitions near the maximum and explains why [only six heights](results.html#r-six-exceptions) disappear on deleting half the starts.
+[Chapter 18](Chapter18.html) fixes the target and number of rises, then finds all possible lengths from an odd start.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -53,6 +54,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [15](Chapter15.html) | How similar are neighboring trajectories? | [BalancedRows](../Collatz/BalancedRows.lean), [QuietRows](../Collatz/QuietRows.lean), [PairWeights](../Collatz/PairWeights.lean), [HeightNeighbors](../Collatz/HeightNeighbors.lean), [ReachRight](../Collatz/ReachRight.lean), [IsolatedRows](../Collatz/IsolatedRows.lean), [HeightFilters](../Collatz/HeightFilters.lean), [PeakValues](../Collatz/PeakValues.lean), [FewFalls](../Collatz/FewFalls.lean), [TwoLongRuns](../Collatz/TwoLongRuns.lean), [WidePeaks](../Collatz/WidePeaks.lean), [PadClimbs](../Collatz/PadClimbs.lean) |
 | [16](Chapter16.html) | How often is a height repeated? | [FallDigits](../Collatz/FallDigits.lean), [FiberCarry](../Collatz/FiberCarry.lean), [CarryRank](../Collatz/CarryRank.lean), [LongDigit](../Collatz/LongDigit.lean), [MeetingDigits](../Collatz/MeetingDigits.lean), [PairedCarries](../Collatz/PairedCarries.lean), [LoopSpacing](../Collatz/LoopSpacing.lean), [FourFalls](../Collatz/FourFalls.lean) |
 | [17](Chapter17.html) | How many high entries are repeats? | [TopFraction](../Collatz/TopFraction.lean), [ZeroDigit](../Collatz/ZeroDigit.lean), [HiddenDigits](../Collatz/HiddenDigits.lean), [BlockSources](../Collatz/BlockSources.lean), [MissingValues](../Collatz/MissingValues.lean), [ForcedEnd](../Collatz/ForcedEnd.lean), [FirstLoss](../Collatz/FirstLoss.lean) |
+| [18](Chapter18.html) | Which arrival times are possible? | [InverseLengths](../Collatz/InverseLengths.lean), [FirstTime](../Collatz/FirstTime.lean), [ArrivalGaps](../Collatz/ArrivalGaps.lean), [SyracuseCost](../Collatz/SyracuseCost.lean) |
 
 ### Reading path for cycle bounds
 

@@ -449,6 +449,26 @@ $0.9613731257\ldots$. Counting first records of the balance gives a
 different problem in [D23](statements.html#guide-D23). These comparisons use the stated results of
 the cited manuscripts.
 
+### Which costs after the minimum can occur?
+
+[Alhawarat and Schimmelpfennig, §3, Theorem 3.1 and equation (6)](cite:alhawaratSchimmelpfennig2026costs)
+use odd sources prime to three. Their minimum $E_h$ is a
+function of the target modulo $3^{h+1}$. Their proof of
+[existence within $4h$ steps](results.html#r-inverse-min)
+changes an inverse exponent $a$ to $a+2$ when necessary,
+replacing the source $x$ by $4x+1$. We use the same argument.
+
+[Chapter 18](Chapter18.html) also considers **all odd
+sources**, allowing multiples of three. For this version
+the target modulo $3^h$ suffices. The [two-gap theorem](results.html#r-odd-times)
+decides which exact costs can occur after the minimum.
+[Grouping the steps](results.html#r-cost-clock) proves
+the correspondence with total divisions in the Syracuse
+map. Existence at a larger cost gives no comparison of the
+ancestor with a particular starting number on a given path.
+
+### Isolated heights in a single column
+
 There is a further local condition in [Chapter 15](results.html#r-peak-rate).
 The word count from [the parity bijection](cite:terras1976)
 has the binary entropy rate at any fixed rise frequency. At

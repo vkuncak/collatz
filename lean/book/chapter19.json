@@ -26,12 +26,22 @@
     {
       "path": "Collatz/WordChoice.lean",
       "title": "How to find a surviving rival"
+    },
+    {
+      "path": "Collatz/WinnerWord.lean",
+      "title": "Can a rival discard most of the path?"
+    },
+    {
+      "path": "Collatz/WinningColumn.lean",
+      "title": "Which heights carry the sum of squares?"
     }
   ],
   "expected_exercises": [
     "19.1",
     "19.2",
     "19.3",
-    "19.4"
+    "19.4",
+    "19.5",
+    "19.6"
   ]
 }

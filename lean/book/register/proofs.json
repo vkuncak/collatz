@@ -269,5 +269,10 @@
   {"ids":"N264","related":"component-winner","lean":"Multiplier.Better.trans Multiplier.Best.escapes Multiplier.rivals_bounded Multiplier.best_source Multiplier.escapes_iff_best"},
   {"ids":"N265","related":"prefix-bounded","lean":"Multiplier.passes_component Multiplier.bounded_iff Multiplier.persists Multiplier.word_component Multiplier.word_criterion Multiplier.rejected_later"},
   {"ids":"N266","related":"word-local","lean":"Multiplier.loss_word Multiplier.passes_word Multiplier.loss_iff_deadline Multiplier.loss_iff_rises Multiplier.rejected_iff Multiplier.all_ones"},
-  {"ids":"N267","related":"word-choice","lean":"Multiplier.choose_score Multiplier.no_loss_prefix Multiplier.least_start Multiplier.least_time Multiplier.unique_word"}
+  {"ids":"N267","related":"word-choice","lean":"Multiplier.choose_score Multiplier.no_loss_prefix Multiplier.least_start Multiplier.least_time Multiplier.unique_word"},
+  {"ids":"N268","related":"word-packing","lean":"Multiplier.Live.ballot Multiplier.selected_split Multiplier.Split.tag_lt Multiplier.Split.identify CollatzAnalysis.Survival.packing CollatzAnalysis.Survival.packing_interval"},
+  {"ids":"N269","related":"win-threshold","lean":"Multiplier.Live.prefix CollatzAnalysis.Survival.positive_share CollatzAnalysis.Survival.negative_drift CollatzAnalysis.Survival.critical_vanish CollatzAnalysis.Survival.threshold CollatzAnalysis.Survival.probability_limit"},
+  {"ids":"N270","related":"fading","lean":"CollatzAnalysis.Survival.transfer CollatzAnalysis.Survival.risk_exact CollatzAnalysis.Survival.safe_mass CollatzAnalysis.Survival.smooth_packing CollatzAnalysis.Survival.positive_floor"},
+  {"ids":"N271","related":"win-limit","lean":"CollatzAnalysis.Survival.prefix_limit CollatzAnalysis.Survival.restrict_uniform CollatzAnalysis.Survival.live_start CollatzAnalysis.Survival.live_end CollatzAnalysis.Survival.live_square"},
+  {"ids":"N272","related":"winning-squares","lean":"Multiplier.one_per_height Multiplier.later_rises CollatzAnalysis.Survival.winning_injective CollatzAnalysis.Survival.squared_share CollatzAnalysis.Survival.positive_square_limit CollatzAnalysis.Survival.share_bounds"}
 ]

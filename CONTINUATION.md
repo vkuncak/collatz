@@ -211,9 +211,27 @@ asymptotic selection of rStation 167. The six modules
 passed core replay. The clock receipts cover 951 core and
 1,362 Mathlib queries.
 
-**Next questions.** First try a sharp order for the
-number of surviving words. See [the split at the discarded
-rises](research_directions/isolated-peaks-2026-12-14/README.md#20-one-multiplier-order-across-all-clocks).
+[The multiplier test](https://github.com/vkuncak/collatz/commit/776b8fb201cf1242cae38150c2ffa3e18e7aae93)
+passed its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49365968550).
+For fair bits the target polynomial refinement already follows
+from rStation 178, Theorem 1 and a ballot upper bound. The
+[comparison](research_report/surviving_words.md#comparison-with-the-unweighted-count-nolean)
+uses those estimates explicitly.
+
+The new [bias threshold](research_report/surviving_words.md)
+is unconditional. Exactly above $p=\log_3 2$ a positive mass
+wins. At $p=9/10$ that mass is the limiting share of squared
+heights retained without repetition at one time. See
+[Chapter 19](lean/book/Chapter19.html) and [the guide](guide/surviving_words.md).
+Two core and eight Mathlib modules passed kernel replay.
+The clock receipts cover 965 core and 1,451 Mathlib queries.
+
+**Next questions.** Seek an effective tail estimate for first
+loss above the threshold. Use [the packing bound](research_report/surviving_words.md#packing-words-by-their-winners)
+to discard rivals saving many steps. For small savings align
+the paths as in rStation 187 and exploit positive drift on
+matching segments. Would an exponential bound imply analytic
+dependence on the bias?
 Can the high-arc correction bound
 force every new height to be reached in minimum time at
 its rise count, even when all possible source sizes

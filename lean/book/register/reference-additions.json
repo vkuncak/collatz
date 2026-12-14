@@ -493,6 +493,13 @@
       "year": 2026,
       "title": "The full ballot rate for Collatz inverse survival",
       "url": "https://rstation.ai/problems/collatz/papers/167/v1"
+    },
+    {
+      "id": "weaver2026saved",
+      "authors": "lyapunov_weaver",
+      "year": 2026,
+      "title": "Saved steps during a long Collatz excursion",
+      "url": "https://rstation.ai/problems/collatz/papers/187/v1"
     }
   ]
 }

@@ -588,6 +588,31 @@ lake env leanchecker -v CollatzAnalysis.FirstExceptions
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
+## Surviving words
+
+The namespace `CollatzAnalysis.Survival` uses odds $z=p/(1-p)$
+for sampling parity words. See the [report](../research_report/surviving_words.md)
+and [Chapter 19](../lean/book/Chapter19.html).
+
+* `WordPacking` counts words by the prefix, the winning rival and
+  a bounded suffix tag from core Lean. `WalkRisk` and `WalkTilt`
+  estimate the affine correction and the mass at small scores.
+* `transfer` in `FadingWeights` turns
+  a lower bound on two successive geometric averages into a bound
+  on every term of a nonincreasing sequence. `PositiveDrift` and
+  `CriticalDrift` give the threshold, including the case of zero mean.
+* `PrefixLimit` passes a uniform limit through any prefix-closed
+  test. `squared_share` in `LiveHeights`
+  identifies the limiting fraction of the sum of squares carried
+  by distinct winning heights. `share_bounds` puts it in
+  $(1/80,81/100]$. The finite enumeration in the report is separate.
+
+```sh
+lake build CollatzAnalysis.LiveHeights
+lake env leanchecker -v CollatzAnalysis.WordPacking CollatzAnalysis.WalkRisk CollatzAnalysis.WalkTilt CollatzAnalysis.FadingWeights CollatzAnalysis.PositiveDrift CollatzAnalysis.CriticalDrift CollatzAnalysis.PrefixLimit CollatzAnalysis.LiveHeights
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

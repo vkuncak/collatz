@@ -42,7 +42,7 @@ def climb(t):
     return sum(counts.values())
 
 
-def level_counts(depth, cross_check):
+def winning_layers(depth, cross_check):
     p3 = [3**j for j in range(depth + 1)]
     # Given r fewer rises, a strict win requires saving at least
     # floor(log2(3^r))+1 steps. Integer arithmetic handles r=0 too.
@@ -50,7 +50,6 @@ def level_counts(depth, cross_check):
     earliest = [{} for _ in p3]
     earliest[0][0] = 0
     live = {(0, 0): 0}
-    print("time | pass empty path | survive rivals | least binary representative")
     for t in range(1, depth + 1):
         next_live = {}
         for (a, y), u in live.items():
@@ -76,6 +75,12 @@ def level_counts(depth, cross_check):
         for h, y in live:
             assert y not in earliest[h]
             earliest[h][y] = t
+        yield t, live
+
+
+def level_counts(depth, cross_check):
+    print("time | pass empty path | survive rivals | least binary representative")
+    for t, live in winning_layers(depth, cross_check):
         print(f"{t:4} | {climb(t):15} | {len(live):14} | {min(live.values()):5}")
 
 

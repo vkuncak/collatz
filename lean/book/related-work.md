@@ -291,6 +291,24 @@ starting values on **every** positive lift is stronger.
 The second manuscript obtains a common exponential rate
 for the two families.
 
+**Fair bits [NoLean].** [178, Theorem 1](cite:weaver2026meeting)
+gives a sharp order for the density avoiding every smaller
+visitor through a given time. This is a lower bound for
+[the live fraction](results.html#r-win-threshold) under fair
+bits. A losing word has a rival whose start is smaller on
+all sufficiently large lifts of the binary class. The ballot
+upper bound used in 178 gives the same order, including the
+factor $(n+1)^{-3/2}$ after the exponential term.
+
+[187, §6 and Appendix A](cite:weaver2026saved) aligns two
+paths to study the time saved by a smaller visitor during
+a long excursion without strict descent. [Chapter 19](Chapter19.html)
+varies the probability of a rise instead. The threshold proof
+uses [a count by winning paths](results.html#r-word-packing).
+At probability $9/10$ this answers a question about
+[the sum of squares](results.html#r-winning-squares) over an
+entire column.
+
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)
 concern the ordinary clock. On the shortcut clock

@@ -380,3 +380,31 @@ path with bounded accumulated correction. Split at the
 rises discarded by the winning path and bound how many
 suffixes can correspond to the same winner. Keep the
 record question and prescribed ternary digits in view.
+
+## 21. Survival under biased sampling
+
+A [comparison](../../research_report/surviving_words.md#comparison-with-the-unweighted-count-nolean)
+with rStation 178 resolves the earlier question about the
+polynomial factor for fair bits if we take its estimates as
+given. We moved to a different question. The [threshold theorem](../../research_report/surviving_words.md)
+and the limit for actual squared heights are proved in Lean.
+The word count needed for the upper bound at 22 steps is
+a separate finite calculation.
+
+```sh
+python3 -I -S word_selection.py | diff -u word_selection.txt -
+python3 -S survival.py | diff -u survival.txt -
+```
+
+The second script imports the first. It keeps exact rational
+weights until rounding for display, tests distinctness, and
+compares with all squared heights through step 12.
+
+**Reassessment.** A positive limiting share makes the size
+of the tail a new question. Can we compute the share with
+a certified error? Study the first loss, splitting by the time
+saved by the winning path. Use the aligned paths from
+[rStation 187](https://rstation.ai/problems/collatz/papers/187/v1)
+for small savings. Positive drift should constrain what
+two different states with a long common parity block can do.
+No sequence of refinements of the same constant is in progress.

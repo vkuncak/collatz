@@ -40,6 +40,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [Comparing multipliers at a meeting](multiplier_order.md) gives every escaping component a unique representative after breaking ties by the smaller start. All trajectories are bounded exactly when every positive integer eventually fails a finite test on its parity word. The proof leaves the question of nontrivial cycles separate.
 
+[How much height do the winners keep?](surviving_words.md) A vanishing fraction of the rows win, yet their distinct heights carry a positive limiting share of the sum of squares. The proof gives the exact threshold $p>\log_3 2$ for survival when each parity bit is independently odd with probability $p$.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

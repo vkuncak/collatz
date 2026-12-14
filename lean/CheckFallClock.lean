@@ -99,6 +99,8 @@ import Collatz.BestProfile
 import Collatz.WordTest
 import Collatz.FreeTest
 import Collatz.WordChoice
+import Collatz.WinnerWord
+import Collatz.WinningColumn
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1050,4 +1052,18 @@ import Collatz.WordChoice
 #print axioms Collatz.Multiplier.least_time
 #print axioms Collatz.Multiplier.unique_word
 #print axioms Collatz.Multiplier.prefix_example
+#print axioms Collatz.Multiplier.live_iff
+#print axioms Collatz.Multiplier.Live.prefix
+#print axioms Collatz.Multiplier.Live.bound
+#print axioms Collatz.Multiplier.Live.ballot
+#print axioms Collatz.Multiplier.Ballot.prefix
+#print axioms Collatz.Multiplier.Ballot.bound
+#print axioms Collatz.Multiplier.Live.unique
+#print axioms Collatz.Multiplier.choose_word
+#print axioms Collatz.Multiplier.cut_rises
+#print axioms Collatz.Multiplier.selected_split
+#print axioms Collatz.Multiplier.Split.tag_lt
+#print axioms Collatz.Multiplier.Split.identify
+#print axioms Collatz.Multiplier.one_per_height
+#print axioms Collatz.Multiplier.later_rises
 #print axioms Collatz.Modification.count_by_weight

@@ -289,6 +289,11 @@ has a uniform limit in the growing table. This explains
 This assertion is about the full set of destinations from an
 interval, with all repetitions removed. A density theorem for
 starting points does not directly give this distribution.
+Keeping the first discovery time as well gives [a joint law](results.html#r-moving).
+The [integer test](results.html#r-own-height) uses only the
+proved midpoint. The usual binomial central limit theorem gives
+[the full normal fluctuation law](results.html#r-discovery-normal)
+after centering at the discovery time.
 
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and

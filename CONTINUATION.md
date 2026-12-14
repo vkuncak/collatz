@@ -38,7 +38,7 @@ constant refinements is in progress.
 now has a Lean proof. The two profile statistics have the
 same transition under the classical binomial limit as an
 explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
-and [402 checked statements](lean-mathlib/clock_verification.txt)
+and [478 checked statements](lean-mathlib/clock_verification.txt)
 including the preceding development.
 
 [PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
@@ -51,7 +51,7 @@ now answers Chapter 13's question for $N=2^t$ and more generally
 when $2^t=o(N\sqrt{t+1})$. [RootPath](lean/Collatz/RootPath.lean)
 and the seven new [Mathlib modules](lean-mathlib/README.md#estimates-for-the-actual-table)
 passed kernel replay. The [core checks](lean/fall_clock_verification.txt)
-now cover 438 statements. At the center the count above or at
+now cover 440 statements. At the center the count above or at
 $27^n$ from $16^n$ starts through $4n$ steps grows as
 $(K/2)(256/27)^n$. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49267767844)
 passed at `0d0a8dc791ec42abe4c69a50b3c9897dbb831fe1`.
@@ -64,14 +64,26 @@ height interval carry equal shares of the sum. The mean of
 the very high values loses both unknown constants. See
 [the Mathlib checks](lean-mathlib/README.md#how-the-sum-is-distributed).
 
-**Priority reassessment.** The overall average gives a new
-question about the first time of a discovery. Check whether
-the increments of $Q_t$ are decreasing by the two-branch
-comparison. Their mean has a positive limit. Try transporting
-both the capped increment and its complement under the same
-comparison, and relate the distribution at one time to the
-aggregate law. This concerns time and height, not changes to
-a numerical constant.
+[The sum laws](https://github.com/vkuncak/collatz/commit/e44404164c5b2a5012ea3a810b7893e91083a699)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49271264905).
+The gains of $Q_i/2$ are indeed nonincreasing. Transporting both
+sides works. See [the one-step proof](research_report/fall_clock.md#a-distribution-for-one-column)
+and [the joint law](research_report/fall_clock.md#a-different-cut-at-each-step).
+The weight at a single discovery time becomes asymptotically
+binomial on the log scale with sufficiently many starts. Averaging
+the absolute errors permits even $2^t=o(tN)$. [The integer test](lean-mathlib/CollatzAnalysis/OwnHeight.lean)
+keeps half the sum and splits that half evenly across discovery times.
+
+**Priority reassessment.** Compare an early discovery with a low
+height on the same table. A time cut and its corresponding fixed
+height cut should agree up to negligible weight. In contrast the
+moving height cut should be independent of both asymptotically.
+Look for a quantitative bound on the mismatch directly from the
+two transported gains at depth zero. This should bypass the
+external binomial limit. The remaining difficulty at just one
+binary period for a single new column is the cost of rounding
+the last word progressions. No sequence of constant refinements
+is in progress.
 
 ## 14 December 2026 · Height and iteration depth
 

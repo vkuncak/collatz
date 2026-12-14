@@ -62,6 +62,10 @@
     {
       "path": "Collatz/HeightShare.lean",
       "title": "Almost all the values carry half the sum"
+    },
+    {
+      "path": "Collatz/DiscoveryHeight.lean",
+      "title": "A height test at the moment of discovery"
     }
   ],
   "expected_exercises": [

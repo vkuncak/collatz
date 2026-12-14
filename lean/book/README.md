@@ -110,9 +110,11 @@ and [the transition](results.html#r-depth-normal) for a growing height.
 The [worked example](Chapter13.html#module-collatz-heighttable-d8daacccf7)
 explains the two powers of height using just two steps. [An integer family](results.html#r-table-center)
 shows how [the finite comparison](results.html#r-table-error)
-transfers the profile to an actual table. The [closing lesson](../Collatz/HeightShare.lean)
+transfers the profile to an actual table. [HeightShare](../Collatz/HeightShare.lean)
 uses that comparison to [split the sum in half](results.html#r-half-height)
-by keeping almost all the different numbers in the list.
+by keeping almost all the different numbers in the list. The next
+lesson puts [a time on each entry](results.html#r-own-height) and
+uses a different cut for each new column.
 
 ### Returning to competing starts
 

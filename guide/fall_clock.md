@@ -928,5 +928,81 @@ least $R=Ne^{bt}$ with $0<b<\gamma$, their mean is about
 $(\gamma-b)tR$. Both unknown constants have canceled.
 See the [proofs](../research_report/fall_clock.md#two-different-means).
 
-**Open question** Are heights spread across the same range
-if we keep only the entries first reached at the last step?
+## Write the time on each entry
+
+In the sorted list put the **first** column number $j$ next
+to each $y$. Here is a test that uses both numbers. With
+$N=2^t$ starts and $t$ steps keep $y$ precisely when
+$
+                      16^j y^4<27^j N^4 .
+$
+The sum kept is asymptotically **half** the total sum of
+the different values. Even if we stop keeping entries
+halfway through the time allowed, we get a quarter of the
+full sum. The [Lean theorem](../lean-mathlib/CollatzAnalysis/OwnHeight.lean)
+works for any fixed fraction of the deadline.
+
+At $N=16$ the entries new in column one are 17, 20 and
+23. Only 17 passes. The next columns add 26 and 35,
+then 53, then 80. None of those pass. Together with the
+initial 120 we kept 137 of 374 units of height. See
+[the example](../lean/Collatz/DiscoveryHeight.lean).
+
+### Follow the sloping line
+
+The test just says $y<Ne^{\gamma j}$. Draw time horizontally
+and $\log(y/N)$ vertically. The line of slope $\gamma$
+runs through the middle of the height **weight** at late
+discovery times. Earlier we put a horizontal line halfway
+up the plot. Now the line rises with time.
+
+Take $256^n$ starts. The rising line reaches $432^n$ at
+column $4n$. In the limit, cutting at $432^n$ gives half
+the sum in two separate experiments.
+
+1. Keep only values **first seen** at step $4n$.
+2. Use all different values through step $8n$.
+
+Both [limit statements](../lean-mathlib/CollatzAnalysis/MidColumn.lean)
+are checked. Here are the [small cases](../research_directions/height-front-2026-12-14/discoveries.txt).
+In the first experiment the first two proportions even move
+away from the limit.
+
+| $n$ | New at $4n$, sum below / total | Through $8n$, sum below / total |
+|---:|---:|---:|
+| 1 | 2,643 / 9,198 | 53,225 / 112,993 |
+| 2 | 90,427,546 / 425,013,182 | 4,776,454,074 / 9,661,510,581 |
+
+### One column or many?
+
+The best inverse multiplier at depth $i$ is $U_i$. Its
+mean square divided by two predicts the sum of all heights
+through time $i$ in units of $N^2$. The increase from $i$
+to $i+1$ predicts just the sum first discovered at $i+1$.
+
+These predicted increases can only go down. The two
+predecessor branches contribute weights $1/4$ and $3/4$
+after squaring. They add to one. A competition at the
+same root can only lose weight. Since the average increase
+tends to $\gamma K$, so does each increase. Apply the same
+reasoning to the gains below and above the cut separately.
+This gives a [binomial comparison](../research_report/fall_clock.md#a-distribution-for-one-column)
+with an error tending to zero at all heights at once.
+
+| Statistic | A sufficient condition as time grows |
+|---|---|
+| Sum first discovered at step $i+1$ and its height distribution | $2^i=o(N)$ |
+| Scaled number of different high values through step $t$ | $2^t=o(N\sqrt{t+1})$ |
+| Sum through step $t$, with a different cut at every discovery time | $2^t=o(tN)$ |
+
+The last line is possible because the rounding errors form
+a geometric sum. For $N=2^k$ we may take
+$t=k+\lfloor c\log_2 k\rfloor$ with any fixed $0<c<1$
+for this last comparison. The [joint law](../research_report/fall_clock.md#a-different-cut-at-each-step)
+says how the weight is shared across time and height.
+For the full normal distribution of fluctuations we use
+the classical binomial central limit theorem
+outside Lean. The integer half-sum test uses a direct proof.
+
+**Open question** Does the first line still hold with just
+one period of starts, $N=2^{i+1}$?

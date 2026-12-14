@@ -37,6 +37,15 @@ import CollatzAnalysis.ProfileSlope
 import CollatzAnalysis.HeightMass
 import CollatzAnalysis.MeanHeight
 import CollatzAnalysis.HalfHeight
+import CollatzAnalysis.ConcaveLaw
+import CollatzAnalysis.SplitGain
+import CollatzAnalysis.LayerCurve
+import CollatzAnalysis.ExactSlice
+import CollatzAnalysis.LayerLaw
+import CollatzAnalysis.MidColumn
+import CollatzAnalysis.MovingCut
+import CollatzAnalysis.ArrivalLaw
+import CollatzAnalysis.OwnHeight
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -440,3 +449,79 @@ import CollatzAnalysis.HalfHeight
 #print axioms CollatzAnalysis.Table.small_half
 #print axioms CollatzAnalysis.Table.half_the_sum
 #print axioms CollatzAnalysis.Table.large_count
+#print axioms CollatzAnalysis.Table.secant
+#print axioms CollatzAnalysis.Table.slope
+#print axioms CollatzAnalysis.Table.weight_eq
+#print axioms CollatzAnalysis.Table.added_anti
+#print axioms CollatzAnalysis.Table.added_limit
+#print axioms CollatzAnalysis.Table.stock_mono
+#print axioms CollatzAnalysis.Table.stock_eq
+#print axioms CollatzAnalysis.Table.stock_scale
+#print axioms CollatzAnalysis.Table.low_slice
+#print axioms CollatzAnalysis.Table.high_slice
+#print axioms CollatzAnalysis.Table.Slice.nonneg
+#print axioms CollatzAnalysis.Table.Slice.step
+#print axioms CollatzAnalysis.Table.Slice.move
+#print axioms CollatzAnalysis.Table.split_weight
+#print axioms CollatzAnalysis.Table.split_gain
+#print axioms CollatzAnalysis.Table.low_zero
+#print axioms CollatzAnalysis.Table.high_zero
+#print axioms CollatzAnalysis.Table.added_nonneg
+#print axioms CollatzAnalysis.Table.low_upper
+#print axioms CollatzAnalysis.Table.high_upper
+#print axioms CollatzAnalysis.Table.bin_dec
+#print axioms CollatzAnalysis.Table.bin_cap
+#print axioms CollatzAnalysis.Table.bin_shift
+#print axioms CollatzAnalysis.Table.bin_cost
+#print axioms CollatzAnalysis.Table.bin_bracket
+#print axioms CollatzAnalysis.Table.layer_bound
+#print axioms CollatzAnalysis.Table.loss_limit
+#print axioms CollatzAnalysis.Table.layer_uniform
+#print axioms CollatzAnalysis.Table.layer_error
+#print axioms CollatzAnalysis.Table.layer_curve
+#print axioms CollatzAnalysis.Table.under_eq
+#print axioms CollatzAnalysis.Table.bill_height
+#print axioms CollatzAnalysis.Table.bill_full
+#print axioms CollatzAnalysis.Table.bill_part
+#print axioms CollatzAnalysis.Table.table_sub
+#print axioms CollatzAnalysis.Table.fresh_eq
+#print axioms CollatzAnalysis.Table.freshTotal_eq
+#print axioms CollatzAnalysis.Table.freshBelow_eq
+#print axioms CollatzAnalysis.Table.bill_mono
+#print axioms CollatzAnalysis.Table.fresh_total_error
+#print axioms CollatzAnalysis.Table.fresh_below_error
+#print axioms CollatzAnalysis.Table.Room.error
+#print axioms CollatzAnalysis.Table.Room.addition
+#print axioms CollatzAnalysis.Table.Room.raw
+#print axioms CollatzAnalysis.Table.Room.ratio
+#print axioms CollatzAnalysis.Table.Room.law
+#print axioms CollatzAnalysis.Table.Room.center
+#print axioms CollatzAnalysis.Table.halfway_room
+#print axioms CollatzAnalysis.Table.halfway_cut
+#print axioms CollatzAnalysis.Table.halfway_sum
+#print axioms CollatzAnalysis.Table.halfway_center
+#print axioms CollatzAnalysis.Table.two_halves
+#print axioms CollatzAnalysis.Table.deviation_le
+#print axioms CollatzAnalysis.Table.deviation_zero
+#print axioms CollatzAnalysis.Table.spread_zero
+#print axioms CollatzAnalysis.Table.bill_sum
+#print axioms CollatzAnalysis.Table.residual_bound
+#print axioms CollatzAnalysis.Table.moving_bound
+#print axioms CollatzAnalysis.Table.Fits.broad
+#print axioms CollatzAnalysis.Table.Broad.extra
+#print axioms CollatzAnalysis.Table.Broad.cost
+#print axioms CollatzAnalysis.Table.Broad.budget
+#print axioms CollatzAnalysis.Table.Broad.moving
+#print axioms CollatzAnalysis.Table.prefix_error
+#print axioms CollatzAnalysis.Table.Broad.total
+#print axioms CollatzAnalysis.Table.Broad.prefix
+#print axioms CollatzAnalysis.Table.Broad.joint
+#print axioms CollatzAnalysis.Table.Broad.mid
+#print axioms CollatzAnalysis.Table.Broad.discovery
+#print axioms CollatzAnalysis.Table.own_cut
+#print axioms CollatzAnalysis.Table.atDiscovery_eq
+#print axioms CollatzAnalysis.Table.initial_bound
+#print axioms CollatzAnalysis.Table.Broad.initial
+#print axioms CollatzAnalysis.Table.Broad.own_prefix
+#print axioms CollatzAnalysis.Table.Broad.own
+#print axioms CollatzAnalysis.Table.own_half

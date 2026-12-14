@@ -2097,5 +2097,183 @@ a capped weight with the scaled count as its derivative, after
 removing repeats across rows and times. The laws give no bound
 on a single exceptional trajectory beyond what the sum implies.
 
-**Open question** When we restrict the sum to the destinations
-first seen at a particular time, where does their weight lie?
+This raises a second question. Where does the weight lie if we
+keep only the values first seen at a particular time?
+
+## Height at the moment of discovery
+
+Let $j(y)$ be the first column in which $y$ occurs in $V_{N,t}$.
+For $N=2^t$, sum the values satisfying
+$
+                       16^{j(y)}y^4<27^{j(y)}N^4 .
+$
+The sum divided by the sum of **all** different values tends
+to $1/2$. If we keep only the successes with $j(y)\le k(t)$,
+where $k\le t$ and $k/t\to a>0$, the share tends to $a/2$.
+This also holds for $2^t=o(tN)$. [OwnHeight](../lean-mathlib/CollatzAnalysis/OwnHeight.lean)
+proves the result including the initial column. No external
+probability limit is required.
+
+### From the sum to the next column
+
+Let $L_i=V_{N,i+1}\setminus V_{N,i}$ be the column of values
+first seen at step $i+1$. The inverse model for its total
+weight divided by $N^2$ is
+$
+ d_i=(Q_{i+1}-Q_i)/2,\qquad Q_i=\operatorname{avg}U_i^2 .
+$
+**Lemma.** $d_i$ decreases weakly to $\gamma K>0$.
+
+Apply [the two-branch comparison](../lean-mathlib/CollatzAnalysis/DepthExcess.lean)
+to $f(z)=(z_+)^2/2$. Its gains from one additional step are
+nonnegative. Moving forward one step, the even branch contributes
+at most $d_i/4$ and the odd branch at most $(9/4)d_i/3$, so
+$d_{i+1}\le d_i$. For any sequence $w_i$ with nonincreasing
+differences, the slopes on $[i,2i]$ and $[0,i]$ sandwich
+$w_{i+1}-w_i$. Both converge to $\ell$ if $w_i/i\to\ell$.
+Use $w_i=Q_i/2$ and the [second moment](#the-second-moment-of-the-best-multiplier).
+See [ConcaveLaw](../lean-mathlib/CollatzAnalysis/ConcaveLaw.lean).
+The monotonicity refers to the model. The actual sum added to a
+fixed finite table need not decrease at each step.
+
+### A distribution for one column
+
+For $x\in\mathbb R$ set
+$
+ B_i(x)=\operatorname{avg}\min(U_i^2,e^{2x})/2,\qquad
+ D_i(x)=B_{i+1}(x)-B_i(x).
+$
+The complementary increment is $d_i-D_i(x)$. Both increments
+are nonnegative. Indeed the two observables $\min(z^2,e^{2x})/2$
+and $(z^2-e^{2x})_+/2$ are increasing on $z\ge0$. Both
+satisfy $f_x(az)=a^2 f_{x-\log a}(z)$ for $a>0$. Thus the
+increments at $i+1$ are each bounded above by applying the same
+averaging operator $L$ to the increment at $i$,
+$
+      Lf(x)=(f(x+\log 2)+3f(x-\log(3/2)))/4.
+$
+This uses the inequality for the change of a maximum. It
+already includes competition for the same destination.
+
+Write $p_i(x)=\Pr(S_i\ge x)$ for the score
+$S_i=h\log3-i\log2$ with $h$ binomial of parameters $i,3/4$.
+For $i=n+m$, iterate the two inequalities $n$ times.
+Since $1\le U_m,U_{m+1}\le(3/2)^{m+1}$, $D_m(x)=0$ for
+$x\le0$ and $d_m-D_m(x)=0$ for $x\ge c_m=(m+1)\log(3/2)$.
+Everywhere else use $d_m$ as an upper bound. Consequently
+$
+ D_i(x)\le d_m(1-p_n(x)),\qquad d_i-D_i(x)\le d_m p_n(x-c_m).
+$
+See [SplitGain](../lean-mathlib/CollatzAnalysis/SplitGain.lean).
+Adding $m$ tosses changes a score by between $-m\log 2$ and
+$m\log(3/2)$. The bounds on either side therefore use the
+tail at $i$ with shifts of at most $(m+1)\log3$. By the
+[lattice estimate](#a-direct-proof-at-the-center),
+$
+ |D_i(x)-d_i(1-p_i(x))|
+ \le d_m-d_i+2d_m(m+2)/\sqrt{i+1}.
+$
+Let $i$ grow, then $m$. This gives **uniform convergence of
+the difference to zero**, even though the functions vary
+with $i$. See [LayerCurve](../lean-mathlib/CollatzAnalysis/LayerCurve.lean).
+The proof controls the entire distribution by the loss of
+total weight after a fixed earlier time.
+
+### From the profile to first appearances
+
+Let $W_i(x)=\sum_{y\in L_i,\ y<Ne^x} y$ and $W_i=\sum_{y\in L_i}y$.
+The [finite sum and count bounds](#high-values-in-an-actual-table)
+give
+$
+ \left|\frac{1}{N^2}\sum_{y\in V_{N,i},\ y<Ne^x} y-B_i(x)\right|
+ \le R(N,i),\qquad R(N,i)=130(2^i/N+i2^i/N^2).
+$
+Indeed $B_i(x)=J_i(x)-e^x E_i(e^x)$, so subtract the scaled
+count from the capped sum, treating ties on the upper side.
+The same error applies to the total with model $Q_i/2$.
+Subtracting adjacent estimates gives
+$
+ |W_i(x)/N^2-D_i(x)|\le 2R(N,i+1),\qquad
+ |W_i/N^2-d_i|\le 2R(N,i+1).
+$
+[ExactSlice](../lean-mathlib/CollatzAnalysis/ExactSlice.lean)
+also proves $L_i$ is exactly the set of values in `FirstRows.layer`
+at time $i+1$.
+
+**Theorem.** If $i\to\infty$ and $2^i=o(N)$ then
+$
+ W_i/N^2\to\gamma K,\qquad
+ \sup_x |W_i(x)/W_i-\Pr(S_i<x)|\to0.
+$
+Both error terms vanish. Division is valid eventually by
+positivity of $\gamma K$. See [LayerLaw](../lean-mathlib/CollatzAnalysis/LayerLaw.lean).
+
+**Example.** With $N=256^n$ the values first seen at step
+$4n$ split in half by sum at $432^n$ in the limit. Indeed
+$2^{4n-1}/N\to0$ and the log cut is $\gamma(4n)$, a bounded
+distance from the mean score after $4n-1$ tosses. Use the
+unconditional midpoint. The [earlier uniform law](#almost-all-the-values-carry-half-the-sum)
+gives the same split for the entire table through step $8n$.
+See [MidColumn](../lean-mathlib/CollatzAnalysis/MidColumn.lean)
+and the [exact small examples](../research_directions/height-front-2026-12-14/discoveries.txt).
+The speed of convergence may differ between the two lists.
+
+### A different cut at each step
+
+**Theorem.** For $2^t=o(tN)$ as $t\to\infty$,
+$
+ \frac1t\sum_{i=0}^{t-1}
+ |W_i(x_i)/N^2-\gamma K\Pr(S_i<x_i)|\longrightarrow0
+$
+uniformly over all real lists of cuts $(x_0,\ldots,x_{t-1})$.
+The list may depend on $t$. The total weight of $V_{N,t}$
+divided by $tN^2$ tends to $\gamma K$ in the same range.
+
+**Proof.** The sum of the finite errors is at most $4R(N,t)$
+because $2R(N,i)\le R(N,i+1)$. After division by $t$ the term
+$2^t/N^2$ also vanishes, being $(2^t/(tN))^2 t^2/2^t$.
+Average the uniform profile errors by Cesàro, including
+$|d_i-\gamma K|$. For the total use the estimate with $Q_t/2$.
+See [MovingCut](../lean-mathlib/CollatzAnalysis/MovingCut.lean).
+No exchange of a pointwise limit and a growing maximum is needed.
+
+**Corollary.** Let $k\le t$, $k\to\infty$, $k/t\to a$.
+Then $\sum_{y\in V_{N,k}}y/\sum_{y\in V_{N,t}}y\to a$.
+If $p_i(x_i)\to q$ for a fixed sequence of cuts, the share
+obtained by imposing them on steps $1$ through $k$ tends to
+$a(1-q)$. Indeed the preceding bound holds on any subset of
+steps, and the average predicted share through $k$ tends to
+$1-q$. The initial column weighs at most $N^2$. See
+[ArrivalLaw](../lean-mathlib/CollatzAnalysis/ArrivalLaw.lean).
+For $x_i=\gamma(i+1)$, the proved midpoint gives $q=1/2$.
+Raising $y<Ne^{\gamma j}$ to the fourth power gives exactly
+the integer test at the beginning of this section.
+
+### Normal fluctuations around discovery time [NoLean]
+
+Set $x_i=\gamma(i+1)+z\sqrt{v(i+1)}$ with $v=3(\log3)^2/16$.
+The ordinary binomial central limit theorem gives $q=1-\Phi(z)$.
+Thus if a distinct value is sampled with probability proportional
+to its height, the pair
+$
+ \left(\frac{j}{t},\frac{\log(y/N)-\gamma j}{\sqrt{vj}}\right),
+ \qquad j=j(y),
+$
+tends in distribution to independent uniform on $[0,1]$ and
+standard normal variables. Assign any fixed second coordinate
+at step zero, whose share tends to zero. For any $0<a\le1$
+use $k=\lfloor at\rfloor$. The limit on lower rectangles is
+$a\Phi(z)$ by the corollary, with the endpoint and other
+inequalities by continuity. The joint transfer in Lean ends
+at $a(1-q)$. The full Gaussian identification here is written.
+
+The [comparison with earlier Gaussian laws](#which-normal-distribution-is-this)
+still matters. The random choice here is a height-weighted
+distinct integer and its **first** time in a deterministic
+table. Repeated visits receive no extra weight. We use classical
+binomial asymptotics only for the explicit score. We make no
+claim to have surveyed every weighted statistic in the literature.
+
+**Open question** Does the one-column theorem hold when $N=2^{i+1}$?
+The sum over many columns tolerates the last few large errors.
+At the exact last column that argument is unavailable.

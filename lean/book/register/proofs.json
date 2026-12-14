@@ -116,5 +116,11 @@
   {"ids":"N111","lean":"CollatzAnalysis.Table.half_the_sum CollatzAnalysis.Table.large_count","related":"half-height"},
   {"ids":"N112","lean":"CollatzAnalysis.Table.clipped_deriv CollatzAnalysis.Table.clipped_limit CollatzAnalysis.Table.square_limit","related":"height-share"},
   {"ids":"N113","lean":"CollatzAnalysis.Table.Fits.sum_limit CollatzAnalysis.Table.Fits.lower_limit CollatzAnalysis.Table.Fits.uniform","related":"height-share"},
-  {"ids":"N114","lean":"CollatzAnalysis.Table.Fits.mean CollatzAnalysis.Table.Fits.few CollatzAnalysis.Table.Fits.upper_mean","related":"mean-height"}
+  {"ids":"N114","lean":"CollatzAnalysis.Table.Fits.mean CollatzAnalysis.Table.Fits.few CollatzAnalysis.Table.Fits.upper_mean","related":"mean-height"},
+  {"ids":"N115","lean":"CollatzAnalysis.Table.slope CollatzAnalysis.Table.added_anti CollatzAnalysis.Table.added_limit","related":"new-layer"},
+  {"ids":"N116","lean":"CollatzAnalysis.Table.fresh_eq CollatzAnalysis.Table.Room.addition CollatzAnalysis.Table.Room.ratio","related":"new-layer"},
+  {"ids":"N117","lean":"CollatzAnalysis.Table.two_halves","related":"two-halves"},
+  {"ids":"N118","lean":"CollatzAnalysis.Table.Broad.moving CollatzAnalysis.Table.Broad.total CollatzAnalysis.Table.Broad.discovery CollatzAnalysis.Table.Broad.joint","related":"moving"},
+  {"ids":"N119","lean":"CollatzAnalysis.Table.own_cut CollatzAnalysis.Table.Broad.own_prefix CollatzAnalysis.Table.own_half","related":"own-height"},
+  {"ids":"N120","related":"discovery-normal","partial":"CollatzAnalysis.Table.Broad.joint CollatzAnalysis.Table.Broad.initial","detail":"The transfer at each rectangle uses the binomial limit as a premise. The full Gaussian law is a written consequence."}
 ]

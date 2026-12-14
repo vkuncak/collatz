@@ -63,12 +63,29 @@ carry half the sum](../../lean-mathlib/CollatzAnalysis/HalfHeight.lean).
 The $432^n$ cut is chosen halfway along the log-height interval.
 The discarded values have a particularly simple [mean](../../research_report/fall_clock.md#two-different-means).
 
+## First appearances
+
+[DiscoveryHeight](../../lean/Collatz/DiscoveryHeight.lean) gives the
+integer rule with $N=16$. The [general theorem](../../research_report/fall_clock.md#height-at-the-moment-of-discovery)
+separates the discovery fraction, the weight with a different
+cut at each time and the distribution for just a single new
+column. See the [Lean modules](../../lean-mathlib/README.md#height-at-the-time-of-first-discovery)
+for assumptions and replay commands. The proof of the integer
+half-sum rule does not need the central limit theorem.
+
+Reproduce the [comparison](discoveries.txt) for $256$ and
+$65{,}536$ starts, including the overlap between the fixed
+cutoff and the early columns.
+
+```sh
+python3 -B -S discoveries.py | diff -u discoveries.txt -
+```
+
 ## Questions to separate
 
 - Can the same law hold when the deadline exceeds the bit length
   by a fixed fraction?
-- Is the weight of the new values at each late step close to
-  a fixed fraction of the squared cutoff? How does their log
-  height depend on their exact discovery time?
+- Can we remove the extra starts from the one-column law at the
+  exact binary deadline?
 - Can a rising record control any one of these counts?
   Keep the same starts and the same clock in either comparison.

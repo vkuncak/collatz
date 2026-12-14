@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [402 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [478 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -131,6 +131,34 @@ $K$. Use `Tilt.positive_tails` for its existence and positivity.
 lake build CollatzAnalysis.BinomialMidpoint CollatzAnalysis.HalfHeight
 lake env leanchecker -v CollatzAnalysis.BinomialPairs CollatzAnalysis.BinomialMidpoint
 lake env leanchecker -v CollatzAnalysis.ClippedProfile CollatzAnalysis.ProfileSlope CollatzAnalysis.HeightMass CollatzAnalysis.MeanHeight CollatzAnalysis.HalfHeight
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+### Height at the time of first discovery
+
+[ConcaveLaw](CollatzAnalysis/ConcaveLaw.lean) derives the next
+increment from the average slope. [SplitGain](CollatzAnalysis/SplitGain.lean)
+and [LayerCurve](CollatzAnalysis/LayerCurve.lean) prove simultaneous
+upper and lower bounds using the weight lost since a fixed earlier
+deadline. [ExactSlice](CollatzAnalysis/ExactSlice.lean) identifies
+the actual new column with `FirstRows.layer`.
+[LayerLaw](CollatzAnalysis/LayerLaw.lean) gives a uniform comparison
+with a binomial score if $2^i=o(N)$ for step $i+1$.
+[MidColumn](CollatzAnalysis/MidColumn.lean) compares two lists at
+the same integer threshold in `Table.two_halves`.
+
+[MovingCut](CollatzAnalysis/MovingCut.lean) sums the errors for all
+columns and all cuts. [ArrivalLaw](CollatzAnalysis/ArrivalLaw.lean)
+gives the joint law, conditional on the corresponding binomial
+probability limit. [OwnHeight](CollatzAnalysis/OwnHeight.lean) checks
+the integer test without assumptions in `Table.own_half` for the
+dyadic cutoff. Use `Table.Broad.own_prefix` for general cutoffs
+with $2^t=o(tN)$ and any positive limiting time fraction.
+
+```sh
+lake build CollatzAnalysis.MidColumn CollatzAnalysis.OwnHeight
+lake env leanchecker -v CollatzAnalysis.ConcaveLaw CollatzAnalysis.SplitGain CollatzAnalysis.LayerCurve CollatzAnalysis.ExactSlice
+lake env leanchecker -v CollatzAnalysis.LayerLaw CollatzAnalysis.MidColumn CollatzAnalysis.MovingCut CollatzAnalysis.ArrivalLaw CollatzAnalysis.OwnHeight
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

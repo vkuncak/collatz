@@ -1,5 +1,7 @@
 # From simultaneous returns to cycle and size bounds
 
+[How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.
+
 [Period bounds using just the local interval](local_periods.md) The results for 17 and 23 visits work without Bařina’s external coverage.
 
 [A sharp bound between visits](return_charge.md) If the minimum is at least $2^{71}$, a cycle with fewer than 539,722,056,247 shortcut steps would have at least 1,060,710,159 landings. The unrestricted estimate below must also cover much longer cycles.

@@ -7,6 +7,27 @@ built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
 The [manifest](lake-manifest.json) pins the corresponding Mathlib
 release candidate.
 
+## Counting small cycle values
+
+[GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced
+word by a geometric sum. [LiftEstimate](CollatzAnalysis/LiftEstimate.lean)
+changes the starting point to allow a different shift at each
+value. [GridScale](CollatzAnalysis/GridScale.lean) handles common
+factors in the counts. [GridValues](CollatzAnalysis/GridValues.lean)
+counts different values. See [GridCase](CollatzAnalysis/GridCase.lean)
+and [GridHits](CollatzAnalysis/GridHits.lean) for the first ratio,
+[ShortValues](CollatzAnalysis/ShortValues.lean) for the three
+possible pairs, and the [proof map](../research_directions/landing-period-2026-12-13/FREQUENCY.md).
+These estimates use no native check. `Grid.sparse75` explicitly
+assumes further interval coverage.
+
+```sh
+lake build CollatzAnalysis.ShortValues
+lake env lean CheckGrid.lean | diff -u grid_verification.txt -
+lake env leanchecker -v CollatzAnalysis.GridSum CollatzAnalysis.GridCase CollatzAnalysis.LiftEstimate CollatzAnalysis.GridHits
+lake env leanchecker -v CollatzAnalysis.GridScale CollatzAnalysis.GridValues CollatzAnalysis.ShortValues
+```
+
 ## Bounds without an external interval
 
 Use [Periods17](CollatzAnalysis/Periods17.lean) for the theorem

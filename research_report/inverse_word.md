@@ -53,14 +53,17 @@ $$
  (217976794617,137528045312),(228416655208,144114863982)\}
 $$
 or $P\ge332185122221$ and $O\ge209585477303$.
-For the first and third pairs $x+1<3825193776921900895613$.
+For the first and third pairs the argument gives $x+1<3825193776921900895613$.
+The [balanced-word estimate](short_values.md) improves this to
+$x<3143983945393218516874$ and gives simultaneous lower bounds
+on the sizes of sets of small witnesses across the three pairs.
 The project gains a formal implication from any odd-count bound
 above 72,057,431,991 to the second pair of lower thresholds.
 [Hercher’s Corollary 29](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.pdf#page=20)
 supplies more under its verification hypothesis. See the
 [corrigendum](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf).
 There is no improved unrestricted numerical record here for
-the period or the least counterexample. The [estimate of 96](cycle_bound.md)
+the period or the least counterexample. The [landing calculation](cycle_bound.md)
 uses another count and remains partly computational.
 
 ## Formal scope

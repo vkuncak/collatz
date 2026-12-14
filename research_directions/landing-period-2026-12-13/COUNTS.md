@@ -26,7 +26,11 @@ For the first or third row one also has
 $$
  x+1 < 3825193776921900895613 < 1.621\cdot2^{71}.
 $$
-Above this cap, only the middle row remains before the threshold.
+The [balanced-word bound](FREQUENCY.md#consequences-at-the-first-ratio)
+now gives $x<3143983945393218516874$ for either of those rows.
+Above this improved cap only the middle row remains. The
+[distribution theorem](FREQUENCY.md#three-bounds-for-every-short-cycle)
+counts small witnesses even in that case.
 
 ## From the argument about suffixes to a small interval
 
@@ -95,7 +99,7 @@ For either pair
 $$
  2(x+1)<(p-q)(181500000000+2).
 $$
-This gives the stated cap. It puts the possible minimum in a
+This gives the original cap with factor $1.621$. It puts the possible minimum in a
 shorter interval. It does not prove convergence anywhere in it.
 
 [Bařina’s published interval](https://doi.org/10.1007/s11227-025-07337-0)

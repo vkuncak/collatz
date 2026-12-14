@@ -107,8 +107,8 @@ numerical experiments. See the [mathematical conventions](../../complex-explorer
 
 The [index of non-subsumed results](results.html) is a reading guide.
 The [contents](index.html) suggest two paths, one through examples
-and one through the main questions. The result list opens with ten
-highlights. Choose **All questions** to browse farther, or search across
+and one through the main questions. The result list opens with a
+selection of highlights. Choose **All questions** to browse farther, or search across
 the entire list by topic or Lean name and filter by chapter or proof type.
 The title carries **[NoLean]** when a written argument is still
 needed for the full statement. A mixed entry also lists the formal

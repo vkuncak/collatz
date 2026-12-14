@@ -94,7 +94,22 @@ and [Pages](https://github.com/vkuncak/collatz/actions/runs/49188647607).
 give the conditional theorem `Lap.periods98`. The budget, 64
 sample roots and the transfer replay in Lean. Check both
 implementations on the remaining 1,175 roots, including the
-128-bit limit, before reporting a computational bound.
+128-bit limit, before reporting a computational bound. The
+[implication](https://github.com/vkuncak/collatz/commit/24868636302ba4f6200d0b703d9478966942897a)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49189855599).
+
+[Counting small values](landing-period-2026-12-13/FREQUENCY.md)
+uses a shift at each position in the Halbeisen–Hungerbühler
+argument. See the [guide](../guide/short_values.md), [report](../research_report/short_values.md),
+and [axioms](../lean-mathlib/grid_verification.txt). The [core](../lean/README.md#counting-small-cycle-values)
+and [Mathlib](../lean-mathlib/README.md#counting-small-cycle-values)
+modules passed kernel replay. At minimum at least $2^{71}$ a
+period below 332,185,122,221 forces 176,343,254 different odd
+inputs below $2^{75}$. This covers all three possible count
+pairs. `Grid.sparse75` would turn additional coverage into a
+larger period lower bound. It does not supply that coverage.
+The next question is whether using the position of each extra
+term can restrict the pair with 137,528,045,312 odd inputs.
 
 **Open question** Can trimming preserve the starting section?
 

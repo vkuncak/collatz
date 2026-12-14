@@ -8,6 +8,21 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## Counting small cycle values
+
+[GridCut](Collatz/GridCut.lean) proves the upper-bound direction
+of the Halbeisen–Hungerbühler comparison for integer cycles.
+[LiftCut](Collatz/LiftCut.lean) shifts the cut to count small
+odd inputs and gives their residue restrictions. See the
+[guide](../guide/short_values.md) and the [companion estimates](../lean-mathlib/README.md#counting-small-cycle-values).
+
+```sh
+lake build Collatz.GridCut Collatz.LiftCut
+lake env lean CheckGridCut.lean | diff -u grid_cut_verification.txt -
+lake env lean CheckLiftCut.lean | diff -u lift_cut_verification.txt -
+lake env leanchecker -v Collatz.GridCut Collatz.LiftCut
+```
+
 ## Local window checks
 
 [WindowRule](Collatz/WindowRule.lean) proves a common rule for

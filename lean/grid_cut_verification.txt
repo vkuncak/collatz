@@ -1,0 +1,4 @@
+'Collatz.GridCut.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.GridCut.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.GridCut.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.GridCut.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]

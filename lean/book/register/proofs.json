@@ -95,5 +95,10 @@
   {"ids":"N84","lean":"Prefix.checked22 Prefix.reaches22 LapPeriod.transfer CollatzAnalysis.Lap.small_ranges CollatzAnalysis.Lap.local17 CollatzAnalysis.Lap.periods17 CollatzAnalysis.Lap.no_short_loop","related":"local-periods"},
   {"ids":"N85","lean":"Windows.Small.trees Windows.Small.checked Windows.Small.tested CollatzAnalysis.Lap.local23 CollatzAnalysis.Lap.periods23 CollatzAnalysis.Lap.index_period","related":"local-periods"},
   {"ids":"N86","lean":"Windows.Plan.finish CollatzAnalysis.Lap.cost_at_row CollatzAnalysis.Lap.control_of_plan","related":"window-cap"},
-  {"ids":"N87","lean":"Windows.Long.priced Windows.Long.total Windows.Long.examples Windows.Long.outstanding Windows.Long.tested CollatzAnalysis.Lap.longRule CollatzAnalysis.Lap.ninety_eight CollatzAnalysis.Lap.periods98","related":"lap-length"}
+  {"ids":"N87","lean":"Windows.Long.priced Windows.Long.total Windows.Long.examples Windows.Long.outstanding Windows.Long.tested CollatzAnalysis.Lap.longRule CollatzAnalysis.Lap.ninety_eight CollatzAnalysis.Lap.periods98","related":"lap-length"},
+  {"ids":"N88","lean":"GridCut.rotate GridCut.ceiling CollatzAnalysis.Grid.permute CollatzAnalysis.Grid.geometric CollatzAnalysis.Grid.price","related":"balanced-min"},
+  {"ids":"N89","lean":"LiftCut.rotate LiftCut.position CollatzAnalysis.Grid.charge CollatzAnalysis.Grid.billed CollatzAnalysis.Grid.distribution CollatzAnalysis.Grid.card_values","related":"lifted-distribution"},
+  {"ids":"N90","lean":"LiftCut.low LiftCut.seven CollatzAnalysis.Grid.First.cap CollatzAnalysis.Grid.First.thresholds CollatzAnalysis.Grid.First.distinct_values CollatzAnalysis.Grid.First.first_level","related":"first-low"},
+  {"ids":"N91","lean":"CollatzAnalysis.Grid.different CollatzAnalysis.Grid.count CollatzAnalysis.Grid.profile CollatzAnalysis.Grid.witness","related":"short-values"},
+  {"ids":"N92","lean":"CollatzAnalysis.Grid.sparse CollatzAnalysis.Grid.sparse75","related":"short-values"}
 ]

@@ -197,6 +197,16 @@ this result. The [second maximum](note:02-second) and the
 [separation of integer cycles](note:02-cycle-words) address
 what happens away from the extremal arrangement.
 
+We prove the [upper bound on the integer cycle](results.html#r-balanced-min)
+directly from the 1997 argument. By [shifting the cut](results.html#r-lifted-distribution)
+according to the size of each input we can count how often the
+cycle must pass below a threshold. This gives a [lower bound
+on different small values](results.html#r-short-values) even
+for the pair with 137,528,045,312 odd inputs that survives
+[Hercher’s Corollary 29](cite:hercher2023). It gives a
+condition on any additional verification. The coverage
+needed for the stronger period bound remains open.
+
 [Knight](cite:knight2026) excludes nontrivial integer cycles for
 a balanced class of words. In [the compressed period experiment](statements.html#note-N10),
 the eighteen balanced examples check the calculation. Three

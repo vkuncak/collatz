@@ -79,14 +79,16 @@ leaves just three possible pairs before the next threshold.
 All other possibilities have at least 332,185,122,221 steps and
 209,585,477,303 odd inputs. This is a necessary condition with
 an explicit assumption on the minimum. The first and last rows
-require $A<1.621\cdot2^{71}$.
+require $A<1.621\cdot2^{71}$ by the suffix estimate. The
+[balanced-word argument](short_values.md) sharpens this to
+$A-1<1.332\cdot2^{71}$ and counts many small values in all three rows.
 
 [Bařina’s verification](https://doi.org/10.1007/s11227-025-07337-0)
 supplies the size hypothesis for nontrivial cycles.
 [Hercher’s Corollary 29](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.pdf#page=20)
 under its verification hypothesis already excludes the first
 row. The local Lean proof separates the transfer to exact
-counts from these external computations. For [the bound of 96](cycle_bound.md)
+counts from these external computations. For [the jump bounds](cycle_bound.md)
 we count landings at $20\bmod 27$, a different question.
 
 **Open question** Can the shorter path be chosen to start at a

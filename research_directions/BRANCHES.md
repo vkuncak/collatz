@@ -99,9 +99,10 @@ at most seven visits per window. The 1,175 remaining checks
 and the interval below $2^{71}$ are external inputs to the
 bound of 98. Use `python3 check_tables.py` in that directory
 for the quick comparison, which does not rerun the search.
-The
-[implication](https://github.com/vkuncak/collatz/commit/24868636302ba4f6200d0b703d9478966942897a)
+The [implication](https://github.com/vkuncak/collatz/commit/24868636302ba4f6200d0b703d9478966942897a)
 passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49189855599).
+The [completed calculation](https://github.com/vkuncak/collatz/commit/ecdc702c3b2435f3c255f5abc9240d46feb1f091)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49194585015).
 
 [Counting small values](landing-period-2026-12-13/FREQUENCY.md)
 uses a shift at each position in the Halbeisen–Hungerbühler

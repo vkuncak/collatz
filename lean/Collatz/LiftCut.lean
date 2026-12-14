@@ -15,7 +15,7 @@ The doubled list is simply a device for the proof.
 More generally let $b(y)$ be any natural number attached to
 $y$. We measure the value $2^{b(y)}y$. At an odd input the
 added one now contributes with a factor $2^{b(y)}$, so record
-the excess $2^{b(y)}-1$ (`extra`). Even inputs cost nothing.
+the excess $2^{b(y)}-1$ (`LiftCut.extra`). Even inputs cost nothing.
 For the doubling rule, the total excess is exactly the number of
 odd inputs below $H$ (`smallOdd`).
 

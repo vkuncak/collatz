@@ -12,7 +12,10 @@ This is the fraction of the endpoint contributed by the plus
 ones in the shortcut. On a first return to $20\bmod27$ with
 minimum $m$, the previous result gives $(m+1)E<2$.
 We will construct examples approaching two even when the
-minimum is required to be arbitrarily large.
+minimum is required to be arbitrarily large (`Anchor.sharp`).
+For any rational bound below two the proof constructs a first
+return exceeding that bound. The argument applies whether or
+not a nontrivial cycle exists.
 
 Read the parity word
 $$

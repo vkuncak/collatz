@@ -40,6 +40,23 @@ definitions and theorems. The conjecture is open.
 | [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 | [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
 
+### Reading path for cycle bounds
+
+Start with [ordinary and shortcut steps](results.html#r-step-counts).
+If a shortcut lap has $P$ steps and $O$ odd inputs, the same lap
+takes $P+O$ ordinary steps. Write $J$ for the number of visits to
+$20\bmod27$ during that lap. The [first-return map](results.html#r-landing)
+takes just $J$ steps.
+
+| Question | Where to look |
+| --- | --- |
+| Why must $J$ be positive? | [Forced visits](results.html#r-first-hit) and [return loops](results.html#r-jump-loop) |
+| How large must $J$ be using only local checks? | [17 in the kernel, 23 with native evaluation](results.html#r-local-periods) |
+| What changes with a larger verified interval? | [90, 96 and 98](results.html#r-lap-length) and [the external calculations](statements.html#note-N96) |
+| How can large $P$ and small $J$ conflict? | [The correction per visit](results.html#r-sharp-correction), [the ordered sum](results.html#r-cut-sum) and [the logarithm estimate](results.html#r-period-log) |
+| What would a short cycle look like? | [Many visits](results.html#r-short-lap), [few possible count pairs](results.html#r-cycle-pairs) and [many small odd values](results.html#r-short-values) |
+| What does the argument tell us about the first failure of convergence? | [Bounds for particular progressions](results.html#r-minimum-starts) and [the distinction between the two minima](../../guide/cycle_bound.md) |
+
 ### Reading path for growth and competing starts
 
 Start at [§1.3](Chapter01.html#module-collatz-fixedtime-878a848667)

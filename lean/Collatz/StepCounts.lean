@@ -12,8 +12,8 @@ odd, so there are six ordinary steps.
 
 The converse needs a little care. An ordinary path can stop
 halfway through a shortcut step. For example, from 7 the ordinary
-map stops at 22 after one step. That is why `contract` asks for
-an odd endpoint. A stop at an odd number is always a boundary
+map stops at 22 after one step. That is why `StepCounts.contract`
+asks for an odd endpoint. A stop at an odd number is always a boundary
 between completed steps.
 -/
 
@@ -73,9 +73,10 @@ For a concrete application, the balanced-word estimate in
 Chapter 11 and the verified interval through $2^{22}$ from
 Chapter 4 together give $P\ge14187$ and $O\ge8951$. Hence a
 nontrivial cycle needs at least **23,138 ordinary steps**.
-The proof in the optional Mathlib project (`Grid.Local.ordinary_length`)
-uses only the standard Lean axioms. Published results using
-large external verifications give much larger bounds.
+The [proof in the optional Mathlib project](results.html#r-step-counts)
+(`CollatzAnalysis.Grid.Local.ordinary_length`) uses only the
+standard Lean axioms. Published results using large external
+verifications give much larger bounds.
 -/
 
 theorem findOdd {x : Nat} (pos : 0<x) : ∃ i, orbit ordinary i x%2=1 := by

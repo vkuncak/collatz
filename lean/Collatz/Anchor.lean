@@ -3,19 +3,19 @@ import Collatz.WindowSchedule
 /-!
 # What can one section contribute to a cycle?
 
-Take any positive path of $t$ shortcut steps from $x$ to $y$
-with $q$ rises. Its multiplier is $3^q/2^t$, but the added
-ones at the odd steps make the actual ratio $y/x$ a little
-larger. The factor by which the multiplier misses is
+Take $t>0$ shortcut steps from $x>0$ to $y$, with $q$ rises.
+The multiplier $3^q/2^t$ predicts the ratio $y/x$ exactly
+when $q=0$. Each odd step adds something positive. Let $K$
+be the actual ratio divided by the prediction, so
 $$
  K=\frac{2^t y}{3^q x}.
 $$
 When we go once around a cycle these factors multiply to
 $2^P/3^O$, where $P$ counts steps and $O$ counts odd inputs.
 
-Suppose $x$ is a unit modulo three and no **interior** point
-is $20\bmod27$. We will find an input $w$ on this path,
-before any step from 26 back to 26, such that
+Suppose $x$ is not divisible by three and no **interior** point
+is $20\bmod27$. We will find an input $w$ on this path, with
+no step from 26 back to 26 yet taken (`Anchor.cut`), such that
 $$
   2^t y(w-1)<3^q x(w+1).
 $$
@@ -23,16 +23,20 @@ For $w>1$ this says $K<(w+1)/(w-1)$. The cut $w$ need not
 be the minimum. Keeping its position is important, since any
 long climb at residue 26 is still ahead of it.
 
-We keep two inequalities. Write $P'=2^j$, $Q'=3^s x$ after
-$j$ steps with $s$ rises and current value $z$. An affine bound
+The proof tracks two inequalities (`Anchor.Track`). Write $P'=2^j$, $Q'=3^s x$ after
+$j$ steps with $s$ rises and current value $z$. The first inequality
+(`Anchor.Credit`) uses a small allowance $D$ (`Anchor.allowance`)
+that depends on the residue of $z$.
 $$
  P'\cdot8z<8Q'+P'D(z\bmod27)
 $$
-is needed only until we enter 26 or 13. A second bound
+We need this only until we enter 26 or 13. The second inequality
+(`Anchor.Hold`) uses $e=1$ at residues 4, 13 and 22 and $e=2$
+elsewhere (`Anchor.extra`).
 $$
  P'\big(2z+e(z\bmod27)\big)(w-1)<2Q'(w+1)
 $$
-can continue through the entire climb and exit. Most steps
+It can continue through the entire climb and exit. Most steps
 preserve it with the same $w$. Whenever a step fails to do
 this, the first inequality lets us replace $w$ by the very
 next value. No case requires a guess about how long the path is.
@@ -94,9 +98,10 @@ def Hold (P Q z w e : Nat) := P*(2*z+e)*(w-1)<2*Q*(w+1)
 ## The three ways to move the inequalities
 
 All comparisons keep their strictness by clearing denominators.
-The first lemma pays the new affine correction. The second keeps
-the same cut. The third starts a fresh cut after a fall from a
-residue where the allowance is at most 16.
+The first lemma (`Anchor.Credit.next`) updates the affine bound.
+The second (`Anchor.Hold.next`) keeps the same cut. To start a
+fresh cut after a fall we use `Anchor.Credit.reset` at a residue
+where the allowance is at most 16.
 -/
 
 theorem Credit.next {P Q z y b k D F : Nat} (c : Credit P Q z D)
@@ -227,6 +232,9 @@ At the final step the extra credit may be spent completely.
 All we need is a path with no visit strictly inside it. It may
 begin and end outside the section. In particular this works on
 every first-return path with endpoints in the section.
+With a lower bound $m$ on all inputs eligible to serve as $w$,
+the fractional contribution of the added ones satisfies
+$(m+1)(1-1/K)<2$ (`Anchor.fraction`).
 -/
 
 theorem cut {x t : Nat} (unit : x%3≠0) (pos : 0<t)
@@ -268,9 +276,10 @@ theorem fraction {x t m : Nat} (unit : x%3≠0) (pos : 0<t)
 ## Using the estimate on a longer path
 
 If the target is in the section, split at its first positive
-visit. This is the step needed to add logarithmic corrections
-over all returns in a lap. Rotating a lap to start at a visit
-changes neither count.
+visit (`Anchor.first_stop`). This is the step needed to add
+logarithmic corrections over all returns in a lap. Changing the
+start of a lap (`Anchor.rotate`) preserves the counts of rises,
+visits and steps from 26 back to 26.
 -/
 
 theorem first_stop {x t : Nat} (pos : 0<t) (hit : InS (walk t x)) :

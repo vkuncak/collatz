@@ -14,13 +14,13 @@ Here we use the actual thresholds for the first four rows.
 For instance $45\cdot 2^{69}$ fits the budget 71500. It helps
 even to save a fraction of a bit at this point. The full table
 gives $B_i+2000\le 1970k^i+100000$, with no additive term from
-row 16 onward (`priced`). The argument for stopping before a
-specified climb (`Plan.finish`) makes the additive term harmless.
+row 16 onward (`Windows.Long.priced`). The argument for stopping before a
+specified climb (`Windows.Plan.finish`) makes the additive term harmless.
 It can grow by at most $k^8$.
 
 The coefficient is now $1.97$ and the price in computation is
 much higher. The proof below spells out the exact finite
-hypothesis (`Remaining`), so that the implication is usable
+hypothesis (`Windows.Long.Remaining`), so that the implication is usable
 independently of the external calculation.
 -/
 
@@ -111,8 +111,8 @@ A climb of length three costs at most $1170+3\cdot585=2925$,
 which fits. At four the same estimate gives 3510, just too much.
 So we check $r=4,\ldots,71$. The four largest $r$ leave the
 fewest choices of the odd factor. The kernel handles those
-four in every row (`examples`). The exact proposition `Remaining`
-asks for the other 1,175 trees.
+four in every row (`Windows.Long.examples`). The proposition
+`Windows.Long.Remaining` asks for the other 1,175 trees.
 
 **External calculation [NoLean].** Two programs agree on all
 [16 rows](statements.html#note-N96), including the number of
@@ -120,7 +120,7 @@ nodes, the largest visit count (7) and the greatest depth (127).
 The deepest branch stopped with just one bit to spare.
 
 **Putting the chapter together.** In the optional Mathlib project,
-[the last implication](results.html#r-lap-length) takes `Remaining`
+[the last implication](results.html#r-lap-length) takes `Windows.Long.Remaining`
 and the interval below $2^{71}$ (`LapPeriod.Below`). If $k>0$,
 $i>0$ and $F^i(k)=k$, it gives **$i\ge98$**. A least period
 back on the original shortcut map can be much longer, since $i$

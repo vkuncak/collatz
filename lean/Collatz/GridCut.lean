@@ -13,7 +13,7 @@ numerator of the formula for the starting value.
 To see the choice, measure the surplus $qt-pj$ after $t$ steps,
 $j$ of them odd. It ends at zero. Cut just where the surplus
 is largest (`peak`). Starting there, the new surplus never
-becomes positive (`rotate`). In particular, the odd step with
+becomes positive (`GridCut.rotate`). In particular, the odd step with
 exactly $j$ preceding odd steps occurs at position at most
 $\lfloor pj/q\rfloor$, counting from zero.
 

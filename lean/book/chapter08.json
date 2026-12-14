@@ -110,6 +110,14 @@
     {
       "path": "Collatz/TernaryProfile.lean",
       "title": "A kernel check of more than three billion distinct states"
+    },
+    {
+      "path": "Collatz/WordCredit.lean",
+      "title": "A score that keeps roots apart"
+    },
+    {
+      "path": "Collatz/WordRoot.lean",
+      "title": "Which destinations admit a given word?"
     }
   ],
   "expected_exercises": [

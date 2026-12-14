@@ -14,6 +14,9 @@ import CollatzAnalysis.ShiftSizes
 import CollatzAnalysis.ShiftIntegral
 import CollatzAnalysis.HighTail
 import CollatzAnalysis.MultiplierTail
+import CollatzAnalysis.TiltedWords
+import CollatzAnalysis.TiltedOverlap
+import CollatzAnalysis.PositiveTail
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -163,3 +166,48 @@ import CollatzAnalysis.MultiplierTail
 #print axioms CollatzAnalysis.Visits.dilation
 #print axioms CollatzAnalysis.Visits.multiplier_limit
 #print axioms CollatzAnalysis.Visits.two_tails
+#print axioms CollatzAnalysis.Tilt.weight_pos
+#print axioms CollatzAnalysis.Tilt.gain_pos
+#print axioms CollatzAnalysis.Tilt.cost
+#print axioms CollatzAnalysis.Tilt.gain_append
+#print axioms CollatzAnalysis.Tilt.weight_append
+#print axioms CollatzAnalysis.Tilt.mem_good_zero
+#print axioms CollatzAnalysis.Tilt.mem_good_step
+#print axioms CollatzAnalysis.Tilt.data
+#print axioms CollatzAnalysis.Tilt.first_rises
+#print axioms CollatzAnalysis.Tilt.mass_step
+#print axioms CollatzAnalysis.Tilt.mass_bounds
+#print axioms CollatzAnalysis.Tilt.fifth
+#print axioms CollatzAnalysis.Tilt.long_gain
+#print axioms CollatzAnalysis.Tilt.one_lt_gain
+#print axioms CollatzAnalysis.Tilt.sparse_gain
+#print axioms CollatzAnalysis.Tilt.exists_tag
+#print axioms CollatzAnalysis.Tilt.Tag.unique
+#print axioms CollatzAnalysis.Tilt.Tag.lt_twice
+#print axioms CollatzAnalysis.Tilt.Tag.length
+#print axioms CollatzAnalysis.Tilt.cover
+#print axioms CollatzAnalysis.Tilt.pair_tail
+#print axioms CollatzAnalysis.Tilt.same_length
+#print axioms CollatzAnalysis.Tilt.pair_info
+#print axioms CollatzAnalysis.Tilt.pair_inj
+#print axioms CollatzAnalysis.Tilt.number_lt
+#print axioms CollatzAnalysis.Tilt.card_pair
+#print axioms CollatzAnalysis.Tilt.weight_pair
+#print axioms CollatzAnalysis.Tilt.sum_pair
+#print axioms CollatzAnalysis.Tilt.loss
+#print axioms CollatzAnalysis.Tilt.geo
+#print axioms CollatzAnalysis.Tilt.kept_mass
+#print axioms CollatzAnalysis.Tilt.kept_data
+#print axioms CollatzAnalysis.Tilt.rivals_of_root
+#print axioms CollatzAnalysis.Tilt.level_le
+#print axioms CollatzAnalysis.Tilt.separated
+#print axioms CollatzAnalysis.Tilt.flag_average
+#print axioms CollatzAnalysis.Tilt.root_gain
+#print axioms CollatzAnalysis.Tilt.pool_mass
+#print axioms CollatzAnalysis.Tilt.pool_info
+#print axioms CollatzAnalysis.Tilt.block_bound
+#print axioms CollatzAnalysis.Tilt.union_bound
+#print axioms CollatzAnalysis.Tilt.block_weight
+#print axioms CollatzAnalysis.Tilt.scales
+#print axioms CollatzAnalysis.Tilt.positive
+#print axioms CollatzAnalysis.Tilt.positive_tails

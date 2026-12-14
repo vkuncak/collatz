@@ -37,6 +37,8 @@ import Collatz.InverseProfile
 import Collatz.ProfileVolume
 import Collatz.DiscoveryWidth
 import Collatz.TernaryProfile
+import Collatz.WordCredit
+import Collatz.WordRoot
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -440,4 +442,21 @@ import Collatz.TernaryProfile
 #print axioms Collatz.FirstRows.Chart.compute
 #print axioms Collatz.FirstRows.mass_twelve
 #print axioms Collatz.FirstRows.count_twelve
+#print axioms Collatz.ResidueProduct.allowance_step
+#print axioms Collatz.ResidueProduct.allowance_min
+#print axioms Collatz.ResidueProduct.ones_rise
+#print axioms Collatz.ResidueProduct.ones_fall
+#print axioms Collatz.ResidueProduct.Credit.length
+#print axioms Collatz.ResidueProduct.Credit.correction
+#print axioms Collatz.ResidueProduct.C_inj
+#print axioms Collatz.ResidueProduct.mod_dvd
+#print axioms Collatz.ResidueProduct.Credit.four
+#print axioms Collatz.ResidueProduct.Credit.separate
+#print axioms Collatz.ResidueProduct.residue_lt
+#print axioms Collatz.ResidueProduct.root_iff
+#print axioms Collatz.ResidueProduct.root_residue
+#print axioms Collatz.ResidueProduct.Root.suffix
+#print axioms Collatz.ResidueProduct.Root.even
+#print axioms Collatz.ResidueProduct.Root.odd
+#print axioms Collatz.ResidueProduct.Root.profile_le
 #print axioms Collatz.Modification.count_by_weight

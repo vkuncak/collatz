@@ -1481,7 +1481,7 @@ Let $q$ tend to one. This avoids differentiating a
 distribution with possible atoms. See
 [MultiplierTail](../lean-mathlib/CollatzAnalysis/MultiplierTail.lean).
 
-## Why the common coefficient is positive [NoLean]
+## Why the common coefficient is positive
 
 **Theorem.** The coefficient in the preceding limits satisfies
 $$
@@ -1608,6 +1608,22 @@ $$
 Divide by $400R$. The average on the right tends to $K$
 by the preceding limit theorem and Cesàro averaging.
 This proves the claim.
+
+### Lean proof of positivity
+
+* [WordCredit](../lean/Collatz/WordCredit.lean) proves the
+  correction bound and separation, and [WordRoot](../lean/Collatz/WordRoot.lean)
+  passes from the modular condition to the profile.
+* [TiltedWords](../lean-mathlib/CollatzAnalysis/TiltedWords.lean)
+  defines the finite families and proves the mass bound.
+  The formal tags include the upper endpoint, which makes
+  no difference for these words.
+* [TiltedOverlap](../lean-mathlib/CollatzAnalysis/TiltedOverlap.lean)
+  bounds each loss and proves that two surviving words with
+  a common tag and a common root must be equal.
+* [PositiveTail](../lean-mathlib/CollatzAnalysis/PositiveTail.lean)
+  takes the finite averages and the Cesàro limit. The theorem
+  `CollatzAnalysis.Tilt.positive_tails` includes both limits.
 
 ### Relation to previous word counts
 

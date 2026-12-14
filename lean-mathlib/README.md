@@ -47,17 +47,24 @@ and [ShiftIntegral](CollatzAnalysis/ShiftIntegral.lean) are a separate
 two-shift convergence criterion. [HighTail](CollatzAnalysis/HighTail.lean)
 applies it and [MultiplierTail](CollatzAnalysis/MultiplierTail.lean)
 shows that the scaled fraction of inverse roots has the same
-limit. The [strict lower bound](../research_report/fall_clock.md#why-the-common-coefficient-is-positive-nolean)
-is a separate written argument.
+limit. The [strict lower bound](../research_report/fall_clock.md#why-the-common-coefficient-is-positive)
+is proved in three more steps. [TiltedWords](CollatzAnalysis/TiltedWords.lean)
+bounds the total weight of a family with a prescribed number of
+rises. [TiltedOverlap](CollatzAnalysis/TiltedOverlap.lean) proves that
+a positive fraction remains when all earlier conflicts in a given
+range are excluded. [PositiveTail](CollatzAnalysis/PositiveTail.lean)
+sums over scales and gives $K\ge1/4000$ for the coefficient in
+both limits.
 
 ```sh
 lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
-lake build CollatzAnalysis.MultiplierTail
+lake build CollatzAnalysis.PositiveTail
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake env leanchecker -v CollatzAnalysis.VolumeTail CollatzAnalysis.VolumeLimit CollatzAnalysis.HeightSample
 lake env leanchecker -v CollatzAnalysis.ProfileAverage CollatzAnalysis.ProfileExcess
 lake env leanchecker -v CollatzAnalysis.ShiftExtrema CollatzAnalysis.ShiftSizes CollatzAnalysis.ShiftIntegral CollatzAnalysis.HighTail CollatzAnalysis.MultiplierTail
+lake env leanchecker -v CollatzAnalysis.TiltedWords CollatzAnalysis.TiltedOverlap CollatzAnalysis.PositiveTail
 ```
 
 ### Optional native check for the uniform counter

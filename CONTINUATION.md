@@ -35,8 +35,8 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-Forty-three core modules including `ClockExamples` and `TwoLandings` passed
-kernel replay, including 403 [axiom checks](lean/fall_clock_verification.txt).
+Forty-five core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 420 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
@@ -73,7 +73,7 @@ The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-t
 are now formal. In a bounded band the latest times eventually
 follow an actual lap with maximal steps per fall. An escaping
 band has multipliers tending to infinity. The
-[148 Mathlib results](lean-mathlib/clock_verification.txt)
+[193 Mathlib results](lean-mathlib/clock_verification.txt)
 include a uniform log correction and a test of eventual repetition by
 a single low multiplier. These use no external computation.
 
@@ -144,10 +144,11 @@ starting-size limit taken first. The proof uses a general
 two-shift criterion. The fixed-time profile need not model
 the maximum when the threshold grows with the cutoff.
 
-[The positive lower bound](research_report/fall_clock.md#why-the-common-coefficient-is-positive-nolean)
+[The positive lower bound](research_report/fall_clock.md#why-the-common-coefficient-is-positive)
 uses disjoint ternary classes at a common multiplier scale.
-The written proof gives $K\ge1/4000$. Formalize the score,
-the exclusion between different rise counts and the averaging.
+[The Lean proof](lean-mathlib/CollatzAnalysis/PositiveTail.lean)
+gives $K\ge1/4000$. It combines [same-count separation](lean/Collatz/WordCredit.lean)
+with the exclusion between different rise counts and averaging.
 The next distinct question concerns the **depth** at which the
 law becomes visible. Study first crossings under the word
 weights $3/4,1/4$, and compare the sum of all distinct

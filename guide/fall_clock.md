@@ -716,7 +716,7 @@ limit follows, increase $s$ by a little. Only roots above
 the original threshold can lose excess, and each one that
 remains above the new threshold loses the full increase.
 
-## Why there really is a tail [NoLean]
+## Why there really is a tail
 
 The answer is stronger. **$K\ge1/4000$**, so $E(s)\sim K/s$
 and $P(s)\sim K/s^2$. The point of the bound is to rule out
@@ -743,12 +743,14 @@ beginning sharply limits how many endings it can have.
 We can afford to discard every overlap and still keep
 at least a tenth of the weight at each selected count.
 
-The [proof](../research_report/fall_clock.md#why-the-common-coefficient-is-positive-nolean)
+The [proof](../research_report/fall_clock.md#why-the-common-coefficient-is-positive)
 sums over all factor-of-two ranges. It uses the existence
 of the [joint limit](../lean-mathlib/CollatzAnalysis/MultiplierTail.lean).
 Knowing only that a limit exists would allow it to be zero.
 Knowing only the lower bound on the sum would leave room for
-oscillations in the two tails.
+oscillations in the two tails. The Lean proof starts with the
+[score](../lean/Collatz/WordCredit.lean) and ends with the
+[two positive limits](../lean-mathlib/CollatzAnalysis/PositiveTail.lean).
 
 **Open question** How far along a trajectory must we look to
 see this distribution at a threshold that itself grows?

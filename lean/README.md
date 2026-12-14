@@ -52,16 +52,21 @@ then proves the exact block formula for a running maximum.
 [IntegerScore](Collatz/IntegerScore.lean) replaces exponentiation
 in this selection step with addition. [CoefficientSearch](Collatz/CoefficientSearch.lean)
 compares the two first-drop tests. See [Mathlib](../lean-mathlib/README.md#height-and-time-on-the-fall-clock)
-for the concrete ranges.
+for the concrete ranges. [RecordScores](Collatz/RecordScores.lean)
+proves that only winning rows need accurate comparisons.
+[SmallScores](Collatz/SmallScores.lean) checks the first part of
+a row and proves the checker sound. The separate optional
+[ScoreNative](Collatz/ScoreNative.lean) runs it through 18 bits.
+See the [dedicated verification](../lean-mathlib/README.md#optional-native-check-for-the-uniform-counter).
 
 ```sh
-lake build Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch
+lake build Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
 lake env leanchecker -v Collatz.ClockLimits Collatz.EventualShift Collatz.ClockLap
 lake env leanchecker -v Collatz.WordShape Collatz.PeakPosition Collatz.OneClimb
-lake env leanchecker -v Collatz.WordComparison Collatz.PeakRecords Collatz.IntegerScore Collatz.CoefficientSearch
+lake env leanchecker -v Collatz.WordComparison Collatz.PeakRecords Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
 ```
 
 ## Counting small cycle values

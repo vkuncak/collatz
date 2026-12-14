@@ -19,6 +19,8 @@ import Collatz.WordComparison
 import Collatz.PeakRecords
 import Collatz.IntegerScore
 import Collatz.CoefficientSearch
+import Collatz.RecordScores
+import Collatz.SmallScores
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -247,4 +249,10 @@ import Collatz.CoefficientSearch
 #print axioms Collatz.WordComparison.Accurate.next
 #print axioms Collatz.WordComparison.Accurate.search
 #print axioms Collatz.WordComparison.seven_later
+#print axioms Collatz.WordComparison.high_winner
+#print axioms Collatz.WordComparison.Accurate.records
+#print axioms Collatz.WordComparison.RecordScores.block
+#print axioms Collatz.WordComparison.ExitBy.records
+#print axioms Collatz.WordComparison.scan_sound
+#print axioms Collatz.WordComparison.small_records
 #print axioms Collatz.Modification.count_by_weight

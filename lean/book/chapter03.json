@@ -122,6 +122,10 @@
     {
       "path": "Collatz/IntegerScore.lean",
       "title": "An integer counter in place of powers"
+    },
+    {
+      "path": "Collatz/RecordScores.lean",
+      "title": "What must be checked on potential record winners?"
     }
   ],
   "expected_exercises": [

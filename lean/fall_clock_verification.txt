@@ -225,4 +225,10 @@
 'Collatz.WordComparison.Accurate.next' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.WordComparison.Accurate.search' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.WordComparison.seven_later' does not depend on any axioms
+'Collatz.WordComparison.high_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.WordComparison.Accurate.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.WordComparison.RecordScores.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.WordComparison.ExitBy.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.WordComparison.scan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.WordComparison.small_records' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

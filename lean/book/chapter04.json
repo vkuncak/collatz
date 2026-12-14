@@ -26,6 +26,14 @@
     {
       "path": "Collatz/CoefficientSearch.lean",
       "title": "The first actual drop and the first coefficient drop"
+    },
+    {
+      "path": "Collatz/SmallScores.lean",
+      "title": "Checking record comparisons only until the first exit"
+    },
+    {
+      "path": "Collatz/ScoreNative.lean",
+      "title": "An optional native check through 18 bits"
     }
   ],
   "expected_exercises": [

@@ -35,8 +35,8 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-Twenty-six core modules including `ClockExamples` and `TwoLandings` passed
-kernel replay, including 228 [axiom checks](lean/fall_clock_verification.txt).
+Twenty-eight core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 234 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
@@ -73,7 +73,7 @@ The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-t
 are now formal. In a bounded band the latest times eventually
 follow an actual lap with maximal steps per fall. An escaping
 band has multipliers tending to infinity. The
-[41 Mathlib results](lean-mathlib/clock_verification.txt)
+[48 Mathlib results](lean-mathlib/clock_verification.txt)
 include a uniform log correction and a test of eventual repetition by
 a single low multiplier. These use no external computation.
 
@@ -97,12 +97,16 @@ external logarithm estimate. The first-drop threshold under
 Rozier and Terracol's small-start input overlaps Gurwell.
 See [the comparison](research_report/fall_clock.md#where-this-fits-in-the-literature).
 
-Next check whether the counter can be used at **every** bit
-length under just the reported delay record. It suffices to
-check a row until its first return below the upper edge of the
-starting band. Reassess the report before choosing a direction
-beyond this comparison. There is no active refinement of a
-single constant.
+[One counter works for all bit lengths](research_report/fall_clock.md#one-counter-for-all-bands).
+Use blocks of at most 2,500 steps with no external table.
+For 19–63 bits, $2^{33}$ also works assuming the reported
+delay record. The [separate native check](lean-mathlib/score_native_verification.txt)
+supplies only the bands below 19 bits.
+
+[Reassessment and next questions](research_directions/fall-clock-2026-12-14/PRIORITIES.md)
+separate how to choose candidate starts, what forces the length
+of a high segment and what excludes eventual escape. No sequence
+of improvements to one constant is active.
 
 ## Reading, resuming and publishing
 

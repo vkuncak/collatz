@@ -3696,6 +3696,39 @@
     "decl-Collatz.orbit_comm": [[836,1,10],[847,5,10]],
     "decl-Collatz.walk": [[75,0,4],[102,7,4],[410,0,4],[576,0,4],[619,13,4],[662,0,4],[719,0,4],[730,1,4],[1004,0,4],[1042,1,4],[1062,1,4],[1410,0,4]]
   }},
+  "Collatz.RecordScores": {"tokens": "fa1cd855d68fadc71329430de507aa1d86ea716414a3b1c3c1e73c15589dc1ab", "references": {
+    "decl-Collatz.BandRecord.Floor": [[136,0,5]],
+    "decl-Collatz.BandRecord.Fresh": [[22,0,5],[91,0,5]],
+    "decl-Collatz.BandRecord.outside": [[148,1,7],[596,1,7]],
+    "decl-Collatz.WordComparison.Accurate": [[70,0,8],[204,0,8],[541,0,8]],
+    "decl-Collatz.WordComparison.Accurate.pair": [[176,3,4]],
+    "decl-Collatz.WordComparison.ExitBy": [[531,0,6]],
+    "decl-Collatz.WordComparison.RecordScores": [[224,0,12],[262,0,12],[561,0,12]],
+    "decl-Collatz.WordComparison.Separates": [[75,0,9],[209,0,9],[269,0,9],[551,0,9],[607,0,9]],
+    "decl-Collatz.WordComparison.Separates.best_eq": [[428,5,7]],
+    "decl-Collatz.WordComparison.Separates.block": [[301,5,5]],
+    "decl-Collatz.WordComparison.Separates.later": [[187,5,5]],
+    "decl-Collatz.WordComparison.best": [[367,0,4],[388,0,4]],
+    "decl-Collatz.WordComparison.block_le": [[310,7,8]],
+    "decl-Collatz.WordComparison.candidate": [[450,0,9],[479,0,9]],
+    "decl-Collatz.WordComparison.candidate_mono": [[446,0,14]],
+    "decl-Collatz.WordComparison.high_winner": [[240,0,11],[626,0,11]],
+    "decl-Collatz.WordComparison.record_spec": [[317,0,11]],
+    "decl-Collatz.WordComparison.runningMax": [[284,0,10],[289,1,10]],
+    "decl-Collatz.WordComparison.running_mono": [[307,1,12]],
+    "decl-Collatz.WordComparison.running_spec": [[332,2,12]],
+    "decl-Collatz.WordComparison.score": [[46,0,5],[52,0,5],[120,0,5],[126,0,5],[380,1,5]],
+    "decl-Collatz.WordComparison.scoreBlock": [[292,1,10]],
+    "decl-Collatz.WordComparison.score_add": [[422,1,9],[423,3,9]],
+    "decl-Collatz.WordGrowth.M": [[32,2,1],[103,2,1]],
+    "decl-Collatz.WordGrowth.band_spec": [[474,2,9]],
+    "decl-Collatz.WordGrowth.bits": [[26,0,4],[96,0,4],[500,0,4]],
+    "decl-Collatz.WordGrowth.maximum": [[162,2,7]],
+    "decl-Collatz.WordShape.firstMax_spec": [[379,0,13]],
+    "decl-Collatz.orbit_add": [[463,1,9]],
+    "decl-Collatz.walk": [[30,0,4],[101,0,4],[370,1,4],[383,1,4],[455,0,4],[457,1,4],[459,3,4],[480,1,4],[514,0,4]],
+    "decl-Collatz.walk_pos": [[437,0,8]]
+  }},
   "Collatz.Repetitions": {"tokens": "c9f2475a248030a68e79b972b5f10ff6a087968681332d6dd83fc1f37ca026f7", "references": {
     "decl-Collatz.branchDefect": [[63,0,12],[125,0,12],[209,0,12],[219,0,12],[257,0,12],[258,0,12],[431,0,12],[586,0,12],[674,0,12],[686,0,12],[737,0,12],[750,0,12]],
     "decl-Collatz.branch_run_formula": [[844,0,18]],
@@ -4201,6 +4234,9 @@
     "decl-Collatz.LandingBalance.scale_cost_meet": [[392,1,15]],
     "decl-collatz-scalecost-collatz-landingbalance-compare-powers-42ea0023ec": [[316,1,14]]
   }},
+  "Collatz.ScoreNative": {"tokens": "54739597b6b00f0617874cd8c7497ff556bf88be1d418508800e9cd634d8d18b", "references": {
+    "decl-Collatz.WordComparison.SmallCheck": [[7,0,10],[11,0,10]]
+  }},
   "Collatz.SearchLab": {"tokens": "d931edcb1922ff4ab125084ca1a3feb4d6efd237a6461504367e32ab2cca3f43", "references": {
     "decl-Collatz.Lesson.LeastThrough": [[107,0,12],[140,0,12],[165,0,12],[451,1,12],[525,0,12]],
     "decl-Collatz.Lesson.dropTime?": [[290,0,9],[296,0,9],[398,0,9],[443,0,9]],
@@ -4543,6 +4579,21 @@
     "decl-Collatz.Windows.Small.budget": [[103,1,6],[118,0,6],[119,7,6],[173,0,6],[176,1,6],[177,6,6]],
     "decl-Collatz.Windows.Small.count": [[184,0,5]],
     "decl-Collatz.Windows.Small.plan": [[107,0,4],[137,0,4],[156,1,4]]
+  }},
+  "Collatz.SmallScores": {"tokens": "af0aea9dd96f13382787651a46d3ba4d5b911efe3dcc4fd3abb39dc83f19cc4b", "references": {
+    "decl-Collatz.BandRecord.outside": [[462,1,7]],
+    "decl-Collatz.T": [[34,0,1],[250,0,1]],
+    "decl-Collatz.WordComparison.RecordScores": [[380,0,12]],
+    "decl-Collatz.WordComparison.SmallCheck": [[362,0,10]],
+    "decl-Collatz.WordComparison.rowOK": [[106,0,5]],
+    "decl-Collatz.WordComparison.scan": [[62,0,4],[82,0,4],[187,0,4],[293,1,4]],
+    "decl-Collatz.WordComparison.scan_sound": [[457,0,10]],
+    "decl-Collatz.WordComparison.score": [[178,0,5],[194,1,5],[209,0,5],[215,0,5],[264,0,5],[270,0,5],[447,0,5],[455,1,5]],
+    "decl-Collatz.WordComparison.score_one": [[287,1,9]],
+    "decl-Collatz.WordGrowth.maximum": [[427,2,7]],
+    "decl-Collatz.oddCount": [[455,7,8]],
+    "decl-Collatz.orbit_succ": [[257,1,10]],
+    "decl-Collatz.walk": [[133,0,4],[144,0,4],[148,0,4],[167,0,4],[190,1,4],[251,1,4],[253,3,4],[277,0,4],[414,0,4],[418,0,4]]
   }},
   "Collatz.SmallTrees": {"tokens": "5a5166d5255429d287da33cb9b6e429616de44258a7687f826dd0e01e4fae36b", "references": {
     "decl-Collatz.Windows.Plan.Tested": [[14,5,6]],
@@ -6007,6 +6058,33 @@
     "lookup-CollatzAnalysis.Suffix.long_gap": [[112,1,15]],
     "lookup-CollatzAnalysis.log_gap": [[201,1,7]]
   }},
+  "CollatzAnalysis.AllBands": {"tokens": "9813d2a996e1e5f18b352915e543a85912df9a969fc74f57433bc909f4040c75", "references": {
+    "decl-Collatz.LastSource.GapThrough": [[14,0,10]],
+    "decl-Collatz.WordComparison.Accurate": [[64,0,8]],
+    "decl-Collatz.WordComparison.Accurate.records": [[275,6,7],[408,7,7]],
+    "decl-Collatz.WordComparison.ExitBy": [[115,0,6]],
+    "decl-Collatz.WordComparison.ExitBy.records": [[263,4,7]],
+    "decl-Collatz.WordComparison.RecordScores": [[231,0,12]],
+    "decl-Collatz.WordComparison.RecordScores.block": [[327,4,5],[403,3,5],[415,9,5]],
+    "decl-Collatz.WordComparison.Separates": [[196,0,9],[373,0,9]],
+    "decl-Collatz.WordComparison.SmallCheck": [[218,0,10],[287,0,10],[335,0,10]],
+    "decl-Collatz.WordComparison.accurate": [[68,0,8]],
+    "decl-Collatz.WordComparison.runningMax": [[309,0,10],[314,1,10],[354,0,10],[359,1,10]],
+    "decl-Collatz.WordComparison.scoreBlock": [[317,1,10],[362,1,10]],
+    "decl-Collatz.WordComparison.small_records": [[246,0,13],[399,1,13]],
+    "decl-Collatz.walk": [[95,0,4]],
+    "lookup-CollatzAnalysis.Comparison.DelayInput": [[122,0,10]],
+    "lookup-CollatzAnalysis.Comparison.MiddleExits": [[124,0,11],[221,0,11],[290,0,11]],
+    "lookup-CollatzAnalysis.Comparison.all_records": [[324,1,11]],
+    "lookup-CollatzAnalysis.Comparison.at_19": [[265,0,5],[408,1,5]],
+    "lookup-CollatzAnalysis.Comparison.at_64": [[275,0,5]],
+    "lookup-CollatzAnalysis.Comparison.medium_gap": [[69,0,10]],
+    "lookup-CollatzAnalysis.Comparison.short_counter": [[207,0,13]],
+    "lookup-CollatzAnalysis.Comparison.shorter": [[271,0,7],[276,0,7],[328,0,7],[384,0,7]],
+    "lookup-CollatzAnalysis.Farey.check": [[36,0,11]],
+    "lookup-CollatzAnalysis.Farey.lower": [[50,0,11]],
+    "lookup-CollatzAnalysis.Suffix.from_log": [[27,0,15]]
+  }},
   "CollatzAnalysis.BasicAccount": {"tokens": "583edbd955f3be39f41d4a7443a25e17d4babe299dd9a7fb22bb357cb10b866c", "references": {
     "decl-Collatz.Ledger.Entry": [[14,0,5],[29,2,5],[29,10,5],[64,2,5],[65,2,5],[113,0,5],[116,7,5],[121,2,5],[129,11,5],[141,5,5],[150,0,5],[163,4,5],[205,11,5],[391,0,5],[405,0,5],[412,3,5],[420,3,5],[450,2,5],[450,10,5],[453,2,5],[471,2,5],[471,12,5],[480,3,5],[505,3,5],[564,0,5],[578,0,5],[588,2,5],[588,10,5],[592,4,5],[617,8,5],[622,4,5],[649,0,5],[697,8,5],[702,4,5],[727,3,5],[748,3,5],[759,3,5],[772,3,5],[805,3,5]],
     "decl-Collatz.Ledger.Entry.later": [[362,1,11]],
@@ -6185,6 +6263,18 @@
     "lookup-CollatzAnalysis.Lap.rate_pos": [[648,0,8]],
     "lookup-CollatzAnalysis.Lap.step_price": [[447,14,10]],
     "lookup-CollatzAnalysis.Lap.trace_total": [[557,0,11]]
+  }},
+  "CollatzAnalysis.CounterNative": {"tokens": "c11226161cd6279a9839af34ac1d056eaf978e680cbee960af39c7b967c8e84f", "references": {
+    "decl-Collatz.WordComparison.RecordScores.block": [[53,3,5]],
+    "decl-Collatz.WordComparison.checked_scores": [[50,0,14],[96,0,14],[138,0,14]],
+    "decl-Collatz.WordComparison.runningMax": [[34,0,10],[39,1,10],[80,0,10],[85,1,10],[122,0,10],[127,1,10]],
+    "decl-Collatz.WordComparison.scoreBlock": [[42,1,10],[88,1,10],[130,1,10]],
+    "decl-Collatz.WordComparison.small_records": [[49,1,13]],
+    "lookup-CollatzAnalysis.Comparison.DelayInput": [[61,0,10]],
+    "lookup-CollatzAnalysis.Comparison.all_blocks": [[95,0,10]],
+    "lookup-CollatzAnalysis.Comparison.middle_exits": [[97,1,12]],
+    "lookup-CollatzAnalysis.Comparison.shorter": [[54,0,7]],
+    "lookup-CollatzAnalysis.Comparison.table_free": [[137,0,10]]
   }},
   "CollatzAnalysis.CutPrices": {"tokens": "da37fd62710d9a64deca4201bd517b90efa7e483e20493e60d15afbb4688f1c5", "references": {
     "decl-Collatz.Ledger.Entry": [[41,0,5],[48,2,5],[56,2,5],[64,2,5],[72,2,5],[82,0,5],[85,7,5],[90,4,5],[111,0,5],[114,7,5],[138,5,5],[147,8,5],[152,4,5],[167,0,5],[218,0,5],[225,7,5],[278,0,5]],

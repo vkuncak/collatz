@@ -28,9 +28,25 @@ integer counter for band records and uses `SmallStartCST` only
 for the all-starts first-drop result.
 
 ```sh
-lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges
+lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
-lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges
+lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands
+```
+
+### Optional native check for the uniform counter
+
+[AllBands](CollatzAnalysis/AllBands.lean) proves the reductions
+under explicit assumptions. [CounterNative](CollatzAnalysis/CounterNative.lean)
+uses [one native computation](../lean/Collatz/ScoreNative.lean)
+to cover bands below 19 bits. The resulting 2,500-step formula
+uses no external inputs. Its extension to $2^{33}$ in all bands
+also assumes a [reported delay bound](../research_report/fall_clock.md#one-counter-for-all-bands).
+The separate axiom output includes the compiler dependency.
+
+```sh
+lake build CollatzAnalysis.CounterNative
+lake env lean CheckScoreNative.lean | diff -u score_native_verification.txt -
+lake env leanchecker -v Collatz.ScoreNative CollatzAnalysis.CounterNative
 ```
 
 ## Counting small cycle values

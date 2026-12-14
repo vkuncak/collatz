@@ -786,3 +786,66 @@ finite path estimate counts the inputs even on a prefix that
 will later repeat, and the clock classification then ranges
 over a band. These four 2026 manuscripts are cited as comparisons.
 No unverified result of theirs enters the Lean proofs.
+
+### One counter for all bands
+
+Let $C(x,n)$ be the actual state at the earliest maximum of
+$630138897h_i-397573379i$ over $0\le i\le n$. Then for every
+$k>0$, $a\ge0$ and $n\le2500$,
+$$
+ R(k,a+n)=\max\left(R(k,a),
+   \max_{2^{k-1}\le x<2^k} C(T^a x,n)\right).
+$$
+For $k<19$ or $k\ge64$ we can take $n\le2^{33}$.
+Under the middle-band exit premise below, the latter length
+works for **all** $k$. These are block lengths, with no bound
+on the deadline reached by concatenating blocks. The signed
+counter fits in 64 bits. This says nothing about the size of
+the states that must be compared.
+
+**What needs to hold.** At each strict band record, on a row
+realizing it, the score must beat every earlier score on that
+row within the block length (`RecordScores`). The candidate
+might replace that record later in the block. Any strictly
+larger score implies a larger multiplier and therefore a larger
+state. This proves the displayed identity. In particular it
+suffices to test strict **row** records until the first positive-time
+exit below $2^k$. After such an exit at time $v$ the row cannot
+set another strict band record by [the earlier-source argument](../lean/Collatz/BandRecord.lean).
+See [RecordScores](../lean/Collatz/RecordScores.lean) for both
+reductions.
+
+**Three independent ranges.**
+
+* Below 19 bits, [SmallScores](../lean/Collatz/SmallScores.lean)
+  proves the checker sound. [ScoreNative](../lean/Collatz/ScoreNative.lean)
+  uses `native_decide` on 262,143 positive starts, allowing 132
+  steps per exit. The [separate axiom list](../lean-mathlib/score_native_verification.txt)
+  shows the compiler dependency. An [independent exact-power check](../research_directions/fall-clock-2026-12-14/counter.txt)
+  finds the latest first exit at time 127.
+* For $k\ge19$ the neighboring fractions $1539/971$ and $1054/665$
+  certify the gap with $c=1024$ through 2500 steps. The high-stretch
+  comparison applies with $N=2^{19}$. This establishes the short
+  formula without any delay assumption.
+* At $k\ge64$ the existing long comparison applies without a finite
+  check of any starting band.
+
+For the longer formula in the remaining bands we assume only
+that for $19\le k<64$ every row falls below $2^k$ at some
+$v\in[1,2500]$ (`MiddleExits`). On these bands every record time
+is then smaller than 2500, however late the deadline is.
+A sufficient input is arrival at 1 within 2456 shortcut steps
+for each positive start below $2^{64}$ (`DelayInput`).
+[Roosendaal's ordinary delay record](../research_directions/fall-clock-2026-12-14/RESIDUE.md#status-of-the-external-input)
+would imply this. The weaker cropped premise in the residue
+calculation is not used as a substitute. No completeness check
+of the external table or small-start coefficient theorem enters
+the short formula.
+
+[AllBands](../lean-mathlib/CollatzAnalysis/AllBands.lean) proves
+the implications with all computational hypotheses explicit.
+[CounterNative](../lean-mathlib/CollatzAnalysis/CounterNative.lean)
+discharges the small-band hypothesis. For an executable version
+with a compressed inner loop, see [counter.py](../research_directions/fall-clock-2026-12-14/counter.py).
+The individual row maximum can differ from $C$, as it does for
+$x=387,n=36$.

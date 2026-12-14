@@ -2,6 +2,7 @@ import CollatzAnalysis.SimpleResidue
 import CollatzAnalysis.PeakLoss
 import CollatzAnalysis.Accurate
 import CollatzAnalysis.ScoreRanges
+import CollatzAnalysis.AllBands
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -44,3 +45,10 @@ import CollatzAnalysis.ScoreRanges
 #print axioms CollatzAnalysis.Comparison.short_block
 #print axioms CollatzAnalysis.Comparison.at_record
 #print axioms CollatzAnalysis.Comparison.all_starts
+#print axioms CollatzAnalysis.Comparison.medium_gap
+#print axioms CollatzAnalysis.Comparison.at_19
+#print axioms CollatzAnalysis.Comparison.middle_exits
+#print axioms CollatzAnalysis.Comparison.shorter
+#print axioms CollatzAnalysis.Comparison.all_records
+#print axioms CollatzAnalysis.Comparison.all_blocks
+#print axioms CollatzAnalysis.Comparison.table_free

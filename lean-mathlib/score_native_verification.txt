@@ -1,0 +1,13 @@
+'Collatz.WordComparison.checked_scores' depends on axioms: [Collatz.WordComparison.checked_scores._native.native_decide.ax_1_1]
+'CollatzAnalysis.Comparison.small_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.WordComparison.checked_scores._native.native_decide.ax_1_1]
+'CollatzAnalysis.Comparison.uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.WordComparison.checked_scores._native.native_decide.ax_1_1]
+'CollatzAnalysis.Comparison.uniform_short' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.WordComparison.checked_scores._native.native_decide.ax_1_1]

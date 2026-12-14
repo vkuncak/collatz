@@ -423,3 +423,32 @@ square-root ranges without a table.
 **Open question** Do the two first times agree for every start
 and every search budget? A positive answer would still leave
 open the existence of a drop for an arbitrary start.
+
+## Can we use the same counter at every bit length?
+
+Yes. The following rule works without assuming the Collatz
+conjecture or a published table of delay records. It uses
+[one small native check](../lean/Collatz/ScoreNative.lean).
+
+1. Split time at the deadlines you care about. Subdivide until
+   every block has at most 2,500 shortcut steps.
+2. On each row reset the counter to zero at each block boundary.
+   Add 232,565,518 per rise and subtract 397,573,379 per fall.
+   Retain the value of the orbit at the **first** largest
+   score in the block, allowing time zero of the block.
+3. Keep the greatest retained value over all starts and all blocks
+   up to each deadline, including the initial maximum $2^k-1$.
+   This gives $R(k,u)$ at that deadline.
+
+The [example program](../research_directions/fall-clock-2026-12-14/counter.py)
+takes whole runs at once. From 387 in 36 steps it selects 872
+at step 2. This row reaches 890 at step 29. That miss cannot
+affect the answer for the nine-bit band, where 511 reaches
+19,682 at step 9.
+
+With the [reported delay input](../research_report/fall_clock.md#one-counter-for-all-bands)
+one may use blocks of $2^{33}$ steps everywhere. Without that
+input the longer blocks are still proved below 19 bits and from
+64 bits on. The 64-bit storage guarantee applies to the signed
+score. We still need exact orbit arithmetic and a way to choose
+which starting rows to follow.

@@ -124,3 +124,23 @@ $[325,650)$. The larger rows are evidence only.
 maxima separate, the time can be recovered from the entry two
 columns before the first column of ones. It identifies the external
 delay input. The finite tables above do not use that input.
+
+## One candidate per row and block
+
+[The program](counter.py) takes whole rising runs, truncated at the
+deadline. It compares the counter only at the end of each run,
+since it is strictly increasing within a rise. It returns the
+state for starting the next block and the earliest highest score
+with its time and corresponding state. The latter state need not
+be the maximum on that row. See [the band theorem](../../research_report/fall_clock.md#one-counter-for-all-bands).
+
+```sh
+python3 -B counter.py | diff -u counter.txt -
+python3 -B counter.py --block 387 36
+```
+
+The default run also checks the pre-exit maxima on all positive
+starts through 18 bits by direct shortcut steps and exact powers.
+The separate Lean computation uses the integer counter.
+[The output](counter.txt) counts strict increases of the running
+height on a row before exit, summed across each band.

@@ -74,6 +74,8 @@ the [three times](results.html#r-peak-position) and the
 [words attaining equality](results.html#r-one-climb).
 The [integer counter](results.html#r-integer-score) selects one
 candidate per row per block and leads to a [first-drop comparison](results.html#r-first-coefficient).
+See the [uniform rule](results.html#r-uniform-counter) for the native
+check and what changes with an external delay input.
 The [landing maximum](results.html#r-two-landings) uses the bit length
 of an index and measures a different set of endpoints.
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)

@@ -473,6 +473,17 @@ the correspondence with total divisions in the Syracuse
 map. Existence at a larger cost gives no comparison of the
 ancestor with a particular starting number on a given path.
 
+There is also a restriction at the other end of the path.
+[Hercher’s Lemma 9](cite:hercher2023) gives a meeting of
+neighboring initial runs, previously used for
+[the landing map](note:03-hercher). The
+[shortest-path argument](results.html#r-companion) forces
+the larger neighbor when neither exceptional class occurs.
+For a [strict record after the bit length](results.html#r-record-fall)
+the other choice would give an even winner.
+[Binary extensions](results.html#r-append-bits) then
+keep the original high bits of a start while delaying its arrival.
+
 ### Isolated heights in a single column
 
 There is a further local condition in [Chapter 15](results.html#r-peak-rate).

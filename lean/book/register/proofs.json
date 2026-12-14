@@ -260,5 +260,10 @@
   {"ids":"N255","related":"inverse-min","lean":"InverseTime.unit_nearby InverseTime.unit_bound InverseTime.first_exists"},
   {"ids":"N256","related":"unit-window","lean":"InverseTime.every_cost InverseTime.every_cost_two InverseTime.sharp_every_depth InverseTime.sharp_two"},
   {"ids":"N257","related":"cost-test","lean":"InverseTime.possible_period InverseTime.depth_three InverseTime.six_suffice InverseTime.change_prefix"},
-  {"ids":"N258","related":"last-gap","lean":"InverseTime.last_gap"}
+  {"ids":"N258","related":"last-gap","lean":"InverseTime.last_gap"},
+  {"ids":"N259","related":"companion","lean":"adjacent_merger InverseTime.lower_count InverseTime.upper_count InverseTime.companion InverseTime.Arrives.first_six"},
+  {"ids":"N260","related":"paired-gaps","lean":"InverseTime.Arrives.failed_row InverseTime.paired_gaps"},
+  {"ids":"N261","related":"append-bits","lean":"InverseTime.Arrives.five InverseTime.Arrives.six InverseTime.Arrives.seven InverseTime.two_delays InverseTime.binary_delays InverseTime.binary_two"},
+  {"ids":"N262","related":"replay-record","lean":"InverseTime.delayed_four InverseTime.record_start InverseTime.record_extensions InverseTime.unit_replay InverseTime.record_example"},
+  {"ids":"N263","related":"record-fall","lean":"InverseTime.first_fall_rule InverseTime.record_companion InverseTime.even_band InverseTime.six_suffixes InverseTime.all_trits"}
 ]

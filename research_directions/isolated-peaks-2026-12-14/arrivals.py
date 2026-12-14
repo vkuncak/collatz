@@ -38,6 +38,7 @@ def times(y, h, cap):
 def check_units(h):
     # Keep every lift of the original target by one more ternary digit.
     seen = checked = 0
+    pairs = defaultdict(int)
     limit = 10 if h == 2 else 6
     for y in range(1, 3**(h+1)):
         if y % 3 == 0:
@@ -47,6 +48,21 @@ def check_units(h):
         m = min(costs)
         unit = {t for t, xs in costs.items() if any(x % 3 for x in xs)}
         e = min(unit)
+        special = (y+1) % 3**h == 0 or (2*y+1) % 3**h == 0
+        if not special:
+            gaps = [i for i in range(cap-m+1) if i+m not in unit]
+            assert len(gaps) <= 2 and all(i < 6 for i in gaps)
+            if len(gaps) == 2:
+                assert sum(gaps) == 5
+                pairs[tuple(gaps)] += 1
+            for x in costs[m]:
+                assert 2*x+1 in costs[m+1]
+        if h >= 3 or not special:
+            for d in range(6, 12):
+                residues = defaultdict(set)
+                for x in costs[m+d]:
+                    residues[x >> d].add(x % 3)
+                assert all(len(residues[x]) >= 2 for x in costs[m])
         assert m <= e <= m+2 and m+limit+5 <= cap
         assert all(t in unit for t in range(m+limit, cap+1))
         if h >= 3:
@@ -60,6 +76,7 @@ def check_units(h):
     if h >= 3:
         assert seen == 2
     print(h, checked, limit, cap, seen if h >= 3 else "-")
+    print("  nonexceptional pairs", sorted(pairs.items()))
 
 
 def main():

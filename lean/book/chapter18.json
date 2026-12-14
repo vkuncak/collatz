@@ -26,12 +26,29 @@
     {
       "path": "Collatz/LastGap.lean",
       "title": "When a delay of five fails"
+    },
+    {
+      "path": "Collatz/FirstCompanion.lean",
+      "title": "The larger neighbor of a shortest path"
+    },
+    {
+      "path": "Collatz/BinaryDelays.lean",
+      "title": "Keep every original binary digit"
+    },
+    {
+      "path": "Collatz/DelayedRecords.lean",
+      "title": "Replay a record with more bits and more time"
+    },
+    {
+      "path": "Collatz/RecordCompanion.lean",
+      "title": "A necessary condition for a late record"
     }
   ],
   "expected_exercises": [
     "18.1",
     "18.2",
     "18.3",
-    "18.4"
+    "18.4",
+    "18.5"
   ]
 }

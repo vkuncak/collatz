@@ -38,6 +38,8 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [Which exact inverse costs occur?](inverse_lengths.md) Fix a target prime to three and at least two rises. From odd starts either every time from the minimum works, or exactly the delays one and three are missing. Two divisibility tests decide. If the odd source must also be prime to three, every delay from six onwards works at depth three or higher. Five can fail.
 
+[Append bits to replay a record](binary_delays.md) Appending $d\ge6$ digits can replay a shortest odd path with at least three rises, or a strict record set at time at least four, with two different odd starts. A first-fall test excludes the largest start from winning any strict record after the bit length when that length is even.
+
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).

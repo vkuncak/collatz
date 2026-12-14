@@ -183,10 +183,25 @@ at depth at least three. Two new modules passed core replay.
 There are 829 core and 1,362 Mathlib queries in the receipts.
 The proof changes only the prefix through the third rise.
 
-**Next questions.** Look at the actual path from a first
-odd source $x$. When the first fall is followed by a rise,
-try $2x+1$ for one more step. Can we also prescribe the
-source modulo $3^k$? Then return to the loss formula with a growing fall budget. When $d\ge5$ and $h\ge2$, count
+The [sharp six-step bound](https://github.com/vkuncak/collatz/commit/fc50bd3a07a0076ebc50f8cf896deb197e3a10a3)
+passed its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49356343221).
+[Binary extensions](research_report/binary_delays.md)
+can preserve the high bits of each shortest odd source
+and each strict record winner. The same Hercher merger
+used in the landing argument supplies the next possible
+source. A late strict record winner always takes a rise
+after its first fall. For every even delay from six
+onwards its extensions cover all residues modulo three.
+The extra tests distinguish the shortest-time hypothesis
+from the record hypothesis. The four modules passed core
+replay. The clock receipts now cover 877 and 1,362 queries.
+
+**Next questions.** Can the high-arc correction bound
+force every new height to be reached in minimum time at
+its rise count, even when all possible source sizes
+compete? What does this say about permanent winners?
+Try prescribing more ternary digits while retaining the
+leading bits of a record. Then return to the loss formula with a growing fall budget. When $d\ge5$ and $h\ge2$, count
 collisions just among odd starts. Try pairing prefixes
 $10100\,1^s01$ and $1100\,1^{s+1}00$.
 Keep the question about

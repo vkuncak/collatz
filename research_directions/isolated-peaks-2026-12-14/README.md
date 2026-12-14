@@ -319,3 +319,31 @@ first fall is followed by a rise, compare $x$ with $2x+1$.
 A constructive pairing could explain the shape of the
 remaining gaps and let us prescribe more of the source
 modulo powers of three.
+
+## 19. Preserving the leading bits
+
+[Append bits](../../research_report/binary_delays.md)
+to replay a shortest odd path, including a pair of possible
+failures of the coprimality condition. The proof revisits
+Hercher's Lemma 9 and uses the minimum time to select the
+larger neighboring start. Every strict band record after
+the bit length forces that choice as well. At delay six
+we can choose any residue modulo three.
+
+The [direct check](record_digits.py) includes 85 winners
+of strict records at times at least four. The [inverse
+test](arrivals.py) now checks the companion, the possible
+gap pairs and six lengths of binary extensions.
+
+```sh
+python3 -I -S record_digits.py | diff -u record_digits.txt -
+python3 -I -S arrivals.py | diff -u arrivals.txt -
+```
+
+**Reassessment.** There is a stronger possible link between
+the two problems. At a new height in the forward table
+a faster path with the same number of rises would have to
+come from outside the table. Can the correction bound on
+a simple high path rule that out at every time? Also ask
+what residue information can be prescribed while retaining
+all the original high bits.

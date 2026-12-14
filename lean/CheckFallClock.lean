@@ -89,6 +89,10 @@ import Collatz.ArrivalGaps
 import Collatz.SyracuseCost
 import Collatz.ExactCosts
 import Collatz.LastGap
+import Collatz.FirstCompanion
+import Collatz.BinaryDelays
+import Collatz.DelayedRecords
+import Collatz.RecordCompanion
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -918,4 +922,52 @@ import Collatz.LastGap
 #print axioms Collatz.InverseTime.last_gap
 #print axioms Collatz.InverseTime.sharp_every_depth
 #print axioms Collatz.InverseTime.sharp_two
+#print axioms Collatz.InverseTime.after_two
+#print axioms Collatz.InverseTime.lower_count
+#print axioms Collatz.InverseTime.upper_count
+#print axioms Collatz.InverseTime.keep_suffix
+#print axioms Collatz.InverseTime.comparison_fits
+#print axioms Collatz.InverseTime.companion
+#print axioms Collatz.InverseTime.Arrives.odd
+#print axioms Collatz.InverseTime.Arrives.unit
+#print axioms Collatz.InverseTime.Arrives.two
+#print axioms Collatz.InverseTime.Arrives.first_six
+#print axioms Collatz.InverseTime.Arrives.failed_row
+#print axioms Collatz.InverseTime.Arrives.swap
+#print axioms Collatz.InverseTime.then_step
+#print axioms Collatz.InverseTime.two_rises
+#print axioms Collatz.InverseTime.Arrives.five
+#print axioms Collatz.InverseTime.Arrives.six
+#print axioms Collatz.InverseTime.Arrives.seven
+#print axioms Collatz.InverseTime.ExtendsBits.two
+#print axioms Collatz.InverseTime.TwoExtensions.two
+#print axioms Collatz.InverseTime.two_delays
+#print axioms Collatz.InverseTime.TwoExtensions.unit
+#print axioms Collatz.InverseTime.Arrives.special_prefix
+#print axioms Collatz.InverseTime.companion_bits
+#print axioms Collatz.InverseTime.nonspecial_bits
+#print axioms Collatz.InverseTime.triple_bits
+#print axioms Collatz.InverseTime.binary_delays
+#print axioms Collatz.InverseTime.binary_two
+#print axioms Collatz.InverseTime.paired_gaps
+#print axioms Collatz.InverseTime.stays_two
+#print axioms Collatz.InverseTime.stays_four
+#print axioms Collatz.InverseTime.three_in_four
+#print axioms Collatz.InverseTime.delayed_four
+#print axioms Collatz.InverseTime.ExtendsBits.bits
+#print axioms Collatz.InverseTime.Arrives.replay
+#print axioms Collatz.InverseTime.record_start
+#print axioms Collatz.InverseTime.record_extensions
+#print axioms Collatz.InverseTime.unit_replay
+#print axioms Collatz.InverseTime.record_example
+#print axioms Collatz.InverseTime.no_even_winner
+#print axioms Collatz.InverseTime.no_lower_record
+#print axioms Collatz.InverseTime.final_rise
+#print axioms Collatz.InverseTime.record_fits
+#print axioms Collatz.InverseTime.first_fall_rule
+#print axioms Collatz.InverseTime.record_companion
+#print axioms Collatz.InverseTime.even_band
+#print axioms Collatz.InverseTime.record_double
+#print axioms Collatz.InverseTime.six_suffixes
+#print axioms Collatz.InverseTime.all_trits
 #print axioms Collatz.Modification.count_by_weight

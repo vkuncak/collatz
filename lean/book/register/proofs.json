@@ -94,5 +94,6 @@
   {"ids":"N83","lean":"LapPeriod.transfer CollatzAnalysis.Lap.Account.reduction CollatzAnalysis.Lap.Account.impossible CollatzAnalysis.Lap.ninety CollatzAnalysis.Lap.periods90","related":"lap-length"},
   {"ids":"N84","lean":"Prefix.checked22 Prefix.reaches22 LapPeriod.transfer CollatzAnalysis.Lap.small_ranges CollatzAnalysis.Lap.local17 CollatzAnalysis.Lap.periods17 CollatzAnalysis.Lap.no_short_loop","related":"local-periods"},
   {"ids":"N85","lean":"Windows.Small.trees Windows.Small.checked Windows.Small.tested CollatzAnalysis.Lap.local23 CollatzAnalysis.Lap.periods23 CollatzAnalysis.Lap.index_period","related":"local-periods"},
-  {"ids":"N86","lean":"Windows.Plan.finish CollatzAnalysis.Lap.cost_at_row CollatzAnalysis.Lap.control_of_plan","related":"window-cap"}
+  {"ids":"N86","lean":"Windows.Plan.finish CollatzAnalysis.Lap.cost_at_row CollatzAnalysis.Lap.control_of_plan","related":"window-cap"},
+  {"ids":"N87","lean":"Windows.Long.priced Windows.Long.total Windows.Long.examples Windows.Long.outstanding Windows.Long.tested CollatzAnalysis.Lap.longRule CollatzAnalysis.Lap.ninety_eight CollatzAnalysis.Lap.periods98","related":"lap-length"}
 ]

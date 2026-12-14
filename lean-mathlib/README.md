@@ -35,7 +35,9 @@ does not remove the trust in that axiom.
 [RestartCost](CollatzAnalysis/RestartCost.lean) proves `Lap.ninety_six`
 at the same minimum given `Windows.Remaining`. The versions for all
 nontrivial landing periods are `Lap.periods90` and `Lap.periods96`.
-Both take `LapPeriod.Below (2^71)` as the interval hypothesis.
+[LongPeriods](CollatzAnalysis/LongPeriods.lean) gives `Lap.ninety_eight`
+and `Lap.periods98` with the separate `Windows.Long.Remaining`.
+The three transfers take `LapPeriod.Below (2^71)` as the interval hypothesis.
 See the [argument and proof map](../research_directions/landing-period-2026-12-13/ACCOUNT.md).
 
 ```sh
@@ -43,6 +45,9 @@ lake build CollatzAnalysis.RestartCost
 lake env lean CheckVisitPrice.lean | diff -u visit_price_verification.txt -
 lake env leanchecker -v CollatzAnalysis.LapList CollatzAnalysis.CountCuts CollatzAnalysis.BasicAccount
 lake env leanchecker -v CollatzAnalysis.CutPrices CollatzAnalysis.VisitPrice CollatzAnalysis.RestartCost
+lake build CollatzAnalysis.LongPeriods
+lake env lean CheckLongPeriods.lean | diff -u long_periods_verification.txt -
+lake env leanchecker -v CollatzAnalysis.LongPeriods
 ```
 
 ## A sharp logarithmic correction between landings

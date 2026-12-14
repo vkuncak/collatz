@@ -87,9 +87,14 @@ and [axioms](../lean-mathlib/local_periods_verification.txt)
 distinguish the two. The common one-row rule and `Plan.finish`
 let us bound the remaining distance instead of charging for
 all the early rows. Independently, two C++ programs agree on
-2,164,894 nodes. Next test the 16-row budget for $D=1.97$. Do not infer 98 from
-the scalar comparison alone. The rule must be checked at each
-root, recording any branch needing more than 128 bits.
+2,164,894 nodes. See [1901d69](https://github.com/vkuncak/collatz/commit/1901d69b5ebb0c6c531bca73de48537fcd5161bd)
+and [Pages](https://github.com/vkuncak/collatz/actions/runs/49188647607).
+
+[Sixteen rows](landing-period-2026-12-13/ACCOUNT.md#pricing-a-sixteen-row-calculation)
+give the conditional theorem `Lap.periods98`. The budget, 64
+sample roots and the transfer replay in Lean. Check both
+implementations on the remaining 1,175 roots, including the
+128-bit limit, before reporting a computational bound.
 
 **Open question** Can trimming preserve the starting section?
 

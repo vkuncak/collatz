@@ -16,12 +16,14 @@ All the following implications are proved locally in Lean.
 |---|---|---|
 | $x\ge 2^{71}$ | $J\ge90$ | [`ninety`](../../lean-mathlib/CollatzAnalysis/VisitPrice.lean) |
 | $x\ge 2^{71}$ and `Windows.Remaining` | $J\ge96$ | [`ninety_six`](../../lean-mathlib/CollatzAnalysis/RestartCost.lean) |
+| $x\ge 2^{71}$ and `Windows.Long.Remaining` | $J\ge98$ | [`ninety_eight`](../../lean-mathlib/CollatzAnalysis/LongPeriods.lean) |
 | All positive starts below $2^{71}$ reach 1 | All nontrivial landing periods are at least 90 | [`periods90`](../../lean-mathlib/CollatzAnalysis/RestartCost.lean) |
 | The same coverage and `Windows.Remaining` | All nontrivial landing periods are at least 96 | [`periods96`](../../lean-mathlib/CollatzAnalysis/RestartCost.lean) |
+| The same coverage and `Windows.Long.Remaining` | All nontrivial landing periods are at least 98 | [`periods98`](../../lean-mathlib/CollatzAnalysis/LongPeriods.lean) |
 
-The last two statements include [`jumps`, `landing` and the
+The last three statements include [`jumps`, `landing` and the
 positive index map](../../lean/Collatz/PeriodTransfer.lean)
-(`LapPeriod.Periods`). The last two premises are distinct.
+(`LapPeriod.Periods`). The interval and tree premises are distinct.
 [Bařina](https://doi.org/10.1007/s11227-025-07337-0) supplies
 the published coverage. The [two independent checks](PERIOD.md#reproduction-and-limits)
 agree on 282,857,881,702 tree nodes. Lean evaluates 48 of the 858
@@ -166,6 +168,38 @@ the second column. Some level therefore has enough small values
 to force the next upper limit. At the last row even the payment
 for 97 values at $M$ is insufficient. The sharp constant allows
 us to skip the older comparison at $M\Lambda>63$.
+
+## Pricing a sixteen-row calculation
+
+The [longer table](../../lean/Collatz/LongPlan.lean) starts at
+71500. We save 750 units by using $45\cdot2^{69}$ for the first
+threshold directly, instead of rounding up to $19\cdot2^{71}$.
+The first five starting budgets cover the five thresholds
+because $2^{1755}45^{1000}\le27^{1000}2^{2500}$. The last one
+uses $2^{90}<45\cdot2^{85}$.
+
+For $k=317/200$ the 24 entries satisfy
+$
+       B_i+2000 \le 1970 k^i+100000\,[i<16].
+$
+Only rows 0 through 15 need tree checks. The last eight entries
+allow for a window crossing row 16. Use the [early stop](LOCAL.md#how-the-allowance-stays-small)
+with cap eight. Its additive term is at most $100k^8<10^7$.
+Thus $D=1.97$ works and $1.97k^{97}<4.99\cdot 10^{19}$.
+[Lean checks the implication](../../lean-mathlib/CollatzAnalysis/LongPeriods.lean)
+using exact rational comparisons.
+
+In row $i$ a root is needed for every integer $r$ from
+$1+\lfloor(B_{i+1}-B_i-1170)/585\rfloor$ to
+$\lfloor B_i/1000\rfloor$ inclusive. The 16 rows need 1,239
+roots in all, with at most 83 bits of free cofactor. The
+[kernel checks](../../lean/long_plan_verification.txt) include
+the last four roots in each row. The [Mathlib proof](../../lean-mathlib/long_periods_verification.txt)
+takes the other 1,175 as `Windows.Long.Remaining`.
+
+**Computation [NoLean].** This is a conditional bound. Both
+programs are being run with `-DVISITS=98`. The scalar comparison
+alone gives no guarantee that the table works.
 
 ## Relation to prior work and replay
 

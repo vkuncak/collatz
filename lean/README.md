@@ -16,12 +16,17 @@ stops before a specified future climb. [SmallPlan](Collatz/SmallPlan.lean)
 instantiates the fourteen rows used with the local interval proof.
 Only [SmallTrees](Collatz/SmallTrees.lean) uses native evaluation
 in this sequence. It checks 385 roots.
+[LongPlan](Collatz/LongPlan.lean) checks the budgets and 64 sample
+roots for sixteen rows. It leaves a separate premise for 1,175 roots.
 
 ```sh
 lake build Collatz.SmallPlan
 lake env lean CheckPlans.lean | diff -u plans_verification.txt -
 lake env leanchecker -v Collatz.WindowRule Collatz.WindowPlan Collatz.SmallPlan
 lake build Collatz.SmallTrees
+lake build Collatz.LongPlan
+lake env lean CheckLongPlan.lean | diff -u long_plan_verification.txt -
+lake env leanchecker -v Collatz.LongPlan
 ```
 
 See [the two resulting period bounds](../guide/short_periods.md)

@@ -20,12 +20,16 @@ landings** ([`Lap.ninety`](../lean-mathlib/CollatzAnalysis/VisitPrice.lean)).
 This needs no search. With the 810 remaining binary tree checks
 as an explicit premise, the conclusion becomes **at least 96**
 ([`Lap.ninety_six`](../lean-mathlib/CollatzAnalysis/RestartCost.lean)).
-To apply either theorem to all nontrivial cycles we also need
+A [sixteen-row table](../research_directions/landing-period-2026-12-13/ACCOUNT.md#pricing-a-sixteen-row-calculation)
+would give **at least 98**. The implication is
+[proved](../lean-mathlib/CollatzAnalysis/LongPeriods.lean) and
+the larger calculation is a separate premise.
+To apply any of these theorems to all nontrivial cycles we also need
 convergence below $2^{71}$. The [transfer](../lean/Collatz/PeriodTransfer.lean)
 preserves the same number of jumps for `jumps`, `landing` and
 positive cycles of `indexStep`, our $F$.
 
-Here is the idea behind both estimates. Write down one point
+Here is the idea behind the estimates. Write down one point
 on each return before its long climb, and record how many steps
 that climb spends at residue 26. A point far from zero gives a
 small [correction to the multiplier](return_charge.md). A small

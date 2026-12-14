@@ -94,6 +94,10 @@
     {
       "path": "Collatz/SmallTrees.lean",
       "title": "What native evaluation is asked to check"
+    },
+    {
+      "path": "Collatz/LongPlan.lean",
+      "title": "Reducing the coefficient for distant climbs"
     }
   ],
   "expected_exercises": [

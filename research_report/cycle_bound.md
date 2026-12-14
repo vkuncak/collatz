@@ -12,10 +12,13 @@
 ## The period bound in Lean
 
 The [ordered-cut argument](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
-proves both implications at minimum at least $2^{71}$. The
+proves three implications at minimum at least $2^{71}$. The
 [90-visit theorem](../lean-mathlib/CollatzAnalysis/VisitPrice.lean)
 has no additional input. The [96-visit theorem](../lean-mathlib/CollatzAnalysis/RestartCost.lean)
 takes only `Windows.Remaining`, the 810 larger tree checks.
+The [98-visit theorem](../lean-mathlib/CollatzAnalysis/LongPeriods.lean)
+takes a [different table](../research_directions/landing-period-2026-12-13/ACCOUNT.md#pricing-a-sixteen-row-calculation)
+with 1,175 outstanding roots (`Windows.Long.Remaining`).
 [`LapPeriod.transfer`](../lean/Collatz/PeriodTransfer.lean)
 adds the coverage premise when passing to arbitrary starting
 points of nontrivial cycles, including the positive index map.

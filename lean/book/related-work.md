@@ -231,8 +231,10 @@ separate logarithm assumption from the period proofs.
 Using our own [interval verification](results.html#r-local-periods)
 through $2^{22}$, Lean proves 17 visits using the standard axioms
 and 23 with one `native_decide` check. At minimum $2^{71}$ we
-obtain 90, or 96 with 810 specified tree checks. **External
-inputs [NoLean].** The latter trees have been checked by two C++
+obtain 90, or 96 with 810 specified tree checks. A different
+[table for 98](statements.html#note-N87) uses a smaller coefficient
+for climbs many visits apart. **External
+inputs [NoLean].** The 810 trees have been checked by two C++
 programs. Applying the larger bounds to every nontrivial cycle
 also uses [Bařina’s published interval](cite:barina2025).
 

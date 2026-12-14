@@ -318,5 +318,8 @@
   {"ids":"N313","related":"discovery-mean","lean":"Multiplier.new_squares CollatzAnalysis.Survival.discovery_limit CollatzAnalysis.Survival.first_positive CollatzAnalysis.Survival.first_zero CollatzAnalysis.Survival.layerScale_eq"},
   {"ids":"N314","related":"copy-grid","lean":"Multiplier.due_winner Multiplier.due_copies Multiplier.copy_unique Multiplier.two_and_half CollatzAnalysis.Survival.due_image CollatzAnalysis.Survival.choices_inj CollatzAnalysis.Survival.selected_iff CollatzAnalysis.Survival.grid_identity"},
   {"ids":"N315","related":"grid-error","lean":"CollatzAnalysis.Survival.shifted_count CollatzAnalysis.Survival.mean_band CollatzAnalysis.Survival.clipped_area CollatzAnalysis.Survival.grid_error"},
-  {"ids":"N316","related":"first-rate","lean":"Multiplier.three_intervals CollatzAnalysis.Survival.finite_start CollatzAnalysis.Survival.finite_anti CollatzAnalysis.Survival.finite_tendsto CollatzAnalysis.Survival.first_rate CollatzAnalysis.Survival.moving_error CollatzAnalysis.Survival.grid_uniform"}
+  {"ids":"N316","related":"first-rate","lean":"Multiplier.three_intervals CollatzAnalysis.Survival.finite_start CollatzAnalysis.Survival.finite_anti CollatzAnalysis.Survival.finite_tendsto CollatzAnalysis.Survival.first_rate CollatzAnalysis.Survival.moving_error CollatzAnalysis.Survival.grid_uniform"},
+  {"ids":"N317","related":"whole-comparison","lean":"Multiplier.all_layers Multiplier.compare_squares CollatzAnalysis.Survival.total_steps CollatzAnalysis.Survival.previous_layer CollatzAnalysis.Survival.table_comparison"},
+  {"ids":"N318","related":"wide-layer","lean":"CollatzAnalysis.Survival.single_grid CollatzAnalysis.Survival.copies_error CollatzAnalysis.Survival.wide_layer CollatzAnalysis.Survival.wide_constant"},
+  {"ids":"N319","related":"backward-sum","lean":"CollatzAnalysis.Survival.fromEnd_total CollatzAnalysis.Survival.backward_sum CollatzAnalysis.Survival.weighted_backward"}
 ]

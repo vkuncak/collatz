@@ -220,6 +220,9 @@ import CollatzAnalysis.CutCurve
 import CollatzAnalysis.GridPowers
 import CollatzAnalysis.MovingGrid
 import CollatzAnalysis.DiscoveryMean
+import CollatzAnalysis.WideLayer
+import CollatzAnalysis.BackwardSum
+import CollatzAnalysis.WholeComparison
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2059,3 +2062,19 @@ import CollatzAnalysis.DiscoveryMean
 #print axioms CollatzAnalysis.Survival.finite_anti
 #print axioms CollatzAnalysis.Survival.first_le_finite
 #print axioms CollatzAnalysis.Survival.finite_start
+#print axioms CollatzAnalysis.Survival.single_grid
+#print axioms CollatzAnalysis.Survival.copies_error
+#print axioms CollatzAnalysis.Survival.wide_layer
+#print axioms CollatzAnalysis.Survival.one_period_span
+#print axioms CollatzAnalysis.Survival.wide_constant
+#print axioms CollatzAnalysis.Survival.fromEnd_total
+#print axioms CollatzAnalysis.Survival.backward_sum
+#print axioms CollatzAnalysis.Survival.back_weight
+#print axioms CollatzAnalysis.Survival.weighted_backward
+#print axioms CollatzAnalysis.Survival.actual_disjoint
+#print axioms CollatzAnalysis.Survival.total_steps
+#print axioms CollatzAnalysis.Survival.total_terms
+#print axioms CollatzAnalysis.Survival.factor_half
+#print axioms CollatzAnalysis.Survival.span_shift
+#print axioms CollatzAnalysis.Survival.previous_layer
+#print axioms CollatzAnalysis.Survival.table_comparison

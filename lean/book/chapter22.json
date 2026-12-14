@@ -10,6 +10,10 @@
     {
       "path": "Collatz/FirstSquares.lean",
       "title": "The limiting sum of new powers"
+    },
+    {
+      "path": "Collatz/WholeLayers.lean",
+      "title": "Adding all the columns in reverse time"
     }
   ],
   "expected_exercises": [

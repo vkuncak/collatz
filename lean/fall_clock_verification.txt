@@ -1094,4 +1094,6 @@
 'Collatz.Multiplier.two_and_half' does not depend on any axioms
 'Collatz.Multiplier.new_squares' does not depend on any axioms
 'Collatz.Multiplier.three_intervals' does not depend on any axioms
+'Collatz.Multiplier.all_layers' depends on axioms: [propext]
+'Collatz.Multiplier.compare_squares' does not depend on any axioms
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

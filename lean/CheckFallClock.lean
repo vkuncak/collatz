@@ -116,6 +116,7 @@ import Collatz.OnlyVisit
 import Collatz.CornerRule
 import Collatz.DueCopies
 import Collatz.FirstSquares
+import Collatz.WholeLayers
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1213,4 +1214,6 @@ import Collatz.FirstSquares
 #print axioms Collatz.Multiplier.two_and_half
 #print axioms Collatz.Multiplier.new_squares
 #print axioms Collatz.Multiplier.three_intervals
+#print axioms Collatz.Multiplier.all_layers
+#print axioms Collatz.Multiplier.compare_squares
 #print axioms Collatz.Modification.count_by_weight

@@ -807,6 +807,23 @@ lake build CollatzAnalysis.DiscoveryMean
 lake env leanchecker -v CollatzAnalysis.CopyGrid CollatzAnalysis.GridCount CollatzAnalysis.CutCurve CollatzAnalysis.GridPowers CollatzAnalysis.MovingGrid CollatzAnalysis.DiscoveryMean
 ```
 
+## Adding all the columns
+
+[The report](../research_report/discovery_sums.md) and
+[guide](../guide/discovery_sums.md) explain the normalization.
+[WideLayer](CollatzAnalysis/WideLayer.lean) controls the error
+for any one column by the reciprocal of the number of binary
+periods. [BackwardSum](CollatzAnalysis/BackwardSum.lean)
+gives the reusable `weighted_backward` lemma.
+[WholeComparison](CollatzAnalysis/WholeComparison.lean)
+applies it in `CollatzAnalysis.Survival.table_comparison` for
+every fixed positive exponent.
+
+```sh
+lake build CollatzAnalysis.WholeComparison
+lake env leanchecker -v CollatzAnalysis.WideLayer CollatzAnalysis.BackwardSum CollatzAnalysis.WholeComparison
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

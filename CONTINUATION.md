@@ -15,11 +15,42 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 14 December 2026 · How discoveries add up
+
+[PR #72](https://github.com/vkuncak/collatz/pull/72) was merged
+at `70b0fea669c1c290710e58a88d4f04fab0a43301`. The tree is identical
+to the reviewed head `36d1c260eaae55b0a076b0c965ca6a31aacef040`.
+Its [check](https://github.com/vkuncak/collatz/actions/runs/49400858721)
+and [deployment](https://github.com/vkuncak/collatz/actions/runs/49401320588)
+passed. All 30 public files matched the staged site byte for
+byte, including the PDF pinned to `b926ac1`. The merge review
+covered 53 core and 101 Mathlib modules. A single batch of all
+Mathlib modules exceeded the local resource budget. Sequential
+kernel replay with Lean's `replayFromImports` covered the full
+list. Both clock receipts matched.
+
+Use the branch `research/discovery-sums-2026-12-14`
+from that merge. [The new log](research_directions/discovery-sums-2026-12-14/README.md)
+follows the [three research questions](#three-different-questions).
+The [whole-table comparison](research_report/discovery_sums.md)
+now proves the target from [the closing review](#next-investigation).
+See the [worked example](guide/discovery_sums.md) and
+[Lean inventory](lean-mathlib/README.md#adding-all-the-columns).
+The current receipts cover 1,099 core and 1,854 Mathlib queries.
+
+**Next goal.** Sum the finite means in each of the three
+regimes. At one, compare $J_1$ with the previously known slope
+$\gamma K$ and ask whether there is a limiting intercept.
+Keep the statements for one trajectory and for averages
+separate. Return to records and boundedness after identifying
+which quantities can see the exceptional boundary rows.
+No repeated refinement of a constant is in progress.
+
 ## 14 December 2026 · Closing review of PR #72
 
 [PR #72](https://github.com/vkuncak/collatz/pull/72) ends with
-[Chapter 22](lean/book/Chapter22.html). Keep the release head
-fixed for review and put further work on one new PR.
+[Chapter 22](lean/book/Chapter22.html). The release head
+was kept fixed for review.
 [The research log](research_directions/isolated-peaks-2026-12-14/README.md)
 records the checkpoints. For a short tour see
 [the reading path](lean/book/README.md#reading-path-from-records-to-discoveries).

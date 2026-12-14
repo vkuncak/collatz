@@ -231,6 +231,7 @@ import CollatzAnalysis.ColumnIntercept
 import CollatzAnalysis.DiscountTail
 import CollatzAnalysis.BelowOne
 import CollatzAnalysis.RejectionDate
+import CollatzAnalysis.BinaryMinimum
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2154,3 +2155,18 @@ import CollatzAnalysis.RejectionDate
 #print axioms CollatzAnalysis.Survival.lower_bound
 #print axioms CollatzAnalysis.Survival.retained_area
 #print axioms CollatzAnalysis.Survival.reject_interval
+#print axioms CollatzAnalysis.Survival.short_binary_gap
+#print axioms CollatzAnalysis.Survival.gap_at_binary
+#print axioms CollatzAnalysis.Survival.binary_minimum
+#print axioms CollatzAnalysis.Survival.binary_copy
+#print axioms CollatzAnalysis.Survival.shift_loss_exact
+#print axioms CollatzAnalysis.Survival.shift_loss_later
+#print axioms CollatzAnalysis.Survival.shift_wait
+#print axioms CollatzAnalysis.Survival.start_period
+#print axioms CollatzAnalysis.Survival.all_prefixes
+#print axioms CollatzAnalysis.Survival.polynomial_minimum
+#print axioms CollatzAnalysis.Survival.early_minimum
+#print axioms CollatzAnalysis.Survival.early_polynomial
+#print axioms CollatzAnalysis.Survival.early_first
+#print axioms CollatzAnalysis.Survival.excess_at_large_start
+#print axioms CollatzAnalysis.Survival.check_first_starts

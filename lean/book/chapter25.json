@@ -14,9 +14,26 @@
     {
       "path": "Collatz/MissIntervals.lean",
       "title": "Five missed table sizes, infinitely often"
+    },
+    {
+      "path": "Collatz/RowWinner.lean",
+      "title": "Move the start by one binary period"
+    },
+    {
+      "path": "Collatz/GapContest.lean",
+      "title": "Ruling out a first defeat"
+    },
+    {
+      "path": "Collatz/OneBinary.lean",
+      "title": "An escape test with one moving start"
+    },
+    {
+      "path": "Collatz/LaterScore.lean",
+      "title": "What if the least start arrives early?"
     }
   ],
   "expected_exercises": [
-    "25.1"
+    "25.1",
+    "25.2"
   ]
 }

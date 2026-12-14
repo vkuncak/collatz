@@ -404,6 +404,22 @@ attain the best multiplier at all sufficiently large targets.
 Even there, discarding additions can produce [a persistent
 error](results.html#r-repeat-five).
 
+[207, §1 and corollary](cite:weaver2026deadline) asks
+whether some smaller start reaches the step-$n$ value
+from $x+2^n$ by the same deadline. Its criterion for
+boundedness is [formalized here](results.html#r-canonical-test).
+Our [pointwise comparison](results.html#r-one-binary)
+identifies this event exactly with rejection of the
+low $n$ bits. A first rejection persists, even though
+[the number of smaller visitors can fall](results.html#r-visitors-fall).
+The [proof of the converse](results.html#r-inverse-gap)
+uses the earlier Farey certificates and Marshall's
+[effective estimate](sources.html#gelfond-credit).
+The [smaller polynomial threshold](results.html#r-small-binary)
+takes [Rhin's estimate](cite:rhin1987) as an explicit
+hypothesis. The growing counts and allowance laws of
+207 remain outside this formalization.
+
 The [discovery limit](results.html#r-discovery-mean) links
 this law to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

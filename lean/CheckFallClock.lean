@@ -132,6 +132,10 @@ import Collatz.ProfileCheck
 import Collatz.StrideGap
 import Collatz.LeastShift
 import Collatz.MissIntervals
+import Collatz.RowWinner
+import Collatz.GapContest
+import Collatz.OneBinary
+import Collatz.LaterScore
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1381,4 +1385,47 @@ import Collatz.MissIntervals
 #print axioms Collatz.Multiplier.first46_step
 #print axioms Collatz.Multiplier.error71
 #print axioms Collatz.Multiplier.worst_five
+#print axioms Collatz.Multiplier.OwnRow.least
+#print axioms Collatz.Multiplier.winner_profile
+#print axioms Collatz.Multiplier.lift_distance
+#print axioms Collatz.Multiplier.winner_lift
+#print axioms Collatz.Multiplier.winner_large
+#print axioms Collatz.Multiplier.least_wins_of_profile
+#print axioms Collatz.Multiplier.least_wins_high
+#print axioms Collatz.Multiplier.winner_copies
+#print axioms Collatz.Multiplier.least_prefix
+#print axioms Collatz.Multiplier.prefix_cost
+#print axioms Collatz.Multiplier.no_small_defeat
+#print axioms Collatz.Multiplier.inverse_gap
+#print axioms Collatz.Multiplier.defeats_need_room
+#print axioms Collatz.Multiplier.least_wins
+#print axioms Collatz.Multiplier.earlier_cost
+#print axioms Collatz.Multiplier.earlier_defeat
+#print axioms Collatz.Multiplier.winner_with_gaps
+#print axioms Collatz.Multiplier.least_own_iff
+#print axioms Collatz.Multiplier.least_at_size
+#print axioms Collatz.Multiplier.shift_loss_iff
+#print axioms Collatz.Multiplier.ShiftLoss.loss
+#print axioms Collatz.Multiplier.middle_profile
+#print axioms Collatz.Multiplier.Loss.late
+#print axioms Collatz.Multiplier.shift_test
+#print axioms Collatz.Multiplier.bounded_one_copy
+#print axioms Collatz.Multiplier.component_one_copy
+#print axioms Collatz.Multiplier.small_race
+#print axioms Collatz.Multiplier.late_shift
+#print axioms Collatz.Multiplier.first_at_27
+#print axioms Collatz.Multiplier.visitor_iff
+#print axioms Collatz.Multiplier.shift_visitor
+#print axioms Collatz.Multiplier.positive_visitor
+#print axioms Collatz.Multiplier.bounded_visitors
+#print axioms Collatz.Multiplier.visitor_fall
+#print axioms Collatz.Multiplier.at_profile_of_bounds
+#print axioms Collatz.Multiplier.late_divisor
+#print axioms Collatz.Multiplier.later_power
+#print axioms Collatz.Multiplier.late_gap
+#print axioms Collatz.Multiplier.visit_max
+#print axioms Collatz.Multiplier.LeastBy.at_visit
+#print axioms Collatz.Multiplier.visit_with_gaps
+#print axioms Collatz.Multiplier.unique_profile_time
+#print axioms Collatz.Multiplier.first_from_profile
 #print axioms Collatz.Modification.count_by_weight

@@ -847,6 +847,24 @@ lake env leanchecker -v CollatzAnalysis.GrowingTotal CollatzAnalysis.PowerPrimit
 lake env leanchecker -v CollatzAnalysis.CalibratedSlope CollatzAnalysis.ColumnIntercept CollatzAnalysis.RejectionDate CollatzAnalysis.DiscountTail CollatzAnalysis.BelowOne
 ```
 
+## When does the least start maximize the multiplier?
+
+[BinaryMinimum](CollatzAnalysis/BinaryMinimum.lean) proves
+`CollatzAnalysis.Survival.binary_copy` and `shift_loss_exact`
+at each deadline, using the core [gap comparison](../lean/Collatz/GapContest.lean).
+The early visit theorem `early_minimum` also works if the
+least start gets there before the deadline.
+The bounds for starts of size at least $2^n$ are unconditional.
+Only `polynomial_minimum` and `early_polynomial` take
+`RhinTwo` as a hypothesis.
+See [the report](../research_report/one_binary.md).
+
+```sh
+lake build CollatzAnalysis.BinaryMinimum
+lake env leanchecker -v CollatzAnalysis.BinaryMinimum
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

@@ -108,3 +108,40 @@ The distinction between the first time and the smallest
 source matters. Then use the fixed lists from checkpoint 1
 to return to individual trajectories. No constant tuning
 is in progress.
+
+## 4. One binary copy
+
+[Checkpoint 3](https://github.com/vkuncak/collatz/commit/2ab47ac7335327c18854c6511c3d9e0ee69f3e51)
+passed the [Pages check](https://github.com/vkuncak/collatz/actions/runs/49418707118).
+Now [shift the source](../../guide/one_binary.md).
+The word wins if and only if the first positive copy is
+the least start for its endpoint by that same deadline.
+The value occurs just once in the rectangle ending at
+that entry. This supplies the exact first date for the
+presence of a smaller visitor in [207/v1, §1](https://rstation.ai/problems/collatz/papers/207/v1).
+The criterion for boundedness itself already appears in
+207, which also studies the much harder distribution of
+the counts. Core Lean proves the criterion directly.
+Mathlib supplies the [same-deadline result](../../research_report/one_binary.md)
+using the earlier unconditional Gelfond formalization.
+The remainder of the time interval cannot overturn a
+visit from a least source at least $2^n$.
+
+Run `python3 minima.py` for the [independent search](minima.txt).
+For a fixed minimum through $2^{22}$ this checks **all**
+deadlines by stopping each path at a repeat or a value
+below the proposed minimum. The [search justification](../../research_report/one_binary.md#least-starts-arriving-before-the-deadline)
+uses the uniform strip. The check is outside Lean.
+Receipts cover 1,292 core and 1,937 analysis statements.
+
+**Reassessment.** The clock restriction matters. The
+valuation words of [152, Definition 1.2](https://rstation.ai/problems/collatz/papers/152/v1)
+and [167, Proposition 5](https://rstation.ai/problems/collatz/papers/167/v1)
+permit rivals with arbitrarily many divisions but a
+bounded odd count. Try proving that a word winning
+asymptotically can fail this stricter test only at its
+smallest positive lift. Then revisit the cost of the
+exceptional set. This could change an exponential
+threshold into a polynomial one. Keep the existence of
+a permanent winner in one component in view.
+No constant refinement is in progress.

@@ -56,12 +56,21 @@ periodic. See [27 at time five](guide/target_shifts.md)
 and the [three-period checks](research_directions/rival-ranges-2026-12-14/shift.txt).
 The core receipt now covers 1,249 queries.
 
-**Next.** Shift the start by one binary period. Can we
-recognize the word test directly in the true minima, with
-no multiplier comparison? Then return to a whole escaping
-component and to changes of leading rival. Keep the
-[three questions](#keep-the-three-questions-together)
-separate. No repeated refinement of one constant is in progress.
+[One binary copy](guide/one_binary.md) suffices for the
+pointwise test. See [the proof and comparison with 207](research_report/one_binary.md).
+The shifted start $x+2^n$ is the least for its endpoint
+by time $n$ exactly when the word of $x$ wins at $n$.
+The [search through $2^{22}$](research_directions/rival-ranges-2026-12-14/minima.txt)
+concerns possible smaller initial representatives and
+is outside Lean. Receipts cover 1,292 core and 1,937
+analysis queries.
+
+**Next.** Compare the result with odd valuation words
+in [167, Propositions 5–6](https://rstation.ai/problems/collatz/papers/167/v1).
+Keep the visiting arm's odd count bounded and allow its
+duration to vary freely. Then return to a whole escaping
+component. Follow the [three questions](#keep-the-three-questions-together)
+separately. No repeated refinement of one constant is in progress.
 
 ## 14 December 2026 · Closing review of PR #73
 

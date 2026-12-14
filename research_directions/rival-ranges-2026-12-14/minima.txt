@@ -1,0 +1,3 @@
+starts, visits, rivals, eligible meetings 4194304 14630289 2908618 289
+equal multipliers 11
+longest path and start (223, 2252031)

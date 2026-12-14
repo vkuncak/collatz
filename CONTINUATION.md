@@ -168,6 +168,25 @@ Return to the problem of late competitors for the power
 limit after this comparison. No constant refinement sequence
 is active.
 
+### Review boundary for [#71](https://github.com/vkuncak/collatz/pull/71)
+
+The user requested a mergeable edition and a separate PR
+for subsequent work. The last research revision
+[a047494](https://github.com/vkuncak/collatz/commit/a0474947aa936182228277c1874af9b17b2077c1)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49315582380).
+The 15-chapter HTML edition has 275 results by question,
+872 registered statements and 263 exact matches to Lean
+lesson sources. The 507-page PDF links to this revision.
+The contents and the list of register topics each fit on one
+page. The fallback passed its source fingerprint check with
+338 bookmarks, 2,677 internal links and 5,251 external links.
+Kernel replay of all 12 changed core modules and 36 changed
+Mathlib modules relative to #70 passed, with Mathlib checked
+in batches of six. Both axiom reports matched the committed
+files. Keep HTML and Lean authoritative. Record the merge and the next
+research baseline when verified. Keep the distinct-height
+argument on the next PR.
+
 ## 14 December 2026 · How many high values appear by a deadline?
 
 The user merged [#69](https://github.com/vkuncak/collatz/pull/69)

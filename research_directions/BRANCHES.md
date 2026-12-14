@@ -16,8 +16,13 @@ for the question and the current checks.
 
 [PR #71](https://github.com/vkuncak/collatz/pull/71) opened at
 `c89821070195b279b2f091763f8d5371263b56d9`. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49297816327)
-passed. The print fallback includes Chapter 14 and links to
-the sources at this revision.
+passed. The first print checkpoint covered Chapter 14.
+The final research revision for this review is
+[a047494](https://github.com/vkuncak/collatz/commit/a0474947aa936182228277c1874af9b17b2077c1),
+including Chapter 15, [checked by Pages](https://github.com/vkuncak/collatz/actions/runs/49315582380).
+The user requested a separate PR for subsequent research.
+Keep the review branch fixed at the print and verification
+update that follows this research revision.
 
 ## 14 December 2026 · High values in a finite table
 

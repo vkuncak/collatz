@@ -613,6 +613,29 @@ lake env leanchecker -v CollatzAnalysis.WordPacking CollatzAnalysis.WalkRisk Col
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
+## First meetings
+
+For parity words with independent rise probability $p>\log_3 2$,
+$0<p<1$, fix two rise counts and a signed offset. The sum of
+geometric means of the weights of pairs first meeting after
+$n$ steps is at most $2\rho^n$ with $\rho<1$ independent of
+the three data. The articles in the [report](../research_report/late_rivals.md)
+and [guide](../guide/late_rivals.md) distinguish the further
+written applications.
+
+* `ExitMark`, `PairPrices` and `PairBarrier` construct a weight
+  whose average contracts strictly for both possible parity
+  comparisons. See `pay_match` and `pay_mismatch`.
+* `PairLabel`, `PairMass` and `SquarePrice` apply that estimate
+  to first meetings. See `Survival.first_meet_exp` and
+  `Survival.square_meeting` for the uniform and explicit bounds.
+
+```sh
+lake build CollatzAnalysis.SquarePrice
+lake env leanchecker -v CollatzAnalysis.ExitMark CollatzAnalysis.PairPrices CollatzAnalysis.PairBarrier CollatzAnalysis.PairLabel CollatzAnalysis.PairMass CollatzAnalysis.SquarePrice
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

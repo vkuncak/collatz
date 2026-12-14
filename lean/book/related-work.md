@@ -309,6 +309,16 @@ At probability $9/10$ this answers a question about
 [the sum of squares](results.html#r-winning-squares) over an
 entire column.
 
+The [first-meeting estimate](results.html#r-first-meet-exp)
+uses aligned clocks and the prediction of agreement as in
+[187](cite:weaver2026saved). It fixes both remaining rise
+counts and one signed affine offset. Above the bias threshold
+the geometric mean of the two word probabilities admits a
+single [decreasing weight](results.html#r-pair-barrier).
+The resulting exponential estimate is uniform in those three
+integers. [Leen](cite:leen2026synchronization) studies
+synchronization at equal counts.
+
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)
 concern the ordinary clock. On the shortcut clock

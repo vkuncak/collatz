@@ -114,11 +114,11 @@ one column.
 
 </details>
 
-**Open question.** Can the limiting fraction of the
-sum of squares be computed with an effective error
-bound tending to zero? The finite probabilities
-approach it from above. A positive lower bound alone
-gives no rate for that convergence.
+The finite probabilities approach the limit from above.
+To compute it to a given accuracy we still need to control
+late losses. The next lessons align two clocks and use a
+[bound on first meetings](results.html#r-first-meet-exp)
+to do so.
 -/
 
 end Collatz.Multiplier

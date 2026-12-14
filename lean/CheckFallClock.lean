@@ -101,6 +101,8 @@ import Collatz.FreeTest
 import Collatz.WordChoice
 import Collatz.WinnerWord
 import Collatz.WinningColumn
+import Collatz.NewRival
+import Collatz.PairOffset
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1061,9 +1063,29 @@ import Collatz.WinningColumn
 #print axioms Collatz.Multiplier.Live.unique
 #print axioms Collatz.Multiplier.choose_word
 #print axioms Collatz.Multiplier.cut_rises
+#print axioms Collatz.Multiplier.given_split
 #print axioms Collatz.Multiplier.selected_split
 #print axioms Collatz.Multiplier.Split.tag_lt
 #print axioms Collatz.Multiplier.Split.identify
 #print axioms Collatz.Multiplier.one_per_height
 #print axioms Collatz.Multiplier.later_rises
+#print axioms Collatz.Multiplier.winner_at
+#print axioms Collatz.Multiplier.short_wins
+#print axioms Collatz.Multiplier.Fresh.earlier
+#print axioms Collatz.Multiplier.unsnoc
+#print axioms Collatz.Multiplier.last_parity
+#print axioms Collatz.Multiplier.align
+#print axioms Collatz.Multiplier.Ballot.correction
+#print axioms Collatz.Multiplier.Outruns.score
+#print axioms Collatz.Multiplier.Outruns.gap
+#print axioms Collatz.Multiplier.first_pair
+#print axioms Collatz.Multiplier.Encounter.tail
+#print axioms Collatz.Multiplier.Encounter.affine
+#print axioms Collatz.Multiplier.Encounter.divides
+#print axioms Collatz.Multiplier.Encounter.separation
+#print axioms Collatz.Multiplier.offset_cons
+#print axioms Collatz.Multiplier.offset_even
+#print axioms Collatz.Multiplier.Outruns.cap
+#print axioms Collatz.Multiplier.Outruns.codes
+#print axioms Collatz.Multiplier.aligned_example
 #print axioms Collatz.Modification.count_by_weight

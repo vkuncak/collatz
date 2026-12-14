@@ -168,6 +168,12 @@ import CollatzAnalysis.PositiveDrift
 import CollatzAnalysis.CriticalDrift
 import CollatzAnalysis.PrefixLimit
 import CollatzAnalysis.LiveHeights
+import CollatzAnalysis.ExitMark
+import CollatzAnalysis.PairPrices
+import CollatzAnalysis.PairBarrier
+import CollatzAnalysis.PairLabel
+import CollatzAnalysis.PairMass
+import CollatzAnalysis.SquarePrice
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1620,3 +1626,54 @@ import CollatzAnalysis.LiveHeights
 #print axioms CollatzAnalysis.Survival.positive_square_limit
 #print axioms CollatzAnalysis.Survival.two_rises_only
 #print axioms CollatzAnalysis.Survival.share_bounds
+#print axioms CollatzAnalysis.Survival.mark_high
+#print axioms CollatzAnalysis.Survival.mark_range
+#print axioms CollatzAnalysis.Survival.mark_step
+#print axioms CollatzAnalysis.Survival.mark_low
+#print axioms CollatzAnalysis.Survival.mark_up
+#print axioms CollatzAnalysis.Survival.mark_down
+#print axioms CollatzAnalysis.Survival.mark_uniform
+#print axioms CollatzAnalysis.Survival.favored
+#print axioms CollatzAnalysis.Survival.cross_gap
+#print axioms CollatzAnalysis.Survival.pair_tilt
+#print axioms CollatzAnalysis.Survival.pair_powers
+#print axioms CollatzAnalysis.Survival.prices
+#print axioms CollatzAnalysis.Survival.rebate_range
+#print axioms CollatzAnalysis.Survival.prices_exist
+#print axioms CollatzAnalysis.Survival.outer_small
+#print axioms CollatzAnalysis.Survival.outer_range
+#print axioms CollatzAnalysis.Survival.signal_range
+#print axioms CollatzAnalysis.Survival.shield_range
+#print axioms CollatzAnalysis.Survival.shield_pos
+#print axioms CollatzAnalysis.Survival.speed_range
+#print axioms CollatzAnalysis.Survival.shield_pay
+#print axioms CollatzAnalysis.Survival.large_shift
+#print axioms CollatzAnalysis.Survival.shift_cost
+#print axioms CollatzAnalysis.Survival.pay_mismatch
+#print axioms CollatzAnalysis.Survival.pay_high
+#print axioms CollatzAnalysis.Survival.signal_mean
+#print axioms CollatzAnalysis.Survival.pay_match
+#print axioms CollatzAnalysis.Survival.label_cons
+#print axioms CollatzAnalysis.Survival.extend_injective
+#print axioms CollatzAnalysis.Survival.imbalance_bound
+#print axioms CollatzAnalysis.Survival.imbalance_gap
+#print axioms CollatzAnalysis.Survival.label_valid
+#print axioms CollatzAnalysis.Survival.step_even
+#print axioms CollatzAnalysis.Survival.step_odd
+#print axioms CollatzAnalysis.Survival.step_different
+#print axioms CollatzAnalysis.Survival.unit_pos
+#print axioms CollatzAnalysis.Survival.bridge_cons
+#print axioms CollatzAnalysis.Survival.joint_sum
+#print axioms CollatzAnalysis.Survival.joint_step
+#print axioms CollatzAnalysis.Survival.branch_wrong
+#print axioms CollatzAnalysis.Survival.branch_bound
+#print axioms CollatzAnalysis.Survival.branch_cases
+#print axioms CollatzAnalysis.Survival.estimate_start
+#print axioms CollatzAnalysis.Survival.branch_price
+#print axioms CollatzAnalysis.Survival.step_match_bound
+#print axioms CollatzAnalysis.Survival.step_mismatch_bound
+#print axioms CollatzAnalysis.Survival.joint_decay
+#print axioms CollatzAnalysis.Survival.first_meet_exp
+#print axioms CollatzAnalysis.Survival.square_slope
+#print axioms CollatzAnalysis.Survival.square_speed
+#print axioms CollatzAnalysis.Survival.square_meeting

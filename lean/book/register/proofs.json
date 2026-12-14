@@ -274,5 +274,10 @@
   {"ids":"N269","related":"win-threshold","lean":"Multiplier.Live.prefix CollatzAnalysis.Survival.positive_share CollatzAnalysis.Survival.negative_drift CollatzAnalysis.Survival.critical_vanish CollatzAnalysis.Survival.threshold CollatzAnalysis.Survival.probability_limit"},
   {"ids":"N270","related":"fading","lean":"CollatzAnalysis.Survival.transfer CollatzAnalysis.Survival.risk_exact CollatzAnalysis.Survival.safe_mass CollatzAnalysis.Survival.smooth_packing CollatzAnalysis.Survival.positive_floor"},
   {"ids":"N271","related":"win-limit","lean":"CollatzAnalysis.Survival.prefix_limit CollatzAnalysis.Survival.restrict_uniform CollatzAnalysis.Survival.live_start CollatzAnalysis.Survival.live_end CollatzAnalysis.Survival.live_square"},
-  {"ids":"N272","related":"winning-squares","lean":"Multiplier.one_per_height Multiplier.later_rises CollatzAnalysis.Survival.winning_injective CollatzAnalysis.Survival.squared_share CollatzAnalysis.Survival.positive_square_limit CollatzAnalysis.Survival.share_bounds"}
+  {"ids":"N272","related":"winning-squares","lean":"Multiplier.one_per_height Multiplier.later_rises CollatzAnalysis.Survival.winning_injective CollatzAnalysis.Survival.squared_share CollatzAnalysis.Survival.positive_square_limit CollatzAnalysis.Survival.share_bounds"},
+  {"ids":"N273","related":"pair-offset","lean":"Multiplier.last_parity Multiplier.first_pair Multiplier.Encounter.affine Multiplier.Encounter.divides Multiplier.offset_even Multiplier.Outruns.codes"},
+  {"ids":"N274","related":"pair-barrier","lean":"CollatzAnalysis.Survival.mark_uniform CollatzAnalysis.Survival.prices_exist CollatzAnalysis.Survival.pay_match CollatzAnalysis.Survival.pay_mismatch CollatzAnalysis.Survival.label_valid"},
+  {"ids":"N275","related":"first-meet-exp","lean":"CollatzAnalysis.Survival.joint_decay CollatzAnalysis.Survival.first_meet_exp CollatzAnalysis.Survival.square_meeting"},
+  {"ids":"N276","related":"late-loss","partial":"CollatzAnalysis.Survival.first_meet_exp Multiplier.Outruns.codes","detail":"The aligned estimate and the offset count are proved in Lean. The sum over all rivals and deadlines is written."},
+  {"ids":"N277","related":"bias-series"}
 ]

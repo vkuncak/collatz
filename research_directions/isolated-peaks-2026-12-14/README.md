@@ -408,3 +408,35 @@ saved by the winning path. Use the aligned paths from
 for small savings. Positive drift should constrain what
 two different states with a long common parity block can do.
 No sequence of refinements of the same constant is in progress.
+
+## 22. First meetings and an effective tail
+
+At a first loss skip the time saved by the winner. The two
+remaining paths first meet at their final step. [Three integers](../../lean/Collatz/PairOffset.lean)
+predict agreement. In [the proof](../../research_report/late_rivals.md)
+a small negative power controls large normalized offsets.
+A finite prescribed string works for small offsets. Together
+they give a single weight decreasing strictly in either case.
+The [pair theorem](../../lean-mathlib/CollatzAnalysis/PairMass.lean)
+is proved in Lean, with [one explicit choice](../../lean-mathlib/CollatzAnalysis/SquarePrice.lean)
+of constants. The application to first losses is written out
+in the report.
+
+```sh
+python3 -S first_pairs.py | diff -u first_pairs.txt -
+```
+
+The recurrence counts pairs, keeping their multiplicities.
+The direct check through length eight uses the actual first
+meeting of lifted starts. The recurrence runs to length 16.
+Its largest total geometric weight for a single triple at
+$p=9/10$ is $3^{2s-3}/10^s$ for $4\le s\le16$.
+This observation makes no assertion about larger $s$.
+
+**Reassessment.** The original request for an effective
+bound is answered mathematically. The conservative explicit
+example is unsuitable for estimating the limit numerically.
+Instead of improving that constant, formalize the passage to
+first losses and study what happens at the threshold. The
+pair estimate could also be relevant to products of neighboring
+heights and the enduring question about repeated tall values.

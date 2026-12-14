@@ -226,12 +226,20 @@ heights retained without repetition at one time. See
 Two core and eight Mathlib modules passed kernel replay.
 The clock receipts cover 965 core and 1,451 Mathlib queries.
 
-**Next questions.** Seek an effective tail estimate for first
-loss above the threshold. Use [the packing bound](research_report/surviving_words.md#packing-words-by-their-winners)
-to discard rivals saving many steps. For small savings align
-the paths as in rStation 187 and exploit positive drift on
-matching segments. Would an exponential bound imply analytic
-dependence on the bias?
+[The threshold and limiting share](https://github.com/vkuncak/collatz/commit/3ed6e897c7c67384bbda3a9a36575ba63a465a23)
+passed the [Pages check](https://github.com/vkuncak/collatz/actions/runs/49371513976).
+The [first-meeting theorem](research_report/late_rivals.md)
+gives a uniform exponential estimate at positive drift.
+It uses two remaining rise counts and the signed offset.
+See [the guide](guide/late_rivals.md) and [the finite checks](research_directions/isolated-peaks-2026-12-14/first_pairs.txt).
+The core changes and six analysis modules passed replay.
+The clock receipts cover 985 core and 1,502 Mathlib queries.
+
+**Next questions.** Complete the Lean transfer to first losses
+and the exponential error for $W_n$. Then compare the singular
+behavior at the threshold with the ballot probability. Try
+using the same pair weight on neighboring heights. Keep
+bias and actual integer sampling distinct.
 Can the high-arc correction bound
 force every new height to be reached in minimum time at
 its rise count, even when all possible source sizes

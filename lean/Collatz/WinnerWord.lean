@@ -116,9 +116,10 @@ theorem cut_rises {w : Word} {a : Nat} (l : a≤ones w) :
       omega
     exact ⟨[],b::w,rfl,g⟩
 
-theorem selected_split {w : Word} (h : Ballot w) :
-    ∃ p u v g, w=p++u ∧ Split p u v g := by
-  obtain ⟨v,a,e,c,b⟩ := choose_word w
+theorem given_split {w v : Word} (h : Ballot w) (a : Live v)
+    (e : Root v (residue w)) (c : ones v≤ones w)
+    (b : 3^ones w*2^v.length≤3^ones v*2^w.length) :
+    ∃ p u g, w=p++u ∧ Split p u v g := by
   obtain ⟨p,u,rfl,k⟩ := cut_rises c
   have f := h.prefix
   have m := Nat.mul_le_mul_right (2^v.length) f.bound
@@ -131,8 +132,14 @@ theorem selected_split {w : Word} (h : Ballot w) :
   rw [d,Nat.pow_add,Nat.mul_comm (2^v.length),← Nat.mul_assoc] at j
   have o := (root_iff ..).mp (root_residue (p++u)).suffix
   rw [k] at o
-  exact ⟨p,u,v,g,rfl,f,a,k,o.symm.trans ((root_iff ..).mp e),d,
+  exact ⟨p,u,g,rfl,f,a,k,o.symm.trans ((root_iff ..).mp e),d,
     Nat.le_of_mul_le_mul_right j (Nat.two_pow_pos _)⟩
+
+theorem selected_split {w : Word} (h : Ballot w) :
+    ∃ p u v g, w=p++u ∧ Split p u v g := by
+  obtain ⟨v,a,e,c,b⟩ := choose_word w
+  obtain ⟨p,u,g,f,r⟩ := given_split h a e c b
+  exact ⟨p,u,v,g,f,r⟩
 
 /-!
 ## How many suffixes can share a rival?

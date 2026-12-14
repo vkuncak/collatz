@@ -1,0 +1,47 @@
+import Collatz.BandRecord
+import Collatz.TwoLandings
+
+#print axioms Collatz.WordGrowth.band_spec
+#print axioms Collatz.WordGrowth.maximum
+#print axioms Collatz.FallClock.before
+#print axioms Collatz.FallClock.tick
+#print axioms Collatz.FallClock.sample
+#print axioms Collatz.FallClock.time_succ
+#print axioms Collatz.FallClock.at_most
+#print axioms Collatz.FallClock.readAt_eq
+#print axioms Collatz.FallClock.example239
+#print axioms Collatz.FallClock.maximum_iff_time
+#print axioms Collatz.FallClock.time_eq
+#print axioms Collatz.FallClock.last_iff
+#print axioms Collatz.FallClock.at_peak
+#print axioms Collatz.FallClock.to_peak
+#print axioms Collatz.FallClock.latest_spec
+#print axioms Collatz.FallClock.peak_spec
+#print axioms Collatz.FallClock.latest_iff
+#print axioms Collatz.FallClock.target_iff_latest
+#print axioms Collatz.FallClock.excursion_iff_peaks
+#print axioms Collatz.FallClock.five_bits
+#print axioms Collatz.FallClock.delayed
+#print axioms Collatz.FallClock.two_times
+#print axioms Collatz.FallClock.winning_budget
+#print axioms Collatz.FallClock.rectangle
+#print axioms Collatz.FallClock.record_column
+#print axioms Collatz.FallClock.latest_column
+#print axioms Collatz.FallClock.two_columns
+#print axioms Collatz.FallClock.nine_bits
+#print axioms Collatz.BandRecord.outside
+#print axioms Collatz.BandRecord.allowance
+#print axioms Collatz.BandRecord.high_budget
+#print axioms Collatz.BandRecord.fresh_budget
+#print axioms Collatz.BandRecord.close
+#print axioms Collatz.BandRecord.window
+#print axioms Collatz.BandRecord.first_hit
+#print axioms Collatz.BandRecord.fresh_falls
+#print axioms Collatz.BandRecord.running
+#print axioms Collatz.BandRecord.simultaneous
+#print axioms Collatz.ClassImage.predecessor
+#print axioms Collatz.ClassImage.two
+#print axioms Collatz.ClassImage.all_after_two
+#print axioms Collatz.ClassImage.point_bits
+#print axioms Collatz.ClassImage.max_witness
+#print axioms Collatz.ClassImage.five_bit_index

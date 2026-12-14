@@ -53,6 +53,17 @@ The additional project result is a [test for later times](results.html#r-cut)
 in terms of the number of even inputs. [Coordinating the climbs](results.html#r-coverage)
 then gives an increasing gain over $x^{\log_2 3}$ at almost all bit lengths.
 
+[Bařina](cite:barina2025) batches a run of odd steps using the factors
+of two in $x+1$, then batches the following halvings. See the
+[algorithm comparison](statements.html#note-N12). Our [fall clock](results.html#r-fall-clock)
+counts just **one** halving after such a run so that every tick has
+the same cost in falls. The arithmetic for the run is familiar.
+We use it to compare two optimizations in the same starting band.
+The [last two times](results.html#r-two-times) locate the highest
+peak at a fixed fall count. The [first time at a height](results.html#r-first-height)
+asks when a single walk can attain both minima. Neither comparison
+assumes that the walk eventually reaches one.
+
 **Open question** Do some unbounded starts reach $x^{1.585+\epsilon}$
 for a fixed $\epsilon>0$? Exponent 2 in the repeated random walk model
 of Kontorovich and Lagarias is a theorem for that model. Their

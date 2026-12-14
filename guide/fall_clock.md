@@ -1,0 +1,131 @@
+# How high, and after how many steps?
+
+[Guide](README.md) · [Proofs and scope](../research_report/fall_clock.md) ·
+[Chapter 3](../lean/book/Chapter03.html#decl-Collatz.FallClock.step) ·
+[Tables](../research_directions/fall-clock-2026-12-14/peaks.txt)
+
+Start with all $k$-bit integers. The largest entry in column $t$
+is $M(k,t)$. Each column uses exactly $t$ shortcut steps. Now
+ask how a high value is achieved. A rise uses an odd input.
+A fall uses an even one. Instead of stopping after a prescribed
+time we could stop immediately after the fourth fall. Which
+start wins then? Would it be one that took the longest?
+
+## How to skip a thousand rises
+
+Factor $x+1=2^a d$ with $d$ odd. The shortcut $T$ takes the
+shifted number $x+1$ to $3^a d$ in $a$ rises, so the unshifted
+value is now even. Halve once. Our [fall clock](../lean/Collatz/FallClock.lean)
+uses one tick for this calculation,
+$$
+           D(x)=(3^a d-1)/2,\qquad c(x)=a+1.
+$$
+In particular $D(2^{1000}-1)=(3^{1000}-1)/2$. It advances the
+actual trajectory by 1001 steps. An even input costs just one
+step. Big-integer arithmetic still takes time.
+
+At 239 the tick costs five steps, taking us through 1214 to
+607. The next tick costs six steps. Suppose we wanted the value
+after ten shortcut steps. After the first tick we can take just
+the five rises of the second one, reaching **4616**. That is
+$M(8,10)$ by [the earlier single-fall search](coordinated_climbs.md#looking-for-the-next-winner).
+A compressed clock works for the old question because we can
+stop inside a tick.
+
+## Which maximum?
+
+| Quantity | What stays fixed | What we maximize |
+|---|---|---|
+| $M(k,t)$ | Shortcut time $t$ | Value $T^t(x)$ |
+| $M_D(k,n)$ | Number $n$ of falls just completed | Value $D^n(x)$ |
+| $P_b(k)$ | Exactly $b$ falls already completed | Highest value before fall $b+1$ |
+| $S_b(k)$ | At most $b$ falls already completed | Elapsed shortcut time |
+
+For $P_b$, stop immediately **before** fall $b+1$. Everything
+since the preceding fall was a rise. This includes zero rises.
+The value is twice the output of tick $b+1$, so
+$P_b(k)=2M_D(k,b+1)$. That recovers the peaks a fast evaluator
+could otherwise miss. Over unlimited time, the supremum of the
+$P_b$ equals that of the $M(k,t)$, even for an unbounded orbit.
+
+## Is the highest peak the latest one?
+
+Sometimes the answer is **no**. Here are the actual columns for
+nine bits and three falls. These values have a
+[Lean check](../lean/Collatz/TwoTimes.lean).
+
+| Start | Time just before the fourth fall | Value |
+|---:|---:|---:|
+| 511 | 14 | **5536** |
+| 283 | 15 | 4616 |
+
+No nine-bit start can delay that fall beyond step 15 as an input.
+This is the last time before the fall, so the fourth halving is
+completed at step 16. The highest peak came one step earlier.
+
+**The two-time rule.** When $b+3\le k$, every highest peak
+occurs at $S_b(k)$ or $S_b(k)-1$. With the fall count fixed,
+two extra rises would multiply the main term by $9/4$. The
+starts differ by a factor less than two, and the extra $1/4$
+covers what the added ones might contribute. One extra rise
+buys only $3/2$. The nine-bit example shows the difference.
+
+At 17 bits and four falls the same phenomenon happens at a new
+record. From 131071 we reach **310,286,366** at step 30. The
+latest time is 31, when the best height is 275,810,102 from
+77671. This row is an [independently replayed computation](../research_directions/fall-clock-2026-12-14/README.md#cross-checks-nolean)
+outside Lean.
+
+## What if we ask for a particular height?
+
+Choose a target, and let $b$ be the fewest falls needed to
+reach or exceed it from the band. Consider the **earliest**
+successful column $t$. When $3b<2^{k+1}$, every winner in
+that column uses exactly $b$ falls. So one trajectory can
+achieve both minima. This is compatible with the previous
+example. Minimizing time to a target and maximizing time
+before a fall are different questions.
+
+Here is the useful idea. Once a winner has started, any return
+to the starting band would let us reach the same value sooner.
+A step can at most double a positive input, so going below the
+band would also force a return on the way up. Thus a record
+winner stays at or above $2^k$ after step zero. At that height
+the added ones have little effect. [The proof](../lean/Collatz/BandRecord.lean)
+also locates the winner to within $\lceil b/2\rceil$ possible
+integers when we know the largest start with the minimum count.
+
+## Which clock should we use for landings?
+
+For $F$, start at the **index** $i$ of $27i+20$. Compare
+$M_F(k,j)=\max_i F^j(i)$ with $i$ restricted to $k$ bits.
+At five bits and two landings, 30 wins with 98. On the original
+numbers this is $830\to2369\to2666$ using eleven shortcut steps
+and three falls. The original starting number can have $k+4$
+or $k+5$ bits. [Lean tracks both possibilities](../lean/Collatz/TwoLandings.lean).
+
+Why keep a size restriction? From the indices $83\bmod128$,
+one landing misses precisely $1\bmod3$. Two landings can
+reach **every** index. That permits prepending two jumps to
+any trajectory. The prepended source may be very large. A
+bound on the original source still carries information, even
+when the restriction to one congruence has disappeared.
+
+## What does this tell us about exceptionally high growth?
+
+For $b+2\le k$ our [earlier test](coordinated_climbs.md#a-test-without-blocks)
+now reads
+$$
+   M(k,k+3b)\ge \tfrac12\,3^k(9/8)^b
+   \quad\Longleftrightarrow\quad S_b(k)\ge k+3b .
+$$
+The previous construction with $b=\lfloor(\log_2 k)/20\rfloor$
+and $k+5b$ steps shows $S_b(k)\ge k+5b$ for almost all bit
+lengths. It supplies many starts. The largest time might be
+larger still.
+
+**Open question** For arbitrarily large $k$, can we achieve
+$S_b(k)\ge k+3b$ with $k/4500\le b\le k-2$? This would give
+the fixed power gain in [the report](coordinated_climbs.md#why-three-saved-bits-matter).
+The relation between attainable time and peak height also matters
+at smaller budgets, where that exponent is out of reach.

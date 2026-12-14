@@ -50,6 +50,10 @@
     {
       "path": "Collatz/MinimumRules.lean",
       "title": "Feasibility of the 48 inverse rules for section landings"
+    },
+    {
+      "path": "Collatz/TwoLandings.lean",
+      "title": "Two landings from the single class and maxima at fixed depth"
     }
   ],
   "expected_exercises": [

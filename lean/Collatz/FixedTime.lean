@@ -36,6 +36,7 @@ to 91, while 27 has just reached 242.
 ## Defining a maximum in Lean
 
 The starting interval is the set of $k$-bit numbers (`WordGrowth.bits`). The
+function `WordGrowth.bandMax` makes a score comparable on that band. Its
 helper `scan f a r` compares the values of $f$ from $a$ through $a+r$,
 including both ends. Here $f(x)=T^t(x)$ and we scan $2^{k-1}$ starts. The
 proof has two jobs. Some start must attain the answer and every start must be
@@ -76,19 +77,26 @@ private theorem scan_spec (f : Nat → Nat) (a r : Nat) :
       · rw [show x = a+r+1 by omega]
         omega
 
-/-- Maximum at time $t$ among $k$-bit positive starts. We use $k>0$. -/
-def M (k t : Nat) := scan (walk t) (2^(k-1)) (2^(k-1)-1)
+/-- The same starting band for any numerical score, including the two clocks in Chapter 3. -/
+def bandMax (k : Nat) (f : Nat → Nat) := scan f (2^(k-1)) (2^(k-1)-1)
 
-theorem maximum {k : Nat} (hk : 0 < k) (t : Nat) :
-    (∃ x, bits k x ∧ M k t = walk t x) ∧
-    ∀ x, bits k x → walk t x ≤ M k t := by
+theorem band_spec {k : Nat} (hk : 0 < k) (f : Nat → Nat) :
+    (∃ x, bits k x ∧ bandMax k f = f x) ∧
+    ∀ x, bits k x → f x ≤ bandMax k f := by
   have p := Nat.two_pow_pos (k-1)
   have q : 2^k = 2^(k-1)*2 := by
     conv => lhs; rw [show k = k-1+1 by omega, Nat.pow_succ]
-  obtain ⟨⟨x,a,b,h⟩,all⟩ := scan_spec (walk t) (2^(k-1)) (2^(k-1)-1)
+  obtain ⟨⟨x,a,b,h⟩,all⟩ := scan_spec f (2^(k-1)) (2^(k-1)-1)
   refine ⟨⟨x,⟨a,by omega⟩,h⟩,?_⟩
   rintro y ⟨lo,hi⟩
   exact all y lo (by omega)
+
+/-- Maximum at time $t$ among $k$-bit positive starts. We use $k>0$. -/
+def M (k t : Nat) := bandMax k (walk t)
+
+theorem maximum {k : Nat} (hk : 0 < k) (t : Nat) :
+    (∃ x, bits k x ∧ M k t = walk t x) ∧
+    ∀ x, bits k x → walk t x ≤ M k t := band_spec hk _
 
 theorem five_bits :
     M 5 5 = 242 ∧ walk 5 31 = 242 ∧ M 5 8 = 242 ∧

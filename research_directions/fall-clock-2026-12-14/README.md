@@ -1,0 +1,92 @@
+# A height and a time for each fall count
+
+[Guide](../../guide/fall_clock.md) · [Report](../../research_report/fall_clock.md) ·
+[Lean inventory](../../lean/README.md#height-and-time-on-three-clocks) ·
+[Exact output](peaks.txt)
+
+Use $T(x)=x/2$ on even inputs and $T(x)=(3x+1)/2$ on odd ones.
+Compare all $k$-bit starts, including after a visit to one. The
+[fixed-time question](../word-growth-2026-12-13/FIRST.md) takes the
+largest entry of column $t$. Here we partition each row by its
+falls. A fall is one step with an even input.
+
+## Exact finite search with a small number of falls
+
+Let $s_b(x)$ be the time **just before** fall $b+1$. Put
+$S_b(k)=\max_x s_b(x)$ and $P_b(k)=\max_x T^{s_b(x)}(x)$.
+To compute both when $0\le b\le k-3$, it suffices to try
+$$
+                         \sum_{j=0}^b\binom{k-1}{j}
+$$
+starts. This is a count of candidates, with arithmetic on large
+integers still needed for each.
+
+Indeed $2^k-1$ starts with $k$ rises, so $S_b(k)\ge k+b$.
+By [the two-time rule](../../lean/Collatz/TwoTimes.lean) every
+winner of either question has $s_b(x)\ge k-1$. Hence at most $b$
+falls occurred during the first $k-1$ steps.
+
+Every word of $k-1$ parities corresponds to exactly one number in
+the band, by the parity coding of [Terras](https://doi.org/10.4064/aa-30-3-241-252)
+and [Everett](https://doi.org/10.1016/0001-8708(77)90087-1).
+Here is the explicit computation. Number the fall positions
+$p_0<p_1<\cdots<p_{j-1}$ from zero. Clear denominators in the
+[shifted affine identity](../../lean/Collatz/Coordinated.lean).
+Each fall contributes $2^{p_i}$ times a power of three counting
+the subsequent rises. Divide by the power of three for all rises,
+a unit modulo $q=2^{k-1}$. There were $p_i-i$ rises before fall $i$.
+This gives
+$$
+              x=q+\left(-1-\sum_i 2^{p_i}3^{i-p_i}\bmod q\right).
+$$
+The residue in parentheses is between zero and $q-1$. By
+`Coordinated.word_iff` divisibility also suffices for every parity.
+The program creates the subsets in increasing order, carrying
+the partial sum. It evaluates the $b+1$ ticks with integer shifts,
+never constructing the full list of shortcuts.
+
+## Cross-checks [NoLean]
+
+Run `python3 peaks.py | diff -u peaks.txt -` in this directory.
+To compute another eligible pair run `python3 peaks.py --band 64 3`.
+The search grows quickly with $b$. For every $k=3,\ldots,12$ and
+every eligible $b$, a separate loop walks **all** starts one step
+at a time. It checks the prefix filter and both optima. The same
+unpruned comparison of optima runs at 17 bits for counts zero to
+four. In a tie we prefer a greater time, then a larger start for
+the height question. For the time question we prefer a greater
+height, then a larger start.
+
+| Bits | Falls already used | Candidates | Peak time | Last time | Highest value |
+|---:|---:|---:|---:|---:|---:|
+| 9 | 3 | 93 | 14 | 15 | 5,536 |
+| 17 | 4 | 2,517 | 30 | 31 | 310,286,366 |
+| 32 | 5 | 206,368 | 52 | 52 | 16,419,426,581,328,650 |
+| 64 | 3 | 41,728 | 77 | 77 | 16,324,648,582,129,366,851,244,275,974,774 |
+
+The 17-bit peak beats every previous peak column. Its source is
+131071. The best height at step 31 with four falls is 275810102
+from 77671. The nine-bit example, including the exact values of
+$M$ at 14 and 15, is independently verified by kernel reduction
+in `FallClock.nine_bits`. The general bounds have proofs in Lean.
+The Python implementation and the larger rows have no Lean audit.
+
+The last table in [peaks.txt](peaks.txt) compares $F^j$ on fixed
+bands of indices by exhaustive shortcut simulation. The last two
+columns give elapsed time and falls for the displayed witness. A
+landing after reaching one is the next positive-time return to one.
+The step from index 0 follows the quotient convention of
+[the index map](../../lean/Collatz/Index.lean).
+
+## Relation to earlier work
+
+[Bařina](https://doi.org/10.1007/s11227-025-07337-0) batches runs
+of each parity. See [the worker comparison](../certified-prefix-2026-12-12/BARINA.md).
+The fall clock deliberately uses one even input per tick. This
+makes the number of completed ticks a usable constraint on height
+at a given time. The formula for a word recovers the one-fall
+search and allows unrestricted fall positions in place of the
+[earlier prescribed blocks](../coordinated-climbs-2026-12-13/README.md).
+The clock comparison and the restriction on winning times are
+the point of the present argument. We claim no priority for
+batching, parity inversion or the notion of an orbit maximum.

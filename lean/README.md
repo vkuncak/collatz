@@ -8,6 +8,22 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## Height and time on three clocks
+
+[FallClock](Collatz/FallClock.lean) implements a shortcut through a
+whole run of rises followed by one fall. [ClockMaximum](Collatz/ClockMaximum.lean)
+defines the two maxima and [TwoTimes](Collatz/TwoTimes.lean) locates
+every highest peak when $b+3\le k$. [BandRecord](Collatz/BandRecord.lean)
+compares the first successful time with the fewest falls for a given
+height. [TwoLandings](Collatz/TwoLandings.lean) handles the landing
+index, the full two-step image and maxima on that clock.
+
+```sh
+lake build Collatz.BandRecord Collatz.TwoLandings
+lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
+lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings
+```
+
 ## Counting small cycle values
 
 [StepCounts](Collatz/StepCounts.lean) translates exact lengths

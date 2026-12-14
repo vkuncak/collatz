@@ -32,6 +32,18 @@ the attainable time for a given fall budget controls record heights.
 This is a change of question from successive period estimates.
 No sequence of constant refinements is in progress.
 
+[PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
+[fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
+and [tables](research_directions/fall-clock-2026-12-14/README.md).
+The six core modules through `BandRecord` and `TwoLandings` passed
+kernel replay, including 44 [axiom checks](lean/fall_clock_verification.txt).
+The highest peak with $b+3\le k$ occurs in the final two possible
+times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
+be reached with that count at its earliest possible time. Keep
+this separate from the height at a fixed landing depth. In
+particular $F^2(83+128\mathbb N_0)=\mathbb N_0$. The size
+restriction on an initial source still matters.
+
 ## Reading, resuming and publishing
 
 Start with [Collatz in Lean](https://vkuncak.github.io/collatz/).

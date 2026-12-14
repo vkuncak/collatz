@@ -38,6 +38,22 @@
     {
       "path": "Collatz/OneFall.lean",
       "title": "The first fall and the next winner"
+    },
+    {
+      "path": "Collatz/FallClock.lean",
+      "title": "One tick per halving, with exact shortcut time"
+    },
+    {
+      "path": "Collatz/ClockMaximum.lean",
+      "title": "Maximizing on the fall clock"
+    },
+    {
+      "path": "Collatz/TwoTimes.lean",
+      "title": "Why the last two times suffice"
+    },
+    {
+      "path": "Collatz/BandRecord.lean",
+      "title": "What a new record tells us about the starting number"
     }
   ],
   "expected_exercises": [

@@ -248,13 +248,22 @@ numerator is evaluated by the kernel. The core and analysis
 changes passed replay. The receipts cover 988 core and 1,561
 Mathlib queries.
 
-**Next questions.** At the threshold, is there a corner?
-Seek a bound on both sides of the positive branch by
-multiples of the drift. Weight ballot words by a function
-of their terminal score that vanishes at the boundary.
-Bound the expected number of low prefixes with a second,
-fixed exponential weight. This could keep the expense of
-the packing estimate bounded as the drift tends to zero.
+[Chapter 20](lean/book/Chapter20.html) now has the
+[critical estimate](research_report/critical_words.md) and
+[guide](guide/critical_words.md). At zero drift the winning
+mass has order $n^{-1/2}$ and the total winning score has
+a positive limit $\Lambda$. A summable estimate for low
+visits replaces the assumption of positive drift.
+The new core and nine analysis modules passed replay.
+The clock receipts cover 990 core and 1,611 Mathlib queries.
+
+**Next questions.** At the first loss stop the exponential
+martingale of the score. Can we get the exact constant and
+the distribution of the terminal score given survival? At
+the threshold, is there a corner? Compare the slope of
+the infinite-time limit with the limiting slope of the finite
+polynomials. Control late first meetings uniformly in the bias
+using the two aligned parity streams.
 Try using the same pair weight on neighboring heights. Keep
 bias and actual integer sampling distinct.
 Can the high-arc correction bound

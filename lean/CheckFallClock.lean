@@ -104,6 +104,7 @@ import Collatz.WinningColumn
 import Collatz.NewRival
 import Collatz.PairOffset
 import Collatz.WinningMass
+import Collatz.WinningRows
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1092,4 +1093,6 @@ import Collatz.WinningMass
 #print axioms Collatz.Multiplier.mass_four
 #print axioms Collatz.Multiplier.block_size
 #print axioms Collatz.Multiplier.bits_bracket
+#print axioms Collatz.Multiplier.winningRows_iff
+#print axioms Collatz.Multiplier.four_steps
 #print axioms Collatz.Modification.count_by_weight

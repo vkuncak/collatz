@@ -465,3 +465,24 @@ to answer another question. The analytic extension uses
 only existence of an exponential bound. We leave its
 constants alone and turn to the order of vanishing as the
 bias decreases to the threshold.
+
+## 24. What happens when the score is centered?
+
+[Checkpoint 23](https://github.com/vkuncak/collatz/commit/1327df1e4fd2f3744de0b554975405352d6c71b9)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49378488422).
+The [next theorem](../../research_report/critical_words.md) is
+an unconditional inverse square root estimate at the threshold.
+Near zero, the expected number of visits weighted by an exponential
+in the score stays bounded. This allows the packing proof to
+retain the terminal score even at zero drift. See the
+[guide](../../guide/critical_words.md) and
+[Chapter 20](../../lean/book/Chapter20.html).
+
+**Reassessment.** A probability going to zero can leave a
+positive first moment. That moment should be visible in both
+the finite probabilities at the threshold and the way the
+positive branch leaves zero. Study the first loss as a stopping
+time. Its final score is bounded below and has finite first
+moment, even if its expected time is infinite. Try an exponential
+change of measure stopped there. No sequence of refinements of
+the same constant is in progress.

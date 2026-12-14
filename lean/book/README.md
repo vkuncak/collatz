@@ -35,6 +35,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 17](Chapter17.html) counts repetitions near the maximum and explains why [only six heights](results.html#r-six-exceptions) disappear on deleting half the starts.
 [Chapter 18](Chapter18.html) fixes the target and number of rises, then finds all possible lengths from an odd start.
 [Chapter 19](Chapter19.html) compares multipliers at a meeting and gives a criterion for escape.
+[Chapter 20](Chapter20.html) counts winning words at the bias where the log multiplier has mean zero.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -57,6 +58,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [17](Chapter17.html) | How many high entries are repeats? | [TopFraction](../Collatz/TopFraction.lean), [ZeroDigit](../Collatz/ZeroDigit.lean), [HiddenDigits](../Collatz/HiddenDigits.lean), [BlockSources](../Collatz/BlockSources.lean), [MissingValues](../Collatz/MissingValues.lean), [ForcedEnd](../Collatz/ForcedEnd.lean), [FirstLoss](../Collatz/FirstLoss.lean) |
 | [18](Chapter18.html) | Which arrival times are possible? | [InverseLengths](../Collatz/InverseLengths.lean), [FirstTime](../Collatz/FirstTime.lean), [ArrivalGaps](../Collatz/ArrivalGaps.lean), [SyracuseCost](../Collatz/SyracuseCost.lean), [ExactCosts](../Collatz/ExactCosts.lean), [LastGap](../Collatz/LastGap.lean), [FirstCompanion](../Collatz/FirstCompanion.lean), [BinaryDelays](../Collatz/BinaryDelays.lean), [DelayedRecords](../Collatz/DelayedRecords.lean), [RecordCompanion](../Collatz/RecordCompanion.lean) |
 | [19](Chapter19.html) | Can one start always have the best multiplier? | [PathOrder](../Collatz/PathOrder.lean), [BestSource](../Collatz/BestSource.lean), [BestProfile](../Collatz/BestProfile.lean), [WordTest](../Collatz/WordTest.lean), [FreeTest](../Collatz/FreeTest.lean), [WordChoice](../Collatz/WordChoice.lean), [WinnerWord](../Collatz/WinnerWord.lean), [WinningColumn](../Collatz/WinningColumn.lean), [NewRival](../Collatz/NewRival.lean), [PairOffset](../Collatz/PairOffset.lean), [WinningMass](../Collatz/WinningMass.lean) |
+| [20](Chapter20.html) | What happens at the threshold? | [WinningRows](../Collatz/WinningRows.lean) |
 
 ### Reading path for cycle bounds
 

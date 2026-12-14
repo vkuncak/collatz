@@ -1,0 +1,14 @@
+{
+  "chapter": 20,
+  "title": "What happens at the threshold?",
+  "subtitle": "Weigh parity words so that the log multiplier has mean zero. How much can a rival take away?",
+  "modules": [
+    {
+      "path": "Collatz/WinningRows.lean",
+      "title": "How often does a word win at zero drift?"
+    }
+  ],
+  "expected_exercises": [
+    "20.1"
+  ]
+}

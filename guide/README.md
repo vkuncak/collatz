@@ -44,6 +44,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [How late can a word first lose?](late_rivals.md) Lean bounds first meetings using two remaining rise counts and one signed integer. It proves an exponential error bound, real analyticity above the threshold and the accuracy of an integer approximation to the limiting share of squared heights.
 
+[What happens at zero drift?](critical_words.md) At rise probability $\log_3 2$ the winning mass has order $n^{-1/2}$. Lean proves that the winners keep a positive total score in the limit even as their probability goes to zero.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

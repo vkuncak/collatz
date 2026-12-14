@@ -319,6 +319,18 @@ The resulting exponential estimate is uniform in those three
 integers. [Leen](cite:leen2026synchronization) studies
 synchronization at equal counts.
 
+At $p=\log_3 2$ the score is a centered random walk.
+For classical questions about walks conditioned to stay positive
+and first passage across a boundary, see [Iglehart](cite:iglehart1974positive)
+and [Denisov, Sakhanenko and Wachtel](cite:denisov2018passage).
+[Chapter 20](Chapter20.html) also tests the other paths to the
+same height. A word can lose to a rival while its score is
+positive. The [positive weighted score](results.html#r-positive-reserve)
+is the step that keeps the [inverse square root order](results.html#r-critical-order)
+under this additional test. The fair-bit comparison with [178](cite:weaver2026meeting)
+has an exponential penalty for large final scores when written
+at the centered bias. It does not by itself settle this case.
+
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)
 concern the ordinary clock. On the shortcut clock

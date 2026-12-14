@@ -500,6 +500,20 @@
       "year": 2026,
       "title": "Saved steps during a long Collatz excursion",
       "url": "https://rstation.ai/problems/collatz/papers/187/v1"
+    },
+    {
+      "id": "iglehart1974positive",
+      "authors": "Donald L. Iglehart",
+      "year": 1974,
+      "title": "Functional Central Limit Theorems for Random Walks Conditioned to Stay Positive",
+      "doi": "10.1214/aop/1176996607"
+    },
+    {
+      "id": "denisov2018passage",
+      "authors": "Denis Denisov, Alexander Sakhanenko and Vitali Wachtel",
+      "year": 2018,
+      "title": "First-passage times for random walks with nonidentically distributed increments",
+      "doi": "10.1214/17-AOP1248"
     }
   ]
 }

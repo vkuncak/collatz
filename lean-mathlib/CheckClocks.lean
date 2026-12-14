@@ -181,6 +181,15 @@ import CollatzAnalysis.GeometricTail
 import CollatzAnalysis.SquareTail
 import CollatzAnalysis.LossSeries
 import CollatzAnalysis.WinningBits
+import CollatzAnalysis.CriticalScore
+import CollatzAnalysis.LowVisits
+import CollatzAnalysis.CriticalBudget
+import CollatzAnalysis.ScorePacking
+import CollatzAnalysis.SeriesTransfer
+import CollatzAnalysis.PositiveReserve
+import CollatzAnalysis.CriticalUpper
+import CollatzAnalysis.CriticalVariance
+import CollatzAnalysis.CriticalOrder
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1743,3 +1752,53 @@ import CollatzAnalysis.WinningBits
 #print axioms CollatzAnalysis.Survival.rounded_wins
 #print axioms CollatzAnalysis.Survival.winning_bits
 #print axioms CollatzAnalysis.Survival.limit_with_bits
+#print axioms CollatzAnalysis.Survival.assets_mean
+#print axioms CollatzAnalysis.Survival.credit_nonneg
+#print axioms CollatzAnalysis.Survival.score_mean
+#print axioms CollatzAnalysis.Survival.prefix_price
+#print axioms CollatzAnalysis.Survival.credit_mean
+#print axioms CollatzAnalysis.Survival.assets_anti
+#print axioms CollatzAnalysis.Survival.capital_anti
+#print axioms CollatzAnalysis.Survival.capital_nonneg
+#print axioms CollatzAnalysis.Survival.capital_limit
+#print axioms CollatzAnalysis.Survival.ballot_closed
+#print axioms CollatzAnalysis.Survival.ballot_step
+#print axioms CollatzAnalysis.Survival.ballot_mono
+#print axioms CollatzAnalysis.Survival.ballot_start
+#print axioms CollatzAnalysis.Survival.ballot_assets
+#print axioms CollatzAnalysis.Survival.low_exact
+#print axioms CollatzAnalysis.Survival.low_nonneg
+#print axioms CollatzAnalysis.Survival.visits_mean
+#print axioms CollatzAnalysis.Survival.visits_nonneg
+#print axioms CollatzAnalysis.Survival.visits_drop
+#print axioms CollatzAnalysis.Survival.visits_sum
+#print axioms CollatzAnalysis.Survival.visits_front
+#print axioms CollatzAnalysis.Survival.critical_rates
+#print axioms CollatzAnalysis.Survival.risk_increment
+#print axioms CollatzAnalysis.Survival.decay_line
+#print axioms CollatzAnalysis.Survival.risk_charge
+#print axioms CollatzAnalysis.Survival.burden_price
+#print axioms CollatzAnalysis.Survival.total_burden
+#print axioms CollatzAnalysis.Survival.capped_credit
+#print axioms CollatzAnalysis.Survival.budget_floor
+#print axioms CollatzAnalysis.Survival.recover_record
+#print axioms CollatzAnalysis.Survival.total_price
+#print axioms CollatzAnalysis.Survival.score_packing
+#print axioms CollatzAnalysis.Survival.spread_nonneg
+#print axioms CollatzAnalysis.Survival.spread_total
+#print axioms CollatzAnalysis.Survival.spread_bound
+#print axioms CollatzAnalysis.Survival.spread_transfer
+#print axioms CollatzAnalysis.Survival.capital_packing
+#print axioms CollatzAnalysis.Survival.reserve_pos
+#print axioms CollatzAnalysis.Survival.tilt_quadratic
+#print axioms CollatzAnalysis.Survival.tilted_bound
+#print axioms CollatzAnalysis.Survival.critical_upper
+#print axioms CollatzAnalysis.Survival.step_variance
+#print axioms CollatzAnalysis.Survival.conditional_square
+#print axioms CollatzAnalysis.Survival.capital_second
+#print axioms CollatzAnalysis.Survival.finite_cauchy
+#print axioms CollatzAnalysis.Survival.capital_square
+#print axioms CollatzAnalysis.Survival.sqrt_sum
+#print axioms CollatzAnalysis.Survival.critical_second
+#print axioms CollatzAnalysis.Survival.critical_lower
+#print axioms CollatzAnalysis.Survival.critical_order

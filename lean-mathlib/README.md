@@ -647,6 +647,33 @@ lake env leanchecker -v CollatzAnalysis.ExitMark CollatzAnalysis.PairPrices Coll
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
+## The critical bias
+
+At $p=\log_3 2$ the log multiplier has mean zero. The probability
+of winning against all arrivals by time $n$ is bounded above and
+below by positive multiples of $1/\sqrt n$ for every $n\ge1$.
+The [guide](../guide/critical_words.md) explains the result and
+the [report](../research_report/critical_words.md) gives the bounds.
+
+* `CriticalScore` and `LowVisits` prove that the expected
+  winning credit decreases and that the cost of low scores
+  before leaving the ballot set is summable.
+* `CriticalBudget` bounds the expected cost of the affine offset
+  with the same credit. `ScorePacking` transfers that credit
+  to winners. `spread_transfer` in `SeriesTransfer` (in the namespace
+  `CollatzAnalysis.Survival`) removes the two delays.
+  `PositiveReserve` proves `reserve_pos`.
+* `CriticalUpper` keeps a quadratic term in the exponential
+  estimate. `CriticalVariance` and `CriticalOrder` use the
+  surviving second moment for the opposite bound. The theorem
+  `critical_order` assumes only positive odds and zero drift.
+
+```sh
+lake build CollatzAnalysis.CriticalOrder
+lake env leanchecker -v CollatzAnalysis.CriticalScore CollatzAnalysis.LowVisits CollatzAnalysis.CriticalBudget CollatzAnalysis.ScorePacking CollatzAnalysis.SeriesTransfer CollatzAnalysis.PositiveReserve CollatzAnalysis.CriticalUpper CollatzAnalysis.CriticalVariance CollatzAnalysis.CriticalOrder
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

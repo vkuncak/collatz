@@ -92,6 +92,8 @@ See how a [ternary tree](results.html#r-profile-twelve) and
 bound the limiting count per start between $3/2$ and 2.
 [Two tails](results.html#r-two-tails) share a coefficient thanks
 to a [general limit criterion](results.html#r-two-shifts).
+[Counting disjoint classes](results.html#r-positive-tail) proves
+that the coefficient is positive.
 The [landing maximum](results.html#r-two-landings) uses the bit length
 of an index and measures a different set of endpoints.
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)

@@ -1481,6 +1481,146 @@ Let $q$ tend to one. This avoids differentiating a
 distribution with possible atoms. See
 [MultiplierTail](../lean-mathlib/CollatzAnalysis/MultiplierTail.lean).
 
-**Open question** Is $K>0$? This requires controlling the
-overlap of good inverse paths. The convergence proof works
-with the one-sided bound, which discards that information.
+## Why the common coefficient is positive [NoLean]
+
+**Theorem.** The coefficient in the preceding limits satisfies
+$$
+ K\ \ge\ 1/4000 .
+$$
+In particular $E(s)\sim K/s$ and $P(s)\sim K/s^2$. A large
+number of paths need not give a large number of destinations.
+Here we construct paths whose **sets of possible destinations**
+are disjoint within each factor-of-two range of multipliers.
+The constants are chosen just to keep a positive fraction.
+
+### Three quantities attached to a word
+
+Read a parity word $w$ in forward time. Write $t=|w|$ and
+$h=h(w)$ for the number of rises. Put
+$$
+ \lambda(w)=3^h/2^t,\qquad
+ \mu(w)=3^h/4^t=\lambda(w)^2/3^h,\qquad
+ 2^t y=3^h x+C(w).
+$$
+Thus $\lambda$ is the multiplier, $\mu$ multiplies by $3/4$
+on a rise and $1/4$ on a fall, and the integer $C(w)$ is
+the correction in [the word formula](../lean/Collatz/ResidueProduct.lean).
+The convention $C(\varnothing)=0$ gives
+$$
+ C(1v)=3^{h(v)}+2C(v),\quad C(0v)=2C(v),\quad
+ C(uv)=3^{h(v)}C(u)+2^{|u|}C(v).
+$$
+For fixed $h,t$, the integer $C(w)$ determines $w$. Its
+parity recovers the first letter and the recursion continues.
+
+The set of roots is one class $R(w)$ modulo $3^h$, defined
+by $2^t y\equiv C(w)\pmod{3^h}$. It has proportion $3^{-h}$.
+To check sufficiency on nonnegative integers, strip off the
+last letter. A final fall asks for $2y$. A final rise forces
+$2y\equiv1\bmod 3$ and asks for $(2y-1)/3$. The congruence
+for the shorter word follows in each case, so on this whole
+class $U_t(y)\ge\lambda(w)$. Also $R(uv)$ is contained in
+$R(v)$. We use $\mu$ to weight words. No independence is
+assumed between these sets of roots.
+
+### A family with controlled correction
+
+Start with a score $s\ge0$. Add one on a rise and spend two
+on a fall. Require a nonnegative score at every prefix and
+stop immediately at the $h$-th rise. Write $G(h,s)$ for these
+words and $G(h)=G(h,0)$. Their total weight $m(h,s)$ satisfies
+$$
+     1-u^{s+1}\le m(h,s)\le1,\qquad u=4/5 .
+$$
+Indeed $G(0,s)$ contains just the empty word. At positive
+depth, take the two possible first letters. The weights are
+$3/4$ times the mass at $(h-1,s+1)$ and $1/4$ times the mass
+at $(h,s-2)$ if $s\ge2$. Induct on $2h+s$. For $s=0,1$ the
+absent term has formal lower bound $(1-u^{s-1})/4\le0$.
+The induction works since $3u/4+1/(4u^2)\le1$. In particular
+each $G(h)$ has weight at least $1/5$.
+
+Let $f(2k)=5\cdot2^k$ and $f(2k+1)=7\cdot2^k$. For every
+word obeying the score rule, even without the stopping rule,
+$$
+          3^h\le C(w)+2^t < f(s)3^h .
+$$
+Induct on the word. The empty word is immediate. A rise uses
+$1+2 f(s+1)\le3 f(s)$ and a fall uses $2f(s-2)=f(s)$.
+For score zero this confines $C(w)+2^t$ to an interval of
+length $4\cdot3^h$. For $h\ge2$ the first two letters must
+be rises. Hence all these corrections are congruent modulo
+four at a common $h$. If two words of the same $h,t$ have
+a common root, their corrections also agree modulo $3^h$.
+They must be equal, so we have **injection at fixed counts**.
+For $h<2$ there is at most one such word of each length.
+
+### How much can a shallower class cover?
+
+Give every word in $G(h)$ for $h>0$ a label $i$ by
+$2^i<\lambda(w)<2^{i+1}$. The score test gives $2t\le3h$,
+so $\lambda(w)^2\ge(9/8)^h>1$. Also $t\ge h$, hence $i<h$.
+There is no equality at a power of two. **At fixed $h$ the
+label determines $t$**.
+
+Use just levels $h=100,200,\ldots$. Remove a word $w\in G(h)$
+if a word $v\in G(j)$ at any earlier selected level has the
+same label and a common root. Test even against words already
+removed. Fix $j<h$ and put $q=h-j=100d$. Split $w=\alpha\beta$
+immediately after the $q$-th rise. Then $\alpha\in G(q)$ and
+$\beta$ has $j$ rises. Fix $\alpha,v$. The label fixes the
+length of $\beta$, and its root must equal $R(v)$ modulo
+$3^j$. By the concatenation formula,
+$$
+ 2^{|\alpha|}C(\beta)\le C(w)<5\cdot3^h,\qquad
+ C(\beta)<5\lambda(\alpha)3^j .
+$$
+The possible $C(\beta)$ lie in one class modulo $3^j$.
+This allows at most $5\lambda(\alpha)+1\le6\lambda(\alpha)$
+different suffixes. We did **not** assume a nonnegative
+score for $\beta$ starting at zero.
+
+Every such $w$ satisfies
+$$
+ \mu(w)=\mu(\alpha)\mu(v)
+ \left(\frac{\lambda(w)}{\lambda(\alpha)\lambda(v)}\right)^2
+ \le \frac{4\mu(\alpha)\mu(v)}{\lambda(\alpha)^2}.
+$$
+Since $(9/8)^{50}>256$, we have $\lambda(\alpha)\ge256^d$.
+Sum over the suffixes and then over $\alpha,v$. Each of
+the latter two families has mass at most one. The total
+weight removed due to this $j$ is at most $24/256^d$.
+Summing over earlier levels costs at most $24/255<1/10$.
+**At least $1/10$ of weight survives per selected level.**
+
+### Sum the disjoint classes
+
+Use the first $R$ selected levels, through $H=100R$.
+For any one label $i$, the surviving classes are disjoint
+by injection within a level and removal across levels.
+Their union lies in $\{U_{2H}>2^i\}$ since $t\le 3H/2$.
+We may count everything modulo $3^{2H}$. As
+$\mu(w)<4\cdot4^i/3^{h(w)}$, their total weight is at most
+$4\cdot4^iP(2^i)$. Sum over labels to get
+$$
+ \frac R{10}\le4\sum_{i<100R}4^iP(2^i).
+$$
+Divide by $400R$. The average on the right tends to $K$
+by the preceding limit theorem and Cesàro averaging.
+This proves the claim.
+
+### Relation to previous word counts
+
+[The entropy argument](../research_directions/inverse-competition-2026-12-13/ENTROPY.md)
+determines exponential rates at prescribed counts.
+[The residue lower bound](../research_directions/inverse-competition-2026-12-13/LOWER.md)
+uses positive prefixes to bound collisions. Here we need
+positive **total weight** over many lengths, and a bound on
+competition between different rise counts for a common
+range of multipliers. A subexponential loss in the first
+estimate would already be too expensive. The strict
+positivity argument supplies both ingredients without a
+random model for the inverse tree.
+
+**Open question** At what depth do the states on this scale
+first appear when the threshold grows with the starting interval?

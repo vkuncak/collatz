@@ -71,12 +71,12 @@
     }
   },
   "results": {
-    "entries": 205,
+    "entries": 206,
     "highlights": 21,
     "proofs": {
       "lean": 126,
       "analysis": 52,
-      "written": 23,
+      "written": 24,
       "mixed": 4
     },
     "linked_lemmas": 639,
@@ -89,7 +89,7 @@
       "Spread.equality_family",
       "Spread.same_visits"
     ],
-    "expressions": 1239
+    "expressions": 1243
   },
   "register": {
     "guide": 135,
@@ -132,7 +132,7 @@
       "09-ramzy",
       "10-formalizations"
     ],
-    "expressions": 106
+    "expressions": 107
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
   "modules": 237,
@@ -322,8 +322,8 @@
   "index_sha256": {
     "index.html": "b7843b9e47c3c72ac7a19d1f5f03d6104329d21a943687008c3b65295d0ed13e",
     "lemma-index.html": "728be316f486536e9b6d9d37ece726a8855f3dff4aa74ca331ee8680fe6728ea",
-    "results.html": "6ac7230b3f2c75d17fffdf797abea085e91281c4411156cb62d988625dc2c61f",
-    "related-work.html": "6a722859556b7f44120aaedd4f82ee84f9cd86ff55acfe04fb18928f362f69c2",
+    "results.html": "e3f8b477e9625a11ed3e0adb407b7dfd825a86f1f1b6607ead8c5208266fd1d5",
+    "related-work.html": "9e71c7fcf8230727f329daa01786700dd7a3a770025b90ddcf833e72607bc156",
     "statements.html": "ce16f20f60745eaf5b10acb4ee2dae4f90bdbeef80b5486c4cfb4f35154ffe88",
     "sources.html": "80af4a825df8e91150204e9e6f06d688b159a542b0061bdb41f5fe5105a9b562"
   }

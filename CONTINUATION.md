@@ -144,10 +144,15 @@ starting-size limit taken first. The proof uses a general
 two-shift criterion. The fixed-time profile need not model
 the maximum when the threshold grows with the cutoff.
 
-Next bound the overlap of large inverse multipliers, first
-at identical length and rise count, then across depths.
-Compare the fixed-count entropy study with the positive
-prefix tests. Also investigate the compressed clocks. Distinguish
+[The positive lower bound](research_report/fall_clock.md#why-the-common-coefficient-is-positive-nolean)
+uses disjoint ternary classes at a common multiplier scale.
+The written proof gives $K\ge1/4000$. Formalize the score,
+the exclusion between different rise counts and the averaging.
+The next distinct question concerns the **depth** at which the
+law becomes visible. Study first crossings under the word
+weights $3/4,1/4$, and compare the sum of all distinct
+destinations with the sum contributed by one new layer.
+Also investigate the compressed clocks. Distinguish
 a fixed shortcut budget with marked states from a fixed
 number of actual jumps. Keep these questions separate from
 counting the full infinite union.

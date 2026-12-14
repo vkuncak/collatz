@@ -716,6 +716,39 @@ limit follows, increase $s$ by a little. Only roots above
 the original threshold can lose excess, and each one that
 remains above the new threshold loses the full increase.
 
-**Open question** Is $K$ positive? The [joint theorem](../lean-mathlib/CollatzAnalysis/MultiplierTail.lean)
-allows zero. It also leaves open what happens to an individual
-maximum when the threshold grows with the starting cutoff.
+## Why there really is a tail [NoLean]
+
+The answer is stronger. **$K\ge1/4000$**, so $E(s)\sim K/s$
+and $P(s)\sim K/s^2$. The point of the bound is to rule out
+zero. It gives no accurate numerical estimate of $K$.
+
+Think of a word as a string of rises and falls. Give each
+rise weight $3/4$ and each fall weight $1/4$, and multiply
+the weights. A word of multiplier $\lambda$ with $h$ rises
+then has weight $\lambda^2/3^h$. Its possible destinations
+fill one residue class of proportion $1/3^h$. When we add
+weights of words with $\lambda$ between 16 and 32, for
+example, we have to check how many times we have counted
+the **same** destinations.
+
+Use a simple rule. Start with zero points, earn one on a
+rise and spend two on a fall. Never go into debt. Stop at
+a specified number of rises. At least a fifth of the total
+weight survives this test for every choice of that number.
+At common rise count and length the surviving words have
+different classes. To compare *different* rise counts,
+keep every hundredth count. A much longer path can share a
+class with a shorter one, but winning enough points at the
+beginning sharply limits how many endings it can have.
+We can afford to discard every overlap and still keep
+at least a tenth of the weight at each selected count.
+
+The [proof](../research_report/fall_clock.md#why-the-common-coefficient-is-positive-nolean)
+sums over all factor-of-two ranges. It uses the existence
+of the [joint limit](../lean-mathlib/CollatzAnalysis/MultiplierTail.lean).
+Knowing only that a limit exists would allow it to be zero.
+Knowing only the lower bound on the sum would leave room for
+oscillations in the two tails.
+
+**Open question** How far along a trajectory must we look to
+see this distribution at a threshold that itself grows?

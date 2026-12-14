@@ -266,6 +266,10 @@ We first pass to large starting intervals and growing time
 windows at a **fixed** multiple of the initial cutoff. We
 then send that multiple to infinity. A maximum excursion
 record could depend on one start in the whole interval.
+The [positivity proof](results.html#r-positive-tail) uses
+weights $3/4,1/4$ as a counting device. It controls actual
+overlaps of classes at different depths by splitting a word
+after a prescribed number of odd steps.
 
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and

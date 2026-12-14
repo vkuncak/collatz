@@ -47,7 +47,8 @@ and [ShiftIntegral](CollatzAnalysis/ShiftIntegral.lean) are a separate
 two-shift convergence criterion. [HighTail](CollatzAnalysis/HighTail.lean)
 applies it and [MultiplierTail](CollatzAnalysis/MultiplierTail.lean)
 shows that the scaled fraction of inverse roots has the same
-limit. Positivity of that limit remains open.
+limit. The [strict lower bound](../research_report/fall_clock.md#why-the-common-coefficient-is-positive-nolean)
+is a separate written argument.
 
 ```sh
 lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active

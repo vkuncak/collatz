@@ -91,8 +91,8 @@ theorem trace_total {x z T : ℕ} {r : List Entry} {A D : ℝ}
 
 /-- A positive count lets us rotate to start with a small cut.
 The order of all the remaining entries is preserved. -/
-theorem Account.total {P O J T : ℕ} {r : List Entry} {A D : ℝ}
-    (a : Account P O J r) (pos : 0≤D)
+theorem Account.total {P O J T M : ℕ} {r : List Entry} {A D : ℝ}
+    (a : Account P O J r M) (pos : 0≤D)
     (fresh : ∀ e ∈ r, e.value<T → Controls e.value A D)
     (hit : 0<below T r) :
     (83/317:ℝ)*P < 2*J + J*(A+D) + D/(117/200)*rate^(1+(J-below T r)) := by

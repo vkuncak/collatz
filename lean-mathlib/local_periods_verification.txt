@@ -1,0 +1,22 @@
+'Collatz.Prefix.checked22' does not depend on any axioms
+'Collatz.Prefix.reaches22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.Small.checked' depends on axioms: [Collatz.Windows.Small.checked._native.native_decide.ax_1_1]
+'CollatzAnalysis.Lap.cost_at_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.control_of_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.small_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.small_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.Account.below_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.small_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.local17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.local23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.verified22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.periods17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.no_short_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.periods23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Windows.Small.checked._native.native_decide.ax_1_1]
+'CollatzAnalysis.Lap.index_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Windows.Small.checked._native.native_decide.ax_1_1]

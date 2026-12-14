@@ -8,6 +8,25 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## Local window checks
+
+[WindowRule](Collatz/WindowRule.lean) proves a common rule for
+one row of any table. [WindowPlan](Collatz/WindowPlan.lean)
+stops before a specified future climb. [SmallPlan](Collatz/SmallPlan.lean)
+instantiates the fourteen rows used with the local interval proof.
+Only [SmallTrees](Collatz/SmallTrees.lean) uses native evaluation
+in this sequence. It checks 385 roots.
+
+```sh
+lake build Collatz.SmallPlan
+lake env lean CheckPlans.lean | diff -u plans_verification.txt -
+lake env leanchecker -v Collatz.WindowRule Collatz.WindowPlan Collatz.SmallPlan
+lake build Collatz.SmallTrees
+```
+
+See [the two resulting period bounds](../guide/short_periods.md)
+and [the Mathlib replay](../lean-mathlib/README.md#bounds-without-an-external-interval).
+
 ## Bounds for the evaluators
 
 [RunLimit](Collatz/RunLimit.lean) charges a later climb by the

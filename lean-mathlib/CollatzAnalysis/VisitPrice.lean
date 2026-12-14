@@ -115,7 +115,7 @@ theorem Account.impossible {P O J : ℕ} {r : List Entry} {D : ℝ}
   have p4 : P<7354673373747273033 :=
     a.exchange (b:=9) cost fit (by push_cast; linarith only [d3]) (by norm_num [Enough,rate])
   have d4 := Farey.last a.gap p4
-  have paid := pay_at_least (m:=2^71) (r:=r) le_rfl (fun e m => (a.good e m).1)
+  have paid := pay_at_least (m:=2^71) (r:=r) (by decide) (fun e m => (a.good e m).1)
   rw [a.size] at paid
   have j : (J:ℝ) ≤ 97 := by exact_mod_cast fit.few
   have bad := (mul_lt_mul_of_pos_right a.price

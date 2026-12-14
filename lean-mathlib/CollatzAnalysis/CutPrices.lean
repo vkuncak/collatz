@@ -42,7 +42,7 @@ theorem toll_bound {e : Entry} (big : 2^71≤e.value) :
 
 theorem single_price {e : Entry} (big : 2^71≤e.value) :
     payment e * (1000000*2^71) ≤ (toll e:ℝ) := by
-  have h := payment_bound big
+  have h := payment_bound (e:=e) (by omega)
   have b : (2001000:ℝ)*2^71 ≤ toll e*(e.value:ℝ) := by exact_mod_cast toll_bound big
   have pos : (0:ℝ)<e.value := by exact_mod_cast (show 0<e.value by omega)
   apply le_of_mul_le_mul_right _ pos

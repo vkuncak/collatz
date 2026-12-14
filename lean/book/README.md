@@ -93,7 +93,7 @@ The same shortcuts appear at the top and bottom of the contents page.
 
 | If you know… | Start here |
 | --- | --- |
-| A mathematical question | [Results by question](results.html) starts with ten highlights and groups stronger and weaker versions. |
+| A mathematical question | [Results by question](results.html) starts with highlights and groups stronger and weaker versions. |
 | A numbered statement or a result from the notes | The [statement register](statements.html) gives its wording, status and source, including results without a Lean proof. |
 | A Lean name such as `landing` | [Search Lean](lemma-index.html) covers public definitions, theorems and lemmas in the chapters and the optional Mathlib development. Filter by section or kind. The old lemma links still work. |
 | A file, a private helper or a historical declaration | The [source index](sources.html) locates the file or declaration. Use **Used by** to follow a name into later arguments. |

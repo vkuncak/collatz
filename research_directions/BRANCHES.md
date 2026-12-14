@@ -76,7 +76,18 @@ The transfer to `jumps`, `landing` and `indexStep` in
 See [core replay](../lean/README.md#bounds-for-the-evaluators),
 [Mathlib replay](../lean-mathlib/README.md#how-many-visits),
 [guide](../guide/cycle_bound.md), [report](../research_report/cycle_bound.md).
-Next test the 16-row budget for $D=1.97$. Do not infer 98 from
+See [22b1d4d](https://github.com/vkuncak/collatz/commit/22b1d4d4a8cfa0129fdccca68538e9f2434c17ba) and
+[Pages](https://github.com/vkuncak/collatz/actions/runs/49186791029).
+
+[Local periods](landing-period-2026-12-13/LOCAL.md) need
+no external interval. `Lap.periods17` uses the standard Lean
+axioms. `Lap.periods23` adds one native check on 385 roots.
+[Guide](../guide/short_periods.md), [report](../research_report/local_periods.md)
+and [axioms](../lean-mathlib/local_periods_verification.txt)
+distinguish the two. The common one-row rule and `Plan.finish`
+let us bound the remaining distance instead of charging for
+all the early rows. Independently, two C++ programs agree on
+2,164,894 nodes. Next test the 16-row budget for $D=1.97$. Do not infer 98 from
 the scalar comparison alone. The rule must be checked at each
 root, recording any branch needing more than 128 bits.
 

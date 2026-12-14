@@ -7,6 +7,27 @@ built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
 The [manifest](lake-manifest.json) pins the corresponding Mathlib
 release candidate.
 
+## Bounds without an external interval
+
+Use [Periods17](CollatzAnalysis/Periods17.lean) for the theorem
+with just the standard axioms and [Periods23](CollatzAnalysis/Periods23.lean)
+for the stronger bound with one native check. Both reuse the
+existing kernel proof through $2^{22}$. Its initial build is
+longer than the new individual modules. The [small table](../lean/Collatz/SmallPlan.lean)
+is separate from the [computation](../lean/Collatz/SmallTrees.lean).
+
+```sh
+lake build CollatzAnalysis.Periods17
+lake build CollatzAnalysis.Periods23
+lake env lean CheckLocalPeriods.lean | diff -u local_periods_verification.txt -
+lake env leanchecker -v CollatzAnalysis.PlanPrice CollatzAnalysis.SmallGap
+lake env leanchecker -v CollatzAnalysis.Periods17 CollatzAnalysis.Periods23
+```
+
+[Proof map and independent checks](../research_directions/landing-period-2026-12-13/LOCAL.md).
+Kernel replay can recheck a proof using a native axiom but
+does not remove the trust in that axiom.
+
 ## How many visits?
 
 [VisitPrice](CollatzAnalysis/VisitPrice.lean) proves

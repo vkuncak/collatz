@@ -2,6 +2,8 @@
 
 [When is the multiplier enough to find a smaller source?](inverse_word.md) The longer inverse word test and the test on a suffix give a formal list of possible step and odd counts for short cycles with large minima.
 
+[How many jumps before a return to the start?](short_periods.md) Lean proves 17 with the standard axioms and 23 with one native calculation. Both use the local interval proof.
+
 [How much do the added ones matter?](return_charge.md) A sharp local estimate yields a tradeoff between shortcut steps and visits to $20\bmod27$.
 
 [What does a common return say about cycles and least counterexamples?](cycle_bound.md) This supplement separates the bound of 96 landings from the restricted convergence results beyond $2^{71}$.

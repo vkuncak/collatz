@@ -226,9 +226,15 @@ We adapted [the five relevant modules](https://github.com/vkuncak/collatz/tree/m
 from Marshall’s project under the [Apache 2.0 license](sources.html#gelfond-credit).
 The [logarithm bound and its application](results.html#r-period-log)
 have been checked in the local Mathlib project. This removes a
-separate logarithm assumption from the 96-landing proof. The full
-numerical result still uses the verified interval and finite checks
-outside Lean [NoLean].
+separate logarithm assumption from the period proofs.
+
+Using our own [interval verification](results.html#r-local-periods)
+through $2^{22}$, Lean proves 17 visits using the standard axioms
+and 23 with one `native_decide` check. At minimum $2^{71}$ we
+obtain 90, or 96 with 810 specified tree checks. **External
+inputs [NoLean].** The latter trees have been checked by two C++
+programs. Applying the larger bounds to every nontrivial cycle
+also uses [Bařina’s published interval](cite:barina2025).
 
 ## When does the multiplier predict a drop? {#crossing}
 

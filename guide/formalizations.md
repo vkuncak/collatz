@@ -85,3 +85,8 @@ The [five adapted modules](../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
 prove that logarithm estimate in the separate Mathlib project.
 See also the [older four-count comparison](../research_directions/related-work-notes-2026-12-12/03-hercher.md)
 for the distinction between local minima and landings.
+
+The [smaller bounds](short_periods.md) show what the imported
+logarithm argument and our own verified interval together give.
+The theorem for 17 has only the standard Lean axioms. Variable
+windows raise this to 23 with a single native check.

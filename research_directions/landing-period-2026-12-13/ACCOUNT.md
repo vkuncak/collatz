@@ -3,6 +3,8 @@
 [Guide](../../guide/cycle_bound.md) · [Report](../../research_report/cycle_bound.md)
 · [Sharp local estimate](SHARP.md) · [Original calculation for 96](PERIOD.md)
 
+For [17 and 23 visits](LOCAL.md) the local interval proof suffices.
+
 ## Exact scope of the proof
 
 Let $P>0$ be a shortcut period starting at the minimum $x>32$,

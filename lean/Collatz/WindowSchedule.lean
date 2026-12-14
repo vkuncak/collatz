@@ -1,5 +1,4 @@
-import Collatz.WindowBound
-import Collatz.Adjacent
+import Collatz.WindowRule
 
 /-!
 # From individual trees to a window of visits
@@ -80,153 +79,33 @@ theorem examples : ∀ i : Fin 12, ∀ k : Fin 4,
     test i (budget i/1000-k.val) := by decide +kernel
 
 /-!
-## Reaching the first event
+## Specializing the common rule
 
-Before a new visit or the first rise at residue 26, the
-integer charge cannot be positive. A rise there or a visit is
-therefore the first event requiring any budget. We find it by
-walking towards a known future visit. No bound on the distance
-to the visit is needed.
+Row $i$ starts with $B_i$ and permits $B_{i+j}$ after $j$
+arrivals. The proof for arbitrary tables (`one_row`) applies
+because the increment pays for a single visit and `Trees`
+covers exactly the exceptions to the one-climb bound.
 -/
 
-def Event (x : Nat) := arriving x=1 ∨ (x%27=26 ∧ x%2=1)
+def Window (i x : Nat) : Prop := Within (budget i) (fun j => budget (i+j)) x
 
-theorem nonpositive {x : Nat} (unit : x%3≠0) (quiet : ¬ Event x) :
-    cost (x%27) (x%2)≤0 := by
-  have eq : arriving x=(if residue (x%27) (x%2)=20 then 1 else 0) := by
-    rw [residue_eq]; rfl
-  have c : ∀ v : Fin 27, ∀ b : Fin 2, v.val%3≠0 →
-      (if residue v b=20 then 1 else 0)≠1 → ¬(v.val=26 ∧ b.val=1) →
-      cost v b≤0 := by decide +kernel
-  unfold Event at quiet
-  rw [eq] at quiet
-  exact c ⟨x%27,by omega⟩ ⟨x%2,by omega⟩ (by change x%27%3≠0; omega)
-    (fun a => quiet (.inl a)) (fun a => quiet (.inr a))
-
-theorem first_event {x t : Nat} (l : Large x) (pos : 0<t)
-    (hit : InS (walk t x)) :
-    ∃ n, arrivals n x=0 ∧ score n x≤0 ∧ Event (walk n x) := by
-  induction t generalizing x with
-  | zero => omega
-  | succ t ih =>
-    by_cases e : Event x
-    · exact ⟨0,rfl,Int.le_refl _,e⟩
-    have no : arriving x=0 := by
-      have a : arriving x≠1 := fun h => e (.inl h)
-      unfold arriving at a ⊢
-      split at a <;> simp_all
-    have ht : 0<t := by
-      cases t with
-      | zero =>
-        change T x%27=20 at hit
-        rw [arriving,ite_eq_left hit] at no
-        omega
-      | succ _ => omega
-    obtain ⟨n,a,b,d⟩ := ih (x:=T x) (l.after 1) ht hit
-    have g := nonpositive (x:=x) (l 0).2 e
-    exact ⟨n+1,by rw [arrivals,no,a],by rw [score]; omega,d⟩
-
-theorem factor {x : Nat} (v : x%27=26) :
-    ∃ r u, x+1=27*2^r*u ∧ u%2=1 := by
-  obtain ⟨r,u,f,odd⟩ := split_twos_odd (x:=(x+1)/27) (by omega)
-  exact ⟨r,u,by rw [Nat.mul_assoc,← f]; omega,odd⟩
-
-/-- The entire climb has no new arrivals and costs 585 per rise. -/
-theorem climb {x r u : Nat} (e : x+1=27*2^r*u) :
-    walk r x+1=27*3^r*u ∧ arrivals r x=0 ∧ score r x=585*(r:Int) := by
-  induction r generalizing x u with
-  | zero =>
-    rw [Nat.pow_zero] at e
-    exact ⟨e,rfl,by simp [score]⟩
-  | succ r ih =>
-    have v : x%27=26 := by rw [Nat.mul_assoc] at e; omega
-    rw [Nat.pow_succ',Nat.mul_assoc 27,Nat.mul_assoc 2] at e
-    have b : x%2=1 := by omega
-    have tv : T x%27=26 := by rw [← residue_eq,v,b]; decide
-    have nx : T x+1=27*2^r*(3*u) := by
-      rw [T,ite_eq_right (by omega : x%2≠0),Nat.mul_left_comm _ 3,Nat.mul_assoc 27]
-      omega
-    obtain ⟨a,h,g⟩ := ih nx
-    have d : cost 26 1=585 := by decide
-    refine ⟨?_,?_,?_⟩
-    · rw [Nat.pow_succ, Nat.mul_assoc, Nat.mul_assoc]
-      rw [Nat.mul_assoc] at a
-      exact a
-    · rw [arrivals,arriving,ite_eq_right (by omega : T x%27≠20),h]
-    · rw [score,v,b,d,g]
-      omega
-
-/-!
-## Regular cases and exceptional trees
-
-A step leaving 26 goes to 13. From 13 either parity gives a
-visit, and the two steps together cost at most 1170. We can
-take this visit if a climb of $r$ rises followed by these steps
-fits the next budget. Otherwise we have precisely one of the
-required trees.
--/
-
-def Window (i x : Nat) : Prop :=
-  ∃ t, 0<arrivals t x ∧ arrivals t x≤8 ∧
-    (budget i:Int)+score t x ≤ budget (i+arrivals t x)
-
-theorem after_fall {z : Nat} (a : z%27=26) (b : z%2=0) :
-    arrivals 2 z=1 ∧ score 2 z≤1170 := by
-  have c : T z%27=13 := by rw [← residue_eq,a,b]; decide
-  rcases Nat.mod_two_eq_zero_or_one (T z) with d|d <;>
-    simp only [arrivals,arriving,score,← residue_eq,a,b,d] <;> decide
+theorem row_checks {i : Nat} (trees : Trees) (early : i<12) :
+    RowChecks (budget i) (fun j => budget (i+j)) :=
+  fun r length hard => trees i r ⟨early,length,hard⟩
 
 theorem loop_window {x r u i : Nat} (trees : Trees) (early : i<12)
     (start : Bound x (budget i)) (e : x+1=27*2^r*u) (odd : u%2=1) :
-    Window i x := by
-  obtain ⟨length,small⟩ := root_width e odd start
-  obtain ⟨endpt,visits,gain⟩ := climb e
-  let g : Int := budget i+585*(r:Int)
-  have finish : ∃ t, 0<arrivals t (walk r x) ∧ arrivals t (walk r x)≤8 ∧
-      g+score t (walk r x)≤budget (i+arrivals t (walk r x)) := by
-    by_cases easy : budget i+585*r+1170≤budget (i+1)
-    · obtain ⟨a,b,_⟩ := forced endpt odd small g
-      obtain ⟨v,h⟩ := after_fall a b
-      refine ⟨2,by omega,by omega,?_⟩
-      rw [v]
-      unfold g
-      omega
-    have y := trees i r ⟨early,length,by omega⟩
-    obtain ⟨t,_,_,lo,hi,c⟩ := from_loop (limit:=fun j => budget (i+j))
-      (g:=g) endpt odd small y
-    exact ⟨t,lo,hi,c⟩
-  obtain ⟨t,lo,hi,c⟩ := finish
-  refine ⟨r+t,?_⟩
-  rw [arrivals_add,visits,Nat.zero_add,score_add,gain,← Int.add_assoc]
-  exact ⟨lo,hi,c⟩
+    Window i x :=
+  loop_row (row_checks trees early) start e odd
 
 theorem arriving_window {x i : Nat} (early : i<12) (hit : arriving x=1)
-    (unit : x%3≠0) : Window i x := by
-  have h : T x%27=20 := by unfold arriving at hit; split at hit <;> simp_all
-  have a := table (x%27) (x%2) (by omega) (by omega) (by omega)
-  rw [residue_eq,h] at a
-  have g : cost (x%27) (x%2)≤1170 := a
-  have d := increment early
-  exact ⟨1,by rw [arrivals,hit,arrivals]; decide,by rw [arrivals,hit,arrivals]; decide,
-    by rw [arrivals,hit,arrivals,Nat.add_zero,score,score]; omega⟩
+    (unit : x%3≠0) : Window i x :=
+  arriving_row (L:=fun j => budget (i+j)) (increment early) hit unit
 
-/-- One successful window from an arbitrary position with a
-known future visit. No return at the starting position is required. -/
 theorem one_window {x i : Nat} (trees : Trees) (early : i<12)
     (l : Large x) (future : ∃ t, 0<t ∧ InS (walk t x)) (start : Bound x (budget i)) :
-    Window i x := by
-  obtain ⟨t,pos,hit⟩ := future
-  obtain ⟨n,none,charge,e⟩ := first_event l pos hit
-  have v : Window i (walk n x) := by
-    rcases e with a|⟨a,_⟩
-    · exact arriving_window early a (l n).2
-    obtain ⟨r,u,f,odd⟩ := factor a
-    have b : Bound (walk n x) (budget i) := (start.after l n).weaken (by omega)
-    exact loop_window trees early b f odd
-  obtain ⟨m,lo,hi,c⟩ := v
-  refine ⟨n+m,?_⟩
-  rw [arrivals_add,none,Nat.zero_add,score_add]
-  exact ⟨lo,hi,by omega⟩
+    Window i x :=
+  one_row (row_checks trees early) (increment early) l future start
 
 /-!
 ## Restart until the twelfth row
@@ -242,16 +121,6 @@ $$
 This is why checking the first twelve rows can improve a bound
 for a much longer path.
 -/
-
-/-- Every later starting position has a future visit. -/
-def Recurrent (x : Nat) := ∀ n, ∃ t, 0<t ∧ InS (walk t (walk n x))
-
-theorem Recurrent.after {x : Nat} (r : Recurrent x) (t : Nat) :
-    Recurrent (walk t x) := by
-  intro n
-  have e : walk n (walk t x)=walk (t+n) x := (orbit_add T _ _ _).symm
-  rw [e]
-  exact r _
 
 theorem restart_aux {i x fuel : Nat} (trees : Trees) (early : i≤19)
     (room : 12≤i+fuel) (l : Large x) (again : Recurrent x)

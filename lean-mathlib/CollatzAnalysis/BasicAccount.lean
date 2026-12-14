@@ -40,13 +40,13 @@ theorem least_entry {r : List Entry} (ne : r ≠ []) :
       · exact d
       · exact h b f
 
-theorem payment_bound {e : Entry} (big : 2^71≤e.value) :
+theorem payment_bound {e : Entry} (big : 2048≤e.value) :
     payment e * e.value ≤ 2001/1000 := by
-  have h : (2:ℝ)^71≤e.value := by exact_mod_cast big
+  have h : (2048:ℝ)≤e.value := by exact_mod_cast big
   rw [payment,div_mul_eq_mul_div,div_le_iff₀ (by linarith only [h] : 0<(e.value:ℝ)-1)]
   linarith only [h]
 
-theorem pay_at_least {r : List Entry} {m : ℕ} (big : 2^71≤m)
+theorem pay_at_least {r : List Entry} {m : ℕ} (big : 2048≤m)
     (low : ∀ e ∈ r, m≤e.value) :
     (r.map payment).sum * m ≤ (2001/1000:ℝ)*r.length := by
   induction r with
@@ -55,7 +55,7 @@ theorem pay_at_least {r : List Entry} {m : ℕ} (big : 2^71≤m)
     have a := low e List.mem_cons_self
     have b := (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr a)
       (show 0≤payment e by
-        have h : (2:ℝ)^71≤e.value := by exact_mod_cast big.trans a
+        have h : (2048:ℝ)≤e.value := by exact_mod_cast big.trans a
         exact div_nonneg (by norm_num) (by linarith only [h]))).trans (payment_bound (big.trans a))
     have c := ih (fun f m => low f (List.mem_cons_of_mem _ m))
     rw [List.map_cons,List.sum_cons,List.length_cons,Nat.cast_add,Nat.cast_one,add_mul]
@@ -91,7 +91,7 @@ set_option maxRecDepth 4000
 set_option exponentiation.threshold 400
 
 /-- Growth from the least cut, with no search involved. -/
-theorem Account.growth {P O J : ℕ} {r : List Entry} (a : Account P O J r)
+theorem Account.growth {P O J M : ℕ} {r : List Entry} (a : Account P O J r M)
     (few : J≤97) {m : Entry} (mem : m∈r) :
     (P:ℝ)<2^68*((Nat.log 2 (m.value+1):ℝ)+2) := by
   let n := Nat.log 2 (m.value+1)
@@ -115,22 +115,22 @@ theorem Account.growth {P O J : ℕ} {r : List Entry} (a : Account P O J r)
   generalize rate^97=z at f bound
   linarith only [h,j,d,g,f,bound]
 
-theorem Account.small_value {P O J : ℕ} {r : List Entry} (a : Account P O J r)
+theorem Account.small_value {P O J M : ℕ} {r : List Entry} (a : Account P O J r M)
     (few : J≤97) {m : Entry} (mem : m∈r) (low : ∀ e ∈ r, m.value≤e.value) :
     Lam P O*m.value < 333 := by
-  have big := (a.good m mem).1
+  have big := a.base.trans (a.good m mem).1
   have h := pay_at_least big low
   rw [a.size] at h
   have pos : (0:ℝ)<m.value := by exact_mod_cast (show 0<m.value by omega)
   have j : (J:ℝ)≤97 := by exact_mod_cast few
   linarith only [h,j,mul_lt_mul_of_pos_right a.price pos]
 
-theorem Account.reduction {P O J : ℕ} {r : List Entry} (a : Account P O J r)
+theorem Account.reduction {P O J M : ℕ} {r : List Entry} (a : Account P O J r M)
     (few : J≤97) : P<2^77 ∧ 0<below (2^90) r := by
   obtain ⟨m,mem,low⟩ := least_entry a.nonempty
   have g := a.growth few mem
   have s := a.small_value few mem low
-  have big := (a.good m mem).1
+  have big := a.base.trans (a.good m mem).1
   have pos : (0:ℝ)<m.value := by exact_mod_cast (show 0<m.value by omega)
   have p : P<2*10^100 := by
     apply LandingLog.period_lt a.odd a.subset pos

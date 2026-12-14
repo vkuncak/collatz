@@ -280,15 +280,15 @@ and <a href="statements.html#note-N12">the cost per block in Bařina's tables</a
 <section class="topic" id="lit-inverse"><h2><a href="#lit-inverse">How do we compare two paths to the same value?</a></h2><p><a href="https://arxiv.org/abs/2512.13760v2">Liu</a><sup><a href="#ref-liu2025counting" title="Counting the Collatz numbers">89</a></sup> encodes predecessors by choices of divisions.
 Our <a href="https://github.com/vkuncak/collatz/blob/main/research_directions/related-work-notes-2026-12-12/08-liu.md">check of the encoding</a> finds a failure of uniqueness
 already at level one. <a href="https://arxiv.org/abs/math/0205002">Krasikov and Lagarias</a><sup><a href="#ref-krasikovlagarias2003" title="Bounds for the 3x+1 problem using difference inequalities">73</a></sup>
-give the stronger classical lower bound of order at least <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax0end-c209edb7ae" data-tex="X^{0.84}">X^{0.84}</span>
-for the number of predecessors up to <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax1end-aedc02aadc" data-tex="X">X</span> of a fixed positive target
+give the stronger classical lower bound of order at least <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex0end-c2d110175a" data-tex="X^{0.84}">X^{0.84}</span>
+for the number of predecessors up to <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex1end-0d42a9b22a" data-tex="X">X</span> of a fixed positive target
 prime to three. A large number of predecessors gives no immediate
 bound on the <strong>least</strong> one satisfying a first-return test.</p>
 <p><a href="https://doi.org/10.5281/zenodo.25063798">Frosio Roncalli</a><sup><a href="#ref-frosioroncalli2026inverse" title="Inverse minima, budgets, and coalescence certificates in the accelerated Collatz dynamics">52</a></sup> allows arbitrary
 meeting times in a descent criterion for the odd map.
 <a href="https://doi.org/10.5281/zenodo.23268751">Leen</a><sup><a href="#ref-leen2026synchronization" title="Exact rates in Collatz synchronization">85</a></sup> compares histories at equal
 shortcut time and equal odd count. <a href="results.html#r-best">Chapter 9</a>
-instead fixes the balance <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax2end-b552e4aff9" data-tex="2h-t">2h-t</span> for <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax3end-af26438d20" data-tex="h">h</span> rises in <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax4end-78900941d4" data-tex="t">t</span> steps.
+instead fixes the balance <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex2end-0076278b46" data-tex="2h-t">2h-t</span> for <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex3end-7ac7068c28" data-tex="h">h</span> rises in <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex4end-efb1c63d6e" data-tex="t">t</span> steps.
 We compare time first and break ties by the start.</p>
 <p>For <a href="results.html#r-new-states">first arrivals</a> from an interval we
 allow <strong>all</strong> times and odd counts. Count each endpoint once, even
@@ -316,7 +316,7 @@ windows at a <strong>fixed</strong> multiple of the initial cutoff. We
 then send that multiple to infinity. A maximum excursion
 record could depend on one start in the whole interval.
 The <a href="results.html#r-positive-tail">positivity proof</a> uses
-weights <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax5end-300165e8c3" data-tex="3/4,1/4">3/4,1/4</span> as a counting device. It controls actual
+weights <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex5end-ebbe49e2e4" data-tex="3/4,1/4">3/4,1/4</span> as a counting device. It controls actual
 overlaps of classes at different depths by splitting a word
 after a prescribed number of odd steps.</p>
 <p><a href="https://arxiv.org/abs/0910.1944">Theorems 3.2 and 5.4 of the same survey</a><sup><a href="#ref-arxiv0910.1944" title="Stochastic Models for the 3x+1 and 5x+1 Problems">70</a></sup>
@@ -326,19 +326,26 @@ curve</a> concerns the time needed to
 see high <strong>distinct destinations</strong> or large multipliers at
 inverse roots. Its normal law comes from iterating an inequality
 that compares two deadlines on the same roots. <a href="results.html#r-table-error">A separate counting argument</a>
-transfers the profile to all the actual rows below <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax6end-7c1d6311af" data-tex="2^t">2^t</span> run
-through column <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax7end-a55e7e994d" data-tex="t">t</span>. It uses the known parity parametrization
+transfers the profile to all the actual rows below <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex6end-f6df8c1f3d" data-tex="2^t">2^t</span> run
+through column <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex7end-cd7f944fea" data-tex="t">t</span>. It uses the known parity parametrization
 and takes special care to count each destination once.</p>
-<p><a href="https://doi.org/10.5281/zenodo.24912676">Lee, Theorem 7.1</a><sup><a href="#ref-zen24912676" title="Arithmetic Competition, Protected Inverse Trees, and Chronological Flux for the Collatz Map">83</a></sup> compares prefixes of <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax8end-3435853abd" data-tex="110110\ldots">110110\ldots</span>
-with paths using at most as many rises. We can mix blocks <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax9end-0464431a35" data-tex="110">110</span> and
-<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax10end-c005bb46c5" data-tex="1">1</span> in any order. We obtain the <a href="results.html#r-spaced-dominance">first two sources at fixed time</a>
+<p>Giving each distinct destination a weight equal to its value
+changes the sampling again. <a href="results.html#r-height-share">Log height divided by time</a>
+has a uniform limit in the growing table. This explains
+<a href="results.html#r-half-height">how a vanishing fraction of the values can carry half the sum</a>.
+This assertion is about the full set of destinations from an
+interval, with all repetitions removed. A density theorem for
+starting points does not directly give this distribution.</p>
+<p><a href="https://doi.org/10.5281/zenodo.24912676">Lee, Theorem 7.1</a><sup><a href="#ref-zen24912676" title="Arithmetic Competition, Protected Inverse Trees, and Chronological Flux for the Collatz Map">83</a></sup> compares prefixes of <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex8end-2b521d9e10" data-tex="110110\ldots">110110\ldots</span>
+with paths using at most as many rises. We can mix blocks <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex9end-2fea70e6d1" data-tex="110">110</span> and
+<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex10end-1338d5655f" data-tex="1">1</span> in any order. We obtain the <a href="results.html#r-spaced-dominance">first two sources at fixed time</a>
 and the <a href="results.html#r-odd-front">first two with a bound on rises</a>.
 Changing the clock changes the second source.</p>
 <p>In <a href="results.html#r-landing-ratio">Chapter 12</a> we prescribe the number
-of visits to <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax11end-c86ec7c93c" data-tex="20\bmod27">20\bmod27</span> instead. The two paths may use different
+of visits to <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex11end-d207130c4b" data-tex="20\bmod27">20\bmod27</span> instead. The two paths may use different
 numbers of steps and rises. For every return after the first, the
-same strict bound <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax12end-2b5b1a1063" data-tex="(3/2)^d/243">(3/2)^d/243</span> on the ratio of shifted starts is
-sharp when the smaller start takes <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax13end-a8d7c5a96a" data-tex="d">d</span> extra steps and the larger
+same strict bound <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex12end-fb6ebb6316" data-tex="(3/2)^d/243">(3/2)^d/243</span> on the ratio of shifted starts is
+sharp when the smaller start takes <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex13end-31b1e90a8c" data-tex="d">d</span> extra steps and the larger
 one has two rises before each fall. The witness uses Lee's repeated
 block followed by a final rise. The bounds in the other direction
 apply to all words with the stated spacing.</p>
@@ -347,7 +354,7 @@ steps, <a href="https://doi.org/10.5281/zenodo.24998185">Alhawarat and Schimmelp
 give an interval for the exponential rate of the density of distinct
 images. <a href="statements.html#guide-D22">Guide D22</a> combines their estimate with the entropy theorem of
 <a href="https://doi.org/10.5281/zenodo.23268832">Leen</a><sup><a href="#ref-leen2026tilted" title="Tilted 3-adic Syracuse laws: Absolute continuity, dimension and the limits of L2">87</a></sup> to attain the upper endpoint
-<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath9165cc4341b0859ax14end-4635360991" data-tex="0.9613731257\ldots">0.9613731257\ldots</span>. Counting first records of the balance gives a
+<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath895729fc419d016ex14end-b1a5110fa5" data-tex="0.9613731257\ldots">0.9613731257\ldots</span>. Counting first records of the balance gives a
 different problem in <a href="statements.html#guide-D23">D23</a>. These comparisons use the stated results of
 the cited manuscripts.</p></section>
 <section class="topic" id="lit-cycles"><h2><a href="#lit-cycles">What can a cycle word tell us?</a></h2><p><a href="https://geodesic.mathdoc.fr/item/RLINA_1978_8_64_3_a1/">Böhm and Sontacchi, Propositions 4–5</a><sup><a href="#ref-bohm1978" title="On the existence of cycles of given length in integer sequences like xₙ₊₁ = xₙ/2 if xₙ even, and xₙ₊₁ = 3xₙ + 1 otherwise">22</a></sup> write down the

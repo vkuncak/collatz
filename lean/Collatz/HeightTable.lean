@@ -131,11 +131,16 @@ $-\infty$. The [finite bounds](results.html#r-depth-rate)
 come from a quadratic whose weighted average after a shift
 we can compute exactly.
 
-## At the dividing line [NoLean]
+## At the dividing line
 
-The [written proof of the transition](results.html#r-depth-normal)
-places the value **halfway** between zero and $K$ when
-$x=\gamma t$. Moving by $z\sqrt{vt}$ from this center,
+The [midpoint theorem](results.html#r-depth-transfer) puts
+both limits **halfway** between zero and $K$ at
+$x=\gamma t$. It also allows any shift that becomes
+negligible compared with $\sqrt t$.
+
+## The whole curve [NoLean]
+
+[Moving](results.html#r-depth-normal) by $z\sqrt{vt}$ from this center,
 with $v=3(\log3)^2/16$, gives $K$ times the fraction of a
 standard normal distribution above $z$. Only the expansion
 of the two translations uses a binomial distribution. No
@@ -151,8 +156,17 @@ proves that **if** the probability of reaching a given
 score near the mean tends to $q$, **then** each scaled
 height statistic at that offset tends to $Kq$.
 At the center we need only $q=1/2$.
-It is this ordinary binomial probability that Lean
-takes as an explicit input (`CollatzAnalysis.Visits.BinomialLimit`).
+Lean uses an explicit premise for general offsets
+(`CollatzAnalysis.Visits.BinomialLimit`). At the center
+we can [prove the premise](results.html#r-table-center)
+directly. With $4m$ tosses, pair the chance of $3m-j$
+heads with that of $3m+1+j$ heads for each $0\le j\le3m$.
+The left member is always at least as large. Multiplying
+each difference by $2j+1$ and adding gives exactly one,
+because the mean is $3m$. The differences near the middle
+are small since each single probability goes to zero.
+The sum far away is small because of those large weights.
+So the two halves become equal.
 
 We first defined these statistics using the profile at
 each deadline. The next lesson [transfers the result](results.html#r-table-error)

@@ -282,6 +282,14 @@ transfers the profile to all the actual rows below $2^t$ run
 through column $t$. It uses the known parity parametrization
 and takes special care to count each destination once.
 
+Giving each distinct destination a weight equal to its value
+changes the sampling again. [Log height divided by time](results.html#r-height-share)
+has a uniform limit in the growing table. This explains
+[how a vanishing fraction of the values can carry half the sum](results.html#r-half-height).
+This assertion is about the full set of destinations from an
+interval, with all repetitions removed. A density theorem for
+starting points does not directly give this distribution.
+
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
 $1$ in any order. We obtain the [first two sources at fixed time](results.html#r-spaced-dominance)

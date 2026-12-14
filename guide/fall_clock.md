@@ -806,7 +806,8 @@ different small error in the requested height.
 
 The [classical binomial limit](../research_report/fall_clock.md#what-lean-needs-from-the-binomial-law)
 is the explicit premise `Visits.BinomialLimit`. At the
-center the premise asks only for $q=1/2$. The [finite comparison](../lean-mathlib/CollatzAnalysis/BinomialBounds.lean)
+center a [direct pairing proof](../research_report/fall_clock.md#a-direct-proof-at-the-center)
+gives $q=1/2$ without any input. The [finite comparison](../lean-mathlib/CollatzAnalysis/BinomialBounds.lean)
 uses no limit theorem. It accounts for the fact that different
 inverse paths can reach the same root.
 
@@ -829,8 +830,8 @@ examples](../research_directions/height-front-2026-12-14/central.txt) are
 | 5 | 1,048,576 | 20 | 14,348,907 | 20,360 | 0.26570 |
 
 **Theorem.** $H_n(27/256)^n\to K/2$. The
-[Lean proof](../lean-mathlib/CollatzAnalysis/FiniteLimits.lean)
-takes the ordinary binomial midpoint as an explicit input.
+[Lean proof](../lean-mathlib/CollatzAnalysis/BinomialMidpoint.lean)
+includes the midpoint limit for the biased coin.
 The small table illustrates the normalization. It gives no
 error bar for $K$.
 
@@ -878,3 +879,54 @@ is governed by $Q_t$, the profile average of $U_t^2$.
 
 **Open question** How far can this estimate of the central
 count be extended past the binary precision of the starts?
+
+## Almost all the values carry half the sum
+
+Imagine sorting the different entries in the table and
+throwing the largest ones away. Could we lose half the sum
+while keeping nearly all the entries?
+
+**Theorem.** Take $256^n$ starts beginning at zero, give
+each $8n$ shortcut steps, and keep the starting column.
+Count every different value once. Keeping only values
+**strictly below** $432^n$ leaves a proportion tending to
+one by count and one half by sum. [Lean checks both](../lean-mathlib/CollatzAnalysis/HalfHeight.lean).
+Here are the [first two splits](../research_directions/height-front-2026-12-14/central.txt).
+
+| Starts | Steps | Cut | Values kept | Sum kept |
+|---:|---:|---:|---:|---:|
+| 256 | 8 | 432 | 318 of 376 | 53,225 of 112,993 |
+| 65,536 | 16 | 186,624 | 90,515 of 100,002 | 4,776,454,074 of 9,661,510,581 |
+
+We can explain this by charging each value $y$ a fee equal
+to its height, with a cap of $Ne^x$. Raising $x$ slightly
+increases the fee only for values above the cap. This is
+exactly where the earlier **count** of high values helps.
+
+In the inverse profile the capped sum, scaled by $N^2$, is
+$
+ J_t(x)=\tfrac12\operatorname{avg}\big[U_t^2-(U_t-e^x)_+^2\big].
+$
+The derivative is the familiar $e^xE_t(e^x)$. On the long
+interval from $0$ to $\gamma t$ it is close to $K$ away
+from the ends. Farther to the right it becomes small. In
+the actual table we must subtract the capped fees of the
+discarded values. That correction and the rounding error are
+both small compared with $tN^2$ when $2^t=o(N\sqrt{t+1})$.
+
+As a result, the share of the sum below $Ne^{bt}$ tends to
+$b/\gamma$ for $0\le b\le\gamma$. Taking $b=\gamma/2$
+explains the unusual cutoff above. Even the discarded
+count grows as $K(4096/27)^n$.
+
+### Which mean are we taking?
+
+The sum of the distinct values is asymptotic to
+$\gamma KtN^2$. There are about $CN$ of them, so the
+mean is about $(\gamma K/C)tN$. If we keep only values at
+least $R=Ne^{bt}$ with $0<b<\gamma$, their mean is about
+$(\gamma-b)tR$. Both unknown constants have canceled.
+See the [proofs](../research_report/fall_clock.md#two-different-means).
+
+**Open question** Are heights spread across the same range
+if we keep only the entries first reached at the last step?

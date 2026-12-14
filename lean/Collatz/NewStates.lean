@@ -44,7 +44,7 @@ only $20\to10$ can give a new number at step 6, and 10 is
 indeed new. At step 7 we have $10\to5$, already in the
 initial column. The table has closed. All 15 numbers have
 their successors among those 15. See the check
-(`FirstRows.eight_starts`) in the final lesson.
+(`FirstRows.eight_starts`) in [the lesson on high values](results.html#r-two-tails).
 
 </details>
 

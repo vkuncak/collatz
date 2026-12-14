@@ -30,6 +30,13 @@ import CollatzAnalysis.TableEstimate
 import CollatzAnalysis.BinomialPeak
 import CollatzAnalysis.HighWords
 import CollatzAnalysis.FiniteLimits
+import CollatzAnalysis.BinomialPairs
+import CollatzAnalysis.BinomialMidpoint
+import CollatzAnalysis.ClippedProfile
+import CollatzAnalysis.ProfileSlope
+import CollatzAnalysis.HeightMass
+import CollatzAnalysis.MeanHeight
+import CollatzAnalysis.HalfHeight
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -363,3 +370,73 @@ import CollatzAnalysis.FiniteLimits
 #print axioms CollatzAnalysis.Table.central_exp
 #print axioms CollatzAnalysis.Table.central_eq
 #print axioms CollatzAnalysis.Table.central_limit
+#print axioms CollatzAnalysis.Visits.left_wins
+#print axioms CollatzAnalysis.Visits.mass_mean
+#print axioms CollatzAnalysis.Visits.pairs
+#print axioms CollatzAnalysis.Visits.pair_sum
+#print axioms CollatzAnalysis.Visits.pair_moment
+#print axioms CollatzAnalysis.Visits.difference_nonneg
+#print axioms CollatzAnalysis.Visits.difference_bound
+#print axioms CollatzAnalysis.Visits.four_top
+#print axioms CollatzAnalysis.Visits.peak_zero
+#print axioms CollatzAnalysis.Visits.difference_zero
+#print axioms CollatzAnalysis.Visits.four_identity
+#print axioms CollatzAnalysis.Visits.four_limit
+#print axioms CollatzAnalysis.Visits.bin_oscillation
+#print axioms CollatzAnalysis.Visits.bin_modulus
+#print axioms CollatzAnalysis.Visits.middle_step
+#print axioms CollatzAnalysis.Visits.middle_near
+#print axioms CollatzAnalysis.Visits.middle_limit
+#print axioms CollatzAnalysis.Visits.binomial_midpoint
+#print axioms CollatzAnalysis.Visits.central_unconditional
+#print axioms CollatzAnalysis.Visits.table_midpoint
+#print axioms CollatzAnalysis.Table.test_clip
+#print axioms CollatzAnalysis.Table.plus_square
+#print axioms CollatzAnalysis.Table.clip_deriv
+#print axioms CollatzAnalysis.Table.clipped_deriv
+#print axioms CollatzAnalysis.Table.between
+#print axioms CollatzAnalysis.Table.clipped_change
+#print axioms CollatzAnalysis.Table.clip_nonneg
+#print axioms CollatzAnalysis.Table.clipped_zero
+#print axioms CollatzAnalysis.Table.clipped_bound
+#print axioms CollatzAnalysis.Table.clipped_final
+#print axioms CollatzAnalysis.Table.buffer_pos
+#print axioms CollatzAnalysis.Table.buffer_top
+#print axioms CollatzAnalysis.Table.buffer_small
+#print axioms CollatzAnalysis.Table.buffer_clear
+#print axioms CollatzAnalysis.Table.segment
+#print axioms CollatzAnalysis.Table.before
+#print axioms CollatzAnalysis.Table.after
+#print axioms CollatzAnalysis.Table.initial_zero
+#print axioms CollatzAnalysis.Table.clipped_limit
+#print axioms CollatzAnalysis.Table.half_square_limit
+#print axioms CollatzAnalysis.Table.square_limit
+#print axioms CollatzAnalysis.Table.clip_scale
+#print axioms CollatzAnalysis.Table.split_sum
+#print axioms CollatzAnalysis.Table.lower_error
+#print axioms CollatzAnalysis.Table.Fits.mass_error
+#print axioms CollatzAnalysis.Table.Fits.mass_transfer
+#print axioms CollatzAnalysis.Table.Fits.sum_limit
+#print axioms CollatzAnalysis.Table.Fits.negligible
+#print axioms CollatzAnalysis.Table.Fits.lower_limit
+#print axioms CollatzAnalysis.Table.Fits.uniform
+#print axioms CollatzAnalysis.Table.half_height
+#print axioms CollatzAnalysis.Table.count_one
+#print axioms CollatzAnalysis.Table.Fits.size
+#print axioms CollatzAnalysis.Table.Fits.mean
+#print axioms CollatzAnalysis.Table.scaled_below
+#print axioms CollatzAnalysis.Table.Fits.few
+#print axioms CollatzAnalysis.Table.sum_parts
+#print axioms CollatzAnalysis.Table.Fits.upper_mean
+#print axioms CollatzAnalysis.Table.eight_top
+#print axioms CollatzAnalysis.Table.eight_start
+#print axioms CollatzAnalysis.Table.eight_exp
+#print axioms CollatzAnalysis.Table.eight_cut
+#print axioms CollatzAnalysis.Table.eight_count
+#print axioms CollatzAnalysis.Table.eight_sum
+#print axioms CollatzAnalysis.Table.large_rare
+#print axioms CollatzAnalysis.Table.sample_nonempty
+#print axioms CollatzAnalysis.Table.small_many
+#print axioms CollatzAnalysis.Table.small_half
+#print axioms CollatzAnalysis.Table.half_the_sum
+#print axioms CollatzAnalysis.Table.large_count

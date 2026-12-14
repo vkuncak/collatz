@@ -58,6 +58,10 @@
     {
       "path": "Collatz/RootPath.lean",
       "title": "Where one word can land"
+    },
+    {
+      "path": "Collatz/HeightShare.lean",
+      "title": "Almost all the values carry half the sum"
     }
   ],
   "expected_exercises": [

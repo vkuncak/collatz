@@ -41,6 +41,7 @@ import Collatz.WordCredit
 import Collatz.WordRoot
 import Collatz.HeightTable
 import Collatz.RootPath
+import Collatz.HeightShare
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -478,4 +479,5 @@ import Collatz.RootPath
 #print axioms Collatz.ResidueProduct.seen_word
 #print axioms Collatz.ResidueProduct.profile_witness
 #print axioms Collatz.ResidueProduct.sixteen
+#print axioms Collatz.FirstRows.split_sixteen
 #print axioms Collatz.Modification.count_by_weight

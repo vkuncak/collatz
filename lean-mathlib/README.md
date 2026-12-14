@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [332 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [402 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -104,13 +104,34 @@ error bound for the sum of heights applies at every deadline.
 [BinomialPeak](CollatzAnalysis/BinomialPeak.lean) and
 [HighWords](CollatzAnalysis/HighWords.lean) bound the scaled
 count error uniformly in the threshold. [FiniteLimits](CollatzAnalysis/FiniteLimits.lean)
-transfers the three limiting regimes. At the center only
-the ordinary binomial midpoint is needed as input.
+transfers the three limiting regimes. [BinomialPairs](CollatzAnalysis/BinomialPairs.lean)
+and [BinomialMidpoint](CollatzAnalysis/BinomialMidpoint.lean)
+give a direct proof at the center including shifts $o(\sqrt t)$.
+See `Visits.central_unconditional` for the $16^n$ starts.
 
 ```sh
 lake build CollatzAnalysis.FiniteLimits
 lake env leanchecker -v CollatzAnalysis.ProgressionSum CollatzAnalysis.RootEnvelope CollatzAnalysis.WordBudget CollatzAnalysis.TableEstimate
 lake env leanchecker -v CollatzAnalysis.BinomialPeak CollatzAnalysis.HighWords CollatzAnalysis.FiniteLimits
+```
+
+### How the sum is distributed
+
+[ClippedProfile](CollatzAnalysis/ClippedProfile.lean) differentiates the
+capped weight and [ProfileSlope](CollatzAnalysis/ProfileSlope.lean)
+obtains its limiting slope from the two outer bounds.
+[HeightMass](CollatzAnalysis/HeightMass.lean) transfers it to
+the actual union and [MeanHeight](CollatzAnalysis/MeanHeight.lean)
+compares two arithmetic means. [HalfHeight](CollatzAnalysis/HalfHeight.lean)
+gives the example $256^n$ versus $432^n$ in `Table.half_the_sum`,
+with no hypotheses. In `Table.large_count` the premise identifies
+$K$. Use `Tilt.positive_tails` for its existence and positivity.
+
+```sh
+lake build CollatzAnalysis.BinomialMidpoint CollatzAnalysis.HalfHeight
+lake env leanchecker -v CollatzAnalysis.BinomialPairs CollatzAnalysis.BinomialMidpoint
+lake env leanchecker -v CollatzAnalysis.ClippedProfile CollatzAnalysis.ProfileSlope CollatzAnalysis.HeightMass CollatzAnalysis.MeanHeight CollatzAnalysis.HalfHeight
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
 ### Optional native check for the uniform counter

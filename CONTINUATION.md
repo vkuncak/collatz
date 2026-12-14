@@ -38,7 +38,7 @@ constant refinements is in progress.
 now has a Lean proof. The two profile statistics have the
 same transition under the classical binomial limit as an
 explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
-and [332 checked statements](lean-mathlib/clock_verification.txt)
+and [402 checked statements](lean-mathlib/clock_verification.txt)
 including the preceding development.
 
 [PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
@@ -51,11 +51,27 @@ now answers Chapter 13's question for $N=2^t$ and more generally
 when $2^t=o(N\sqrt{t+1})$. [RootPath](lean/Collatz/RootPath.lean)
 and the seven new [Mathlib modules](lean-mathlib/README.md#estimates-for-the-actual-table)
 passed kernel replay. The [core checks](lean/fall_clock_verification.txt)
-now cover 437 statements. At the center the count above or at
+now cover 438 statements. At the center the count above or at
 $27^n$ from $16^n$ starts through $4n$ steps grows as
-$(K/2)(256/27)^n$. Prove the remaining binomial midpoint input
-directly. For the mean height, use the quadratic estimates on
-the normalized tail to identify the slope of $Q_t$.
+$(K/2)(256/27)^n$. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49267767844)
+passed at `0d0a8dc791ec42abe4c69a50b3c9897dbb831fe1`.
+
+The [pairing argument](research_report/fall_clock.md#a-direct-proof-at-the-center)
+proves the midpoint input unconditionally. The [law for sums](research_report/fall_clock.md#almost-all-the-values-carry-half-the-sum)
+uses only the outer estimates and gives a second answer to
+what a high table looks like. Equal fractions of the log
+height interval carry equal shares of the sum. The mean of
+the very high values loses both unknown constants. See
+[the Mathlib checks](lean-mathlib/README.md#how-the-sum-is-distributed).
+
+**Priority reassessment.** The overall average gives a new
+question about the first time of a discovery. Check whether
+the increments of $Q_t$ are decreasing by the two-branch
+comparison. Their mean has a positive limit. Try transporting
+both the capped increment and its complement under the same
+comparison, and relate the distribution at one time to the
+aggregate law. This concerns time and height, not changes to
+a numerical constant.
 
 ## 14 December 2026 · Height and iteration depth
 

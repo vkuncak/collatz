@@ -257,7 +257,7 @@ $$
 $$
 Taking $t=4n$ makes everything integral.
 
-**Theorem under the binomial midpoint hypothesis.** Multiply
+**Theorem.** Multiply
 the central count by $(27/256)^n$. The result tends to
 $K/2$, where $K$ is exactly the [positive coefficient](results.html#r-two-tails)
 from the inverse profile. See [the Lean theorem](results.html#r-table-center).
@@ -289,7 +289,8 @@ For $N=2^t$, the error in the scaled count tends to zero.
 The earlier limits on either side of the transition therefore
 apply to this actual table, too. Inside the transition the
 [binomial input](results.html#r-depth-transfer) gives the
-value of the limit.
+value of the limit. At the center the preceding pairing
+argument proves everything we need in Lean.
 
 **Open question** Can one go far enough beyond the binary
 precision of the starts to handle $t$ a fixed factor larger

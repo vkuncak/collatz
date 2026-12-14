@@ -1818,8 +1818,8 @@ $d/\sqrt t\to0$. For each $B>K$ we can choose a fixed $a$.
 The upper limiting bound is $Bq$ and the lower one is
 $K-B(1-q)$. Letting $B$ decrease to $K$ proves the transfer.
 At $u=z\sqrt v$, de Moivre–Laplace supplies $q=1-\Phi(z)$.
-Only that last identification is external. The midpoint
-needs only the single case $u=0$, $q=1/2$.
+The general identification is external. At the midpoint the
+[pairing argument](#a-direct-proof-at-the-center) proves the input in Lean.
 
 ## High values in an actual table
 
@@ -1845,7 +1845,7 @@ Take $s=\exp(x_t)$ with $x_t\to\infty$. The limit of $sH/N$
 is $K$ if $(\gamma t-x_t)/\sqrt{t+1}\to+\infty$, zero if
 it tends to $-\infty$ and $K(1-\Phi(z))$ if
 $x_t=\gamma t+z\sqrt{vt}+o(\sqrt t)$. The [transfer](../lean-mathlib/CollatzAnalysis/FiniteLimits.lean)
-checks all three cases. Only the last uses an external binomial
+checks all three cases. Only the last with $z\ne0$ uses an external binomial
 limit.
 
 ### One estimate for counts and sums
@@ -1949,7 +1949,8 @@ The theorem at $z=0$ gives
 $
                   (27/256)^n H_n\longrightarrow K/2 .
 $
-Only the binomial midpoint is used by [central_limit](../lean-mathlib/CollatzAnalysis/FiniteLimits.lean).
+The [midpoint proof](../lean-mathlib/CollatzAnalysis/BinomialMidpoint.lean)
+discharges the last hypothesis of [central_limit](../lean-mathlib/CollatzAnalysis/FiniteLimits.lean).
 [Small tables and independent checks](../research_directions/height-front-2026-12-14/README.md)
 illustrate the scale.
 
@@ -1963,3 +1964,138 @@ record or its time.
 
 **Open question** Can the central transition be proved when
 $t/\log_2 N$ tends to a fixed number larger than one?
+
+### A direct proof at the center
+
+For $4m$ trials with success probability $3/4$ pair the masses
+$L_j=p_{4m}(3m-j)$ and $R_j=p_{4m}(3m+1+j)$ for $0\le j\le3m$,
+with masses outside the support zero. Each $L_j\ge R_j$.
+At $j=0$ use the mode. To advance one step when $j+1<m$, use
+$p_{4m}(k+1)/p_{4m}(k)=3(4m-k)/(k+1)$ and
+$
+ 9(m-j-1)(m+j+1)\le(3m-j)(3m+j+2).
+$
+Beyond this the right side of the pair is zero. The masses
+sum to one and have mean $3m$, hence
+$
+ \sum_{j=0}^{3m} (2j+1)(L_j-R_j)=1.
+$
+For any fixed positive integer $J$, by splitting at $J$ and
+using the single-mass bound for the first part we have
+$
+ 0\le D_m=\sum_{j=0}^{3m}(L_j-R_j)\le
+ 2J/\sqrt{4m+1}+1/J.
+$
+Thus $D_m\to0$, and the chance of at least $3m$ successes
+is $(1-D_m)/2+L_0\to1/2$. See [BinomialPairs](../lean-mathlib/CollatzAnalysis/BinomialPairs.lean).
+
+Scores lie on a lattice of spacing $\log3$. Changing the
+threshold from $x$ to $y$ changes the upper-tail probability
+by at most $(1+|y-x|/\log3)2/\sqrt{n+1}$. In particular the
+probability at the mean changes by at most $4/\sqrt{n+1}$ over
+one new toss by conditioning on that toss. This covers the
+three steps after each multiple of four and all displacements
+$o(\sqrt n)$. The [unconditional Lean theorem](../lean-mathlib/CollatzAnalysis/BinomialMidpoint.lean)
+gives the limit $K/2$ for the scaled count under the stated
+growth condition, even if the central threshold is multiplied
+by any fixed positive number. The elementary binomial limit
+itself is classical.
+
+## Almost all the values carry half the sum
+
+For $N=256^n$ take all starts $0\le x<N$ and all shortcut times
+$0\le i\le8n$. In the set $V=V_{N,8n}$ keep each value just
+once and let $A=\{y\in V:y<432^n\}$. Then
+$
+ \frac{|A|}{|V|}\longrightarrow 1,\qquad
+ \frac{\sum_{y\in A} y}{\sum_{y\in V} y}\longrightarrow\frac12,
+ \qquad |V\setminus A|\sim K(4096/27)^n.
+$
+All three are consequences of the following more general laws.
+See [HalfHeight](../lean-mathlib/CollatzAnalysis/HalfHeight.lean) for
+the specialization, [the first examples](../research_directions/height-front-2026-12-14/central.txt)
+for scale, and [Chapter 13](../lean/book/Chapter13.html) for the intuition.
+
+### The second moment of the best multiplier
+
+Write $C_t=\operatorname{avg}U_t$, $Q_t=\operatorname{avg}U_t^2$,
+where the average uses one complete ternary period. Define
+$
+ J_t(x)=\tfrac12\operatorname{avg}\big[U_t^2-(U_t-e^x)_+^2\big].
+$
+Its derivative at every real $x$ is $e^x E_t(e^x)$, between
+zero and one. The square on the positive part is what makes
+the derivative exist at the knots. Since $1\le U_t\le(3/2)^t$,
+$J_t(0)=C_t-1/2$ stays bounded and $J_t(t\log(3/2))=Q_t/2$.
+
+**Claim.** For $b\ge0$, $J_t(bt)/t\to K\min(b,\gamma)$.
+For any fixed $0\le a<b\le\gamma$ remove a length
+$m=\lfloor(t+1)^{3/4}\rfloor$ from both ends of $[at,bt]$.
+By the mean value theorem the change over the remaining interval
+is $((b-a)t-2m)J_t'(x_t)$ at an interior point. There $x_t\to\infty$
+and $(\gamma t-x_t)/\sqrt{t+1}\to+\infty$, so the derivative tends
+to $K$. Restoring the ends costs at most $2m=o(t)$. For
+$\gamma\le a<b$ the same argument gives limiting slope zero.
+Split at $\gamma$ to obtain the claim. In particular
+$
+                  Q_t/t\longrightarrow 2\gamma K.
+$
+See [ClippedProfile](../lean-mathlib/CollatzAnalysis/ClippedProfile.lean)
+and [ProfileSlope](../lean-mathlib/CollatzAnalysis/ProfileSlope.lean).
+No identification of the transition at the center enters this argument.
+
+### A uniform law on the log scale
+
+Assume $t\to\infty$ and $2^t=o(N\sqrt{t+1})$ with $N=N(t)>0$.
+Let $V=V_{N,t}$. Applying the [sum estimate](#one-estimate-for-counts-and-sums)
+and dividing by $tN^2$ gives
+$
+ \frac{\sum_{y\in V}y}{tN^2}\longrightarrow\gamma K.
+$
+For $R=Ne^x$ apply the same estimate with
+$f(y)=\min(y,R)$ and $F(y)=(y^2-(y-R)_+^2)/2$. Its model
+is $N^2 J_t(x)$ with error at most $5(N+t/4)2^{t+1}=o(tN^2)$.
+Exactly
+$
+ \sum_{y\in V}\min(y,R)=\sum_{y\in V,\ y<R}y+R H(N,t,e^x).
+$
+The final term divided by $tN^2$ tends to zero uniformly in
+$x$ since $e^xH/N$ is uniformly bounded by the count estimate.
+At $x=bt$ we conclude
+$
+ \frac{\sum_{y\in V,\ y<Ne^{bt}}y}{tN^2}\longrightarrow K\min(b,\gamma),
+ \qquad
+ \frac{\sum_{y\in V,\ y<Ne^{bt}}y}{\sum_{y\in V}y}\longrightarrow
+ \frac{\min(b,\gamma)}{\gamma}
+ \qquad (b\ge0).
+$
+This is [HeightMass](../lean-mathlib/CollatzAnalysis/HeightMass.lean).
+Thus sampling the distinct destinations with probability proportional
+to their height gives the uniform limit on $[0,\gamma]$ for
+$\log(y/N)/t$. Zero has weight zero. Negative arguments follow by
+comparison with $b=0$. An inclusive cut has the same limit by
+squeezing between nearby strict cuts.
+
+### Two different means
+
+At $s=1$ the count estimate gives $|V|/N\to C$ since all
+$N$ smaller values occur initially. Hence the arithmetic mean
+of the distinct destinations divided by $tN$ tends to $\gamma K/C$.
+The fraction of entries at least $R=Ne^{bt}$ tends to zero for
+every fixed $b>0$. For $0<b<\gamma$ their count is asymptotic
+to $KNe^{-bt}$. This tends to infinity by the growth condition.
+Their sum is asymptotic to $K(\gamma-b)tN^2$ by subtraction.
+So their mean divided by $tR$ tends to $\gamma-b$. See
+[MeanHeight](../lean-mathlib/CollatzAnalysis/MeanHeight.lean).
+For $t=8n$, $N=2^t$, $b=\gamma/2$, the threshold is exactly
+$432^n$, giving the announced split.
+
+These are deterministic laws for the union of columns. The
+[comparison with trajectory and inverse-tree statistics](#comparison-with-the-inverse-tree-literature)
+applies here too. The new ingredient in the argument is to use
+a capped weight with the scaled count as its derivative, after
+removing repeats across rows and times. The laws give no bound
+on a single exceptional trajectory beyond what the sum implies.
+
+**Open question** When we restrict the sum to the destinations
+first seen at a particular time, where does their weight lie?

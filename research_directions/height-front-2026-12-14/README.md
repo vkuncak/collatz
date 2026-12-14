@@ -48,15 +48,27 @@ The [script](central.py) compares direct iteration with
 insertion of the affine progression for each word, including
 ties and empty samples, for 1,941 choices of cutoff,
 threshold and deadline. It then uses direct iteration alone
-for the five central tables. The examples test conventions.
+for the five central tables and two splits by height. The examples test conventions.
 They do not establish the limit or estimate its error.
+
+## What changes when we sum the values?
+
+The [midpoint](../../lean-mathlib/CollatzAnalysis/BinomialMidpoint.lean)
+no longer needs an external input. A second argument uses
+only the estimates away from the middle. The area under
+the normalized count determines the sum of the different
+values, by [differentiating the capped weight](../../research_report/fall_clock.md#the-second-moment-of-the-best-multiplier).
+For $256^n$ starts through step $8n$, [almost all the values
+carry half the sum](../../lean-mathlib/CollatzAnalysis/HalfHeight.lean).
+The $432^n$ cut is chosen halfway along the log-height interval.
+The discarded values have a particularly simple [mean](../../research_report/fall_clock.md#two-different-means).
 
 ## Questions to separate
 
 - Can the same law hold when the deadline exceeds the bit length
   by a fixed fraction?
-- The number of distinct values is of order $N$ in this range.
-  What is their sum? Compare typical heights sampled uniformly
-  and with probability proportional to height.
+- Is the weight of the new values at each late step close to
+  a fixed fraction of the squared cutoff? How does their log
+  height depend on their exact discovery time?
 - Can a rising record control any one of these counts?
   Keep the same starts and the same clock in either comparison.

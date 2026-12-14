@@ -1,7 +1,7 @@
 """Reproduce the small tables and compare two exact counting methods.
 
 No probabilistic sampling. The printing of the normalized count is
-the only floating-point operation.
+the only floating-point operation. All splits use strict lower cuts.
 """
 from fractions import Fraction
 from itertools import product
@@ -95,3 +95,10 @@ if __name__ == "__main__":
         high = sum(y >= l for y in ys)
         print(f"{j:2d}{n:10d}{t:8d}{l:13d}{len(ys):11d}{sum(ys):16d}"
               f"{high:8d}    {high * (27/256)**j:.8f}")
+    print(" n    starts  steps      cut   below    total    sum below       sum total")
+    for j in range(1, 3):
+        n, t, l = 256**j, 8*j, 432**j
+        ys = forward(n, t)
+        small = {y for y in ys if y < l}
+        print(f"{j:2d}{n:10d}{t:7d}{l:9d}{len(small):8d}{len(ys):9d}"
+              f"{sum(small):13d}{sum(ys):16d}")

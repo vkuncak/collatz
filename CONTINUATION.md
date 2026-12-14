@@ -35,8 +35,8 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-Thirty-nine core modules including `ClockExamples` and `TwoLandings` passed
-kernel replay, including 365 [axiom checks](lean/fall_clock_verification.txt).
+Forty-two core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 389 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
@@ -73,7 +73,7 @@ The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-t
 are now formal. In a bounded band the latest times eventually
 follow an actual lap with maximal steps per fall. An escaping
 band has multipliers tending to infinity. The
-[57 Mathlib results](lean-mathlib/clock_verification.txt)
+[76 Mathlib results](lean-mathlib/clock_verification.txt)
 include a uniform log correction and a test of eventual repetition by
 a single low multiplier. These use no external computation.
 
@@ -123,10 +123,20 @@ counts escaping tails and is the same on all three clocks.
 [The finite table](research_directions/fall-clock-2026-12-14/frontier.txt)
 suggests about 59 distinct extra shortcut states per 100 starts.
 
-Next ask how many states appear by a deadline growing with the
-cutoff. Study the inverse tree of each destination for fixed
-deadlines and use the prefix estimate to control later discoveries.
-Keep this separate from counting the full infinite union.
+[The limit law](research_report/fall_clock.md#a-limit-law-for-the-union-of-growing-columns)
+answers the growing-window question. For every $N,h\to\infty$
+with $h^{20}/N\to0$, the number of distinct shortcut values per
+start tends to the same computable constant. Average the largest
+inverse multiplier over one ternary period at fixed time.
+Use the active-word bound on all later discoveries. The
+[limit](lean-mathlib/CollatzAnalysis/VolumeLimit.lean) also
+applies below each fixed rational multiple of the cutoff.
+
+Next study how the height distribution constrains large
+records and what changes on the compressed clocks. Distinguish
+a fixed shortcut budget with marked states from a fixed
+number of actual jumps. Keep these questions separate from
+counting the full infinite union.
 
 [Reassessment and next questions](research_directions/fall-clock-2026-12-14/PRIORITIES.md)
 separate how to choose candidate starts, what forces the length

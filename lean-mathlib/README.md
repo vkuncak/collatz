@@ -30,10 +30,20 @@ for the all-starts first-drop result.
 with exactly the starts changed by the map in Chapter 7. It uses
 neither a delay record nor a native computation.
 
+[VolumeTail](CollatzAnalysis/VolumeTail.lean) applies that comparison
+to sources of new destinations. [VolumeLimit](CollatzAnalysis/VolumeLimit.lean)
+proves convergence of the distinct-state ratio as both cutoffs grow
+with $h^{20}/N\to0$. The limit is the supremum of computable
+finite averages with an explicit error estimate.
+[HeightSample](CollatzAnalysis/HeightSample.lean) obtains the height
+distribution below each fixed rational multiple of $N$.
+
 ```sh
 lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
+lake build CollatzAnalysis.HeightSample
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
+lake env leanchecker -v CollatzAnalysis.VolumeTail CollatzAnalysis.VolumeLimit CollatzAnalysis.HeightSample
 ```
 
 ### Optional native check for the uniform counter

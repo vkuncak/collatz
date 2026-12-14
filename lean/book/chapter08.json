@@ -94,6 +94,18 @@
     {
       "path": "Collatz/IndexRate.lean",
       "title": "Changing the starting set when we switch to indices"
+    },
+    {
+      "path": "Collatz/InverseProfile.lean",
+      "title": "How small a start can reach a given value?"
+    },
+    {
+      "path": "Collatz/ProfileVolume.lean",
+      "title": "Adding up the reachable intervals"
+    },
+    {
+      "path": "Collatz/DiscoveryWidth.lean",
+      "title": "A bound on all later discoveries"
     }
   ],
   "expected_exercises": [

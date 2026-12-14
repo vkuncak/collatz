@@ -1153,3 +1153,160 @@ states to starts for the union over all times? A single
 escaping start would give an infinite union at every larger
 cutoff. For a separate question, consider only horizons that
 grow with the cutoff.
+
+## A limit law for the union of growing columns
+
+Use the original shortcut $T$. Unlike the dyadic record
+problem, the cutoff $N$ can now be any positive integer.
+Write $V(N,h)=V_T(N,h)$ and $w(N,h)=w_T(N,h)$.
+
+**Theorem (distinct states).** There is a computable constant
+$C$ such that
+$$
+ \frac{V(N,h)}{N}\longrightarrow C
+ \quad\text{whenever}\quad
+ N,h\longrightarrow\infty,\qquad h^{20}/N\longrightarrow 0 .
+$$
+In particular every fixed positive power of $\log N$ as
+a deadline gives the same limit, and so does
+$h=\lfloor N^{1/25}\rfloor$. No hypothesis about infinite
+orbits enters the proof. Even if some small start escapes,
+its contribution through the deadline is at most $h+1$.
+We need to control all starts together.
+
+### One destination at a time
+
+Take all inverse paths of lengths $0\le i\le t$ to $y$.
+Give the path with $a$ odd inputs the forward multiplier
+$3^a/2^i$. Put $U_t(y)$ equal to the **largest** such multiplier.
+In particular $U_0=1$, and $U_{t+1}(y)$ is the maximum of
+$$
+ 1,\qquad \tfrac12 U_t(2y),\qquad
+ \tfrac32 U_t((2y-1)/3)\quad\text{only if }y\equiv2\bmod3 .
+$$
+Writing $P_t=2^t U_t$ gives the integer recursion
+[FirstRows.profile](../lean/Collatz/InverseProfile.lean).
+Each $P_t$ has period $3^t$. Moving $y$ by $3^{t+1}$ preserves
+the test for the odd predecessor, and moves either
+predecessor by a multiple of $3^t$.
+
+For every integer $M\ge0$, the exact test for reaching $y$
+from $0\le x<M2^t$ by time $t$ is
+$$
+                    y<M P_t(y).
+$$
+For $t=0$ this is the initial column. For $t+1$ the start
+cutoff for the induction hypothesis is $(2M)2^t$. Halving
+from $2y$ requires $2y<2M P_t(2y)$. For an odd predecessor
+$z=(2y-1)/3$ we require $2y-1<6M P_t(z)$. Both $2y$ and
+$6M P_t(z)$ are even, so this is equivalent to $y<3M P_t(z)$.
+This is where the additive correction becomes harmless.
+Allow the initial column as a third possibility. This proves
+the test, including equality at excluded upper endpoints.
+
+For $N=q6^t$, a fixed $r<3^t$ now supplies precisely
+$r+3^t i$ for $0\le i<qP_t(r)$. The union counts each integer
+once, however many paths reach it. In particular
+$$
+ V(q6^t,t)=q A_t,\qquad A_t=\sum_{r<3^t}P_t(r),\qquad
+ C_t=\frac{A_t}{6^t}=\frac1{3^t}\sum_{r<3^t}U_t(r).
+$$
+Rounding $N$ down and up to multiples of $6^t$ gives
+$|V(N,t)/N-C_t|\le A_t/N$. See
+[ProfileVolume](../lean/Collatz/ProfileVolume.lean). This
+gives a fixed-time limit but the rounding error can grow
+quickly with $t$.
+
+### The late part costs little uniformly
+
+Every source that wins at step $d>0$ starts at $x\ge N/2$
+and stays at least $x$ through step $d$. For $2^{d+1}\le N$,
+[the earlier comparison](../lean-mathlib/CollatzAnalysis/Active.lean)
+shows strict multiplier growth on every prefix. With $W_d$
+the active-word count, there are at most $\lceil N/2^d\rceil W_d$
+such starts. Count them by their low bits, without assuming
+any independence of events beyond this prefix.
+
+In particular $W_{20i}\le 2^{19i}$ by the binary word bound.
+Thus $2^i w(N,20i)\le 2N$ whenever $2^{20i+1}\le N$.
+Let $j\le m$ and $2^{20m+1}\le N$. Widths decrease, so
+the next twenty layers after step $20i$ contribute
+at most $40N/2^i$ states. Summing from $i=j$ to $m-1$ and
+charging the remaining steps at the last width gives
+$$
+ V(N,h)\le V(N,20j)+80N/2^j+2Nh/2^m.
+$$
+For $h>0$ choose $m=1+\lfloor\log_2(2^j h)\rfloor$.
+If $2(2^{j+1}h)^{20}\le N$ and $h\ge20j$ then
+$$
+ 0\le \frac{V(N,h)-V(N,20j)}{N}\le 82/2^j .
+$$
+[DiscoveryWidth](../lean/Collatz/DiscoveryWidth.lean) proves
+the counting and summation lemmas. [VolumeTail](../lean-mathlib/CollatzAnalysis/VolumeTail.lean)
+discharges the hypotheses.
+
+Letting $N$ tend to infinity for fixed $h$ gives the
+computable enclosure
+$$
+ C_{20j}\le C=\sup_t C_t\le C_{20j}+82/2^j.
+$$
+For the variable deadline under the same finite inequalities,
+both $C$ and $V(N,h)/N$ are within intervals of length
+$82/2^j$ starting respectively at $C_{20j}$ and $V(N,20j)/N$.
+Consequently
+$$
+ \left|\frac{V(N,h)}N-C\right|
+ \le \frac{82}{2^j}+\frac{A_{20j}}{N}.
+$$
+First fix $j$, then let $N,h$ grow under the stated
+conditions. Finally take $j$ arbitrarily large. This
+proves the theorem. The enclosure proves computability
+and can be expensive to use for numerical approximation.
+[VolumeLimit](../lean-mathlib/CollatzAnalysis/VolumeLimit.lean)
+checks both the enclosure and the simultaneous limit.
+
+### A distribution of heights
+
+Count only the destinations below $\lfloor aN/b\rfloor$
+for fixed integers $a\ge0$ and $b>0$. Denote the count by
+$V_{<a/b}(N,h)$. It is increasing in both $N$ and $h$, and
+the new values are a subset of the new values in the full
+union. With block size $b6^t$, the same argument gives
+$$
+ \frac{V_{<s}(N,h)}N\longrightarrow
+ C(s)=\sup_t \frac1{3^t}\sum_{r<3^t}\min(U_t(r),s),
+ \qquad s=a/b.
+$$
+This is [HeightSample](../lean-mathlib/CollatzAnalysis/HeightSample.lean).
+In particular $C(s)=s$ up to $s=1$, from the initial column.
+The number of distinct states at least $\lfloor sN\rfloor$
+per start tends to $C-C(s)$. Divide by $C$ for the share
+among visited states. This samples destinations once.
+A maximum may change greatly while the share changes very little.
+
+### Comparison with the inverse-tree literature
+
+[Kontorovich and Lagarias, §6](https://arxiv.org/abs/0910.1944)
+discuss the classical inverse tree, the dependence of its pruned
+shape on ternary digits (Theorem 6.1) and stochastic models.
+Their pruned count excludes multiples of three and counts leaves
+at one depth. Here we retain all predecessors, maximize the
+forward multiplier across depths including zero, then count
+distinct destinations reached from a whole interval. The
+tree and its ternary precision are classical. The result of
+this calculation is the exact finite test and the common
+growing-window law for that union. No stochastic independence
+or priority claim is needed.
+
+### Finite means [NoLean]
+
+The [integer table](../research_directions/fall-clock-2026-12-14/profiles.txt)
+gives $C_{12}=3265634232/2176782336>3/2$. The small examples
+$A_0=1,A_1=7,A_2=45$ are also checked in Lean. A finite mean
+is a lower bound, distinct from the observed all-time ratios
+for small starting intervals.
+
+**Open question** Can we control discoveries beyond all these
+deadlines, including a possible very long tail of terminating
+trajectories? The proof does not interchange the all-time union
+with the limit in $N$.

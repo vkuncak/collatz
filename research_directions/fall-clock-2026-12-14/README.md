@@ -196,3 +196,23 @@ the high values for both compressed maps directly from the shortcut
 union for each of the four common cutoffs. An exhausted search or
 landing budget raises an error. The stated finite values have no Lean
 dependency and no Lean verification.
+
+## Limits over many starting intervals
+
+```sh
+python3 -B profiles.py | diff -u profiles.txt -
+```
+
+For fixed time $t$ the [profile table](profiles.txt) lists
+$A_t$, $6^t$ and the resulting number of distinct values per
+start. The last two columns give the number per start of
+different states at least $2N$ and $4N$ respectively, at
+aligned cutoffs $N=q6^t$ with $q>0$. Only the displays use
+floating point. The checks compare whole sets, including for
+cutoffs divisible by $2^t$ alone. They run all rows for
+several small multiples at each step through eight.
+
+The [limit law](../../research_report/fall_clock.md#a-limit-law-for-the-union-of-growing-columns)
+follows from the finite formulas and a separate uniform
+bound for all later discoveries. Its Lean proof does not use
+this table.

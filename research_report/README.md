@@ -2,6 +2,8 @@
 
 Understanding the behavior of the iterates and their bounds is a research goal in its own right, alongside the convergence question. [How high, and after how many steps?](fall_clock.md) compares shortcut time, the number of falls and landing depth. It gives an exact rule for the last two possible peak times and a theorem on reaching a height as early as possible with the fewest falls. The same time table estimates the running maximum at every deadline within a factor of $9/4$ for large starting bands. [The order of a word](fall_clock.md#the-cost-of-the-order-of-a-word) also bounds the peak between given endpoints. [A signed counter](fall_clock.md#when-the-word-orders-every-pair) selects one candidate per row in very long blocks for the running maximum.
 
+[First arrivals](fall_clock.md#first-arrivals-above-a-band) and the [inverse-tree limit law](fall_clock.md#a-limit-law-for-the-union-of-growing-columns) give two different ways to let time grow. At a fixed cutoff new states per step eventually count escaping tails. With $N,h\to\infty$ and $h^{20}/N\to0$, distinct states per start have a common computable limit.
+
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).
 
 [How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.

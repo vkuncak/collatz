@@ -83,6 +83,10 @@ Follow [the resulting list](results.html#r-record-tree) to a
 Count [new states](results.html#r-new-states) to measure the whole
 set visited by a band. Compare [height](results.html#r-volume-height),
 [clocks](results.html#r-same-rate) and [indices](results.html#r-index-rate).
+The [inverse profile](results.html#r-inverse-profile) counts
+reachable destinations exactly at aligned cutoffs. A
+[common limit](results.html#r-volume-limit) describes the
+distribution of their heights for growing time windows.
 The [landing maximum](results.html#r-two-landings) uses the bit length
 of an index and measures a different set of endpoints.
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)

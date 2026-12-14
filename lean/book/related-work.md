@@ -247,6 +247,18 @@ The [height test](results.html#r-volume-height) then uses the sparse
 path estimates of [Chapter 3](results.html#r-above-band) to constrain the rate
 at which those rows discover new states.
 
+[Kontorovich and Lagarias, §6 and Theorem 6.1](cite:arxiv0910.1944)
+explain the classical inverse tree. In the pruned tree they
+count leaves at a fixed depth and omit multiples of three.
+[Our backward test](results.html#r-inverse-profile) keeps both
+predecessors whenever possible, then takes the largest forward
+multiplier over all depths through the deadline, including zero.
+Averaging that multiplier measures the **union** of the forward
+columns from a starting interval. A separate forward estimate
+gives [a common limit for growing deadlines](results.html#r-volume-limit).
+These are deterministic counts. We do not sample different
+branches independently.
+
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
 $1$ in any order. We obtain the [first two sources at fixed time](results.html#r-spaced-dominance)

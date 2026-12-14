@@ -4,6 +4,8 @@ Understanding the behavior of the iterates and their bounds is a research goal i
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).
 
+[Counting each visited state once](fall_clock.md#a-limit-we-can-prove-without-assuming-convergence) leads to a common limit for a growing number of shortcut steps. A second height cutoff gives the distribution of the visited values.
+
 [How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.
 
 [When is the multiplier enough to find a smaller source?](inverse_word.md) The longer inverse word test and the test on a suffix give a formal list of possible step and odd counts for short cycles with large minima.

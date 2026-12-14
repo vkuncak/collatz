@@ -4,6 +4,9 @@ import CollatzAnalysis.Accurate
 import CollatzAnalysis.ScoreRanges
 import CollatzAnalysis.AllBands
 import CollatzAnalysis.Active
+import CollatzAnalysis.VolumeTail
+import CollatzAnalysis.VolumeLimit
+import CollatzAnalysis.HeightSample
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -62,3 +65,22 @@ import CollatzAnalysis.Active
 #print axioms CollatzAnalysis.Comparison.change_index
 #print axioms CollatzAnalysis.Comparison.list_sufficient
 #print axioms CollatzAnalysis.Comparison.list_recurrent
+#print axioms CollatzAnalysis.Visits.prefix_growth
+#print axioms CollatzAnalysis.Visits.width_estimate
+#print axioms CollatzAnalysis.Visits.tail_estimate
+#print axioms CollatzAnalysis.Visits.tail
+#print axioms CollatzAnalysis.Visits.Sample.round
+#print axioms CollatzAnalysis.Visits.Sample.fixed_error
+#print axioms CollatzAnalysis.Visits.Sample.fixed
+#print axioms CollatzAnalysis.Visits.Sample.step_bound
+#print axioms CollatzAnalysis.Visits.Sample.increasing
+#print axioms CollatzAnalysis.Visits.Sample.coeff_bound
+#print axioms CollatzAnalysis.Visits.Sample.bounded
+#print axioms CollatzAnalysis.Visits.Sample.coeff_le
+#print axioms CollatzAnalysis.Visits.Sample.limit_le
+#print axioms CollatzAnalysis.Visits.Sample.deadline_error
+#print axioms CollatzAnalysis.Visits.Sample.converges
+#print axioms CollatzAnalysis.Visits.Sample.coeff_tendsto
+#print axioms CollatzAnalysis.Visits.volume_limit
+#print axioms CollatzAnalysis.Visits.clipped_blocks
+#print axioms CollatzAnalysis.Visits.height_limit

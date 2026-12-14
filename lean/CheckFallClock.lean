@@ -33,6 +33,9 @@ import Collatz.FirstBand
 import Collatz.VolumeHeight
 import Collatz.SameRate
 import Collatz.IndexRate
+import Collatz.InverseProfile
+import Collatz.ProfileVolume
+import Collatz.DiscoveryWidth
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -398,4 +401,28 @@ import Collatz.IndexRate
 #print axioms Collatz.FirstRows.double_back
 #print axioms Collatz.FirstRows.section_mate
 #print axioms Collatz.FirstRows.index_lower
+#print axioms Collatz.FirstRows.preimages
+#print axioms Collatz.FirstRows.seen_succ
+#print axioms Collatz.FirstRows.profile_exact
+#print axioms Collatz.FirstRows.profile_bounds
+#print axioms Collatz.FirstRows.profile_period
+#print axioms Collatz.FirstRows.profile_mod
+#print axioms Collatz.FirstRows.residue_count
+#print axioms Collatz.FirstRows.volume_mono
+#print axioms Collatz.FirstRows.below_mono
+#print axioms Collatz.FirstRows.aligned
+#print axioms Collatz.FirstRows.aligned_below
+#print axioms Collatz.FirstRows.sum_scale
+#print axioms Collatz.FirstRows.aligned_volume
+#print axioms Collatz.FirstRows.First.large
+#print axioms Collatz.FirstRows.First.stays
+#print axioms Collatz.FirstRows.active_residue
+#print axioms Collatz.FirstRows.width_cover
+#print axioms Collatz.FirstRows.active_twenty
+#print axioms Collatz.FirstRows.width_twenty
+#print axioms Collatz.FirstRows.extra
+#print axioms Collatz.FirstRows.blocks
+#print axioms Collatz.FirstRows.tail_volume
+#print axioms Collatz.FirstRows.below_increment
+#print axioms Collatz.FirstRows.below_extra
 #print axioms Collatz.Modification.count_by_weight

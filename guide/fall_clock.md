@@ -609,3 +609,57 @@ fraction of its size do the additional states represent?
 For example, the shortcut searches through 20 bits suggest
 roughly 59 extra states per 100 starts. The infinite-horizon
 question is sensitive even to a single escaping start.
+
+## A limit we can prove without assuming convergence
+
+Count **destinations**, once each. Start the shortcut from
+all integers $0\le x<N$. Include time zero and keep every
+column up to time $h$. The number of different states you
+see, divided by $N$, tends to a common finite constant $C$
+as $N,h\to\infty$ with $h^{20}/N\to0$.
+
+For instance, try $N=2^k$ and either $k$ or $k^2$ steps.
+The actual sets at those two deadlines can be different.
+Their difference in size, divided by $2^k$, tends to zero.
+The [proof](../research_report/fall_clock.md#a-limit-law-for-the-union-of-growing-columns)
+and [Mathlib theorem](../lean-mathlib/CollatzAnalysis/VolumeLimit.lean)
+allow individual trajectories to escape.
+
+How do you count distinct values when so many paths meet?
+Start at a possible **destination** $y$. Keep the largest
+multiplier of any path of at most $t$ steps leading to $y$.
+Write this as $U_t(y)$. The empty path gives one. For a
+last step from $2y$ we multiply by $1/2$. An odd predecessor
+is possible exactly for $y\equiv2\bmod3$, and then we
+multiply by $3/2$. Look back one step less from each of
+these predecessors and take the maximum.
+
+If $2^t$ divides $N$, the destination appears exactly when
+$y<NU_t(y)$. For example, take $N=8,t=1$. Only the targets
+congruent to 2 modulo 3 can use a multiplier above one.
+In the range $8\le y<12$ this gives 8 and 11. The table
+contains ten values in all.
+
+The [integer profile](../lean/Collatz/InverseProfile.lean)
+stores $2^t U_t$. It repeats modulo $3^t$. For $N$ a multiple
+of $6^t$, the exact count per start is the **average** of
+$U_t$ over that period. Taking the supremum over all $t$
+gives $C$. The [finite table](../research_directions/fall-clock-2026-12-14/profiles.txt)
+already gives $C>1.5$ at step 12. The earlier estimate near
+1.589 comes from a different experiment, following small
+bands until no new values appear.
+
+To see why the growing deadline works, return to the forward
+paths. Each late discovery required earlier discoveries at
+every step from that start. The binary prefix estimate limits
+these sources. It lets us use a fixed number of early columns
+to approximate all the allowed deadlines, with an error that
+can be made arbitrarily small.
+
+For a question between counting and taking a maximum, we can
+ask how many different states reach at least twice the initial
+cutoff. Just clip each multiplier at two before averaging.
+This gives the limiting count **below** twice the cutoff.
+Subtract from $C$ to count the rest. The
+[height theorem](../lean-mathlib/CollatzAnalysis/HeightSample.lean)
+works at any positive rational multiple of the cutoff.

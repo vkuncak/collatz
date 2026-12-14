@@ -102,7 +102,7 @@ theorem exists_cycle_iff :
     exact ⟨x,by omega,period,by omega,by omega⟩
 
 /-!
-## [NoLean] Could two visits already make a cycle?
+## Could two visits already make a cycle?
 
 The Lean result above lets us count a cycle in two ways. Start at
 a visited point `x` and stop at its **first** repetition. Let $P$
@@ -110,13 +110,20 @@ count shortcut steps (`walk`) and $J$ count positive returns to
 $S=20+27\mathbb N$ (`jumps`). One jump may use many steps, so a
 large lower bound for $P$ leaves the question about $J$ open.
 
-**Bound.** Assuming [Bařina’s verification](related-work.html#lit-cycles)
-below $2^{71}$, every nontrivial positive cycle must have $J\ge96$.
-The proof needs a lower bound on $|P\ln 2-O\ln3|$ for very large
-periods, where $O$ counts odd inputs. The optional Mathlib project
-[proves this part](results.html#r-period-log) using Lee Marshall’s
-argument (`CollatzAnalysis.LandingLog.large_gap`). The complete
-numerical result still uses finite checks outside Lean.
+**What Lean proves.** On any closed path with minimum at least
+$2^{71}$, we have $J\ge90$ (`CollatzAnalysis.Lap.ninety`).
+If we also assume that 810 specified finite checks succeed
+(`Windows.Remaining`), we have $J\ge96$
+(`CollatzAnalysis.Lap.ninety_six`). Both implications include
+the proof of the estimate on the two logarithms, using Lee
+Marshall’s [argument](results.html#r-period-log). The
+[transfer proof](results.html#r-lap-length) gives the same bounds
+for `jumps`, `landing` and positive cycles of `indexStep`.
+
+**External inputs [NoLean].** [Bařina’s verification](related-work.html#lit-cycles)
+supplies convergence below $2^{71}$ for the application to every
+nontrivial cycle. Two external programs have checked the 810
+trees used for 96. The statement for 90 requires no trees.
 
 **Why looking ahead helps.** Between visits, the only place where
 a long climb can accumulate without another visit is a run of

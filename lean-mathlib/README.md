@@ -7,6 +7,23 @@ built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
 The [manifest](lake-manifest.json) pins the corresponding Mathlib
 release candidate.
 
+## How many visits?
+
+[VisitPrice](CollatzAnalysis/VisitPrice.lean) proves
+`Lap.ninety` at minimum $2^{71}$ without any tree check.
+[RestartCost](CollatzAnalysis/RestartCost.lean) proves `Lap.ninety_six`
+at the same minimum given `Windows.Remaining`. The versions for all
+nontrivial landing periods are `Lap.periods90` and `Lap.periods96`.
+Both take `LapPeriod.Below (2^71)` as the interval hypothesis.
+See the [argument and proof map](../research_directions/landing-period-2026-12-13/ACCOUNT.md).
+
+```sh
+lake build CollatzAnalysis.RestartCost
+lake env lean CheckVisitPrice.lean | diff -u visit_price_verification.txt -
+lake env leanchecker -v CollatzAnalysis.LapList CollatzAnalysis.CountCuts CollatzAnalysis.BasicAccount
+lake env leanchecker -v CollatzAnalysis.CutPrices CollatzAnalysis.VisitPrice CollatzAnalysis.RestartCost
+```
+
 ## A sharp logarithmic correction between landings
 
 [LogCut](CollatzAnalysis/LogCut.lean) proves the logarithmic form

@@ -8,6 +8,23 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## Bounds for the evaluators
+
+[RunLimit](Collatz/RunLimit.lean) charges a later climb by the
+number of intervening visits. [ReturnTrace](Collatz/ReturnTrace.lean)
+keeps the same ordered cuts for both inequalities.
+[PeriodTransfer](Collatz/PeriodTransfer.lean) turns any bound at
+a minimum with verified coverage below it into a period bound for
+the three evaluators, including the index map. Compare the
+[proof of 90 and 96](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
+with the [separate Mathlib checks](../lean-mathlib/README.md#how-many-visits).
+
+```sh
+lake build Collatz.PeriodTransfer
+lake env lean CheckTrace.lean | diff -u trace_verification.txt -
+lake env leanchecker -v Collatz.RunLimit Collatz.ReturnTrace Collatz.PeriodTransfer
+```
+
 ## A sharp bound on the error of the multiplier
 
 [Anchor](Collatz/Anchor.lean) bounds the effect of the added ones

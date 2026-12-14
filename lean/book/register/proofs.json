@@ -75,6 +75,7 @@
   {"ids":"N64","lean":"Spread.section_floor Spread.VisitPair.five_floor Spread.five_floor_71","related":"minimum-starts"},
   {"ids":"N65","lean":"Spread.extended_pair Spread.progression_71 Spread.beyond_72","related":"minimum-starts"},
   {"ids":"N66","lean":"Spread.missing_visits Spread.one_of_two Spread.VisitPair.seven_predecessor Spread.seven_floor","related":"minimum-starts"},
+  {"ids":"N67","lean":"CollatzAnalysis.Lap.ninety_six CollatzAnalysis.Lap.periods96","related":"lap-length"},
   {"ids":"N68","lean":"CollatzAnalysis.Gelfond.effMeasure100 CollatzAnalysis.LandingLog.large_gap CollatzAnalysis.LandingLog.period_lt","related":"period-log"},
   {"ids":"N69","lean":"CollatzAnalysis.Enclosure.logb_two_three_bounds215 CollatzAnalysis.Farey.lower CollatzAnalysis.Farey.middle CollatzAnalysis.Farey.large CollatzAnalysis.Farey.first CollatzAnalysis.Farey.second CollatzAnalysis.Farey.third CollatzAnalysis.Farey.fourth CollatzAnalysis.Farey.last","related":"period-log"},
   {"ids":"N70","lean":"CollatzAnalysis.power_gap CollatzAnalysis.NoRepeat.pair CollatzAnalysis.NoRepeat.fraction_bound","related":"no-repeat"},
@@ -87,5 +88,8 @@
   {"ids":"N77","lean":"Windows.examples Windows.root_count Windows.widths Windows.trees_iff Windows.remaining_count Windows.complete Windows.small_restart","related":"binary-window"},
   {"ids":"N78","lean":"Anchor.cases27 Anchor.track Anchor.cut Anchor.fraction CollatzAnalysis.Lap.cut CollatzAnalysis.Lap.upper","related":"sharp-correction"},
   {"ids":"N79","lean":"Anchor.choose Anchor.samples Anchor.Sample.lower Anchor.sharp CollatzAnalysis.Lap.sample_charge CollatzAnalysis.Lap.sharp","related":"sharp-correction"},
-  {"ids":"N80","lean":"Anchor.rotate CollatzAnalysis.Lap.lap CollatzAnalysis.Lap.visits_of_gap CollatzAnalysis.Lap.billion CollatzAnalysis.Lap.six_billion","related":"short-lap"}
+  {"ids":"N80","lean":"Anchor.rotate CollatzAnalysis.Lap.lap CollatzAnalysis.Lap.visits_of_gap CollatzAnalysis.Lap.billion CollatzAnalysis.Lap.six_billion","related":"short-lap"},
+  {"ids":"N81","lean":"Windows.before_visit Windows.new_budget Windows.run_limit Ledger.Entry.restarted","related":"intervening-visits"},
+  {"ids":"N82","lean":"Ledger.Trace.rotate Ledger.record CollatzAnalysis.Lap.list_to_visit CollatzAnalysis.Lap.trace_total CollatzAnalysis.Lap.Account.total","related":"cut-sum"},
+  {"ids":"N83","lean":"LapPeriod.transfer CollatzAnalysis.Lap.Account.reduction CollatzAnalysis.Lap.Account.impossible CollatzAnalysis.Lap.ninety CollatzAnalysis.Lap.periods90","related":"lap-length"}
 ]

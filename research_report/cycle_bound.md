@@ -7,7 +7,36 @@
 [Guide](../guide/cycle_bound.md) · [Full period proof and replay](../research_directions/landing-period-2026-12-13/PERIOD.md)
 · [Source comparisons](../research_directions/unequal-returns-2026-12-13/MINIMUM.md)
 
-## Period of a first-return cycle [NoLean]
+## The period bound in Lean
+
+The [ordered-cut argument](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
+proves both implications at minimum at least $2^{71}$. The
+[90-visit theorem](../lean-mathlib/CollatzAnalysis/VisitPrice.lean)
+has no additional input. The [96-visit theorem](../lean-mathlib/CollatzAnalysis/RestartCost.lean)
+takes only `Windows.Remaining`, the 810 larger tree checks.
+[`LapPeriod.transfer`](../lean/Collatz/PeriodTransfer.lean)
+adds the coverage premise when passing to arbitrary starting
+points of nontrivial cycles, including the positive index map.
+
+Choose the cut $w$ given by [the sharp correction proof](return_charge.md)
+and let $r$ count steps from residue 26 back to 26 in that return.
+Keep the list of pairs in order. With $J\le97$ the same list gives
+$\Lambda<\sum 2/(w-1)$ and $(83/317)P<2J+\sum r$.
+If a cut below a threshold controls climbs $j$ visits later
+by $A+Dk^j$, where $k=317/200$, and there are $c>0$ such cuts,
+then
+$
+   (83/317)P<2J+J(A+D)+\frac{D}{k-1}k^{1+J-c}.
+$
+The $i$th remaining cut is at most $i$ visits after the last
+small cut, starting at a small one. This accounts for the
+geometric sum without optimizing partitions. With the new
+correction bound, counts at four thresholds reduce the final
+Farey calculation from four transitions to three. The
+[axiom checks](../lean-mathlib/visit_price_verification.txt)
+include the use of the logarithm estimate and both period transfers.
+
+## External inputs to the 96-visit bound [NoLean]
 
 Let $P$ be the least shortcut period of a nontrivial positive
 cycle, $O$ its odd count and $J$ its number of visits to
@@ -21,7 +50,7 @@ $S=20+27\mathbb N$. The proof of **$J\ge96$** uses the following.
   or [Marshall’s `effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63)
   suffices. We now use the second route, proved in the [local
   port](../lean-mathlib/CollatzAnalysis/Gelfond/README.md). Only
-  the interval remains an external mathematical input.
+  the convergence interval and the 810 remaining tree checks are external inputs.
 
 For $O\ge10^{100}$, Marshall proves $|\Lambda|>\exp(-O/2^{80})$.
 Use $O\le P$ and $1/2<\ln 2$ for the stated lower bound.
@@ -30,8 +59,9 @@ uses $|\Lambda|\le333/m$ and $P\le2^{68}(\log_2(m+1)+2)$ with
 $m>0$ to deduce $P<2\cdot10^{100}$. Otherwise
 $\log_2(m+1)<10+P/2^{79}$, contradicting the latter inequality.
 The [axiom queries](../lean-mathlib/landing_log_verification.txt)
-include the estimate and this reduction. Deriving the two coarse
-inequalities and the finite computation below remain separate.
+include the estimate and this reduction. [`Account.reduction`](../lean-mathlib/CollatzAnalysis/BasicAccount.lean)
+derives both coarse inequalities from the same ordered cuts. The
+original route and separate finite computation are recorded below.
 
 The [earlier result of 90](../research_directions/landing-dynamics-2026-12-12/CYCLES.md)
 controls $\Lambda=P\ln 2-O\ln 3$ by a sum of reciprocal minima

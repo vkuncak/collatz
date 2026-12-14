@@ -66,6 +66,18 @@
     {
       "path": "Collatz/AnchorSharp.lean",
       "title": "First returns that approach the bound"
+    },
+    {
+      "path": "Collatz/RunLimit.lean",
+      "title": "Bounding a climb by the number of preceding visits"
+    },
+    {
+      "path": "Collatz/ReturnTrace.lean",
+      "title": "Recording cuts in their cyclic order"
+    },
+    {
+      "path": "Collatz/PeriodTransfer.lean",
+      "title": "From a minimum to periods of the three evaluators"
     }
   ],
   "expected_exercises": [

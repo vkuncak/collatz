@@ -22,8 +22,10 @@ This is a computer-assisted mathematical proof. The [arithmetic
 checker](check_period.py) and [window checker](check_windows.cpp) have
 different roles. The arithmetic checker computes rational bounds on
 the whole cycle. The window checker proves a statement about finite
-parity words that applies to cycles of arbitrary size. The bound of 96
-is **not a Lean theorem**. See the replay instructions below.
+parity words that applies to cycles of arbitrary size. The [new Lean proof](ACCOUNT.md) derives 96 at a given minimum
+from the 810 remaining tree checks, and 90 without tree checks.
+The original proof with its earlier constants is retained here
+for replay. The coverage and full tree computation remain external.
 
 ## Inputs and prior work
 
@@ -315,8 +317,8 @@ $P<2^{68}(B_*+2)$.
 checks this last implication in Lean with $333$ in the numerator
 of the reciprocal bound, since $(7/2)95<333$. Its hypotheses are
 the two inequalities, positivity of $m_*$ and $P/2<O\le P$.
-It includes the proof of the logarithm estimate. The estimates
-above that connect these hypotheses to $J\le95$ remain separate.
+It includes the proof of the logarithm estimate. The [ordered-cut proof](ACCOUNT.md) now establishes both
+hypotheses directly for $J\le97$.
 
 For smaller $P$ the checker supplies rational bounds on $\Lambda$
 directly. For positive integers $p,q,r,s$ with

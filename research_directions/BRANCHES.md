@@ -64,8 +64,21 @@ For minimum at least $2^{71}$ and shortcut period below
 539,722,056,247 this forces at least 1,060,710,159 landings.
 See [guide](../guide/return_charge.md), [report](../research_report/return_charge.md),
 `CheckAnchor` and `CheckLogCut`. All four modules passed kernel
-replay. Next combine the sharper estimate with the restart rule
-for periods of arbitrary length.
+replay. This is [4b14c91](https://github.com/vkuncak/collatz/commit/4b14c91189b35f840bd2dc3286362fa7d0819230)
+with [Pages build](https://github.com/vkuncak/collatz/actions/runs/49184155340).
+
+[Ordered cuts](landing-period-2026-12-13/ACCOUNT.md) now give
+`Lap.ninety` with a lower bound on the cycle minimum alone. The
+proof of `Lap.ninety_six` adds only `Windows.Remaining`. All
+periods are covered by the log reduction and three exchanges.
+The transfer to `jumps`, `landing` and `indexStep` in
+`Lap.periods90` and `Lap.periods96` adds `LapPeriod.Below (2^71)`.
+See [core replay](../lean/README.md#bounds-for-the-evaluators),
+[Mathlib replay](../lean-mathlib/README.md#how-many-visits),
+[guide](../guide/cycle_bound.md), [report](../research_report/cycle_bound.md).
+Next test the 16-row budget for $D=1.97$. Do not infer 98 from
+the scalar comparison alone. The rule must be checked at each
+root, recording any branch needing more than 128 bits.
 
 **Open question** Can trimming preserve the starting section?
 

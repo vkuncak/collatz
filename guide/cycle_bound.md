@@ -10,10 +10,35 @@ $S=20+27\mathbb N$ and you have completed one jump. A hypothetical
 nontrivial positive cycle must visit this set. How many jumps
 would it take for such a cycle to repeat?
 
-## At least 96 landings [NoLean]
+## What Lean can prove about landing periods
 
-Count the initial visit just once. The previous answer of 90
-rises to **96**, conditional on Bařina’s verification below $2^{71}$. This counts the least
+Start with one assumption about a particular cycle. Suppose
+its minimum is at least $2^{71}$. Then there must be **at least 90
+landings** ([`Lap.ninety`](../lean-mathlib/CollatzAnalysis/VisitPrice.lean)).
+This needs no search. With the 810 remaining binary tree checks
+as an explicit premise, the conclusion becomes **at least 96**
+([`Lap.ninety_six`](../lean-mathlib/CollatzAnalysis/RestartCost.lean)).
+To apply either theorem to all nontrivial cycles we also need
+convergence below $2^{71}$. The [transfer](../lean/Collatz/PeriodTransfer.lean)
+preserves the same number of jumps for `jumps`, `landing` and
+positive cycles of `indexStep`, our $F$.
+
+Here is the idea behind both estimates. Write down one point
+on each return before its long climb, and record how many steps
+that climb spends at residue 26. A point far from zero gives a
+small [correction to the multiplier](return_charge.md). A small
+point starts a new bound on the sizes of later climbs. Keep the
+points in cycle order. To estimate the cost at a large point,
+count the visits since the last small one. For instance, in
+*small, large, large, small, large* the distances for the large
+points are 1, 2, 1. They are bounded by 1, 2, 3, the indices of
+those points among the large ones. This is all the
+[counting proof](../lean-mathlib/CollatzAnalysis/CountCuts.lean)
+needs, even if many short returns are interleaved with long ones.
+
+## The two external inputs [NoLean]
+
+Count the initial visit just once. Together, Bařina’s verification below $2^{71}$ and the finite window checks give **96**. This counts the least
 period on the landing map $L$. It also counts the period on
 indices for $F(k)$ defined by $L(27k+20)=27F(k)+20$ when the
 return succeeds. We are discussing cycles away from the stopping
@@ -39,7 +64,7 @@ How small could it be? [Lee Marshall’s proof](../lean-mathlib/CollatzAnalysis/
 answers this for huge counts. We replayed it locally. The [Lean
 application](../lean-mathlib/CollatzAnalysis/LandingLog.lean)
 reduces the arithmetic to periods below $2\cdot10^{100}$ once two
-coarse inequalities hold. This is small enough to handle by
+coarse inequalities hold. The [new proof](../research_directions/landing-period-2026-12-13/ACCOUNT.md) derives both inequalities in Lean. This is small enough to handle by
 comparing a few rational fractions. No enumeration of that many
 periods is needed.
 

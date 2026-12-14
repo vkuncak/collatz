@@ -295,6 +295,13 @@ proved midpoint. The usual binomial central limit theorem gives
 [the full normal fluctuation law](results.html#r-discovery-normal)
 after centering at the discovery time.
 
+One application is [forecasting from the discovery column](results.html#r-predict).
+An arbitrary choice of one answer per column misses half the
+weight for the moving test in the limit. The [four equal shares](results.html#r-quarters)
+and the vanishing penalty fraction for a fixed time cut are
+proved directly. Identifying [the leading prediction error](results.html#r-prediction-size)
+for an interior fixed cut uses the normal limit.
+
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
 $1$ in any order. We obtain the [first two sources at fixed time](results.html#r-spaced-dominance)

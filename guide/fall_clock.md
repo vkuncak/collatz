@@ -1006,3 +1006,55 @@ outside Lean. The integer half-sum test uses a direct proof.
 
 **Open question** Does the first line still hold with just
 one period of starts, $N=2^{i+1}$?
+
+## Two tests give four equal shares
+
+Use the same $256^n$ starts and $8n$ shortcut steps as
+before. Every distinct $y$ has a first discovery time $j$.
+For $N=256^n$ put two yes/no questions to each entry.
+
+1. Is it below $432^n$?
+2. Does it satisfy $16^j y^4<27^jN^4$?
+
+**Theorem.** Each of the four possible answer pairs
+accounts for one quarter of the total sum in the limit.
+Here are the [first exact sums](../research_directions/height-front-2026-12-14/discoveries.txt).
+
+| $n$ | Both | Fixed only | Moving only | Neither |
+|---:|---:|---:|---:|---:|
+| 1 | 40,296 | 12,929 | 2,304 | 57,464 |
+| 2 | 2,957,673,520 | 1,818,780,554 | 264,729,346 | 4,620,327,161 |
+
+Try to predict the answers using just $j$. Give the same
+answer to the entire group of entries discovered at the same
+time. Each incorrect answer costs the value $y$.
+
+For the fixed test, answering yes through step $4n$ and no
+afterward works well in the limit. The weight of errors is
+a vanishing fraction of the total. This is the [finite estimate](../research_report/fall_clock.md#a-finite-bound-for-the-fixed-test).
+It works at **any** time cut if we move the corresponding
+height cut along with it.
+
+For the moving test **every** rule based on the discovery
+column gets half the weight wrong in the limit. Even allow
+the best yes/no choice after adding up both sides in each
+column. Near the center of the binomial distribution each
+side contributes about half the weight on average, and
+[the errors are controlled in absolute value](../research_report/fall_clock.md#any-forecast-for-the-moving-test).
+The optimal error fractions for the two small examples above
+are only 8.8% and 11.1%.
+
+It follows that the two tests disagree on half the weight in
+the limit. Each also accepts half. This proves the equal
+quarters. See [all four Lean limits](../lean-mathlib/CollatzAnalysis/TwoTests.lean)
+and [the worked example](../lean/Collatz/FourGroups.lean).
+
+### The size of the prediction error [NoLean]
+
+In the first test there is a more precise answer. For $t=8n$
+even the best time rule has error fraction asymptotic to
+$\sqrt{v/\pi}/(\gamma\sqrt t)$. The simple halfway rule has
+the same leading term. Only times within order $\sqrt t$ of
+the cut contribute significantly. The [written proof](../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut-nolean)
+uses the ordinary binomial central limit theorem to evaluate
+that contribution. The equal quarters do not need this step.

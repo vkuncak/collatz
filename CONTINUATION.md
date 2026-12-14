@@ -38,7 +38,7 @@ constant refinements is in progress.
 now has a Lean proof. The two profile statistics have the
 same transition under the classical binomial limit as an
 explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
-and [478 checked statements](lean-mathlib/clock_verification.txt)
+and [534 checked statements](lean-mathlib/clock_verification.txt)
 including the preceding development.
 
 [PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
@@ -51,7 +51,7 @@ now answers Chapter 13's question for $N=2^t$ and more generally
 when $2^t=o(N\sqrt{t+1})$. [RootPath](lean/Collatz/RootPath.lean)
 and the seven new [Mathlib modules](lean-mathlib/README.md#estimates-for-the-actual-table)
 passed kernel replay. The [core checks](lean/fall_clock_verification.txt)
-now cover 440 statements. At the center the count above or at
+now cover 442 statements. At the center the count above or at
 $27^n$ from $16^n$ starts through $4n$ steps grows as
 $(K/2)(256/27)^n$. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49267767844)
 passed at `0d0a8dc791ec42abe4c69a50b3c9897dbb831fe1`.
@@ -74,16 +74,23 @@ binomial on the log scale with sufficiently many starts. Averaging
 the absolute errors permits even $2^t=o(tN)$. [The integer test](lean-mathlib/CollatzAnalysis/OwnHeight.lean)
 keeps half the sum and splits that half evenly across discovery times.
 
-**Priority reassessment.** Compare an early discovery with a low
-height on the same table. A time cut and its corresponding fixed
-height cut should agree up to negligible weight. In contrast the
-moving height cut should be independent of both asymptotically.
-Look for a quantitative bound on the mismatch directly from the
-two transported gains at depth zero. This should bypass the
-external binomial limit. The remaining difficulty at just one
-binary period for a single new column is the cost of rounding
-the last word progressions. No sequence of constant refinements
-is in progress.
+[The moving cutoff](https://github.com/vkuncak/collatz/commit/64ed9ddf1deb4dc960e6ae9f1b440e8e529560f4)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49274355421).
+The [comparison of cuts](research_report/fall_clock.md#predicting-height-from-discovery-time)
+now gives the predicted bound on disagreement. The moving test
+also has a stronger property. Even the best rule choosing one
+answer per discovery time misses half the weight in the limit.
+See [the Lean statements](lean-mathlib/README.md#prediction-from-the-discovery-time).
+The [leading asymptotic](research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut-nolean)
+for the fixed cut uses the ordinary normal limit outside Lean.
+
+**Priority reassessment.** These results describe sampling with
+probability proportional to height. Contrast the distribution
+of early discoveries by count. Consider higher powers of height,
+which could emphasize the last few columns and connect to the
+separate maximum problem. The exact last step of a single binary
+period is still delicate because of integer rounding. No sequence
+of constant refinements is in progress.
 
 ## 14 December 2026 · Height and iteration depth
 

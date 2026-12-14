@@ -46,6 +46,11 @@ import CollatzAnalysis.MidColumn
 import CollatzAnalysis.MovingCut
 import CollatzAnalysis.ArrivalLaw
 import CollatzAnalysis.OwnHeight
+import CollatzAnalysis.CrossBound
+import CollatzAnalysis.TimeCut
+import CollatzAnalysis.TimeVote
+import CollatzAnalysis.HalfVote
+import CollatzAnalysis.TwoTests
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -525,3 +530,59 @@ import CollatzAnalysis.OwnHeight
 #print axioms CollatzAnalysis.Table.Broad.own_prefix
 #print axioms CollatzAnalysis.Table.Broad.own
 #print axioms CollatzAnalysis.Table.own_half
+#print axioms CollatzAnalysis.Table.bin_left
+#print axioms CollatzAnalysis.Table.width_one
+#print axioms CollatzAnalysis.Table.allowance_one
+#print axioms CollatzAnalysis.Table.reserve_nonneg
+#print axioms CollatzAnalysis.Table.reserve_zero
+#print axioms CollatzAnalysis.Table.reserve_diff
+#print axioms CollatzAnalysis.Table.distant
+#print axioms CollatzAnalysis.Table.early_large
+#print axioms CollatzAnalysis.Table.late_small
+#print axioms CollatzAnalysis.Table.early_model
+#print axioms CollatzAnalysis.Table.late_model
+#print axioms CollatzAnalysis.Table.tally_nonneg
+#print axioms CollatzAnalysis.Table.tally_mono
+#print axioms CollatzAnalysis.Table.inter_sub
+#print axioms CollatzAnalysis.Table.mismatch_eq
+#print axioms CollatzAnalysis.Table.mismatch_nn
+#print axioms CollatzAnalysis.Table.mismatch_triangle
+#print axioms CollatzAnalysis.Table.tally_table
+#print axioms CollatzAnalysis.Table.tally_fixed
+#print axioms CollatzAnalysis.Table.table_increasing
+#print axioms CollatzAnalysis.Table.fixed_inter
+#print axioms CollatzAnalysis.Table.distance_eq
+#print axioms CollatzAnalysis.Table.distance_bound
+#print axioms CollatzAnalysis.Table.width_ratio
+#print axioms CollatzAnalysis.Table.Broad.close
+#print axioms CollatzAnalysis.Table.mismatch_mass
+#print axioms CollatzAnalysis.Table.Broad.fixed
+#print axioms CollatzAnalysis.Table.table_step
+#print axioms CollatzAnalysis.Table.moving_sub
+#print axioms CollatzAnalysis.Table.forecast_sub
+#print axioms CollatzAnalysis.Table.disjoint_fresh
+#print axioms CollatzAnalysis.Table.tally_add
+#print axioms CollatzAnalysis.Table.tally_moving
+#print axioms CollatzAnalysis.Table.forecast_cut
+#print axioms CollatzAnalysis.Table.mismatch_step
+#print axioms CollatzAnalysis.Table.movingStep_eq
+#print axioms CollatzAnalysis.Table.step_miss
+#print axioms CollatzAnalysis.Table.vote_miss
+#print axioms CollatzAnalysis.Table.center_zero
+#print axioms CollatzAnalysis.Table.vote_error
+#print axioms CollatzAnalysis.Table.forecast_error
+#print axioms CollatzAnalysis.Table.Broad.forecastCost_small
+#print axioms CollatzAnalysis.Table.Broad.every_forecast
+#print axioms CollatzAnalysis.Table.mismatch_symm
+#print axioms CollatzAnalysis.Table.mismatch_lipschitz
+#print axioms CollatzAnalysis.Table.Broad.opposite
+#print axioms CollatzAnalysis.Table.inter_ratio
+#print axioms CollatzAnalysis.Table.Broad.both
+#print axioms CollatzAnalysis.Table.small_eq
+#print axioms CollatzAnalysis.Table.opposite_halves
+#print axioms CollatzAnalysis.Table.moving_half
+#print axioms CollatzAnalysis.Table.quarter
+#print axioms CollatzAnalysis.Table.only_fixed
+#print axioms CollatzAnalysis.Table.only_moving
+#print axioms CollatzAnalysis.Table.neither
+#print axioms CollatzAnalysis.Table.four_quarters

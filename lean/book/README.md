@@ -114,7 +114,9 @@ transfers the profile to an actual table. [HeightShare](../Collatz/HeightShare.l
 uses that comparison to [split the sum in half](results.html#r-half-height)
 by keeping almost all the different numbers in the list. The next
 lesson puts [a time on each entry](results.html#r-own-height) and
-uses a different cut for each new column.
+uses a different cut for each new column. Their combination
+leads to [four equal shares](results.html#r-quarters) and a
+[comparison of prediction rules](results.html#r-predict).
 
 ### Returning to competing starts
 

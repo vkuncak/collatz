@@ -122,5 +122,9 @@
   {"ids":"N117","lean":"CollatzAnalysis.Table.two_halves","related":"two-halves"},
   {"ids":"N118","lean":"CollatzAnalysis.Table.Broad.moving CollatzAnalysis.Table.Broad.total CollatzAnalysis.Table.Broad.discovery CollatzAnalysis.Table.Broad.joint","related":"moving"},
   {"ids":"N119","lean":"CollatzAnalysis.Table.own_cut CollatzAnalysis.Table.Broad.own_prefix CollatzAnalysis.Table.own_half","related":"own-height"},
-  {"ids":"N120","related":"discovery-normal","partial":"CollatzAnalysis.Table.Broad.joint CollatzAnalysis.Table.Broad.initial","detail":"The transfer at each rectangle uses the binomial limit as a premise. The full Gaussian law is a written consequence."}
+  {"ids":"N120","related":"discovery-normal","partial":"CollatzAnalysis.Table.Broad.joint CollatzAnalysis.Table.Broad.initial","detail":"The transfer at each rectangle uses the binomial limit as a premise. The full Gaussian law is a written consequence."},
+  {"ids":"N121","lean":"CollatzAnalysis.Table.distance_eq CollatzAnalysis.Table.distance_bound CollatzAnalysis.Table.Broad.close","related":"time-cut"},
+  {"ids":"N122","lean":"CollatzAnalysis.Table.vote_miss CollatzAnalysis.Table.forecast_error CollatzAnalysis.Table.Broad.every_forecast","related":"predict"},
+  {"ids":"N123","lean":"CollatzAnalysis.Table.Broad.opposite CollatzAnalysis.Table.Broad.both CollatzAnalysis.Table.four_quarters","related":"quarters"},
+  {"ids":"N124","partial":"CollatzAnalysis.Table.distance_bound CollatzAnalysis.Table.layer_uniform CollatzAnalysis.Table.fresh_below_error","related":"prediction-size","detail":"The finite bound and binomial comparison are checked. The normal limit and sharp prediction asymptotic are a written argument."}
 ]

@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [478 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [534 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -159,6 +159,25 @@ with $2^t=o(tN)$ and any positive limiting time fraction.
 lake build CollatzAnalysis.MidColumn CollatzAnalysis.OwnHeight
 lake env leanchecker -v CollatzAnalysis.ConcaveLaw CollatzAnalysis.SplitGain CollatzAnalysis.LayerCurve CollatzAnalysis.ExactSlice
 lake env leanchecker -v CollatzAnalysis.LayerLaw CollatzAnalysis.MidColumn CollatzAnalysis.MovingCut CollatzAnalysis.ArrivalLaw CollatzAnalysis.OwnHeight
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+### Prediction from the discovery time
+
+[CrossBound](CollatzAnalysis/CrossBound.lean) sums the weights on
+the wrong sides of the crossing. [TimeCut](CollatzAnalysis/TimeCut.lean)
+bounds the sum of values in the symmetric difference of the time
+and height cuts. [TimeVote](CollatzAnalysis/TimeVote.lean) compares
+the moving integer test to a rule giving one answer per column.
+[HalfVote](CollatzAnalysis/HalfVote.lean) proves the limiting error
+of one half even for the best rule. [TwoTests](CollatzAnalysis/TwoTests.lean)
+proves `Table.four_quarters` with no assumptions. The leading
+constant for the best static prediction error is a
+[written argument](../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut-nolean).
+
+```sh
+lake build CollatzAnalysis.TwoTests
+lake env leanchecker -v CollatzAnalysis.CrossBound CollatzAnalysis.TimeCut CollatzAnalysis.TimeVote CollatzAnalysis.HalfVote CollatzAnalysis.TwoTests
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

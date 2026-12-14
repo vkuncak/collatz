@@ -2277,3 +2277,155 @@ claim to have surveyed every weighted statistic in the literature.
 **Open question** Does the one-column theorem hold when $N=2^{i+1}$?
 The sum over many columns tolerates the last few large errors.
 At the exact last column that argument is unavailable.
+
+## Predicting height from discovery time
+
+A distinct value $y$ has weight $y$ and first column $j$.
+Write $A_k=V_{N,k}$ for the early discoveries and put
+$
+ F_k=\{y\in V_{N,t}:16^k y^4<27^kN^4\},\qquad
+ G=\{y\in V_{N,t}:16^j y^4<27^jN^4\}.
+$
+Here $k$ is fixed across the entire table. The moving test
+uses each value's own $j$. Write $w(S)=\sum_{y\in S}y$ and
+$d(S,S')=w(S\triangle S')$.
+
+### A finite bound for the fixed test
+
+**Theorem.** Put $c=\log(3/2)$, $v=3(\log3)^2/16$ and
+$A=1+(2v+2c^2)/\gamma^2$. For $0\le k\le t$, $N\ge1$,
+$
+ \frac{d(A_k,F_k)}{N^2}
+ \le 8d_0 A\sqrt{t+1}+520(2^t/N+t2^t/N^2).
+$
+Here $d_0=(Q_1-Q_0)/2=5/24$, using $U_1=1,1,3/2$.
+It follows that the fraction of mismatched weight tends
+to zero uniformly in $k$ for $2^t=o(tN)$. For $N=2^t$
+the fraction is $O(1/\sqrt t)$.
+
+**Proof.** Use the preceding [one-column bounds](#a-distribution-for-one-column)
+with $m=0$, $x=\gamma k$. Before the cut ($i<k$), the model
+weight of new values too high is at most $d_0 p_i(x-c)$.
+After it ($i\ge k$), the corresponding weight below the cut
+is at most $d_0(1-p_i(x))$. All starts themselves are below
+the cut. The probabilities $u$ on the two sides satisfy
+$
+ 0\le u\le1,\qquad
+ (\gamma r)^2u\le(2v+2c^2)(t+1),\qquad r=|i-k|.
+$
+Indeed their distances from the mean on the relevant side
+are $g=\gamma r-c$ and $g=\gamma r$. If $g>0$, use the
+second-moment bound $g^2 u\le vi$. The inequality follows
+from $\gamma r\le\max(g,0)+c$ even for $g\le0$.
+
+Set $b=\sqrt{t+1}$, $P_r=4Ab^2/(b+r)$. We have
+$u(b+r)(b+r+1)\le4u(b^2+r^2)\le4Ab^2$. Hence $u\le P_r-P_{r+1}$.
+Each side of the crossing costs at most $4d_0Ab$ by telescoping.
+In the actual table the distance is the total at $k$ plus
+the weight below the cut at $t$ minus twice that below it at $k$.
+Apply the three finite comparisons, at cost at most $4R(N,t)$.
+See [CrossBound](../lean-mathlib/CollatzAnalysis/CrossBound.lean)
+and [TimeCut](../lean-mathlib/CollatzAnalysis/TimeCut.lean).
+
+### Any forecast for the moving test
+
+**Theorem.** Under $2^t=o(tN)$ let a predictor give one
+yes/no answer for each discovery time. It may know the full
+table and choose a new rule for each $t$. If $B$ is the set
+of values receiving yes then
+$
+                 d(B,G)/w(V_{N,t})\longrightarrow1/2.
+$
+In particular, choosing the heavier side in each column is
+asymptotically no better than always answering yes.
+
+**Proof.** At $x_i=\gamma(i+1)$ the binomial probability
+$\Pr(S_i<x_i)$ tends to $1/2$ by the direct pairing proof.
+The [absolute error estimate](#a-different-cut-at-each-step)
+therefore gives
+$
+ \frac1t\sum_{i<t}|W_i(x_i)/N^2-\gamma K/2|\to0 .
+$
+We likewise have $\frac1t\sum_{i<t}|W_i/N^2-\gamma K|\to0$
+by the finite estimate for a whole layer and $d_i\to\gamma K$.
+The predictor pays either $W_i(x_i)$ or $W_i-W_i(x_i)$,
+and at most $N^2$ initially. The error after division by
+$tN^2$ is bounded by the sum of the two displayed mean errors
+and $1/t$. Divide by the limiting total $\gamma K>0$.
+The [finite decomposition](../lean-mathlib/CollatzAnalysis/TimeVote.lean)
+and [uniform error](../lean-mathlib/CollatzAnalysis/HalfVote.lean)
+are checked. There is no assertion of stochastic independence
+of consecutive parities along a trajectory.
+
+### Two tests give four equal shares
+
+Take $B=A_k$. The triangle inequality gives
+$|d(F_k,G)-d(A_k,G)|\le d(A_k,F_k)$. Thus
+$d(F_k,G)/w(V_{N,t})\to1/2$ for every sequence $k\le t$.
+When $k/t\to a>0$, $w(F_k)$ has share $a$ and $w(G)$ has
+share $1/2$. Their intersection then has share $a/2$ by
+inclusion and exclusion. At $N=256^n$, $k=4n$, $t=8n$
+the fixed cut is exactly $y<432^n$. Both, fixed only, moving
+only and neither each carry one quarter in the limit. See
+[TwoTests](../lean-mathlib/CollatzAnalysis/TwoTests.lean),
+[the book](../lean/Collatz/FourGroups.lean) and
+[small tables](../research_directions/height-front-2026-12-14/discoveries.txt).
+All four shares refer to sums. The count of entries below
+$432^n$ already has limiting share one.
+
+### The best time rule for a fixed cut [NoLean]
+
+Assume $k/t\to a\in(0,1)$ and $2^t=o(N\sqrt{t+1})$. The
+finite bounds above have an asymptotically sharp counterpart
+for both the simple rule and the optimum over all forecasts $B$
+that are constant on each discovery column. More precisely,
+$
+ \frac{d(A_k,F_k)}{N^2\sqrt{k}}\longrightarrow
+ K\sqrt{\frac{2v}{\pi}},\qquad
+ \frac{\min_B d(B,F_k)}{N^2\sqrt{k}}\longrightarrow
+ K\sqrt{\frac{2v}{\pi}} .
+$
+Consequently the leading mismatch **fraction** for either rule
+is $\sqrt{2av/\pi}/(\gamma\sqrt t)$, independent of $K$.
+
+**Proof.** For the optimum, replace the payment per column by the
+smaller of its lower and upper weights. The payment from the
+starting column is zero for both rules. Summing the bounds on
+$W_i(\gamma k)$ and $W_i$ gives error $O(R(N,t))=o(\sqrt k)$
+in units $N^2$, since taking a minimum is 1-Lipschitz in the
+maximum norm and $t2^t/N^2=o(1)$. The smaller model weight is
+at most the model payment of the simple rule.
+
+Write $u=(i-k)/\sqrt k$. On any fixed bounded interval of $u$,
+the model lower weight tends uniformly to
+$\gamma K\Phi(-\gamma u/\sqrt v)$. Indeed the centered score
+threshold tends to $-\gamma u/\sqrt v$ along any sequence
+with a limiting $u$. Use the classical binomial limit, the
+uniform [profile comparison](#a-distribution-for-one-column)
+and $d_i\to\gamma K$. A subsequence in a compact interval
+would contradict this if uniformity failed. The complementary
+weight has the complementary normal probability. For $u<0$
+the smaller side is the upper one in the limit, for $u>0$ it
+is the lower one, and at zero the limiting weights agree. Thus
+both payments have the same limiting integrand
+$\gamma K\Phi(-\gamma |u|/\sqrt v)$.
+
+For $|u|>L$, the telescoping estimate in the finite proof
+bounds either sum by $2d_0 P_{\lfloor L\sqrt k\rfloor}$
+before normalization, or $O(1/L)$ after division by $\sqrt k$,
+uniformly for large $k$. Both ends of the time interval recede
+on this scale. Riemann summation and then $L\to\infty$ give
+$
+ 2\gamma K\int_0^\infty \Phi(-\gamma u/\sqrt v)\,du
+   = K\sqrt{2v/\pi},
+$
+using the positive-part mean of a standard normal.
+The [earlier literature comparison](#which-normal-distribution-is-this)
+describes the distinction between the binomial score and an
+orbit sampled by density. The forecast here concerns first
+appearances with multiplicities removed. Only the finite
+bound, the qualitative forecast results and the reductions
+preceding this last argument have Lean proofs.
+
+**Open question** Which features besides time can predict
+the moving test with a limiting advantage?

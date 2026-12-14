@@ -1,6 +1,10 @@
 step 4, new values 13, sum 9198, below 2643
 through step 8, 256 starts, cut 432, total 112993
 by halfway 75255, below 53225, both 52572, moving cut 42600
+both, fixed only, moving only, neither 40296 12929 2304 57464
+time cut error 23336 best moving prediction error 9960
 step 8, new values 1107, sum 425013182, below 90427546
 through step 16, 65536 starts, cut 186624, total 9661510581
 by halfway 6693808744, below 4776454074, both 4638154493, moving cut 3222402866
+both, fixed only, moving only, neither 2957673520 1818780554 264729346 4620327161
+time cut error 2193953832 best moving prediction error 1074951986

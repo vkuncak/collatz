@@ -7,6 +7,8 @@ def inspect(n):
     column = list(range(N))
     seen = set()
     kept = first = split = both = 0
+    groups = [0]*4
+    optimal_error = 0
     scale = N**4
     for j in range(end+1):
         new = set(column) - seen
@@ -24,14 +26,23 @@ def inspect(n):
             both += sum(below)
         else:
             assert below <= chosen
-        kept += sum(chosen)
+        accepted = sum(chosen)
+        optimal_error += min(accepted, sum(new)-accepted)
+        for y in new:
+            groups[2*(y not in below) + (y not in chosen)] += y
+        kept += accepted
         split += sum(below)
         if j != end:
             column = [step(x) for x in column]
     assert seen == forward(N, end)
     assert split == sum(y for y in seen if y < cut)
     print(f"through step {end}, {N} starts, cut {cut}, total {sum(seen)}")
+    assert sum(groups) == sum(seen)
+    assert groups[0] + groups[1] == split
+    assert groups[0] + groups[2] == kept
     print(f"by halfway {first}, below {split}, both {both}, moving cut {kept}")
+    print("both, fixed only, moving only, neither", *groups)
+    print("time cut error", first+split-2*both, "best moving prediction error", optimal_error)
 
 
 if __name__ == "__main__":

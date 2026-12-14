@@ -81,6 +81,18 @@ cutoff and the early columns.
 python3 -B -S discoveries.py | diff -u discoveries.txt -
 ```
 
+## Which test can the time predict?
+
+[One time cut](../../research_report/fall_clock.md#a-finite-bound-for-the-fixed-test)
+predicts a fixed height with vanishing error by weight. [Every prediction](../../research_report/fall_clock.md#any-forecast-for-the-moving-test)
+of the moving test using only time misses half the weight in the
+limit, even optimizing per table. The [four equal shares](../../lean-mathlib/CollatzAnalysis/TwoTests.lean)
+follow. The last lines of [the output](discoveries.txt) give the
+four exact sums, the weight of the disagreement between time and
+fixed height, and the cost of picking the heavier side of the
+moving test at every step. [The more precise leading term](../../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut-nolean)
+for the fixed cut is a written consequence of the normal law.
+
 ## Questions to separate
 
 - Can the same law hold when the deadline exceeds the bit length

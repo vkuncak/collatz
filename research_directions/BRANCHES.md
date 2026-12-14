@@ -131,6 +131,21 @@ axioms. Do not report the much larger period bound from
 [d0ebe22](https://github.com/vkuncak/collatz/commit/d0ebe2253f096246c79d61d2768c2f4d351d78dc)
 and [Pages](https://github.com/vkuncak/collatz/actions/runs/49193936969).
 
+The [cycle reading path](../lean/book/README.md#reading-path-for-cycle-bounds)
+connects the three counts in Chapters 1, 2, 11 and 12.
+The [cross-references](https://github.com/vkuncak/collatz/commit/4569c981473934a3a3c7a480d18c9810529fcfcb)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49195280686).
+[The print source](https://github.com/vkuncak/collatz/commit/70be7c6fc25887cdcec2bbc6a97b342d02e8bc73)
+adds examples in the two lessons where removing the code left
+an empty heading. Every lesson now has a link from its prose
+to a Lean declaration. The [PDF](../lean/book/Collatz-in-Lean.pdf)
+uses the same attribution as the HTML and pins the upstream
+notice and license alongside the code. The 389 pages and 260
+bookmarks passed the print checks. Pages staging matched the
+PDF and verified 194 embedded sources. All 307 axiom queries in
+the twenty new checks matched their logs. Keep the native axiom
+for 23 separate from the conditional hypotheses for 98.
+
 **Open question** Can trimming preserve the starting section?
 
 ## 13 December 2026 · Unequal balances and prescribed returns

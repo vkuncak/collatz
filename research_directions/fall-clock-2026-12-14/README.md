@@ -90,3 +90,37 @@ search and allows unrestricted fall positions in place of the
 The clock comparison and the restriction on winning times are
 the point of the present argument. We claim no priority for
 batching, parity inversion or the notion of an orbit maximum.
+
+## Terminal maxima through 28 bits [NoLean]
+
+For each start reaching 1 let $t$ be the first shortcut time, $e$
+the number of falls by then, and $a=t-2e$ the excess of rises over
+falls. In [terminal.txt](terminal.txt) the defect
+$2\max e+\max a-\max t$ is zero in every band through 28 bits.
+This is equivalent to a common maximizing start for $e,a$.
+The output gives the **least** witness for each maximum. These
+least witnesses can differ even if a common witness exists.
+
+[terminal.cpp](terminal.cpp) computes counts by walking to the first
+smaller input and appending its known counts. It uses explicit
+overflow and time guards. To replay the full run, use C++17 with
+about 1 GiB free for the table.
+
+```sh
+c++ -O3 -std=c++17 terminal.cpp -o /tmp/collatz-terminal
+/tmp/collatz-terminal 28 | diff -u terminal.txt -
+python3 -B check_terminal.py
+```
+
+Without a parameter the C++ program stops at 18 bits. The
+[second calculation](check_terminal.py) uses exact compressed
+ticks with no suffix table. It checks every start through 16 bits,
+all displayed witnesses and the shifted interval. The
+[Lean examples](../../lean/Collatz/ClockExamples.lean) check the
+five-bit maximum and the failure of simultaneous attainment in
+$[325,650)$. The larger rows are evidence only.
+
+[The residue estimate](RESIDUE.md) explains why, even if the two
+maxima separate, the time can be recovered from the entry two
+columns before the first column of ones. It identifies the external
+delay input. The finite tables above do not use that input.

@@ -1,0 +1,9 @@
+Surviving words at length 58 1363982247442577
+Surviving words at length 80 2004633825476560772525
+Surviving words at length 128 69150936612292001233980468447143071
+Surviving words at length 192 93389906220709584253592876448869213019996409486363646
+Surviving words at length 288 177509841997828086391603070724231473087154176004878670899421582590252152903955213
+High segment log correction < 601/10000
+Below 1048576 first maximizing start, time and rises 993 61 32
+Cited start 28019077177231758495 has ordinary delay 2456 (record status external)
+With the stated external delay premise, residue < 417222311/313000000 < 4/3

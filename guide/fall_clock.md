@@ -176,3 +176,56 @@ $1.585$ by a fixed amount the limsup of the best score divided
 by $k$ must exceed $(1.585-\log_2 3)/(\log_2 3-1)$.
 This is a test for any proposed construction. It also lets us
 study smaller gains without guessing the right time in advance.
+
+## What happens if we keep ticking?
+
+Keep the same band of starts and let the budget grow. Once a
+row reaches 1, it goes to 2 and back, so each new fall costs
+two steps. If the first arrival time was $t$ and there were
+$e$ falls, that row now reads $s_b=2b+1+t-2e$ for $b\ge e$.
+Its offset remembers how many more rises than falls it took
+to get to 1.
+
+The converse has a finite test. If $3S_b(k)+5k\le8b$ just
+once, **every** start in the band reaches 1 by time $S_b(k)+100$.
+A trajectory still above 32 needs too many rises to fit into
+that short a time with $b$ falls. The final 100 steps suffice
+for the small numbers. Thus the band converges iff the table
+eventually advances by two each time. The [proof](../lean/Collatz/TerminalClock.lean)
+does not tell us how soon a successful entry will appear.
+
+## How long did the slowest start need?
+
+Suppose $n\ge2$ is the first tick where $M_D(k,n)=1$.
+Look at $S_{n-2}$ and $S_{n-1}$. By tick $n-1$ every row
+is at either 1 or 2. The final tick costs two steps from 1
+and one step from 2. Only the latter gives a first arrival.
+
+* If the two times differ by one, the longest time to 1 is
+  exactly $S_{n-1}+1$. One start maximizes both $e$ and the
+  offset $t-2e$.
+* If they differ by two, $S_{n-1}+1$ counts at least one
+  extra step. No start maximizes both. In $[325,650)$ the
+  two maxima would predict 93, while the actual longest time
+  is 92. Lean checks [the whole example](../lean/Collatz/ClockExamples.lean).
+
+A further [theorem](../lean/Collatz/TerminalOrder.lean)
+gives the same formula in both cases,
+$$
+             \text{longest shortcut stopping time}=S_{n-2}+2.
+$$
+Its explicit hypothesis is that the product of the extra
+factors $1+1/(3x)$ at odd inputs up to the first hit of one
+is at most $4/3$ on each row. The [numerical proof](../research_directions/fall-clock-2026-12-14/RESIDUE.md)
+uses an external record of ordinary stopping times. It explains
+how a count of binary words controls the product even during
+a very long excursion.
+
+At five bits the first compressed column of ones is 29 and the
+two times are 68 and 69. Start 27 takes **70 steps**, with 41
+rises and 29 falls. This example and the test using the gap
+of one have independent Lean proofs with no numerical premise.
+
+**Open question** Does a gap of one occur for every convergent
+band of $k$-bit starts with $k\ge2$? It does [through 28 bits](../research_directions/fall-clock-2026-12-14/terminal.txt).
+The shifted interval shows why the actual endpoints matter.

@@ -35,8 +35,8 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-Ten modules through `TimeEnvelope` and `TwoLandings` passed
-kernel replay, including 73 [axiom checks](lean/fall_clock_verification.txt).
+Sixteen core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 110 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
@@ -53,6 +53,23 @@ to 71 bits. [The exponent criterion](research_report/fall_clock.md#the-exponent-
 uses the surplus $S_j(k)-k-\rho j$ with $\rho=\log_{3/2}3$.
 Study how $S_j$ grows for a fixed band as well as across bands.
 There is no ongoing attempt to lower either threshold.
+
+[Terminal results](research_report/fall_clock.md#a-finite-convergence-certificate-for-a-band)
+now characterize convergence of a band by one low $S_b$ and by
+eventual increments of two. Two neighboring entries test whether a
+single start maximizes the number of falls and the final excess of
+rises over falls. [Counts](research_directions/fall-clock-2026-12-14/terminal.txt)
+agree through 28 bits. The shifted interval $[325,650)$ is a
+kernel-checked counterexample to the wider claim.
+
+When the compressed maximum first becomes one at tick $n\ge2$,
+the longest time to one equals $S_{n-2}+2$ under the explicit
+residue limit $4/3$. [Read its proof and external input](research_directions/fall-clock-2026-12-14/RESIDUE.md)
+before using it. A high-segment bound was derived to reach that
+ordering threshold. Work on the numerical threshold stopped after
+about ten minutes, well within the two-hour rule. Focus next on
+the structural consequences of the order, on first arrivals and on
+what the time table says about possible nonconverging trajectories.
 
 ## Reading, resuming and publishing
 

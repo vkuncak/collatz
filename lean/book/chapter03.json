@@ -70,6 +70,22 @@
     {
       "path": "Collatz/TimeEnvelope.lean",
       "title": "Estimating record heights from times alone"
+    },
+    {
+      "path": "Collatz/TerminalClock.lean",
+      "title": "What the latest times remember about convergence"
+    },
+    {
+      "path": "Collatz/LastTwoTicks.lean",
+      "title": "The two entries before everyone arrives"
+    },
+    {
+      "path": "Collatz/TerminalOrder.lean",
+      "title": "Ordering the stopping times by their rise and fall counts"
+    },
+    {
+      "path": "Collatz/ClockExamples.lean",
+      "title": "A coincidence of maxima and where it fails"
     }
   ],
   "expected_exercises": [

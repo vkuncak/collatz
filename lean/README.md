@@ -26,10 +26,19 @@ maximum at every deadline from the table of times alone.
 The written $2^{71}$ estimate and the limsup reformulation are
 separate [report results](../research_report/fall_clock.md).
 
+[TerminalClock](Collatz/TerminalClock.lean) characterizes convergence
+of a band. [LastTwoTicks](Collatz/LastTwoTicks.lean) detects coincident
+maxima and [ClockExamples](Collatz/ClockExamples.lean) checks two
+intervals by kernel reduction. [TerminalOrder](Collatz/TerminalOrder.lean)
+gives the exact longest stopping time under a residue hypothesis.
+The [separate numerical proof](../research_directions/fall-clock-2026-12-14/RESIDUE.md)
+uses a reported delay record.
+
 ```sh
-lake build Collatz.TimeEnvelope Collatz.TwoLandings
+lake build Collatz.ClockExamples Collatz.TwoLandings
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
+lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
 ```
 
 ## Counting small cycle values

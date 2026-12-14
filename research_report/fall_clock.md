@@ -286,3 +286,118 @@ density-one construction gives a surplus of at least
 $(5-\rho)\lfloor(\log_2 k)/20\rfloor$ at almost every bit
 length. This lower bound divided by $k$ vanishes.
 **Open question** Is the limsup strictly positive?
+
+## A finite convergence certificate for a band
+
+Fix $k>0$. The following are equivalent.
+
+1. Every $k$-bit start reaches one.
+2. $M_D(k,n)=1$ at some $n$.
+3. $S_{b+1}(k)=S_b(k)+2$ for all sufficiently large $b$.
+4. At **one** budget $b$, $3S_b(k)+5k\le8b$.
+
+An arrival at time $t$ with $e$ falls occurs at tick $e$,
+since a positive-time hit of one is a fall from 2. Once there,
+$D(1)=1$. Finiteness of the band proves the equivalence of
+1 and 2. For that start, $s_b(x)=2b+1+t-2e$ for all $b\ge e$.
+The maximum is thus eventually affine of slope 2, proving 3,
+which implies 4.
+
+For the converse, if a walk through $t=s_b(x)$ has yet to use an
+input at most 32, with $h=t-b$ rises, the existing bound
+`Excursion.factor_bound` gives
+$2^t33^h\le100^h x<100^h 2^k$. Take fifth powers and use
+$100^5<2^8 33^5$ to obtain $8b<3t+5k$, contrary to 4.
+Thus every walk has entered $[1,32]$. Every such value reaches
+1 in at most 100 steps by a kernel check. Hence **all starts in
+the band arrive by $S_b+100$**.
+See [TerminalClock](../lean/Collatz/TerminalClock.lean).
+Computing $S_b$ still entails an extremum over all the starts.
+This gives no uniform bound on a successful $b$.
+
+## Two terminal entries and three maxima
+
+Suppose every start reaches one. Write $t_x$ for its first time,
+$h_x$ and $e_x$ for rises and falls by then, and $a_x=h_x-e_x$.
+Let $n=\max e_x$, the first compressed column of ones, and
+assume $n\ge2$. Then
+$$
+ S_{n-1}+1=2n+\max a_x,\qquad
+ \max t_x\le S_{n-2}+2\le S_{n-1}+1.
+$$
+The first identity holds even for $e_x=n$, since the first
+arrival is exactly at tick $n$ in that case. At tick $n-1$
+each row is 1 or 2. From 1 the last tick costs two steps,
+and the first hit happened already. From 2 the last tick
+costs one and realizes the first hit. This proves the bounds
+and $S_{n-1}-S_{n-2}\in\{1,2\}$.
+
+**Exact test without a numerical premise.** The following are
+equivalent by [LastTwoTicks](../lean/Collatz/LastTwoTicks.lean).
+
+* $S_{n-1}=S_{n-2}+1$.
+* The longest stopping time is $S_{n-1}+1$.
+* One start maximizes both $e_x$ and $a_x$.
+
+If the gap is one, every winner in the earlier time column
+has to be at 2 at tick $n-1$. Conversely, equality at the
+later bound forces a first arrival from 2, so the earlier
+column can be only one step behind. The last equivalence
+follows by adding the separate maxima. All these statements
+refer to the same band. An exhaustive [calculation through
+28 bits](../research_directions/fall-clock-2026-12-14/README.md#terminal-maxima-through-28-bits-nolean)
+finds agreement in every such band. In $[325,650)$ the
+maximum of $t$ is 92, yet $2\max e+\max a=2\cdot40+13=93$.
+[ClockExamples](../lean/Collatz/ClockExamples.lean) verifies
+the entire shifted interval. Merely having endpoint ratio two
+does not force agreement.
+
+## Exact stopping time under the residue bound
+
+For a first arrival define $R(x)=2^{t_x}/(3^{h_x}x)\ge1$.
+Assume $R(x)\le4/3$ in the band. Then
+$$
+        \boxed{\max_x t_x=S_{n-2}(k)+2}\qquad(n\ge2).
+$$
+In particular, one always has a longest trajectory using the
+largest number of falls, even if the two maxima in the previous
+test are incompatible.
+
+To see the ordering, compare any two quantities
+$$
+   xR(x)=2^{e_x}(2/3)^{h_x}=(4/3)^{h_x}2^{-a_x}.
+$$
+Their ratio in either direction is below $8/3$. More falls
+cannot accompany fewer rises, since the ratio would be at
+least 3. At equal rise count the fall counts differ by at most
+one. A greater rise count cannot accompany a smaller $a$ since
+the ratio would be at least $8/3$. Thus $t_x\le t_y$ iff
+both counts at $x$ are no larger than those at $y$. Moreover
+$e_x<e_y$ implies $a_x\le a_y+1$.
+
+Choose $x$ winning $S_{n-2}$. If it is at 2 after $n-1$
+ticks the upper bound is attained. Otherwise $e_x\le n-1$,
+and $S_{n-2}+2=2n+a_x-1$. Choose $y$ with $e_y=n$.
+Then $t_y=2n+a_y\ge2n+a_x-1$ as needed.
+[TerminalOrder](../lean/Collatz/TerminalOrder.lean) formalizes
+the implication, including the existence of a winner with
+$n$ falls. The bound on $R$ is the explicit premise
+`FallClock.ResidueLimit`.
+
+**Numerical proof and provenance [NoLean].** The
+[full derivation](../research_directions/fall-clock-2026-12-14/RESIDUE.md)
+uses [Roosendaal's delay record](https://www.ericr.nl/wondrous/delrecs.html)
+as in [Rozier and Terracol, Theorem 5.3](https://arxiv.org/pdf/2502.00948v5#page=17).
+The precise external input is that every positive start below
+$2^{64}$ reaches a value below $2^{20}$ within 2500 shortcut
+steps. Above $2^{64}$ a binary version of
+[Nadir's §6 potential](https://doi.org/10.5281/zenodo.24989605)
+bounds the log correction on any simple segment by $0.0601$.
+A finite count of parity words and the earlier sparse-path
+estimate replace the stochastic tail calculation. Below $2^{20}$
+the finite check gives $R<1.254$. The middle costs at most
+$2500/(3\cdot2^{20})$ in log units. Together these yield $R<4/3$.
+This neither verifies the delay record from scratch nor proves
+the [strong residue conjecture](https://www.ericr.nl/wondrous/residues.html).
+The weaker assertion that a uniform finite bound exists already
+follows from orbit sparsity, with no external input.

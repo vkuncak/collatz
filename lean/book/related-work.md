@@ -74,6 +74,33 @@ The [power exponent interpretation](statements.html#note-N99)
 is about exceptional starts, a different statistic from a
 typical trajectory's maximum.
 
+### How long does the highest or slowest trajectory need?
+
+[Roosendaal](cite:roosendaalResidue) calls the product of the extra
+odd factors $1+1/(3x)$ before the first visit to 1 the **residue**.
+His ordinary delay equals our shortcut time plus the number of rises.
+His [delay records](cite:roosendaalDelay) are used by [Rozier and Terracol, proof of Theorem 5.3](cite:rozierterracol2026).
+The ordinary delay of 2456 at a confirmed record above $2^{64}$
+implies a bound for every smaller start. Replaying that start
+alone could never verify its status as a record.
+
+[Nadir, §6 and Corollary 7.1](cite:nadir2026) bounds the high part
+of the product and treats the weak residue conjecture. A finite
+uniform bound on terminating trajectories also follows by summing
+the [sparse path count](results.html#r-arc-charge). We use his
+inverse potential in a [binary count](statements.html#note-N102)
+on the shortcut clock. Combined with the reported delay record,
+it gives [a residue below four thirds](statements.html#note-N101).
+This threshold also occurs in his Theorem 4.3. The stronger
+claim that the largest residue occurs at 993 remains open here.
+
+Our [ordering theorem](results.html#r-terminal-order) takes the
+four-thirds bound as a premise. It recovers the longest stopping
+time from the latest time two entries before the first compressed
+column of ones. The [common winner test](results.html#r-two-entries)
+and [counterexample in a shifted interval](results.html#r-clock-examples)
+use neither the reported record nor a residue hypothesis.
+
 **Open question** Do some unbounded starts reach $x^{1.585+\epsilon}$
 for a fixed $\epsilon>0$? Exponent 2 in the repeated random walk model
 of Kontorovich and Lagarias is a theorem for that model. Their

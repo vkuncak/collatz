@@ -4,6 +4,11 @@ import Collatz.HighArc
 import Collatz.ArcCount
 import Collatz.ArcBudget
 import Collatz.TimeEnvelope
+import Collatz.FiniteRank
+import Collatz.TerminalClock
+import Collatz.LastTwoTicks
+import Collatz.TerminalOrder
+import Collatz.ClockExamples
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -41,8 +46,8 @@ import Collatz.TimeEnvelope
 #print axioms Collatz.BandRecord.window
 #print axioms Collatz.BandRecord.first_hit
 #print axioms Collatz.BandRecord.fresh_falls
-#print axioms Collatz.BandRecord.Aligned
-#print axioms Collatz.BandRecord.Aligned
+#print axioms Collatz.BandRecord.Aligned.running
+#print axioms Collatz.BandRecord.Aligned.simultaneous
 #print axioms Collatz.BandRecord.aligned
 #print axioms Collatz.BandRecord.running
 #print axioms Collatz.BandRecord.simultaneous
@@ -61,7 +66,7 @@ import Collatz.TimeEnvelope
 #print axioms Collatz.BandRecord.first_peak
 #print axioms Collatz.BandRecord.few_rises
 #print axioms Collatz.BandRecord.many_rises
-#print axioms Collatz.BandRecord.Simple
+#print axioms Collatz.BandRecord.Simple.inj
 #print axioms Collatz.BandRecord.count_small
 #print axioms Collatz.BandRecord.charge_le
 #print axioms Collatz.BandRecord.charges
@@ -78,3 +83,40 @@ import Collatz.TimeEnvelope
 #print axioms Collatz.BandRecord.latest_mono
 #print axioms Collatz.BandRecord.by_budget
 #print axioms Collatz.BandRecord.record_bound_500
+#print axioms Collatz.Thin.small_finishes
+#print axioms Collatz.FallClock.last_one
+#print axioms Collatz.FallClock.terminal_time
+#print axioms Collatz.FallClock.uniform
+#print axioms Collatz.FallClock.two_from_here
+#print axioms Collatz.FallClock.high_time
+#print axioms Collatz.FallClock.finish_by
+#print axioms Collatz.FallClock.one_entry
+#print axioms Collatz.FallClock.eventually_two
+#print axioms Collatz.FallClock.hit_clock
+#print axioms Collatz.FallClock.one_at_tick
+#print axioms Collatz.FallClock.dMax_one
+#print axioms Collatz.FallClock.finished_iff_max
+#print axioms Collatz.FallClock.first_exists
+#print axioms Collatz.FallClock.FirstOne.le
+#print axioms Collatz.FallClock.tick_one
+#print axioms Collatz.FallClock.arrived
+#print axioms Collatz.FallClock.padded_bound
+#print axioms Collatz.FallClock.last_step
+#print axioms Collatz.FallClock.last_inc
+#print axioms Collatz.FallClock.last_cases
+#print axioms Collatz.FallClock.one_or_two
+#print axioms Collatz.FallClock.last_arrival
+#print axioms Collatz.FallClock.last_test
+#print axioms Collatz.FallClock.offset
+#print axioms Collatz.FallClock.joint
+#print axioms Collatz.FallClock.terminal_ratio
+#print axioms Collatz.FallClock.terminal_order
+#print axioms Collatz.FallClock.clocks_ordered
+#print axioms Collatz.FallClock.offset_gap
+#print axioms Collatz.FallClock.two_more
+#print axioms Collatz.FallClock.longest
+#print axioms Collatz.FallClock.arrival_spec
+#print axioms Collatz.FallClock.terminal_five
+#print axioms Collatz.FallClock.five_latest
+#print axioms Collatz.FallClock.separated_maxima
+#print axioms Collatz.Modification.count_by_weight

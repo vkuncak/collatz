@@ -380,6 +380,35 @@
       "kind": "Lean repository",
       "doi": "10.5281/zenodo.24425005",
       "url": "https://github.com/LeeMarshall1113/collatz-m-cycles/tree/4c5dfafd793e408578ef41d1608aee876587e40d"
+    },
+    {
+      "id": "roosendaalResidue",
+      "authors": "Eric Roosendaal",
+      "sort": "Roosendaal",
+      "year": 0,
+      "title": "On the 3x + 1 Problem. Delay and Residue",
+      "url": "https://www.ericr.nl/wondrous/#part3",
+      "kind": "Author’s website",
+      "venue": "Definitions and Conjectures 2a–2b, accessed 14 December 2026"
+    },
+    {
+      "id": "roosendaalDelay",
+      "authors": "Eric Roosendaal",
+      "sort": "Roosendaal",
+      "year": 0,
+      "title": "3x+1 Delay Records",
+      "url": "https://www.ericr.nl/wondrous/delrecs.html",
+      "kind": "Computational table",
+      "venue": "Entry 148, accessed 14 December 2026"
+    },
+    {
+      "id": "nadir2026",
+      "authors": "Nacerdine Nadir",
+      "sort": "Nadir",
+      "year": 2026,
+      "title": "A 2-Adic Shadow Reformulation of the Collatz Map and an Unconditional Resolution of the Weak Residue Conjecture",
+      "doi": "10.5281/zenodo.24989605",
+      "kind": "Zenodo manuscript"
     }
   ]
 }

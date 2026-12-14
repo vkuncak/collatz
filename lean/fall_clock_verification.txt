@@ -987,4 +987,7 @@
 'Collatz.Multiplier.bits_bracket' depends on axioms: [propext, Quot.sound]
 'Collatz.Multiplier.winningRows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Multiplier.four_steps' depends on axioms: [propext, Quot.sound]
+'Collatz.Multiplier.waitLoss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.waitLoss_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.waitLoss_fifteen' depends on axioms: [propext, Quot.sound]
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

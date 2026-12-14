@@ -288,5 +288,11 @@
   {"ids":"N283","related":"positive-reserve","lean":"CollatzAnalysis.Survival.capital_limit CollatzAnalysis.Survival.ballot_assets CollatzAnalysis.Survival.budget_floor CollatzAnalysis.Survival.score_packing CollatzAnalysis.Survival.capital_packing CollatzAnalysis.Survival.reserve_pos"},
   {"ids":"N284","related":"low-visits","lean":"CollatzAnalysis.Survival.visits_drop CollatzAnalysis.Survival.visits_sum CollatzAnalysis.Survival.visits_front CollatzAnalysis.Survival.critical_rates CollatzAnalysis.Survival.total_burden"},
   {"ids":"N285","related":"delay-sum","lean":"CollatzAnalysis.Survival.spread_bound CollatzAnalysis.Survival.spread_transfer"},
-  {"ids":"N286","related":"critical-second","lean":"CollatzAnalysis.Survival.step_variance CollatzAnalysis.Survival.capital_second CollatzAnalysis.Survival.capital_square CollatzAnalysis.Survival.sqrt_sum CollatzAnalysis.Survival.critical_second"}
+  {"ids":"N286","related":"critical-second","lean":"CollatzAnalysis.Survival.step_variance CollatzAnalysis.Survival.capital_second CollatzAnalysis.Survival.capital_square CollatzAnalysis.Survival.sqrt_sum CollatzAnalysis.Survival.critical_second"},
+  {"ids":"N287","related":"critical-constant","lean":"CollatzAnalysis.Survival.rootConstant_pos CollatzAnalysis.Survival.critical_exact CollatzAnalysis.Survival.critical_cumulative CollatzAnalysis.Survival.score_limit CollatzAnalysis.Survival.mean_score"},
+  {"ids":"N288","related":"critical-series","lean":"CollatzAnalysis.Survival.retained_step CollatzAnalysis.Survival.running_range CollatzAnalysis.Survival.discounted_limit CollatzAnalysis.Survival.discount_second CollatzAnalysis.Survival.critical_series"},
+  {"ids":"N289","related":"root-tauberian","lean":"CollatzAnalysis.Survival.root_sample CollatzAnalysis.Survival.polynomial_model CollatzAnalysis.Survival.cut_integrals CollatzAnalysis.Survival.root_partial CollatzAnalysis.Survival.root_density CollatzAnalysis.Survival.root_tauberian"},
+  {"ids":"N290","related":"wait-mean","lean":"Multiplier.waitLoss_le Multiplier.waitLoss_gt Multiplier.waitLoss_fifteen CollatzAnalysis.Survival.critical_cumulative CollatzAnalysis.Survival.elapsed_split CollatzAnalysis.Survival.loss_certain CollatzAnalysis.Survival.elapsed_limit CollatzAnalysis.Survival.mean_loss_infinite"},
+  {"ids":"N291","related":"wait-multiple","lean":"CollatzAnalysis.Survival.continued_survival"},
+  {"ids":"N292","related":"finite-slope","lean":"CollatzAnalysis.Survival.pattern_slope CollatzAnalysis.Survival.finite_slope CollatzAnalysis.Survival.limiting_slope"}
 ]

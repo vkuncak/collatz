@@ -62,3 +62,33 @@ comparison with the literature. The reusable result
 [`spread_transfer`](../lean-mathlib/CollatzAnalysis/SeriesTransfer.lean)
 applies to any nonnegative decreasing sequence with two
 summable delays.
+
+## How long does winning last?
+
+The [exact version](../research_report/critical_words.md#the-exact-constant)
+is also proved in Lean. Write $v=\log_2 3-1$,
+$c=\Lambda/\sqrt{\pi v/2}$ and $\tau$ for the first time
+a row loses to any rival. Then
+$$
+ \sqrt n\,\Pr(\tau>n)\to c,\qquad
+ \frac{\mathbb E[\min(\tau,n)]}{\sqrt n}\to 2c .
+$$
+So a first loss is certain, yet the mean time is infinite.
+If a word wins through step $n$, its probability of still
+winning at $4n$ approaches one half. For $a\ge1$ the limit
+at $\lfloor an\rfloor$ is $1/\sqrt a$.
+
+Among those winning at $n$, the mean log multiplier
+in bits divided by $\sqrt n$ tends to $\sqrt{\pi v/2}$.
+The factor $\Lambda$ cancels. In contrast the sensitivity
+to a change of bias retains that factor. The derivative
+$W'_n(\alpha)$ tends to $\Lambda/(1-\alpha)$.
+This differentiates the finite probabilities first.
+
+The argument has two parts. A bounded replacement for the
+score gives the exact growth of the power series of $W_n$
+near one. A [classical sequence theorem](../research_report/critical_words.md#a-sequence-theorem-for-square-root-growth)
+then recovers a single coefficient using monotonicity. The
+Mathlib project includes a proof of the needed special case.
+[The example from 15](../lean/Collatz/WaitingRows.lean)
+explains how to compute a capped waiting time at a given start.

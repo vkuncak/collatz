@@ -6,9 +6,14 @@
     {
       "path": "Collatz/WinningRows.lean",
       "title": "How often does a word win at zero drift?"
+    },
+    {
+      "path": "Collatz/WaitingRows.lean",
+      "title": "What if a word still wins after a long time?"
     }
   ],
   "expected_exercises": [
-    "20.1"
+    "20.1",
+    "20.2"
   ]
 }

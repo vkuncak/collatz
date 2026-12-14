@@ -105,6 +105,7 @@ import Collatz.NewRival
 import Collatz.PairOffset
 import Collatz.WinningMass
 import Collatz.WinningRows
+import Collatz.WaitingRows
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1095,4 +1096,7 @@ import Collatz.WinningRows
 #print axioms Collatz.Multiplier.bits_bracket
 #print axioms Collatz.Multiplier.winningRows_iff
 #print axioms Collatz.Multiplier.four_steps
+#print axioms Collatz.Multiplier.waitLoss_le
+#print axioms Collatz.Multiplier.waitLoss_gt
+#print axioms Collatz.Multiplier.waitLoss_fifteen
 #print axioms Collatz.Modification.count_by_weight

@@ -486,3 +486,26 @@ time. Its final score is bounded below and has finite first
 moment, even if its expected time is infinite. Try an exponential
 change of measure stopped there. No sequence of refinements of
 the same constant is in progress.
+
+## 25. Exact survival at zero drift
+
+[Checkpoint 24](https://github.com/vkuncak/collatz/commit/1fa983083eb1f614fe53f3d4619f051b25cc691e)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49381929536).
+The [exact limit](../../research_report/critical_words.md#the-exact-constant)
+now follows from the limiting score $\Lambda$. The
+[Tauberian argument](../../lean-mathlib/CollatzAnalysis/RootDensity.lean)
+uses the Gaussian integral and polynomial approximation. No
+external survival theorem is assumed. A [capped waiting time](../../lean/Collatz/WaitingRows.lean)
+has mean asymptotic to twice the contribution from rows that
+have yet to lose. The [finite slope](../../lean-mathlib/CollatzAnalysis/WinningSlope.lean)
+is also determined by $\Lambda$.
+
+**Reassessment.** Each of the waiting times and the sensitivity to
+a change in bias gives information that a survival threshold alone
+cannot give. Next recover the distribution of log multipliers
+and ask what it says about actual starts and attained heights.
+The estimate for individual times should allow a slowly growing
+final block of parities to be left free, with relative error
+tending to zero even though the total winning mass vanishes.
+This changes the endpoint distribution question. There is no
+successive improvement of a numerical constant in progress.

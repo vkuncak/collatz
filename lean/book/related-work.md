@@ -331,6 +331,14 @@ under this additional test. The fair-bit comparison with [178](cite:weaver2026me
 has an exponential penalty for large final scores when written
 at the centered bias. It does not by itself settle this case.
 
+For the [exact constant](results.html#r-critical-constant)
+we stop an exponential average at the first loss. The
+remaining step is classical. [Bingham, Goldie and Teugels,
+§1.7](cite:bingham1987variation) treat Karamata's Tauberian
+theorem and monotone density. The [Lean proof](results.html#r-root-tauberian)
+uses polynomial approximation and the Gaussian integral
+to prove the square root case needed here.
+
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)
 concern the ordinary clock. On the shortcut clock

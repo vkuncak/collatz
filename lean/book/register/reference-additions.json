@@ -514,6 +514,13 @@
       "year": 2018,
       "title": "First-passage times for random walks with nonidentically distributed increments",
       "doi": "10.1214/17-AOP1248"
+    },
+    {
+      "id": "bingham1987variation",
+      "authors": "N. H. Bingham, C. M. Goldie and J. L. Teugels",
+      "year": 1987,
+      "title": "Regular Variation",
+      "doi": "10.1017/CBO9780511721434"
     }
   ]
 }

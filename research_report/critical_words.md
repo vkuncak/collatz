@@ -196,3 +196,157 @@ absent. The fair-bit order alone gives no lower bound of
 order $n^{-1/2}$ at the centered bias. The extra argument
 is that the expected credit retained against all rivals stays
 positive. We make no priority claim.
+
+## The exact constant
+
+**Theorem (Lean).** Under the same hypotheses, put
+$c=\Lambda/\sqrt{\pi v/2}>0$. Then
+$$
+ \lim_{n\to\infty}\sqrt n\,W_n(\alpha)=c,\qquad
+ \lim_{n\to\infty}\frac1{\sqrt n}\sum_{i<n}W_i(\alpha)=2c .
+$$
+In particular
+$$
+ \frac{\mathbb E[S_n\mid L_n]}{\sqrt n}
+ \longrightarrow \sqrt{\pi v/2}.
+$$
+Indeed the unconditional contribution from winning scores is
+$H_n-W_n\to\Lambda$, so the unknown factor $\Lambda$ cancels
+in the ratio. All these statements are in
+[CriticalConstant](../lean-mathlib/CollatzAnalysis/CriticalConstant.lean).
+The proof below is independent of the two preliminary rate
+estimates. Among the results above it needs the positive
+reserve and convergence of the credit.
+
+## A stopped exponential average
+
+For $r>0$, set $f_r(x)=(1-e^{-rx})/r$,
+$q=1/\lambda(r)\in(0,1)$ and
+$D_n(r)=\mathbb E[f_r(1+S_n)\mathbf1_{L_n}]$.
+Here $q$ discounts each step in time. It is unrelated
+to the probability of a fall. Define
+$$
+ R_n=q^n D_n(r)+\frac{1-q}{r}\sum_{i<n}q^i W_i.
+$$
+**Lemma (Lean).** $0\le R_n-R_{n+1}\le H_n-H_{n+1}$.
+
+To check this at one parent, average over its two children
+**before** the winning test. With $x=1+S_n$ we have
+$$
+ q\,\mathbb E f_r(x+X)=f_r(x)-(1-q)/r.
+$$
+Thus $R_n-R_{n+1}$ consists exactly of the rejected children's
+contributions, discounted by $q^{n+1}$. For those children
+$x+X\ge0$ and $0\le f_r(x+X)\le x+X$. Our original
+first moment bounds the whole loss.
+See [DiscountScore](../lean-mathlib/CollatzAnalysis/DiscountScore.lean).
+
+At fixed $r$, $D_n(r)\le1/r$ and hence
+$$
+ R_0-H_0+\Lambda\le \frac{1-q}{r}\sum_{j\ge0}q^j W_j
+ \le R_n
+$$
+for every $n$. As $r\downarrow0$, $R_n\to H_n$ for each
+fixed $n$. Now take the infimum in $n$. The middle expression
+tends to $\Lambda$. This is a way to stop the exponential
+martingale using only finite averages and ordinary limits.
+See [DiscountSeries](../lean-mathlib/CollatzAnalysis/DiscountSeries.lean),
+`running_range` and `discounted_limit`.
+
+Since $\mathbb E X=0$ and $\mathbb E X^2=v$,
+$1-q\sim vr^2/2$. Continuity and the intermediate value
+theorem show that all $q$ sufficiently near one from below
+are covered by arbitrarily small positive parameters.
+[CriticalTilt](../lean-mathlib/CollatzAnalysis/CriticalTilt.lean)
+proves
+$$
+ \lim_{q\uparrow1}\sqrt{1-q}\sum_{n\ge0}W_n q^n
+ =\Lambda/\sqrt{v/2}.
+$$
+
+## A sequence theorem for square root growth
+
+**Theorem (Lean).** Let $0\le u_n\le1$ and suppose that
+$\sqrt{1-q}\sum u_n q^n\to A\ge0$ as $q\uparrow1$. Then
+$$
+ \frac1{\sqrt n}\sum_{i<n} u_i\longrightarrow
+ \frac{2A}{\sqrt\pi}.
+$$
+If $u$ is nonincreasing then also $\sqrt n\,u_n\to A/\sqrt\pi$.
+This is the square root case of Karamata's Tauberian theorem
+with monotone density. See Bingham, Goldie and Teugels,
+[*Regular Variation*, §1.7](https://doi.org/10.1017/CBO9780511721434).
+We prove the special case without taking a Tauberian result
+as a hypothesis. Here is a short proof map.
+
+1. [SeriesSamples](../lean-mathlib/CollatzAnalysis/SeriesSamples.lean).
+   Take $q=e^{-a/n}$ for a fixed $a>0$. The series divided
+   by $\sqrt n$ tends to $A/\sqrt a$.
+2. [GaussianPolys](../lean-mathlib/CollatzAnalysis/GaussianPolys.lean).
+   Write $t_i=e^{-i/n}$. Taking $a=j+1$ for each monomial
+   $t^j$ of a polynomial $P$ and using the Gaussian integral
+   gives
+   $$
+     \frac1{\sqrt n}\sum_{i\ge0} u_i t_iP(t_i)
+     \longrightarrow
+     \frac A{\sqrt\pi}\int_{\mathbb R}e^{-x^2}P(e^{-x^2})\,dx.
+   $$
+3. [IntervalPolys](../lean-mathlib/CollatzAnalysis/IntervalPolys.lean)
+   and [RootPartial](../lean-mathlib/CollatzAnalysis/RootPartial.lean).
+   The cutoff $t>e^{-1}$ means $i<n$ on the left and $|x|<1$
+   on the right. Replace the indicator by upper and lower
+   continuous ramps whose transitions are arbitrarily close
+   to $e^{-1}$. They vanish near zero. Divide each by $t$,
+   extend by zero and approximate uniformly on $[0,1]$ by
+   polynomials, adding or subtracting the approximation error.
+   Multiplying back by $t$ leaves an integrable error on the
+   Gaussian side. The length of $(-1,1)$ gives the factor two.
+4. [RootDensity](../lean-mathlib/CollatzAnalysis/RootDensity.lean).
+   Put $U(n)=\sum_{i<n}u_i$. For a decreasing sequence
+   $U(m)-U(n)\le(m-n)u_n$ on **both** sides of $n$.
+   Use $m=\lfloor an\rfloor$ with $a>0$, $a\ne1$.
+   The secant multiplied by $\sqrt n$ tends to
+   $2A/(\sqrt\pi(\sqrt a+1))$. Send $a$ to one from each
+   side. The theorem is `CollatzAnalysis.Survival.root_tauberian`.
+
+## How long until the first loss?
+
+Let $\tau$ be the first index of rejection. Thus
+$\Pr(\tau>n)=W_n$. An integer input can be tested up to
+$n$ by counting successful times $0,\ldots,n-1$
+([`waitLoss`](../lean/Collatz/WaitingRows.lean)). For instance
+$15$ first loses at $6$ even though $S_6>0$.
+
+**Theorem (Lean).** A first loss has total probability one
+but infinite mean time. More precisely
+$$
+ \mathbb E[\tau\mathbf1_{\tau\le n}]
+ =\sum_{i<n}W_i-nW_n \sim c\sqrt n,\qquad
+ \mathbb E[\min(\tau,n)]\sim2c\sqrt n .
+$$
+To see the split, count each $i<n$ with $\tau>i$ once.
+The survivors to time $n$ contribute $n$ each.
+For any fixed $a\ge1$,
+$$
+ \Pr(\tau>\lfloor an\rfloor\mid\tau>n)
+ =W_{\lfloor an\rfloor}/W_n\longrightarrow a^{-1/2}.
+$$
+The estimate concerns a whole range of times. It does
+not give an equivalent for an individual atom $\Pr(\tau=n)$.
+[LossClock](../lean-mathlib/CollatzAnalysis/LossClock.lean)
+states the claims as sums and ratios of finite word masses.
+
+## Differentiating before taking the limit
+
+**Theorem (Lean).** For $0<p<1$ the test is fixed and only
+the weights depend on $p$. A word with $h$ rises has
+logarithmic derivative $h/p-(n-h)/(1-p)$. At $\alpha$
+this is $S_n/(1-\alpha)$. Consequently
+$$
+ W'_n(\alpha)=\frac{H_n-W_n}{1-\alpha}
+ \ \longrightarrow\ \frac{\Lambda}{1-\alpha}>0.
+$$
+See [WinningSlope](../lean-mathlib/CollatzAnalysis/WinningSlope.lean).
+The result concerns the finite polynomials. It does not
+justify interchanging the derivative with the infinite-time
+limit.

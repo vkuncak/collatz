@@ -190,6 +190,17 @@ import CollatzAnalysis.PositiveReserve
 import CollatzAnalysis.CriticalUpper
 import CollatzAnalysis.CriticalVariance
 import CollatzAnalysis.CriticalOrder
+import CollatzAnalysis.WinningSlope
+import CollatzAnalysis.DiscountScore
+import CollatzAnalysis.DiscountSeries
+import CollatzAnalysis.CriticalTilt
+import CollatzAnalysis.SeriesSamples
+import CollatzAnalysis.GaussianPolys
+import CollatzAnalysis.IntervalPolys
+import CollatzAnalysis.RootPartial
+import CollatzAnalysis.RootDensity
+import CollatzAnalysis.CriticalConstant
+import CollatzAnalysis.LossClock
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1802,3 +1813,80 @@ import CollatzAnalysis.CriticalOrder
 #print axioms CollatzAnalysis.Survival.critical_second
 #print axioms CollatzAnalysis.Survival.critical_lower
 #print axioms CollatzAnalysis.Survival.critical_order
+#print axioms CollatzAnalysis.Survival.monomial_slope
+#print axioms CollatzAnalysis.Survival.pattern_slope
+#print axioms CollatzAnalysis.Survival.finite_slope
+#print axioms CollatzAnalysis.Survival.limiting_slope
+#print axioms CollatzAnalysis.Survival.trunc_bounds
+#print axioms CollatzAnalysis.Survival.trunc_limit
+#print axioms CollatzAnalysis.Survival.retained_limit
+#print axioms CollatzAnalysis.Survival.retained_mean
+#print axioms CollatzAnalysis.Survival.retained_bounds
+#print axioms CollatzAnalysis.Survival.child_cost
+#print axioms CollatzAnalysis.Survival.discount_mean
+#print axioms CollatzAnalysis.Survival.mean_cost
+#print axioms CollatzAnalysis.Survival.retained_step
+#print axioms CollatzAnalysis.Survival.discount_range
+#print axioms CollatzAnalysis.Survival.running_change
+#print axioms CollatzAnalysis.Survival.running_range
+#print axioms CollatzAnalysis.Survival.running_anti
+#print axioms CollatzAnalysis.Survival.running_floor
+#print axioms CollatzAnalysis.Survival.power_sum
+#print axioms CollatzAnalysis.Survival.running_limit
+#print axioms CollatzAnalysis.Survival.discount_one
+#print axioms CollatzAnalysis.Survival.discount_deriv
+#print axioms CollatzAnalysis.Survival.discount_at_zero
+#print axioms CollatzAnalysis.Survival.rate_zero
+#print axioms CollatzAnalysis.Survival.running_fixed
+#print axioms CollatzAnalysis.Survival.discounted_limit
+#print axioms CollatzAnalysis.Survival.exp_remainder
+#print axioms CollatzAnalysis.Survival.tilt_second
+#print axioms CollatzAnalysis.Survival.discount_second
+#print axioms CollatzAnalysis.Survival.remove_discount
+#print axioms CollatzAnalysis.Survival.critical_series
+#print axioms CollatzAnalysis.Survival.unit_node
+#print axioms CollatzAnalysis.Survival.inverse_scale
+#print axioms CollatzAnalysis.Survival.sample_lt
+#print axioms CollatzAnalysis.Survival.sample_limit
+#print axioms CollatzAnalysis.Survival.sample_rate
+#print axioms CollatzAnalysis.Survival.root_sample
+#print axioms CollatzAnalysis.Survival.node_power
+#print axioms CollatzAnalysis.Survival.model_add
+#print axioms CollatzAnalysis.Survival.gaussian_monomial
+#print axioms CollatzAnalysis.Survival.sample_monomial
+#print axioms CollatzAnalysis.Survival.model_monomial
+#print axioms CollatzAnalysis.Survival.polynomial_model
+#print axioms CollatzAnalysis.Survival.timeCut_node
+#print axioms CollatzAnalysis.Survival.timeCut_gaussian
+#print axioms CollatzAnalysis.Survival.timeCut_integrable
+#print axioms CollatzAnalysis.Survival.timeCut_integral
+#print axioms CollatzAnalysis.Survival.smoothCut_continuous
+#print axioms CollatzAnalysis.Survival.smoothCut_bounds
+#print axioms CollatzAnalysis.Survival.polynomial_cut
+#print axioms CollatzAnalysis.Survival.bracket_cut
+#print axioms CollatzAnalysis.Survival.cut_integrals
+#print axioms CollatzAnalysis.Survival.cut_sum
+#print axioms CollatzAnalysis.Survival.upper_partial
+#print axioms CollatzAnalysis.Survival.lower_partial
+#print axioms CollatzAnalysis.Survival.root_partial
+#print axioms CollatzAnalysis.Survival.scaledTime_top
+#print axioms CollatzAnalysis.Survival.scaledTime_ratio
+#print axioms CollatzAnalysis.Survival.scaled_partial
+#print axioms CollatzAnalysis.Survival.partial_secant
+#print axioms CollatzAnalysis.Survival.normalized_secant
+#print axioms CollatzAnalysis.Survival.secant_limit
+#print axioms CollatzAnalysis.Survival.root_density
+#print axioms CollatzAnalysis.Survival.root_tauberian
+#print axioms CollatzAnalysis.Survival.variance_factor
+#print axioms CollatzAnalysis.Survival.rootConstant_pos
+#print axioms CollatzAnalysis.Survival.amplitude_to_constant
+#print axioms CollatzAnalysis.Survival.critical_exact
+#print axioms CollatzAnalysis.Survival.critical_cumulative
+#print axioms CollatzAnalysis.Survival.totalScore_eq
+#print axioms CollatzAnalysis.Survival.score_limit
+#print axioms CollatzAnalysis.Survival.mean_score
+#print axioms CollatzAnalysis.Survival.elapsed_split
+#print axioms CollatzAnalysis.Survival.loss_certain
+#print axioms CollatzAnalysis.Survival.elapsed_limit
+#print axioms CollatzAnalysis.Survival.mean_loss_infinite
+#print axioms CollatzAnalysis.Survival.continued_survival

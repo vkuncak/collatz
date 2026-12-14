@@ -257,10 +257,22 @@ visits replaces the assumption of positive drift.
 The new core and nine analysis modules passed replay.
 The clock receipts cover 990 core and 1,611 Mathlib queries.
 
-**Next questions.** At the first loss stop the exponential
-martingale of the score. Can we get the exact constant and
-the distribution of the terminal score given survival? At
-the threshold, is there a corner? Compare the slope of
+The [exact constant](research_report/critical_words.md#the-exact-constant)
+now follows in Lean. At the threshold write $v=\log_2 3-1$ and
+$c=\Lambda/\sqrt{\pi v/2}$. The winning mass satisfies
+$\sqrt n W_n\to c$. Conditional on winning at $n$, survival
+to $\lfloor an\rfloor$ has limiting probability $1/\sqrt a$
+for $a\ge1$. The mean score divided by $\sqrt n$ among winners
+tends to $\sqrt{\pi v/2}$. The [capped clock](lean/Collatz/WaitingRows.lean)
+and [analysis](lean-mathlib/README.md#waiting-for-a-first-loss)
+passed replay including the special case of Karamata's theorem.
+There are 993 core and 1,688 Mathlib queries in the two receipts.
+
+**Next questions.** Stop the exponential average after $n$
+to get a Laplace transform for the conditional score. Use a
+free final block with $m\to\infty$ and $m=o(\sqrt n)$ to compare
+the scores to actual heights and recover endpoint moments at
+critical bias. At the threshold, is there a corner? Compare the slope of
 the infinite-time limit with the limiting slope of the finite
 polynomials. Control late first meetings uniformly in the bias
 using the two aligned parity streams.

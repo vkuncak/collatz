@@ -674,6 +674,33 @@ lake env leanchecker -v CollatzAnalysis.CriticalScore CollatzAnalysis.LowVisits 
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
+## Waiting for a first loss
+
+[Chapter 20](../lean/book/Chapter20.html) and the
+[proof map](../research_report/critical_words.md#the-exact-constant)
+now include the exact coefficient and two consequences for timing.
+
+* `WinningSlope` computes the derivative of the finite winning
+  probability at critical bias and its limit as time increases.
+* `DiscountScore` and `DiscountSeries` stop an exponential
+  average when a word first loses. `CriticalTilt` gives the
+  resulting square root singularity of the generating function.
+* `SeriesSamples`, `GaussianPolys`, `IntervalPolys`, `RootPartial`
+  and `RootDensity` prove a special case of Karamata's theorem
+  and monotone density (`root_tauberian`). `SeriesIntegrals`
+  imports the Gaussian integral and polynomial approximation.
+* `CriticalConstant` gives `critical_exact` and `mean_score`.
+  `LossClock` proves `loss_certain`, `mean_loss_infinite` and
+  `continued_survival`. These are sums and ratios of word
+  probabilities. They impose no hypothesis about the parities
+  of a given integer.
+
+```sh
+lake build CollatzAnalysis.LossClock
+lake env leanchecker -v CollatzAnalysis.WinningSlope CollatzAnalysis.DiscountScore CollatzAnalysis.DiscountSeries CollatzAnalysis.CriticalTilt CollatzAnalysis.SeriesSamples CollatzAnalysis.GaussianPolys CollatzAnalysis.IntervalPolys CollatzAnalysis.RootPartial CollatzAnalysis.RootDensity CollatzAnalysis.CriticalConstant CollatzAnalysis.LossClock CollatzAnalysis.SeriesIntegrals
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

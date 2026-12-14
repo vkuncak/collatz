@@ -119,10 +119,23 @@ See the [formal proof map](research_report/loop_spacing.md#verification-in-lean)
 Five new Mathlib modules passed replay. The receipts
 cover 660 core and 1,286 Mathlib queries.
 
-**Next question.** At four falls analyze the exact overlap.
-Its value should determine the leading term of the shortfall
-from the binomial bound for all larger budgets by taking
-forward differences. Keep the question about
+### Comparing the layers
+
+After the [degree proof](https://github.com/vkuncak/collatz/commit/11cb65470a4826e543d0da9de62d4a8979a97575)
+and its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49339732623),
+the [comparison theorem](research_report/shortfall.md) gives
+a sharp layer threshold $\lceil4j/3\rceil$. For $d\ge4$ the
+shortfall from the binomial bound has eventual degree $d-3$
+and leading coefficient $1/(d-3)!$. Its lower bound with
+the same leading term works from the third rise. One core
+module and four Mathlib modules passed replay. The receipts
+cover 675 core and 1,309 Mathlib queries.
+
+**Next question.** Combine the disjoint height layers at one
+time to count what is lost on insisting on different heights
+above $3^{t-d}$. Determine which effects persist as the
+fall count grows with the time.
+Keep the question about
 the lower entropy band separate. The earlier
 question about late competitors in the distinct sum is still open.
 No successive refinement of one constant is in progress.

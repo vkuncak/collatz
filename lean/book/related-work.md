@@ -502,6 +502,10 @@ of extra steps among the visited loops. The Collatz calculation
 and builds examples at this spacing. A [bound on witnesses](results.html#r-witness-limit)
 then transfers the [degree](results.html#r-meet-degree)
 from the number of pairs to the number of different shared heights.
+[Comparing the counts across layers](results.html#r-clock-difference)
+uses the degree to determine exactly how many finite
+differences erase the overlap. The proof uses
+[Mathlib's forward difference identities](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/ForwardDiff.html).
 
 ## What can a cycle word tell us? {#cycles}
 

@@ -201,3 +201,24 @@ particularly useful. For $d\ge5$ the overlap has degree
 strictly smaller than $d-4$. Investigate which differences
 of the shortfall from the binomial bound this determines,
 starting from four falls.
+
+## 13. Same initial time, different fall counts
+
+The [comparison](../../research_report/shortfall.md) is sharp.
+At $d\ge m$ and $1\le j\le m$ compare the differences of
+orders $d-j$ and $m-j$ at a common starting time. This works
+for every sufficiently late comparison exactly when
+$4j\le3m$. In particular the leading four terms are determined
+by the layer with four falls. To compute its overlap, test
+the existence of a two-step continuation. This forces the
+next move at every length with at least three digits left.
+The [core check](../../lean/Collatz/FourFalls.lean) uses
+`decide +kernel`. Two explicit pairs finish the proof.
+Thus the shortfall from the earlier upper bound has degree
+$d-3$ and leading coefficient $1/(d-3)!$ for $d\ge4$.
+
+**Reassessment.** The leading terms come from comparisons
+with very few falls. Combine whole layers at a common time
+and return to the upper height threshold. The dependence
+on a fixed fall count is now the main restriction. Look for
+bounds on overlaps uniform in a growing budget.

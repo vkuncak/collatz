@@ -75,6 +75,7 @@ import Collatz.LongDigit
 import Collatz.MeetingDigits
 import Collatz.PairedCarries
 import Collatz.LoopSpacing
+import Collatz.FourFalls
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -735,4 +736,19 @@ import Collatz.LoopSpacing
 #print axioms Collatz.Fibers.ledge_loops
 #print axioms Collatz.Fibers.ledge_floor
 #print axioms Collatz.Fibers.switch_loop
+#print axioms Collatz.Fibers.in_moves
+#print axioms Collatz.Fibers.pass_survives
+#print axioms Collatz.Fibers.first_allowed
+#print axioms Collatz.Fibers.forced_after_four
+#print axioms Collatz.Fibers.low_more
+#print axioms Collatz.Fibers.low_length
+#print axioms Collatz.Fibers.low_legal
+#print axioms Collatz.Fibers.remaining_four
+#print axioms Collatz.Fibers.tail_four
+#print axioms Collatz.Fibers.cross_four
+#print axioms Collatz.Fibers.other_legal
+#print axioms Collatz.Fibers.other_length
+#print axioms Collatz.Fibers.other_pass
+#print axioms Collatz.Fibers.other_bridge
+#print axioms Collatz.Fibers.four_distinct
 #print axioms Collatz.Modification.count_by_weight

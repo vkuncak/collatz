@@ -234,5 +234,11 @@
   {"ids":"N229","related":"loop-waits","lean":"CollatzAnalysis.Collisions.matching_image CollatzAnalysis.Collisions.overlap_le_pairs CollatzAnalysis.Collisions.pairs_le_overlap"},
   {"ids":"N230","related":"loop-counts","lean":"CollatzAnalysis.Collisions.grows_repeat CollatzAnalysis.Collisions.path_bound CollatzAnalysis.Collisions.overlap_upper"},
   {"ids":"N231","related":"loop-waits","lean":"CollatzAnalysis.Collisions.many_loops CollatzAnalysis.Collisions.overlap_lower"},
-  {"ids":"N232","related":"meet-degree","lean":"CollatzAnalysis.Collisions.positive_leading CollatzAnalysis.Collisions.eval_degree_le CollatzAnalysis.Collisions.degree_from_bounds"}
+  {"ids":"N232","related":"meet-degree","lean":"CollatzAnalysis.Collisions.positive_leading CollatzAnalysis.Collisions.eval_degree_le CollatzAnalysis.Collisions.degree_from_bounds"},
+  {"ids":"N233","related":"clock-difference","lean":"CollatzAnalysis.Collisions.adjacent_clock CollatzAnalysis.Collisions.universal_clock"},
+  {"ids":"N234","related":"remove-shared","lean":"CollatzAnalysis.Collisions.adjacent_iff CollatzAnalysis.Collisions.top_positive"},
+  {"ids":"N235","related":"shortfall","lean":"CollatzAnalysis.Collisions.shortfall_diff CollatzAnalysis.Collisions.shortfall_polynomial"},
+  {"ids":"N236","related":"leading-diff","lean":"CollatzAnalysis.Collisions.leading_from_diff"},
+  {"ids":"N237","related":"four-falls","lean":"Fibers.cross_four Fibers.other_bridge CollatzAnalysis.Collisions.overlap_four CollatzAnalysis.Collisions.fourth_shortfall"},
+  {"ids":"N238","related":"shortfall","lean":"CollatzAnalysis.Collisions.shortfall_lower"}
 ]

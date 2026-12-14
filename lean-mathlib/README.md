@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [1,286 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,309 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -523,6 +523,26 @@ and the leading coefficient is positive.
 ```sh
 lake build CollatzAnalysis.IntersectionDegree
 lake env leanchecker -v CollatzAnalysis.PathCounts CollatzAnalysis.LoopCounts CollatzAnalysis.LoopFamily CollatzAnalysis.DegreeFromCounts CollatzAnalysis.IntersectionDegree
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Comparing different fall counts
+
+[FourthLayer](CollatzAnalysis/FourthLayer.lean) uses
+[FourFalls](../lean/Collatz/FourFalls.lean) to determine the
+two shared heights and derive a lower bound on the shortfall.
+[CountLeading](CollatzAnalysis/CountLeading.lean) extracts
+the leading coefficient from the last nonzero difference.
+[AdjacentCounts](CollatzAnalysis/AdjacentCounts.lean) proves
+the [exact threshold](../research_report/shortfall.md)
+for transferring differences between layers at a common
+initial time. [Shortfall](CollatzAnalysis/Shortfall.lean)
+proves the exact degree and leading coefficient of the
+difference between the binomial bound and the actual count.
+
+```sh
+lake build CollatzAnalysis.Shortfall CollatzAnalysis.AdjacentCounts
+lake env leanchecker -v CollatzAnalysis.FourthLayer CollatzAnalysis.CountLeading CollatzAnalysis.AdjacentCounts CollatzAnalysis.Shortfall
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

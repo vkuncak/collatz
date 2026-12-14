@@ -297,6 +297,6 @@ restriction is the four-unit separation
 between loops, together with an example that can be iterated.
 We make no claim of literature priority.
 
-**Open question** How do the degrees of the intersection
-terms control the first coefficients of the counting
-polynomials as the fall budget increases?
+The [comparison across fall counts](shortfall.md) now
+determines when the leading terms are inherited from a
+smaller layer.

@@ -28,6 +28,8 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [One degree per four additional falls](loop_spacing.md) gives the exact degree $\lfloor(d-2)/4\rfloor$ for the overlap of the two last-step groups at fixed $d\ge2$. Lean verifies the full proof, including the construction and the count of distinct heights.
 
+[Comparing different fall counts](shortfall.md) shows when an entire family of difference tables can be read from a single smaller layer. With $d\ge4$ falls, the shortfall from $1+\binom{h+d-1}d$ has leading term $h^{d-3}/(d-3)!$.
+
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).

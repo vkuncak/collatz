@@ -30,6 +30,10 @@
     {
       "path": "Collatz/LoopSpacing.lean",
       "title": "How much does it cost to change loops?"
+    },
+    {
+      "path": "Collatz/FourFalls.lean",
+      "title": "Four falls and exactly two shared heights"
     }
   ],
   "expected_exercises": [
@@ -37,6 +41,7 @@
     "16.2",
     "16.3",
     "16.4",
-    "16.5"
+    "16.5",
+    "16.6"
   ]
 }

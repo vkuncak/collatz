@@ -151,6 +151,10 @@ import CollatzAnalysis.LoopCounts
 import CollatzAnalysis.LoopFamily
 import CollatzAnalysis.DegreeFromCounts
 import CollatzAnalysis.IntersectionDegree
+import CollatzAnalysis.FourthLayer
+import CollatzAnalysis.CountLeading
+import CollatzAnalysis.AdjacentCounts
+import CollatzAnalysis.Shortfall
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1438,3 +1442,26 @@ import CollatzAnalysis.IntersectionDegree
 #print axioms CollatzAnalysis.Collisions.shared_polynomial
 #print axioms CollatzAnalysis.Collisions.lower_from
 #print axioms CollatzAnalysis.Collisions.intersection_degree
+#print axioms CollatzAnalysis.Collisions.two_shared
+#print axioms CollatzAnalysis.Collisions.overlap_four
+#print axioms CollatzAnalysis.Collisions.deficit_recurrence
+#print axioms CollatzAnalysis.Collisions.fourth_shortfall
+#print axioms CollatzAnalysis.Collisions.deficit_add
+#print axioms CollatzAnalysis.Collisions.shortfall_lower
+#print axioms CollatzAnalysis.Collisions.eval_diff
+#print axioms CollatzAnalysis.Collisions.diff_beyond
+#print axioms CollatzAnalysis.Collisions.diff_leading
+#print axioms CollatzAnalysis.Collisions.leading_from_diff
+#print axioms CollatzAnalysis.Collisions.count_difference
+#print axioms CollatzAnalysis.Collisions.collapse_layer
+#print axioms CollatzAnalysis.Collisions.top_positive
+#print axioms CollatzAnalysis.Collisions.diff_later
+#print axioms CollatzAnalysis.Collisions.adjacent_iff
+#print axioms CollatzAnalysis.Collisions.adjacent_clock
+#print axioms CollatzAnalysis.Collisions.same_clock
+#print axioms CollatzAnalysis.Collisions.universal_clock
+#print axioms CollatzAnalysis.Collisions.shortfall_rule
+#print axioms CollatzAnalysis.Collisions.rise_difference
+#print axioms CollatzAnalysis.Collisions.excess_zero
+#print axioms CollatzAnalysis.Collisions.shortfall_diff
+#print axioms CollatzAnalysis.Collisions.shortfall_polynomial

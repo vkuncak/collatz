@@ -37,6 +37,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 19](Chapter19.html) compares multipliers at a meeting and gives a criterion for escape.
 [Chapter 20](Chapter20.html) counts winning words at the bias where the log multiplier has mean zero.
 [Chapter 21](Chapter21.html) asks when a winning path first discovers a height in a finite table.
+[Chapter 22](Chapter22.html) sums the powers of new heights at their first visit.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -61,6 +62,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [19](Chapter19.html) | Can one start always have the best multiplier? | [PathOrder](../Collatz/PathOrder.lean), [BestSource](../Collatz/BestSource.lean), [BestProfile](../Collatz/BestProfile.lean), [WordTest](../Collatz/WordTest.lean), [FreeTest](../Collatz/FreeTest.lean), [WordChoice](../Collatz/WordChoice.lean), [WinnerWord](../Collatz/WinnerWord.lean), [WinningColumn](../Collatz/WinningColumn.lean), [NewRival](../Collatz/NewRival.lean), [PairOffset](../Collatz/PairOffset.lean), [WinningMass](../Collatz/WinningMass.lean) |
 | [20](Chapter20.html) | What happens at the threshold? | [WinningRows](../Collatz/WinningRows.lean), [WaitingRows](../Collatz/WaitingRows.lean), [PowerRows](../Collatz/PowerRows.lean) |
 | [21](Chapter21.html) | When does a winning path discover its height? | [FirstWinner](../Collatz/FirstWinner.lean), [CopyGap](../Collatz/CopyGap.lean), [RisingFloor](../Collatz/RisingFloor.lean), [MarginCode](../Collatz/MarginCode.lean), [PartialPeriod](../Collatz/PartialPeriod.lean), [OnlyVisit](../Collatz/OnlyVisit.lean), [CornerRule](../Collatz/CornerRule.lean) |
+| [22](Chapter22.html) | How much comes from the last column? | [DueCopies](../Collatz/DueCopies.lean), [FirstSquares](../Collatz/FirstSquares.lean) |
 
 ### Reading path for cycle bounds
 
@@ -155,6 +157,22 @@ compare the first and last columns. [The sum of squares](results.html#r-square-s
 has particularly simple bounds. The [exact limiting share of the last column](results.html#r-power-limit)
 uses a [comparison of competing words](results.html#r-preferred-word)
 and [the distribution of their sources](results.html#r-biased-source).
+
+### Reading path from records to discoveries
+
+Start with [a peak near two maxima](results.html#r-wide-peak).
+[Counting repeated heights](results.html#r-fiber-poly) and
+[removing even starts](results.html#r-six-exceptions) explain
+why a peak may have many witnesses. [Arrival times](results.html#r-odd-times)
+compare paths of different lengths. To keep only the first,
+study the [winning comparison](results.html#r-first-wins).
+A [threshold for survival](results.html#r-critical-constant)
+reappears in the [power of new heights](results.html#r-discovery-mean).
+[Chapter 22](Chapter22.html) gives a worked example and the
+limit. For a **single** maximum, see how the same approximation
+[misses the peak from 27](results.html#r-lost-peak). For a
+**single** trajectory, [boundedness](results.html#r-prefix-bounded)
+requires a statement for every fixed positive start.
 
 ### Returning to competing starts
 

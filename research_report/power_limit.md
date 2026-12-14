@@ -73,7 +73,9 @@ is $1/5$, and the fraction seen through step $t-d$ tends to
 $(4/5)^d$. This is a new question about distinct values, even
 when the sampling rule is fixed in advance.
 
-The full limits here have written proofs. [The finite bounds](../lean-mathlib/CollatzAnalysis/ThreeClocks.lean)
+[The separate one-column theorem](discovery_mean.md) now
+has a Lean proof for every $p>0$, with an exact positivity
+threshold. The whole-table and joint limits here have written proofs. [The finite bounds](../lean-mathlib/CollatzAnalysis/ThreeClocks.lean)
 and the word lemmas identified below have Lean proofs.
 [The uniformity proof in Lean](biased_sources.md) also handles
 arbitrarily long prescribed prefixes and cutoffs chosen after

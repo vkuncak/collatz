@@ -214,6 +214,12 @@ import CollatzAnalysis.RatioAtoms
 import CollatzAnalysis.HiddenRecords
 import CollatzAnalysis.CutError
 import CollatzAnalysis.CutScale
+import CollatzAnalysis.CopyGrid
+import CollatzAnalysis.GridCount
+import CollatzAnalysis.CutCurve
+import CollatzAnalysis.GridPowers
+import CollatzAnalysis.MovingGrid
+import CollatzAnalysis.DiscoveryMean
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2015,3 +2021,41 @@ import CollatzAnalysis.CutScale
 #print axioms CollatzAnalysis.Survival.layerScale_eq
 #print axioms CollatzAnalysis.Survival.relative_error
 #print axioms CollatzAnalysis.Survival.scaled_strip
+#print axioms CollatzAnalysis.Survival.due_image
+#print axioms CollatzAnalysis.Survival.choices_inj
+#print axioms CollatzAnalysis.Survival.coordinate
+#print axioms CollatzAnalysis.Survival.selected_iff
+#print axioms CollatzAnalysis.Survival.copy_power
+#print axioms CollatzAnalysis.Survival.grid_identity
+#print axioms CollatzAnalysis.Survival.shifted_count
+#print axioms CollatzAnalysis.Survival.mean_count
+#print axioms CollatzAnalysis.Survival.count_le
+#print axioms CollatzAnalysis.Survival.mean_band
+#print axioms CollatzAnalysis.Survival.piece_bounds
+#print axioms CollatzAnalysis.Survival.grid_mem
+#print axioms CollatzAnalysis.Survival.clipped_test
+#print axioms CollatzAnalysis.Survival.gap_int
+#print axioms CollatzAnalysis.Survival.gap_area
+#print axioms CollatzAnalysis.Survival.clipped_int
+#print axioms CollatzAnalysis.Survival.clipped_area
+#print axioms CollatzAnalysis.Survival.piece_layer
+#print axioms CollatzAnalysis.Survival.grid_integrable
+#print axioms CollatzAnalysis.Survival.grid_area
+#print axioms CollatzAnalysis.Survival.grid_cut
+#print axioms CollatzAnalysis.Survival.grid_error
+#print axioms CollatzAnalysis.Survival.grid_freeze
+#print axioms CollatzAnalysis.Survival.grid_independent
+#print axioms CollatzAnalysis.Survival.moving_error
+#print axioms CollatzAnalysis.Survival.grid_uniform
+#print axioms CollatzAnalysis.Survival.periods_le
+#print axioms CollatzAnalysis.Survival.start_positive
+#print axioms CollatzAnalysis.Survival.predicted_mean
+#print axioms CollatzAnalysis.Survival.discovery_limit
+#print axioms CollatzAnalysis.Survival.first_positive
+#print axioms CollatzAnalysis.Survival.first_zero
+#print axioms CollatzAnalysis.Survival.first_rate
+#print axioms CollatzAnalysis.Survival.finite_tendsto
+#print axioms CollatzAnalysis.Survival.finite_mem
+#print axioms CollatzAnalysis.Survival.finite_anti
+#print axioms CollatzAnalysis.Survival.first_le_finite
+#print axioms CollatzAnalysis.Survival.finite_start

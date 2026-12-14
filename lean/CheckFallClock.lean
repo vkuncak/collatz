@@ -114,6 +114,8 @@ import Collatz.MarginCode
 import Collatz.PartialPeriod
 import Collatz.OnlyVisit
 import Collatz.CornerRule
+import Collatz.DueCopies
+import Collatz.FirstSquares
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1200,4 +1202,15 @@ import Collatz.CornerRule
 #print axioms Collatz.Multiplier.record_prediction
 #print axioms Collatz.Multiplier.HighRecord.predicted
 #print axioms Collatz.Multiplier.HighRecord.cap
+#print axioms Collatz.Multiplier.in_cut
+#print axioms Collatz.Multiplier.due_length
+#print axioms Collatz.Multiplier.due_winner
+#print axioms Collatz.Multiplier.copy_line
+#print axioms Collatz.Multiplier.Selected.due
+#print axioms Collatz.Multiplier.Selected.bound
+#print axioms Collatz.Multiplier.due_copies
+#print axioms Collatz.Multiplier.copy_unique
+#print axioms Collatz.Multiplier.two_and_half
+#print axioms Collatz.Multiplier.new_squares
+#print axioms Collatz.Multiplier.three_intervals
 #print axioms Collatz.Modification.count_by_weight

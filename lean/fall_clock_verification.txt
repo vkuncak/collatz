@@ -1083,4 +1083,15 @@
 'Collatz.Multiplier.record_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Multiplier.HighRecord.predicted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Multiplier.HighRecord.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.in_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.due_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.due_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.copy_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.Selected.due' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.Selected.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.due_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.copy_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.two_and_half' does not depend on any axioms
+'Collatz.Multiplier.new_squares' does not depend on any axioms
+'Collatz.Multiplier.three_intervals' does not depend on any axioms
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

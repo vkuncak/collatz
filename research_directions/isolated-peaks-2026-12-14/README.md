@@ -582,3 +582,28 @@ cutoffs. Retain exact rows near a record. A stronger theorem
 excluding the pure climb for every sufficiently large length
 would require a step beyond the current density argument.
 No constant-refinement sequence is in progress.
+
+## 30. The power sum on a discovery layer
+
+[Checkpoint 29](https://github.com/vkuncak/collatz/commit/aab70c835ce1bf101676949d1e558b5ed3a99aa7)
+passed [Pages checks](https://github.com/vkuncak/collatz/actions/runs/49396712332).
+The [layer theorem](../../research_report/discovery_mean.md)
+counts predicted integers exactly by a word and a copy. The
+bound for a shifted grid is uniform in the cutoff and the
+positive exponent. With a fixed exponent it gives the limit
+for actual discoveries from the ratio law and the narrow
+strip estimate. The proof works for any sequence containing
+at least a fixed positive fraction of a binary period.
+[Chapter 22](../../lean/book/Chapter22.html) begins with
+40 starts. The core and analysis receipts and kernel replay
+passed.
+
+**Closing reassessment.** Isolation and multiplicity concern
+one column. Minimal time and multiplier comparison relate
+columns, and a ratio with a discrete limiting law measures
+which of the winners contribute new heights. The same
+comparison can miss a record at every deadline. Use the
+limit for sums, exact witnesses for maxima and the fixed-start
+criterion for boundedness. [The continuation](../../CONTINUATION.md#next-investigation)
+gives the next test. Move it to a new PR. No successive
+refinement of one constant is in progress.

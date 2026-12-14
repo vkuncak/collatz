@@ -15,6 +15,77 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 14 December 2026 · Closing review of PR #72
+
+[PR #72](https://github.com/vkuncak/collatz/pull/72) ends with
+[Chapter 22](lean/book/Chapter22.html). Keep the release head
+fixed for review and put further work on one new PR.
+[The research log](research_directions/isolated-peaks-2026-12-14/README.md)
+records the checkpoints. For a short tour see
+[the reading path](lean/book/README.md#reading-path-from-records-to-discoveries).
+
+### Three different questions
+
+1. **How high, how soon, and from which start?** Compare
+   $M(k,t)$ at exactly $t$ shortcut steps with the highest
+   value through $t$ and with the maximum after a fixed
+   number of falls or landings. [Isolated peaks](research_report/wide_peaks.md)
+   can be close to two maxima. [Repeated heights](research_report/fixed_falls.md)
+   explain why a count of paths can overstate the number of
+   high values. For a record, [keep the boundary rows](research_report/corner_records.md).
+   The inverse multiplier test misses even the unique peak
+   from 27 forever. The theorem about rare predicted records
+   counts exceptional **bit lengths**.
+2. **Which heights contribute the weight?** [Winning](research_report/height_powers.md),
+   [being first](research_report/first_winners.md) and being
+   a record are three different tests. The [last layer](research_report/discovery_mean.md)
+   now has a proved limit $J_s$ for every positive power.
+   The threshold near $0.4881$ concerns whether $J_s>0$.
+   The change at $1$ concerns whether the scale grows.
+   The [guide](guide/discovery_mean.md) uses 40 starts.
+3. **Can one orbit keep escaping?** Preserve the quantifiers
+   in [the boundedness criterion](research_report/multiplier_order.md).
+   A positive start must eventually fail the winning test,
+   for every fixed start. A rare family of long finite winners
+   does not decide this. Boundedness would still leave the
+   nontrivial cycle question. Use the landing and cycle tests
+   for that separate obligation.
+
+### Next investigation
+
+Start with a reusable sequence lemma. For fixed $s>0$, write
+$a_s(i)$ for `finiteMean s i`. Compare the total distinct
+power sum divided by $N^{s+1}$ with
+$\sum_{i=0}^n\eta_s^i a_s(i)$. Aim for an error $o(\eta_s^n)$
+for **all** $N\ge c2^n$. For fixed distance from the last
+column use `discovery_limit`. For earlier columns the
+[grid lemma](research_report/discovery_mean.md#one-uncertain-point-at-each-cut)
+also works with a deterministic shift and discrepancy one.
+Together with the boundary estimate this suggests a summable
+bound in the distance $j=n-i$, proportional to $(2\eta_s)^{-j}$.
+It avoids assuming the individual layer limits can simply be
+summed. Look for the constant term at $s=1$, the missing tail
+below one and the exact last-column share above one.
+
+Then return to the fixed-start problem. Can a constraint
+on winning prefixes interact with the actual high binary
+digits of a fixed start, or with successive landings?
+Keep measuring extremes directly. Use a proof of a new link,
+a counterexample to such a link or an explicit obstruction as
+the criterion for continuing a line. No sequence of successive
+improvements to one constant is in progress.
+
+### Verification scope
+
+The [core clock receipt](lean/fall_clock_verification.txt)
+and [Mathlib receipt](lean-mathlib/clock_verification.txt)
+cover 1,097 and 1,838 queries. The discovery theorem uses
+no unproved logarithm estimate. The [polynomial bound on
+copies](research_report/first_winners.md#a-polynomial-bound-from-two-logarithms)
+assumes `RhinTwo`. Preserve the distinction between the
+[written joint limit](research_report/power_limit.md) and
+the [formal layer result](lean-mathlib/README.md#the-power-sum-of-discoveries-at-one-time).
+
 ## 14 December 2026 · Distinct isolated heights
 
 The user merged [PR #71](https://github.com/vkuncak/collatz/pull/71)
@@ -307,14 +378,7 @@ excludes a predicted record in its smallest table for almost
 every bit length. The receipts now cover 1,086 core and 1,800
 Mathlib queries.
 
-**Next questions.** Parameterize `Due` exactly over winning
-words and copies at arbitrary $R=N/2^n$. Use `stable_test` to freeze $b$ before
-taking the mean of the truncated power $x^s$ for $x\ge b$,
-where $x=(Y/3^h+j)/M$ in copy $j$. Obtain the constant from
-$\nu_p(1-b^{s+1})/(s+1)$ with odds $3^s$. Recover the limit
-in [Chapter 14](research_report/power_limit.md) by differencing
-consecutive deadlines. Separate the rate for the constant
-from the rate of mixing of endpoints. For subcritical powers use the centered score
+**Other questions.** For subcritical powers use the centered score
 and the estimates in [the fair-bit comparison](research_report/surviving_words.md#comparison-with-the-unweighted-count-nolean).
 Stop the exponential average after $n$ to get a Laplace
 transform for the conditional score. At the threshold, is there a corner? Compare the slope of
@@ -332,8 +396,9 @@ leading bits of a record. Then return to the loss formula with a growing fall bu
 collisions just among odd starts. Try pairing prefixes
 $10100\,1^s01$ and $1100\,1^{s+1}00$.
 Keep the question about
-the lower entropy band separate. The earlier
-question about late competitors in the distinct sum is still open.
+the lower entropy band separate. Late changes of the earlier
+ratio are now controlled. Revisit the joint law of discovery
+time and height after treating the total.
 No successive refinement of one constant is in progress.
 
 ## 14 December 2026 · Which columns matter?

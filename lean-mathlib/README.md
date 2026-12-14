@@ -782,6 +782,31 @@ lake build CollatzAnalysis.HiddenRecords CollatzAnalysis.CutScale
 lake env leanchecker -v CollatzAnalysis.HiddenRecords CollatzAnalysis.CutError CollatzAnalysis.CutScale
 ```
 
+## The power sum of discoveries at one time
+
+[Chapter 22](../lean/book/Chapter22.html) includes the integer
+bijection and an example with two and a half periods.
+[The proof](../research_report/discovery_mean.md) and
+[guide](../guide/discovery_mean.md) explain the passage to a limit.
+
+* [CopyGrid](CollatzAnalysis/CopyGrid.lean) gives the exact
+  predicted sum at arbitrary cutoffs (`CollatzAnalysis.Survival.grid_identity`).
+* [GridCount](CollatzAnalysis/GridCount.lean),
+  [CutCurve](CollatzAnalysis/CutCurve.lean) and
+  [GridPowers](CollatzAnalysis/GridPowers.lean) control every
+  positive power using two cuts on a shifted grid.
+* [MovingGrid](CollatzAnalysis/MovingGrid.lean) separates the
+  late ratio error from endpoint mixing.
+  [DiscoveryMean](CollatzAnalysis/DiscoveryMean.lean) gives
+  `discovery_limit`, `first_positive`, `first_zero`, `finite_anti`
+  and `first_rate` for the limiting constant. The exponential
+  rate is for the finite integral means.
+
+```sh
+lake build CollatzAnalysis.DiscoveryMean
+lake env leanchecker -v CollatzAnalysis.CopyGrid CollatzAnalysis.GridCount CollatzAnalysis.CutCurve CollatzAnalysis.GridPowers CollatzAnalysis.MovingGrid CollatzAnalysis.DiscoveryMean
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

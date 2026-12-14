@@ -1,0 +1,19 @@
+{
+  "chapter": 22,
+  "title": "How much comes from the last column?",
+  "subtitle": "Count each height on its first appearance. Follow its weight from a finite grid to a limiting integral.",
+  "modules": [
+    {
+      "path": "Collatz/DueCopies.lean",
+      "title": "Predicting the last column with no repetitions"
+    },
+    {
+      "path": "Collatz/FirstSquares.lean",
+      "title": "The limiting sum of new powers"
+    }
+  ],
+  "expected_exercises": [
+    "22.1",
+    "22.2"
+  ]
+}

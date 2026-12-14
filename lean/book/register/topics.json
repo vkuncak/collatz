@@ -158,5 +158,10 @@
     "id":"firstwinners","chapter":21,"title":"When a winning path is first",
     "report":"","guide":"",
     "intro":"In a table of complete binary periods, a [first appearance](results.html#r-first-wins) has a winning row. Compare each winner with the best earlier arrival. The [gap](results.html#r-winner-copies) tells us which copies really are first. At 19 steps we need [75 periods](results.html#r-sharp-periods) to include every winning word this way. A [logarithm estimate](results.html#r-polynomial-copies) makes the required number at most polynomial at every depth. Above the bias threshold, [later changes](results.html#r-ratio-freezes) of the earlier ratio have an exponential bound. Its [limiting distribution](results.html#r-ratio-atoms) is discrete. In partial periods all errors are confined to the [last few rows](results.html#r-last-rows). They can still include the [all-time record](results.html#r-rare-records)."
+  },
+  {
+    "id":"newpowers","chapter":22,"title":"Power sums at the first visit",
+    "report":"","guide":"",
+    "intro":"Which heights first appear at the last step? A [grid of copies](results.html#r-copy-grid) counts each predicted discovery once. Even one shifted point per word suffices for a [uniform estimate](results.html#r-grid-error). The [limit for actual discoveries](results.html#r-discovery-mean) has the winning threshold and [decreasing finite approximations](results.html#r-first-rate)."
   }
 ]

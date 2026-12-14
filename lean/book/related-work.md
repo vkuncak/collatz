@@ -364,6 +364,15 @@ best ratio of their multipliers can improve while the path
 continues to win. Controlling the probability of any
 improvement gives a [discrete limiting law](results.html#r-ratio-atoms).
 
+The [discovery limit](results.html#r-discovery-mean) links
+this law to new heights. Weighting by the power $s$ induces
+rise odds $3^s$ exactly. Compare the multiplier models of
+[Kontorovich and Lagarias](cite:arxiv0910.1944) and the use
+of mixing by [Tao](cite:tao2022). Our finite average weights
+each height once at its first date across a table. The positive
+limit for that layer starts above $s_*\approx0.4881$, while
+the scale itself starts growing above one.
+
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)
 concern the ordinary clock. On the shortcut clock

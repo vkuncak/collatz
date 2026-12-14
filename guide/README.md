@@ -54,6 +54,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [A small error that can hide the record](corner_records.md) Correcting the last $\lfloor n/3\rfloor$ rows makes the prediction exact. Left alone it misses the unique peak from 27 forever and, for almost every bit length, any all-time record in its smallest table.
 
+[Weight first seen at one time](discovery_mean.md) For every positive real $s$ and $N\ge c2^n$ the sum of the $s$th powers of new heights at step $n$ has a limit on the scale $N^{s+1}((1+3^s)/2^{s+1})^n$. Its positivity threshold is about $0.4881$. Chapter 22 and Lean cover the limit, the threshold and a decreasing approximation to its constant.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

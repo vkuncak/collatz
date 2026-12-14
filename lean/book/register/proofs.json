@@ -200,5 +200,11 @@
   {"ids":"N195","related":"peak-weights","lean":"CollatzAnalysis.Pairs.inside_lower"},
   {"ids":"N196","related":"peak-weights","lean":"CollatzAnalysis.Pairs.centered_second CollatzAnalysis.Pairs.loss_mean CollatzAnalysis.Pairs.retained_mass"},
   {"ids":"N197","related":"peak-tags","lean":"CollatzAnalysis.Pairs.tag_injective CollatzAnalysis.Pairs.peak_mass CollatzAnalysis.Pairs.list_squares"},
-  {"ids":"N198","related":"peak-count","lean":"CollatzAnalysis.Pairs.peak_count CollatzAnalysis.Pairs.list_bounds"}
+  {"ids":"N198","related":"peak-count","lean":"CollatzAnalysis.Pairs.peak_count CollatzAnalysis.Pairs.list_bounds"},
+  {"ids":"N199","related":"wide-peak","lean":"Neighbors.two_deadlines Neighbors.wide_peak Neighbors.times_three Neighbors.growing_peak"},
+  {"ids":"N200","related":"few-exact","lean":"Neighbors.few_exact Neighbors.few_side"},
+  {"ids":"N201","related":"two-runs","lean":"Neighbors.rival_falls"},
+  {"ids":"N202","related":"peak-gap","lean":"Neighbors.towers Neighbors.one_count_one_height"},
+  {"ids":"N203","related":"peak-source","lean":"Neighbors.peakStart_spec Neighbors.twoRuns.margins Neighbors.near_239"},
+  {"ids":"N204","related":"peak-edge","lean":"Neighbors.top_pair"}
 ]

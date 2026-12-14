@@ -10,6 +10,10 @@ starts at that head. No other branches were imported.
 The lead owns [the investigation](isolated-peaks-2026-12-14/README.md),
 proofs, report, guide and book. See the [handoff](../CONTINUATION.md).
 
+[PR #72](https://github.com/vkuncak/collatz/pull/72) opened at
+`ce6b44426149daa12edcec4a303a555c225e4a31` against the frozen #71 head.
+Only this new branch is receiving research checkpoints.
+
 ## 14 December 2026 · Which columns matter?
 
 The user merged [#70](https://github.com/vkuncak/collatz/pull/70)

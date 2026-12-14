@@ -47,3 +47,32 @@ of it which dominates an entire **growing** neighborhood, at every
 sufficiently large time? This asks for one witness on a higher
 scale. Obtaining exponentially many distinct values in a growing
 window at the previous scale remains a different question.
+
+## Two deadlines in the same bit band
+
+[Guide](../../guide/wide_peaks.md) · [Proof](../../research_report/wide_peaks.md) ·
+[Computed witness](../../lean/Collatz/WidePeaks.lean)
+
+A single climb can leave a neighbor only a factor of three
+behind in shifted height. A fall between two sufficiently long
+climbs changes the sign constraint on the discrepancy. This
+excludes a nearby start with few falls, regardless of how the
+center continues. Choosing one such word and lifting it into
+the upper half gives the same center at two fixed deadlines.
+The explicit conditions come from an induction on the rival's
+fall budget. All checks use the same shortcut clock throughout.
+
+From `lean/` run
+
+```sh
+lake build Collatz.WidePeaks
+lake env leanchecker -v Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks
+lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
+```
+
+**Reassessment.** This answers the question about one witness,
+including for a factor and radius that grow simultaneously.
+The next step is to count how many parity words already have
+the required room for both climbs. A bound for distinct heights
+will need the uniqueness statement as well as the local comparison.
+No effort to optimize the constants in the length bound is underway.

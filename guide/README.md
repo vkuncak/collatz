@@ -16,6 +16,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [Distinct isolated heights](isolated_peaks.md) counts each output once. With any fixed comparison radius and factor, the isolated heights near $3^{9t/10}$ have exponential growth rate $\log10-(9/10)\log9$. The Lean proof also applies to an executable list.
 
+[A peak near two maxima](wide_peaks.md) computes a $k$-bit start that beats all its neighbors within $2^m$ by more than a factor of three, at both times $k-1$ and $k$, whenever $k\ge15m+122$. Its heights are within factors of 6 and 18 of the fixed-time maxima. The comparison factor and radius can also grow together.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

@@ -64,6 +64,15 @@ peak at a fixed fall count. The [first time at a height](results.html#r-first-he
 asks when a single walk can attain both minima. Neither comparison
 assumes that the walk eventually reaches one.
 
+There is a second use of this run arithmetic. [Alick](cite:alick101)
+and [Marshall](cite:marshall111) exploit constraints between
+successive climbs in the study of cycle minima. [Chapter 15](results.html#r-two-runs)
+uses two climbs to compare **different starts**. An intervening
+fall changes a small displacement into a positive error that
+the next climb excludes for any rival with too few falls.
+This gives a [computable start near two maxima](results.html#r-wide-peak)
+with simultaneous comparisons throughout a growing interval.
+
 [Garcia and Tal](cite:garciatal1999) give an early sparsity
 result. In a single path with no repeated input, few values can
 be small. We [count these inputs](results.html#r-arc-charge) by

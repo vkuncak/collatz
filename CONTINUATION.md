@@ -34,13 +34,32 @@ and [Mathlib proofs](lean-mathlib/README.md#distinct-isolated-heights).
 The new test and eight analysis modules passed kernel replay.
 The cumulative clock receipts cover 522 core and 1,124 Mathlib queries.
 
-**Next question.** Keep the same clock and interval. Can we place
-a peak within a fixed factor of $M(t,t)=3^t-1$ inside a growing
-window where it dominates every other start? Try a word with
-one fall between two long climbs. A nearby path with few falls
-would have to follow two incompatible congruences. This is a
-different height scale from the entropy theorem. Keep the question
-of many isolated heights in growing windows separate. The earlier
+[PR #72](https://github.com/vkuncak/collatz/pull/72) opened with
+[the distinct count](https://github.com/vkuncak/collatz/commit/ce6b44426149daa12edcec4a303a555c225e4a31).
+At opening it targeted the frozen #71 head for a focused review.
+
+### Two long climbs
+
+The [growing window theorem](research_report/wide_peaks.md)
+computes a start beating every rival within $2^m$ by a factor
+greater than three at times $k-1,k$ in the $k$-bit band for
+$k\ge15m+122$. The same start is within factors 6 and 18 of
+the respective maxima. Both radius and comparison factor can
+grow together. A [near multiple](lean/Collatz/FewFalls.lean)
+with few falls gives an exact equation. The first climb forces
+the equation, the fall creates a positive error, and the second
+climb excludes it. [TwoLongRuns](lean/Collatz/TwoLongRuns.lean)
+handles all continuations within a fall budget, and
+[WidePeaks](lean/Collatz/WidePeaks.lean) supplies the witness.
+All three modules passed kernel replay. The core receipt now
+covers 554 queries.
+
+**Next question.** At time $t$ in the $(t+1)$-bit band, the
+threshold $3^{t-d}$ detects at most $d$ falls when $d<t$.
+Count the parity words with enough room for two climbs.
+Can most high starts have isolated, distinct heights even
+in growing windows? This concerns a higher scale than the
+entropy theorem. The earlier
 question about late competitors in the distinct sum is still open.
 No successive refinement of one constant is in progress.
 

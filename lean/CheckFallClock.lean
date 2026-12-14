@@ -64,6 +64,9 @@ import Collatz.ReachRight
 import Collatz.IsolatedRows
 import Collatz.HeightFilters
 import Collatz.PeakValues
+import Collatz.FewFalls
+import Collatz.TwoLongRuns
+import Collatz.WidePeaks
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -586,4 +589,36 @@ import Collatz.PeakValues
 #print axioms Collatz.Neighbors.first_occurrences
 #print axioms Collatz.Neighbors.peakValues_nodup
 #print axioms Collatz.Neighbors.peak_sample
+#print axioms Collatz.Neighbors.span_zero
+#print axioms Collatz.Neighbors.span_step
+#print axioms Collatz.Neighbors.span_pos
+#print axioms Collatz.Neighbors.close_multiple
+#print axioms Collatz.Neighbors.close_first
+#print axioms Collatz.Neighbors.close_scale
+#print axioms Collatz.Neighbors.close_after
+#print axioms Collatz.Neighbors.few_exact
+#print axioms Collatz.Neighbors.few_side
+#print axioms Collatz.Neighbors.twoRuns_iff
+#print axioms Collatz.Neighbors.match_first
+#print axioms Collatz.Neighbors.fall_shift
+#print axioms Collatz.Neighbors.mismatch
+#print axioms Collatz.Neighbors.rival_falls
+#print axioms Collatz.Neighbors.fall_gap
+#print axioms Collatz.Neighbors.towers
+#print axioms Collatz.Neighbors.window_passes
+#print axioms Collatz.Neighbors.one_count_one_height
+#print axioms Collatz.Neighbors.twoRuns.margins
+#print axioms Collatz.Neighbors.insideBand.size
+#print axioms Collatz.Neighbors.insideBand.neighbor
+#print axioms Collatz.Neighbors.peakStart_spec
+#print axioms Collatz.Neighbors.upper_band_iff
+#print axioms Collatz.Neighbors.upper_band_same
+#print axioms Collatz.Neighbors.last_two
+#print axioms Collatz.Neighbors.two_deadlines
+#print axioms Collatz.Neighbors.near_239
+#print axioms Collatz.Neighbors.wide_peak
+#print axioms Collatz.Neighbors.times_three
+#print axioms Collatz.Neighbors.enough_time
+#print axioms Collatz.Neighbors.growing_peak
+#print axioms Collatz.Neighbors.top_pair
 #print axioms Collatz.Modification.count_by_weight

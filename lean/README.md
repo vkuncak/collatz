@@ -142,6 +142,8 @@ uses this comparison. [PairedCarries](Collatz/PairedCarries.lean)
 varies both words. [LoopSpacing](Collatz/LoopSpacing.lean)
 exhibits a repeatable transition which uses exactly four
 units in the [loop separation theorem](../lean-mathlib/README.md#the-distance-between-loops).
+The [proof of the exact growth degree](../lean-mathlib/README.md#the-degree-of-the-intersection)
+includes both comparisons between pairs and heights.
 
 The [polynomial formula](../lean-mathlib/README.md#fixed-fall-counts)
 is proved in the separate Mathlib project.

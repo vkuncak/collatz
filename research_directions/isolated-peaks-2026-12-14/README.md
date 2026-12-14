@@ -182,3 +182,22 @@ This is a constraint on the structure of repetitions,
 not a refinement of a numerical cutoff. Formalize the
 passage to the degree and examine the consequences for
 the top coefficients of the total count.
+
+## 12. Formal proof of the exact degree
+
+The [full proof](../../lean-mathlib/CollatzAnalysis/IntersectionDegree.lean)
+now checks in Lean. With no loop budget the total over all
+lengths is bounded. Each possible extra loop adds one
+summation over waiting times. The lower bound uses a
+Pascal inequality from two different choices at the
+same state. The count transfers to heights by the uniform
+multiplicity bound, and a general polynomial comparison
+gives the asserted degree and positive leading coefficient.
+The independent small calculations remain [NoLean].
+
+**Reassessment.** The gap between the degree for all heights
+and the degree for the overlap makes higher differences
+particularly useful. For $d\ge5$ the overlap has degree
+strictly smaller than $d-4$. Investigate which differences
+of the shortfall from the binomial bound this determines,
+starting from four falls.

@@ -9,7 +9,7 @@ in a fall. Let $B_d(h)$ count these heights just once
 each. This is precisely what we subtract in the last-step
 rule for distinct heights.
 
-## The pattern [NoLean]
+## The pattern
 
 **Theorem.** For fixed $d\ge2$ the eventual polynomial
 for $B_d(h)$ has degree $\lfloor(d-2)/4\rfloor$ in $h$.
@@ -22,9 +22,10 @@ for $B_d(h)$ has degree $\lfloor(d-2)/4\rfloor$ in $h$.
 
 The [small formulas](../research_directions/isolated-peaks-2026-12-14/overlap.txt)
 come from a separate program. The degree statement holds
-for all fall counts. Lean verifies the spacing, the example
-that can be repeated, the bound on witnesses and the existence
-of the polynomials. The final counting argument is written.
+for all fall counts. The [Lean proof](../lean-mathlib/CollatzAnalysis/IntersectionDegree.lean)
+covers every $d\ge2$, including the two ways of counting
+paths, the transfer to distinct heights and the final
+comparison of polynomial degrees.
 
 ## Two lists running side by side
 
@@ -71,7 +72,7 @@ After the first difference, equal digits at a loop
 are impossible. [The proof](../research_report/loop_spacing.md#recovering-the-length-of-a-sum-of-drops)
 explains where four enters.
 
-## Why counting pairs is enough [NoLean]
+## Why counting pairs is enough
 
 The first differing digits put the smaller one at most
 at $d-2$. Thus at most $1+\lfloor(d-2)/4\rfloor$ loops

@@ -165,7 +165,7 @@ No finite expansion is possible.
 
 </details>
 
-## Counting the different heights [NoLean]
+## Counting the different heights
 
 Fix $d\ge2$. Write $r=\lfloor(d-2)/4\rfloor$.
 The [last-step intersection](results.html#r-meet-rec)
@@ -184,8 +184,11 @@ $r+1$ places available. The choices yield different
 pairs of words. A height has [bounded multiplicity](results.html#r-witness-limit)
 at fixed $d$, so it accounts for only a bounded number
 of those pairs. See [the full counting argument](results.html#r-meet-degree).
-The loop spacing and construction are checked in Lean.
-The passage from paths to the degree is a written proof.
+The [upper estimate](results.html#r-loop-counts) is a
+sum over possible waits. The [matching lower estimate](results.html#r-loop-waits)
+uses Pascal's identity, including the case of no extra
+steps. The Lean proof concludes that the degree is $r$
+and the leading coefficient is positive.
 -/
 
 end Collatz.Fibers

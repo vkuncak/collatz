@@ -17,11 +17,16 @@ pass on the accumulated time. See [the project instructions](AGENTS.md#research-
 
 ## 14 December 2026 · Distinct isolated heights
 
-[PR #71](https://github.com/vkuncak/collatz/pull/71) was prepared for merge
-at `0562c27bc64c3421b70453d2f747b35c8e4b817f`. Its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49317618713)
-passed. At the user's request that head is frozen for review.
+The user merged [PR #71](https://github.com/vkuncak/collatz/pull/71)
+at `43087446ba6d627837c65fc355413c70e89893f2`. The tree is identical
+to the reviewed head `0562c27bc64c3421b70453d2f747b35c8e4b817f`.
+Its [last check](https://github.com/vkuncak/collatz/actions/runs/49317618713)
+and [deployment](https://github.com/vkuncak/collatz/actions/runs/49336031547) passed. All
+23 public files matched the staged release byte for byte.
+[PR #72](https://github.com/vkuncak/collatz/pull/72) now targets
+`main` and its [check after the merge](https://github.com/vkuncak/collatz/actions/runs/49337432254) passed.
 The single active research branch `research/isolated-peaks-2026-12-14`
-starts at that head. No other branches were imported.
+starts at the reviewed head. No other branches were imported.
 
 The [next investigation](research_directions/isolated-peaks-2026-12-14/README.md)
 uses $0\le x<2^t$ at exactly $t$ shortcut steps.
@@ -103,12 +108,21 @@ modules passed replay. Receipts cover 660 and 1,250 queries.
 The independent generating functions match direct iteration
 on 99 layers through 16 steps.
 
-**Next question.** Formalize the passage from the loop
-lemmas to the degree. The exact path count satisfies a
-finite recurrence on digit pairs and integer carries.
-Use `room_spent` to count the loops left. Then determine
-the effect on the leading coefficients of $U_d$.
-Keep the question about
+### Exact degree formalized
+
+The [loop argument](https://github.com/vkuncak/collatz/commit/19b9ac777ce5923adaf3c578c74fb7d8e422251a)
+is now complete in Lean. [IntersectionDegree](lean-mathlib/CollatzAnalysis/IntersectionDegree.lean)
+proves that the shared height count with $b+2$ falls and
+$1+(b+3)^2(b+4)+n$ rises is a polynomial in $n$ of degree
+$\lfloor b/4\rfloor$ with positive leading coefficient.
+See the [formal proof map](research_report/loop_spacing.md#verification-in-lean).
+Five new Mathlib modules passed replay. The receipts
+cover 660 core and 1,286 Mathlib queries.
+
+**Next question.** At four falls analyze the exact overlap.
+Its value should determine the leading term of the shortfall
+from the binomial bound for all larger budgets by taking
+forward differences. Keep the question about
 the lower entropy band separate. The earlier
 question about late competitors in the distinct sum is still open.
 No successive refinement of one constant is in progress.

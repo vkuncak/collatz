@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [1,250 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,286 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -502,6 +502,27 @@ these facts combine.
 ```sh
 lake build CollatzAnalysis.LoopDistance CollatzAnalysis.WitnessBound
 lake env leanchecker -v CollatzAnalysis.DropFractions CollatzAnalysis.DropLength CollatzAnalysis.DroppedPowers CollatzAnalysis.LoopDistance CollatzAnalysis.WitnessBound
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The degree of the intersection
+
+[PathCounts](CollatzAnalysis/PathCounts.lean) counts the continuations
+of a digit pair. The number of pairs is between the number of
+shared heights and that number times the square of the witness
+bound. [LoopCounts](CollatzAnalysis/LoopCounts.lean) proves the upper
+estimate by summing over the time spent waiting at a loop.
+[LoopFamily](CollatzAnalysis/LoopFamily.lean) proves the matching
+binomial lower bound. [DegreeFromCounts](CollatzAnalysis/DegreeFromCounts.lean)
+gives the polynomial comparison over the rationals.
+[IntersectionDegree](CollatzAnalysis/IntersectionDegree.lean)
+concludes with `intersection_degree` for all $b+2$ falls and
+$1+(b+3)^2(b+4)+n$ rises, $n\ge0$. The degree is $\lfloor b/4\rfloor$
+and the leading coefficient is positive.
+
+```sh
+lake build CollatzAnalysis.IntersectionDegree
+lake env leanchecker -v CollatzAnalysis.PathCounts CollatzAnalysis.LoopCounts CollatzAnalysis.LoopFamily CollatzAnalysis.DegreeFromCounts CollatzAnalysis.IntersectionDegree
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

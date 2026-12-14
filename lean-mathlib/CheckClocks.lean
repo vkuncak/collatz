@@ -146,6 +146,11 @@ import CollatzAnalysis.DropLength
 import CollatzAnalysis.DroppedPowers
 import CollatzAnalysis.LoopDistance
 import CollatzAnalysis.WitnessBound
+import CollatzAnalysis.PathCounts
+import CollatzAnalysis.LoopCounts
+import CollatzAnalysis.LoopFamily
+import CollatzAnalysis.DegreeFromCounts
+import CollatzAnalysis.IntersectionDegree
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1397,3 +1402,39 @@ import CollatzAnalysis.WitnessBound
 #print axioms CollatzAnalysis.Collisions.mult_window
 #print axioms CollatzAnalysis.Collisions.uniform_mult
 #print axioms CollatzAnalysis.Collisions.positive_mult_bound
+#print axioms CollatzAnalysis.Collisions.mem_children
+#print axioms CollatzAnalysis.Collisions.cont_zero
+#print axioms CollatzAnalysis.Collisions.add_pair
+#print axioms CollatzAnalysis.Collisions.cont_succ
+#print axioms CollatzAnalysis.Collisions.matching_size
+#print axioms CollatzAnalysis.Collisions.matching_image
+#print axioms CollatzAnalysis.Collisions.overlap_le_pairs
+#print axioms CollatzAnalysis.Collisions.pairs_witnesses
+#print axioms CollatzAnalysis.Collisions.pairs_le_overlap
+#print axioms CollatzAnalysis.Collisions.grows_prefix
+#print axioms CollatzAnalysis.Collisions.grows_zero
+#print axioms CollatzAnalysis.Collisions.grows_add
+#print axioms CollatzAnalysis.Collisions.grows_sum
+#print axioms CollatzAnalysis.Collisions.grows_next
+#print axioms CollatzAnalysis.Collisions.grows_repeat
+#print axioms CollatzAnalysis.Collisions.path_bound
+#print axioms CollatzAnalysis.Collisions.matching_grows
+#print axioms CollatzAnalysis.Collisions.overlap_upper
+#print axioms CollatzAnalysis.Collisions.cont_move
+#print axioms CollatzAnalysis.Collisions.wait_step
+#print axioms CollatzAnalysis.Collisions.wait_switch
+#print axioms CollatzAnalysis.Collisions.wait_always
+#print axioms CollatzAnalysis.Collisions.many_loops
+#print axioms CollatzAnalysis.Collisions.first_choices
+#print axioms CollatzAnalysis.Collisions.matching_lower
+#print axioms CollatzAnalysis.Collisions.overlap_lower
+#print axioms CollatzAnalysis.Collisions.positive_leading
+#print axioms CollatzAnalysis.Collisions.eval_degree_le
+#print axioms CollatzAnalysis.Collisions.degree_from_bounds
+#print axioms CollatzAnalysis.Collisions.threshold_mono
+#print axioms CollatzAnalysis.Collisions.threshold_enough
+#print axioms CollatzAnalysis.Collisions.translated_eval
+#print axioms CollatzAnalysis.Collisions.distinct_from
+#print axioms CollatzAnalysis.Collisions.shared_polynomial
+#print axioms CollatzAnalysis.Collisions.lower_from
+#print axioms CollatzAnalysis.Collisions.intersection_degree

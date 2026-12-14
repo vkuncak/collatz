@@ -3,7 +3,7 @@
 [Guide](../guide/loop_spacing.md) · [Chapter 16](../lean/book/Chapter16.html) ·
 [Last-step recurrence](last_step_counts.md) · [Lean verification](../lean-mathlib/README.md#the-distance-between-loops)
 
-## The degree of the intersection [NoLean]
+## The degree of the intersection
 
 Fix $d\ge2$. Write $t=h+d$. Use the $(t+1)$-bit starts
 with $d$ falls and $h$ rises in their first $t$ shortcut
@@ -22,11 +22,14 @@ $B_6$ through $B_9$ are eventually linear with positive
 slope, and $B_{10}$ is eventually quadratic. This concerns
 the intersection term, not the degree of $U_d$ itself.
 
-**Status.** The [counting polynomials](fixed_falls.md) and
-[last-step recurrence](last_step_counts.md) are formalized.
-Lean also proves the rank, four-unit separation, construction
-and witness bound below. The counting argument joining those
-lemmas to the exact degree is a written proof.
+[Lean proves the full theorem](../lean-mathlib/CollatzAnalysis/IntersectionDegree.lean)
+as `intersection_degree`. Set $d=b+2$ and
+$H=(d+1)^2(d+2)$. In the Lean statement the count
+`(overlap (b+1) (threshold (b+2)+n)).card` is $B_d(H+n+1)$.
+The extra one is part of the overlap convention, so that the
+last step exists in both groups. The proof uses the
+[counting polynomials](fixed_falls.md) and
+[last-step recurrence](last_step_counts.md).
 
 ## Histories as paths
 
@@ -197,7 +200,7 @@ constant identifies its word by the existing `C_inj`,
 hence its start. See [WitnessBound](../lean-mathlib/CollatzAnalysis/WitnessBound.lean),
 including `positive_mult_bound`.
 
-## From pairs to an exact degree [NoLean]
+## From pairs to an exact degree
 
 **Upper bound.** The directed graph has only finitely
 many states for fixed $d$. Erase all self transitions
@@ -223,6 +226,43 @@ $$
 Together these bounds give order $h^r$ for fixed $d$.
 The recurrence expresses $B_d$ eventually as a polynomial.
 Its degree must be $r$ with positive leading coefficient.
+
+## Verification in Lean
+
+[PathCounts](../lean-mathlib/CollatzAnalysis/PathCounts.lean)
+defines the count of continuations from a state. At zero
+remaining length this count is one. At positive length it
+is a sum over all allowed next states (`cont_succ`).
+The paths beginning with the prescribed first digits form
+`matching`. Its image on heights is exactly `overlap`.
+The inequalities `overlap_le_pairs` and `pairs_le_overlap`
+give the comparison with the number of different heights.
+
+The [induction for the upper bound](../lean-mathlib/CollatzAnalysis/LoopCounts.lean)
+allows an independent budget $k$ on the number of loops
+that can still occur. At budget zero the sum of the counts
+over **all** lengths is bounded. At positive budget the
+count at length $n$ is at most a constant times
+$(n+1)^{k-1}$. With no self transition, sum over the next
+states and use the rank. At a loop write the recurrence as
+$f(n+1)=f(n)+g(n)$, where $g$ counts the continuations that
+leave the loop. The loop budget of every exit is one less,
+so summing $g$ proves the estimate (`grows_repeat`).
+
+[LoopFamily](../lean-mathlib/CollatzAnalysis/LoopFamily.lean)
+uses the two disjoint choices of waiting one step or starting
+a three-step transition. The resulting Pascal inequality
+proves `many_loops`. After the initial two steps this gives
+the stated binomial lower estimate (`overlap_lower`).
+
+Finally [DegreeFromCounts](../lean-mathlib/CollatzAnalysis/DegreeFromCounts.lean)
+bounds the polynomial above and below by positive multiples
+of shifted powers of degree $r$. A positive polynomial on
+all natural numbers has positive leading coefficient. If
+it is bounded above by another polynomial, its degree
+cannot be larger. This follows by applying the leading
+term comparison to the difference. The resulting
+`degree_from_bounds` does not depend on Collatz.
 
 ## A computation and its scope [NoLean]
 

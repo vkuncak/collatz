@@ -187,5 +187,13 @@
   {"ids":"N182","related":"quiet-rows","lean":"CollatzAnalysis.Pairs.code_inj CollatzAnalysis.Pairs.unresolved_card CollatzAnalysis.Pairs.residue_small"},
   {"ids":"N183","related":"neighbor-brackets","lean":"CollatzAnalysis.Pairs.bracket CollatzAnalysis.Pairs.upper_limit CollatzAnalysis.Pairs.lower_limit CollatzAnalysis.Pairs.adjacent_bounds"},
   {"ids":"N184","related":"column-square","lean":"CollatzAnalysis.Pairs.frozen_limit CollatzAnalysis.Pairs.one_column"},
-  {"ids":"N185","related":"neighbor-numbers"}
+  {"ids":"N185","related":"neighbor-numbers"},
+  {"ids":"N186","related":"room-moments","lean":"Neighbors.shifted_path Neighbors.offset Neighbors.right_bound"},
+  {"ids":"N187","related":"room-moments","lean":"CollatzAnalysis.Pairs.first_step CollatzAnalysis.Pairs.second_step CollatzAnalysis.Pairs.first_bound CollatzAnalysis.Pairs.second_bound"},
+  {"ids":"N188","related":"room-moments","lean":"CollatzAnalysis.Pairs.cap_mean CollatzAnalysis.Pairs.whole_mean"},
+  {"ids":"N189","related":"gap-series","lean":"CollatzAnalysis.Pairs.rho_series CollatzAnalysis.Pairs.odd_series CollatzAnalysis.Pairs.tail_bound CollatzAnalysis.Pairs.rho_quadratic"},
+  {"ids":"N190","related":"neighbor-test","lean":"CollatzAnalysis.Pairs.entry_limit CollatzAnalysis.Pairs.equality_limit"},
+  {"ids":"N191","related":"neighbor-test","lean":"CollatzAnalysis.Pairs.share_limit CollatzAnalysis.Pairs.equal_share CollatzAnalysis.Pairs.above_share"},
+  {"ids":"N192","related":"isolated-share","lean":"CollatzAnalysis.Pairs.isolated_lower"},
+  {"ids":"N193","related":"shift-energy","lean":"CollatzAnalysis.Pairs.relative_limit CollatzAnalysis.Pairs.quadratic_bounds CollatzAnalysis.Pairs.no_cancellation"}
 ]

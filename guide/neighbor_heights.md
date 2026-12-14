@@ -102,3 +102,69 @@ and [Gao's question](https://doi.org/10.1016/0012-365X%2893%2990240-T)
 on the ordinary clock. [The tighter enclosure](../research_report/neighbor_heights.md#a-smaller-state-for-numerical-enclosures-nolean)
 $0.099050\le\rho(1)\le0.099257$ uses an integer calculation
 outside Lean.
+
+## One row and a crowd of neighbors
+
+At time four, starts 6 through 10 have heights
+$$
+ 4,\ 13,\ 2,\ 17,\ 2.
+$$
+Both 13 and 17 exceed three times either immediate neighbor.
+How much of the total sum of squares can such peaks account
+for? Make the test harder in two ways. Increase the number
+of neighbors required on either side and increase the factor
+by which the center has to beat every one.
+
+**Isolation theorem.** Fix any such radius $r$ and positive
+integer factor $L$. Slide the window from $x$ to $x+2r$
+for $0\le x<2^t$. The center has height $Y_{x+r}$.
+Eventually **more than one twentieth** of the sum of the
+central squares comes from centers exceeding all those
+neighbors by a factor greater than $L$. We allow the
+last few windows to go beyond the original interval.
+[The Lean test](../lean/Collatz/IsolatedRows.lean)
+also works on a window of radius zero.
+
+The first clue is a term from the search for growing
+orbits. With $h$ rises in a word of length $t$, we have
+$$
+ 2^t(Y_x+1)=3^h(x+1)+R.
+$$
+Measure $R$ in units of the start by dividing by $3^h$.
+Call this $e$. Every balanced partner to the right uses
+up one possible integer gap from 1 through $\lfloor e\rfloor$.
+Under the biased rise law the mean of $e$ is at most
+$1/2$. Taking the integer part gives a strict saving,
+even if we do so only on the words starting with four
+rises. See [the two moments and the gap sum](../research_report/neighbor_heights.md#how-much-can-all-the-gaps-contribute).
+We get
+$$
+ \sum_{d\ge1}\rho(d)\le296/625<1/2.
+$$
+
+Now choose a window with probability proportional to the
+central square. For a single neighbor at gap $d$ the
+probability of reaching even $1/L$ of the central height
+tends to $\rho(d)$. Equality alone has the same limiting
+probability. For all neighbors together, add the exclusion
+probabilities. Every gap can occur twice. The [remaining
+share](../research_report/neighbor_heights.md#isolation-under-sampling-by-squared-height)
+has lower limit at least $33/625$, whatever fixed radius
+and factor we chose. The proof allows the required time
+to depend on both choices.
+
+## Differences of any order
+
+Subtract one height from the next. Repeat on the list of
+differences. For the second difference we combine three
+positions with coefficients $1,-2,1$. The limiting ratio
+of its sum of squares to the original sum of squares is
+$6-8\rho(1)+2\rho(2)$.
+
+Try **any** fixed finite set of shifts and real coefficients.
+Call the sum of the coefficient squares $B$. The ratio has
+a limit between $33B/625$ and $1217B/625$. For nonzero
+coefficients we retain the $10^t$ order of growth. The key
+is the [same bound on the off-diagonal sum](../research_report/neighbor_heights.md#linear-combinations-of-shifted-columns)
+that makes isolated peaks possible. The [Lean proofs](../lean-mathlib/README.md#sums-over-gaps-and-isolated-heights)
+cover both conclusions.

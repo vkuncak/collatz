@@ -14,7 +14,7 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [Which columns matter?](fall_clock.md#three-laws-for-the-same-discovery-time) By halfway we eventually see almost all the distinct entries, half their sum and a vanishing share of their squares. The proof covers every real power $p\ge0$ and counts each value once, even when paths merge.
 
-[Neighboring heights](neighbor_heights.md) compares all $2^t$ rows at time $t$. Almost all adjacent pairs have equal outputs by the earlier density result. The sum of their products is nevertheless only about a tenth of the sum of squares. Lean proves both limits and the three-step bounds. The tighter enclosure uses a separate integer calculation.
+[Neighboring heights](neighbor_heights.md) compares all $2^t$ rows at time $t$. Almost all adjacent pairs have equal outputs by the earlier density result. The sum of their products is nevertheless only about a tenth of the sum of squares. Lean proves both limits and the three-step bounds. The tighter enclosure uses a separate integer calculation. The [sum over positive gaps](neighbor_heights.md#how-much-can-all-the-gaps-contribute) is strictly below one half. This gives isolated peaks and a uniform lower bound for the sum of squares of fixed linear combinations of shifts.
 
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

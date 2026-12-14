@@ -234,3 +234,162 @@ uses the different probability $9^h/10^t$, derived from squared
 heights, and identifies the balanced meeting probability with
 a limit of products of actual heights. We do not rely on a
 literature-wide priority claim.
+
+## How much can all the gaps contribute?
+
+**Theorem.** The correlations from every positive gap together
+satisfy
+$$
+ \sum_{d\ge1}\rho(d)\le\frac{296}{625}<\frac12,\quad
+ \sum_{d\ge1}(2d-1)\rho(d)\le\frac32,\quad
+ d^2\rho(d)\le\frac32 .
+$$
+In particular the tail after $D$ is at most $3/(4D+2)$.
+The finite bounds for $\rho(d)$ and this tail estimate
+make the series itself effectively approximable.
+The statement is about the sum of the **limits**.
+No interchange with an infinite sum of finite-column
+products is involved.
+
+The starting point is a term from the search for coordinated
+climbs. Let $R(w)$ be [the shifted correction](../lean/Collatz/Coordinated.lean)
+and $h$ the number of rises in the word $w$ of length $t$.
+For a path from $x$ to $Y$,
+$$
+ 2^t(Y+1)=3^h(x+1)+R(w),\qquad e(w)=R(w)/3^h.
+$$
+If $v$ is the word from $x+d$ and the rows meet in balance
+then $e(w)=d+e(v)$. As $e(v)\ge0$, every such positive gap
+lies in $1,\ldots,\lfloor e(w)\rfloor$. This is one bound
+for **all** partners of the row to its right. See
+[ReachRight](../lean/Collatz/ReachRight.lean).
+
+Choose $w$ under the independent $9/10$ rise law. The
+empty word has $e=0$. Prepending a fall or a rise gives
+$$
+ e(0w)=2e(w)+1,\qquad e(1w)=2e(w)/3 .
+$$
+Hence the first two moments $m_t,s_t$ satisfy
+$$
+ m_{t+1}=\frac1{10}+\frac45m_t,\qquad
+ s_{t+1}=\frac1{10}+\frac25m_t+\frac45s_t.
+$$
+Induction gives $m_t\le1/2$ and $s_t\le3/2$.
+An integer bound permits a strict saving. Use
+$\lfloor e\rfloor\le e^2$ if the first four letters are
+rises and $\lfloor e\rfloor\le e$ otherwise. When the first
+fall comes after $j<4$ rises, its probability is $(9/10)^j/10$,
+and the conditional mean of $e$ is at most $2(2/3)^j$.
+Thus
+$$
+ \mathbb E\lfloor e\rfloor\le
+ \frac15\sum_{j=0}^3(3/5)^j+\frac32(2/5)^4=\frac{296}{625}.
+$$
+This remains an upper bound for shorter words since an
+all-rise word has zero correction.
+
+For a finite set of positive gaps add the balanced meeting
+indicators, first with weight 1 and then with weight $2d-1$.
+The sums are at most $\lfloor e\rfloor$ and $\lfloor e\rfloor^2$,
+respectively. A single indicator times $d^2$ is bounded by
+$e^2$. Taking expectations gives the three bounds with $L_t(d)$
+on the left, uniformly in $t$. First take the limit in $t$
+in each **finite** sum, then exhaust the positive integers.
+For the tail use $2d-1\ge2D+1$ when $d>D$. See
+[RowMoments](../lean-mathlib/CollatzAnalysis/RowMoments.lean),
+[RoundedRoom](../lean-mathlib/CollatzAnalysis/RoundedRoom.lean)
+and [GapSeries](../lean-mathlib/CollatzAnalysis/GapSeries.lean).
+
+## Isolation under sampling by squared height
+
+Use any finite set $S$ of nonnegative integer shifts and
+choose a center $i\in S$. Sample $0\le x<2^t$ proportionally
+to $Y_{x+i}^2$. For fixed $j$ and any fixed $0<\epsilon\le1$,
+$$
+ \begin{aligned}
+ \Pr(Y_{x+j}=Y_{x+i})&\longrightarrow\rho(|i-j|),\\
+ \Pr(Y_{x+j}\ge\epsilon Y_{x+i})&\longrightarrow\rho(|i-j|).
+ \end{aligned}
+$$
+In particular the weight of unequal pairs where the other
+height is even a small fixed fraction of the center vanishes.
+This says nothing about the rate as $\epsilon$ decreases.
+
+**Isolation theorem.** For every $b<33/625$ and all sufficiently
+large $t$, the probability that
+$$
+ Y_{x+j}<\epsilon Y_{x+i}\qquad(j\in S\setminus\{i\})
+$$
+is greater than $b$. The threshold time may depend on the
+entire set, the center, $\epsilon$ and $b$. For example,
+take $S=\{0,\ldots,2r\}$ and $i=r$. For any fixed $r$ and
+any positive integer $L$, more than $1/20$ of the central
+sum of squares eventually comes from heights exceeding
+$L$ times **each** of the $r$ neighbors on either side.
+
+To prove the two probability limits first compare the
+product sum with the part where the heights are equal.
+For gap $d$ the normalized latter sum lies between
+$F_{k,t}$ and $A_t(d)/10^t$ for every fixed $k\le t$.
+Both limits approach $\rho(d)/3$ as $k\to\infty$.
+Translating the interval by one changes a normalized sum
+by two boundary terms. For fixed $a\ge0$, both $Y_a$ and
+$Y_{2^t+a}$ are bounded by $3^t(a+1)$ by the elementary
+growth estimate and the lift formula. Thus a fixed number
+of translations has cost $O((9/10)^t)$. This applies to
+the product sum and the part on equal pairs.
+
+On equal pairs the central square is exactly the product.
+On an additional pair with $Y_{x+j}\ge\epsilon Y_{x+i}$
+it is at most $Y_{x+i}Y_{x+j}/\epsilon$. These additional
+products contribute $o(10^t)$. Finally divide by the sum of
+central squares, asymptotic to $10^t/3$. The same argument
+works for any test accepting equality and implying this
+inequality. Each positive gap occurs at most twice in a
+row of the matrix $(\rho(|i-j|))_{i,j\in S}$. A union bound
+over the other shifts excludes a share whose upper limit
+is at most $2\cdot296/625$. This proves the isolation theorem.
+See [EqualHeights](../lean-mathlib/CollatzAnalysis/EqualHeights.lean),
+[RelativeHeight](../lean-mathlib/CollatzAnalysis/RelativeHeight.lean)
+and [IsolatedPeaks](../lean-mathlib/CollatzAnalysis/IsolatedPeaks.lean).
+
+## Linear combinations of shifted columns
+
+**Theorem.** For any fixed finite set $S$ of nonnegative
+shifts, any real coefficients $a_i$ and $B=\sum_{i\in S}a_i^2$,
+$$
+ \begin{aligned}
+ \frac{\sum_{0\le x<2^t}(\sum_{i\in S}a_iY_{x+i})^2}{A_t(0)}
+ &\longrightarrow Q=\sum_{i,j\in S}a_i a_j\rho(|i-j|),\\
+ \frac{33}{625} B&\le Q\le\frac{1217}{625} B.
+ \end{aligned}
+$$
+Thus every fixed nonzero linear combination retains the
+$10^t$ order of growth of the sum of squares. This includes
+every fixed order of finite difference.
+
+Expand the square and use the translated product limit.
+The matrix has diagonal entries 1 and nonnegative off-diagonal
+row sums at most $592/625$. Use the elementary estimate
+$2|a_i a_j|\le a_i^2+a_j^2$ off the diagonal and symmetry
+to obtain $|Q-B|\le592B/625$. This is the usual argument
+for a strictly diagonally dominant symmetric matrix.
+See [ShiftMatrix](../lean-mathlib/CollatzAnalysis/ShiftMatrix.lean),
+[ShiftProducts](../lean-mathlib/CollatzAnalysis/ShiftProducts.lean)
+and [ShiftEnergy](../lean-mathlib/CollatzAnalysis/ShiftEnergy.lean).
+
+When $\sum_i a_i=0$ the combination is zero wherever all
+the selected heights agree. Apply the earlier written
+[coalescence result](../research_directions/affine-coalescence-2026-12-12/COALESCENCE.md)
+to finitely many pairs. Translating the interval by a fixed
+amount changes the count by a bounded number. Thus the
+fraction of nonzero terms tends to zero [NoLean]. The
+quadratic form result has a separate Lean proof. The
+distinction between sampling rules in the comparison with
+Leen remains essential. Under fair sampling the limiting
+balanced meeting probability at each fixed gap is one,
+so its sum over positive gaps would diverge.
+
+**Open question** What is the sharp order of $\rho(d)$ for
+large $d$? The inverse square upper bound uses only a
+necessary condition on the correction.

@@ -134,6 +134,40 @@ calculation. Keep the question about actual heights separate
 from one about slope factors. No constant refinement sequence
 is active.
 
+[The product and difference checkpoint](https://github.com/vkuncak/collatz/commit/2cfcd24a4d52e0d8445ba1fa8b723dd04adfafba)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49311976772).
+
+### One bound for a whole window
+
+[The sum over all positive gaps](research_report/neighbor_heights.md#how-much-can-all-the-gaps-contribute)
+is at most $296/625<1/2$. The weighted sum with weights
+$2d-1$ is at most $3/2$ and $d^2\rho(d)\le3/2$. The shifted
+correction from the coordinated climbs, divided by the slope
+numerator, bounds every matching gap to the right. The first
+two moments and rounding down give the strict saving.
+For a row sampled by the central square, the limits of the
+tests for equality and for exceeding a fixed fraction are
+the same. Thus eventually more than $1/20$ of the squared
+height comes from centers larger by **any fixed factor** than
+every other position in **any fixed finite window**. Also,
+every nonzero fixed linear combination of distinct shifts
+retains the $10^t$ order for the sum of squares.
+[The Mathlib proofs](lean-mathlib/README.md#sums-over-gaps-and-isolated-heights)
+and [Chapter 15 examples](lean/Collatz/HeightFilters.lean)
+passed kernel replay. The cumulative audits cover 518 core
+and 1,069 Mathlib queries.
+
+**Priority reassessment.** Does isolation still give many
+distinct heights? Try keeping centers whose scaled correction
+is bounded by the window radius. Then two witnesses to the
+same height with the same rise count cannot both survive.
+A lower cutoff on the endpoint fraction also limits the
+possible rise counts per height. Use the square-weighted
+rise distribution to locate those heights and count them.
+Return to the problem of late competitors for the power
+limit after this comparison. No constant refinement sequence
+is active.
+
 ## 14 December 2026 · How many high values appear by a deadline?
 
 The user merged [#69](https://github.com/vkuncak/collatz/pull/69)

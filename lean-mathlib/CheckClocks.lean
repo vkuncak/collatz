@@ -112,6 +112,15 @@ import CollatzAnalysis.FrozenRows
 import CollatzAnalysis.HeightProducts
 import CollatzAnalysis.NeighborDifferences
 import CollatzAnalysis.NeighborExamples
+import CollatzAnalysis.RowMoments
+import CollatzAnalysis.RoundedRoom
+import CollatzAnalysis.GapSeries
+import CollatzAnalysis.ShiftMatrix
+import CollatzAnalysis.ShiftProducts
+import CollatzAnalysis.ShiftEnergy
+import CollatzAnalysis.EqualHeights
+import CollatzAnalysis.RelativeHeight
+import CollatzAnalysis.IsolatedPeaks
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1124,3 +1133,61 @@ import CollatzAnalysis.NeighborExamples
 #print axioms CollatzAnalysis.Pairs.differences_sum
 #print axioms CollatzAnalysis.Pairs.neighbor_ratios
 #print axioms CollatzAnalysis.Pairs.adjacent_difference
+#print axioms CollatzAnalysis.Pairs.room_empty
+#print axioms CollatzAnalysis.Pairs.room_nonneg
+#print axioms CollatzAnalysis.Pairs.room_fall
+#print axioms CollatzAnalysis.Pairs.room_rise
+#print axioms CollatzAnalysis.Pairs.first_step
+#print axioms CollatzAnalysis.Pairs.second_step
+#print axioms CollatzAnalysis.Pairs.first_bound
+#print axioms CollatzAnalysis.Pairs.second_bound
+#print axioms CollatzAnalysis.Pairs.floor_square
+#print axioms CollatzAnalysis.Pairs.floor_cap
+#print axioms CollatzAnalysis.Pairs.price_nonneg
+#print axioms CollatzAnalysis.Pairs.cap_mean
+#print axioms CollatzAnalysis.Pairs.whole_mean
+#print axioms CollatzAnalysis.Pairs.mark_room
+#print axioms CollatzAnalysis.Pairs.sum_marks
+#print axioms CollatzAnalysis.Pairs.sum_lower
+#print axioms CollatzAnalysis.Pairs.rho_nonneg
+#print axioms CollatzAnalysis.Pairs.sum_rho_le
+#print axioms CollatzAnalysis.Pairs.sum_rho
+#print axioms CollatzAnalysis.Pairs.sum_odd_rho
+#print axioms CollatzAnalysis.Pairs.rho_series
+#print axioms CollatzAnalysis.Pairs.odd_series
+#print axioms CollatzAnalysis.Pairs.rho_quadratic
+#print axioms CollatzAnalysis.Pairs.tail_bound
+#print axioms CollatzAnalysis.Pairs.gap_symm
+#print axioms CollatzAnalysis.Pairs.off_symm
+#print axioms CollatzAnalysis.Pairs.off_nonneg
+#print axioms CollatzAnalysis.Pairs.one_side
+#print axioms CollatzAnalysis.Pairs.row_bound
+#print axioms CollatzAnalysis.Pairs.split_diagonal
+#print axioms CollatzAnalysis.Pairs.off_total
+#print axioms CollatzAnalysis.Pairs.off_total'
+#print axioms CollatzAnalysis.Pairs.quadratic_error
+#print axioms CollatzAnalysis.Pairs.quadratic_bounds
+#print axioms CollatzAnalysis.Pairs.two_edges
+#print axioms CollatzAnalysis.Pairs.product_small
+#print axioms CollatzAnalysis.Pairs.move_step
+#print axioms CollatzAnalysis.Pairs.move_limit
+#print axioms CollatzAnalysis.Pairs.moved_limit
+#print axioms CollatzAnalysis.Pairs.entry_limit
+#print axioms CollatzAnalysis.Pairs.energy_eq
+#print axioms CollatzAnalysis.Pairs.energy_limit
+#print axioms CollatzAnalysis.Pairs.relative_limit
+#print axioms CollatzAnalysis.Pairs.no_cancellation
+#print axioms CollatzAnalysis.Pairs.equal_le
+#print axioms CollatzAnalysis.Pairs.equal_start
+#print axioms CollatzAnalysis.Pairs.equal_limit
+#print axioms CollatzAnalysis.Pairs.equality_limit
+#print axioms CollatzAnalysis.Pairs.probe_bounds
+#print axioms CollatzAnalysis.Pairs.probe_limit
+#print axioms CollatzAnalysis.Pairs.same_limit
+#print axioms CollatzAnalysis.Pairs.share_limit
+#print axioms CollatzAnalysis.Pairs.equal_share
+#print axioms CollatzAnalysis.Pairs.above_share
+#print axioms CollatzAnalysis.Pairs.enough
+#print axioms CollatzAnalysis.Pairs.excluded_limit
+#print axioms CollatzAnalysis.Pairs.excluded_bound
+#print axioms CollatzAnalysis.Pairs.isolated_lower

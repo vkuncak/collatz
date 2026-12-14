@@ -100,8 +100,9 @@ squares drops $Y_0^2=0$ and adds $Y_{2^t}^2=1$. Thus in the
 example the numerator is exactly $2\cdot769+1-2\cdot268$.
 The extra one has no effect on the limit.
 
-**Open question** How fast does $\rho(d)$ decay as the
-gap increases? The proof here takes $d$ fixed throughout.
+The proof takes $d$ fixed throughout. We next return to the
+correction term from the study of long climbs. It gives
+[one bound for all the gaps](results.html#r-gap-series).
 -/
 
 end Collatz.Neighbors

@@ -507,4 +507,12 @@
 'Collatz.Neighbors.product_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Neighbors.three_rounds' does not depend on any axioms
 'Collatz.Neighbors.eight_pairs' does not depend on any axioms
+'Collatz.Neighbors.shifted_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.path_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.right_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.right_example' does not depend on any axioms
+'Collatz.Neighbors.standsOut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.two_peaks' does not depend on any axioms
+'Collatz.Neighbors.second_example' does not depend on any axioms
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

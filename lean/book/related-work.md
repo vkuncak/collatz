@@ -274,7 +274,13 @@ of ever meeting in balance under this rule equals the
 limiting ratio of the sum of neighboring products to the
 sum of squares. [The limit for squared differences](results.html#r-neighbor-differences)
 shows why the exceptional pairs still matter even though
-their fraction by count tends to zero.
+their fraction by count tends to zero. Under the fair law the
+limiting probability of a balanced meeting is one at every
+fixed gap. Under the squared slope law even the [sum over all
+positive gaps](results.html#r-gap-series) is less than one
+half. This distinction gives [isolated heights](results.html#r-isolated-share)
+and a lower bound for [every fixed nonzero linear combination
+of shifts](results.html#r-shift-energy).
 
 For [first arrivals](results.html#r-new-states) from an interval we
 allow **all** times and odd counts. Count each endpoint once, even

@@ -1,7 +1,7 @@
 {
   "chapter": 15,
   "title": "How similar are neighboring trajectories?",
-  "subtitle": "When do neighboring rows meet? Compare a count of agreements with the products of heights at the same time.",
+  "subtitle": "When do neighbors meet? Compare counts and heights, find isolated peaks and take differences of any order.",
   "modules": [
     {
       "path": "Collatz/BalancedRows.lean",
@@ -18,10 +18,23 @@
     {
       "path": "Collatz/HeightNeighbors.lean",
       "title": "A limit for products of neighboring heights"
+    },
+    {
+      "path": "Collatz/ReachRight.lean",
+      "title": "How far away could another matching row be?"
+    },
+    {
+      "path": "Collatz/IsolatedRows.lean",
+      "title": "When one height stands alone"
+    },
+    {
+      "path": "Collatz/HeightFilters.lean",
+      "title": "Can neighboring heights cancel?"
     }
   ],
   "expected_exercises": [
     "15.1",
-    "15.2"
+    "15.2",
+    "15.3"
   ]
 }

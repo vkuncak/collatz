@@ -111,3 +111,16 @@ keep its full possible contribution in the upper bound.
 The factor 1/3 from the endpoint law cancels in the ratio.
 The numerical bounds from this script are separate from
 the three-step bounds proved in Lean.
+
+## Gaps, isolated peaks and differences
+
+[The report](../../research_report/neighbor_heights.md#how-much-can-all-the-gaps-contribute)
+proves a strict sum bound over all positive gaps. One
+reusable observation is to express the shifted correction
+in units of the start. Each additional matching start
+to the right needs a different whole unit. Apply the same
+gap sum to two questions. Can one center dominate a whole
+window? Can a fixed combination of columns cancel the
+exponential growth? The [Lean proofs](../../lean-mathlib/README.md#sums-over-gaps-and-isolated-heights)
+and [worked examples](../../lean/Collatz/IsolatedRows.lean)
+require no comparison with the numerical enclosures above.

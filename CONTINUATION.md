@@ -48,6 +48,11 @@ the high lists already counted. Keep the existence of a limiting
 normalized square sum separate. No constant refinement sequence
 is active.
 
+[PR #71](https://github.com/vkuncak/collatz/pull/71) opened at
+`c89821070195b279b2f091763f8d5371263b56d9`. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49297816327)
+passed. The print fallback includes Chapter 14 and links to
+the sources at this revision.
+
 ## 14 December 2026 · How many high values appear by a deadline?
 
 The user merged [#69](https://github.com/vkuncak/collatz/pull/69)

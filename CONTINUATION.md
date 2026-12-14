@@ -38,7 +38,7 @@ constant refinements is in progress.
 now has a Lean proof. The two profile statistics have the
 same transition under the classical binomial limit as an
 explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
-and [662 checked statements](lean-mathlib/clock_verification.txt)
+and [724 checked statements](lean-mathlib/clock_verification.txt)
 including the preceding development.
 
 [PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
@@ -51,7 +51,7 @@ now answers Chapter 13's question for $N=2^t$ and more generally
 when $2^t=o(N\sqrt{t+1})$. [RootPath](lean/Collatz/RootPath.lean)
 and the seven new [Mathlib modules](lean-mathlib/README.md#estimates-for-the-actual-table)
 passed kernel replay. The [core checks](lean/fall_clock_verification.txt)
-now cover 465 statements. At the center the count above or at
+now cover 468 statements. At the center the count above or at
 $27^n$ from $16^n$ starts through $4n$ steps grows as
 $(K/2)(256/27)^n$. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49267767844)
 passed at `0d0a8dc791ec42abe4c69a50b3c9897dbb831fe1`.
@@ -81,8 +81,9 @@ now gives the predicted bound on disagreement. The moving test
 also has a stronger property. Even the best rule choosing one
 answer per discovery time misses half the weight in the limit.
 See [the Lean statements](lean-mathlib/README.md#prediction-from-the-discovery-time).
-The [leading asymptotic](research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut-nolean)
-for the fixed cut uses the ordinary normal limit outside Lean.
+The [leading asymptotic](research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut)
+for the fixed cut initially used the normal limit outside Lean.
+The later calculation below supersedes this dependency.
 
 **Priority reassessment.** These results describe sampling with
 probability proportional to height. Contrast the distribution
@@ -146,6 +147,25 @@ summed. Then compare higher powers of height with both of these
 sampling rules. This changes the question from fitting a bound
 to explaining which parts of the table contribute. No sequence
 of constant refinements is in progress.
+
+[The group means](https://github.com/vkuncak/collatz/commit/017b8be14ce7a7cf9d7e4ee04249e38f4fb65174)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49286618385).
+[Two endpoints](research_report/fall_clock.md#two-endpoints-price-a-prediction)
+determine the leading cost for both the simple time forecast
+and the optimum. The [moving center lemma](lean-mathlib/CollatzAnalysis/NarrowBand.lean)
+gives a reusable passage from small individual errors to a
+square-root scale sum. [StirlingCenter](lean-mathlib/CollatzAnalysis/StirlingCenter.lean)
+proves both the interior prediction limit and the precise mean
+of all values at least $Ne^{\gamma t}$, including the earlier
+group at $432^n$. No normal approximation enters either proof.
+The other offset laws retain their earlier status.
+
+**Priority reassessment.** Compare the mean high value just
+computed with the mean number of unused steps at first discovery
+of a high entry. The two quantities may agree to leading order
+after scaling by the cutoff and the drift. This tests a direct
+relation between height and time. Then try weighting by the
+square. No succession of constant improvements is in progress.
 
 ## 14 December 2026 · Height and iteration depth
 

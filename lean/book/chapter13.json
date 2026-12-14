@@ -70,9 +70,14 @@
     {
       "path": "Collatz/FourGroups.lean",
       "title": "Two tests, four equal shares"
+    },
+    {
+      "path": "Collatz/BestCut.lean",
+      "title": "Can a clever rule do better?"
     }
   ],
   "expected_exercises": [
-    "13.1"
+    "13.1",
+    "13.2"
   ]
 }

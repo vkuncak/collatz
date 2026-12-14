@@ -45,7 +45,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
 | [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 | [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
-| [13](Chapter13.html) | How many high values appear, and when? | [FirstRows](../Collatz/FirstRows.lean), [InverseProfile](../Collatz/InverseProfile.lean), [HeightTable](../Collatz/HeightTable.lean) |
+| [13](Chapter13.html) | How many high values appear, and when? | [FirstRows](../Collatz/FirstRows.lean), [InverseProfile](../Collatz/InverseProfile.lean), [HeightTable](../Collatz/HeightTable.lean), [BestCut](../Collatz/BestCut.lean) |
 | [14](Chapter14.html) | How many values lie near the maximum? | [OnePeriod](../Collatz/OnePeriod.lean), [ThreeHigh](../Collatz/ThreeHigh.lean), [HighWindow](../Collatz/HighWindow.lean), [BoundaryTime](../Collatz/BoundaryTime.lean), [HighSplit](../Collatz/HighSplit.lean), [HeightFactors](../Collatz/HeightFactors.lean) |
 
 ### Reading path for cycle bounds
@@ -119,6 +119,9 @@ lesson puts [a time on each entry](results.html#r-own-height) and
 uses a different cut for each new column. Their combination
 leads to [four equal shares](results.html#r-quarters) and a
 [comparison of prediction rules](results.html#r-predict).
+[BestCut](../Collatz/BestCut.lean) asks how much one can save
+by choosing the cheaper answer in every column. The [exact limit](results.html#r-prediction-size)
+also explains [the mean above the central height](results.html#r-center-height).
 
 For the opposite end of the distribution start with [the top three](results.html#r-top-three).
 Lowering the threshold opens a [window at the end](results.html#r-high-window).

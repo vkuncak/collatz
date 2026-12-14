@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [662 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [724 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -172,8 +172,8 @@ the moving integer test to a rule giving one answer per column.
 [HalfVote](CollatzAnalysis/HalfVote.lean) proves the limiting error
 of one half even for the best rule. [TwoTests](CollatzAnalysis/TwoTests.lean)
 proves `Table.four_quarters` with no assumptions. The leading
-constant for the best static prediction error is a
-[written argument](../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut-nolean).
+constant for the best static prediction error now has a
+[second proof in Lean](#the-best-column-rule).
 
 ```sh
 lake build CollatzAnalysis.TwoTests
@@ -262,6 +262,34 @@ are unconditional.
 ```sh
 lake build CollatzAnalysis.GroupMeans CollatzAnalysis.WalkRamp
 lake env leanchecker -v CollatzAnalysis.MovingFactor CollatzAnalysis.DyadicTally CollatzAnalysis.GroupMeans CollatzAnalysis.WalkRamp
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The best column rule
+
+[NarrowBand](CollatzAnalysis/NarrowBand.lean) adds small errors
+near a moving time. [GapCharge](CollatzAnalysis/GapCharge.lean)
+applies it both to errors in the comparison and to savings from
+changing the answers. [CutVotes](CollatzAnalysis/CutVotes.lean)
+proves the optimum in a finite table.
+[EndpointPrice](CollatzAnalysis/EndpointPrice.lean) transfers
+the same leading formula to the simple time rule and the optimum
+for every sequence of cuts.
+
+[CenterRamp](CollatzAnalysis/CenterRamp.lean) computes the
+central excess in terms of the limiting scaled binomial mass.
+[CenterValues](CollatzAnalysis/CenterValues.lean) uses the final
+column to find the high mean, while [InteriorPrice](CollatzAnalysis/InteriorPrice.lean)
+computes the costs for an interior cut. [FactorialRatio](CollatzAnalysis/FactorialRatio.lean)
+and [StirlingCenter](CollatzAnalysis/StirlingCenter.lean) evaluate
+the constants using Mathlib's Stirling theorem. Look for
+`Table.Fits.prediction` and `Table.Fits.center_height`. Neither
+requires a normal approximation.
+
+```sh
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Stirling
+lake build CollatzAnalysis.StirlingCenter
+lake env leanchecker -v CollatzAnalysis.NarrowBand CollatzAnalysis.GapCharge CollatzAnalysis.CutVotes CollatzAnalysis.EndpointPrice CollatzAnalysis.CenterRamp CollatzAnalysis.CenterValues CollatzAnalysis.InteriorPrice CollatzAnalysis.FactorialRatio CollatzAnalysis.StirlingCenter
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
@@ -494,6 +522,7 @@ Mathlib's precompiled files.
 ```sh
 lake exe cache get Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics \
   Mathlib.Analysis.SpecialFunctions.Log.Base \
+  Mathlib.Analysis.SpecialFunctions.Stirling \
   Mathlib.Tactic.Linarith \
   Mathlib.Tactic.FieldSimp \
   Mathlib.Tactic.Positivity \

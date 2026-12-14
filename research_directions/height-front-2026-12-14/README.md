@@ -90,8 +90,10 @@ limit, even optimizing per table. The [four equal shares](../../lean-mathlib/Col
 follow. The last lines of [the output](discoveries.txt) give the
 four exact sums, the weight of the disagreement between time and
 fixed height, and the cost of picking the heavier side of the
-moving test at every step. [The more precise leading term](../../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut-nolean)
-for the fixed cut is a written consequence of the normal law.
+moving test at every step. [The more precise leading term](../../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut)
+for the fixed cut follows from a [two-endpoint formula](../../lean-mathlib/CollatzAnalysis/EndpointPrice.lean).
+[The cost and the high mean](../../lean-mathlib/CollatzAnalysis/StirlingCenter.lean)
+now have exact constants in Lean without a central limit theorem.
 
 ## Near the maximum
 

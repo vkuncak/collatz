@@ -318,8 +318,14 @@ One application is [forecasting from the discovery column](results.html#r-predic
 An arbitrary choice of one answer per column misses half the
 weight for the moving test in the limit. The [four equal shares](results.html#r-quarters)
 and the vanishing penalty fraction for a fixed time cut are
-proved directly. Identifying [the leading prediction error](results.html#r-prediction-size)
-for an interior fixed cut uses the normal limit.
+proved directly. [The leading error for the best possible rule](results.html#r-prediction-size)
+can be computed by integration with a normal limit. A second,
+fully checked proof uses [two times](results.html#r-endpoint-price),
+a [bounded correction](results.html#r-walk-ramp) and Mathlib's
+proof of Stirling's formula. At the final column this also computes
+[the mean at the central height](results.html#r-center-height).
+The general distribution at every offset still uses a normal
+limit beyond the midpoint.
 
 In [Chapter 14](results.html#r-center-time), sampling by
 **count** among values above the central height puts the

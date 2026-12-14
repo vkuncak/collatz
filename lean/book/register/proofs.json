@@ -126,7 +126,7 @@
   {"ids":"N121","lean":"CollatzAnalysis.Table.distance_eq CollatzAnalysis.Table.distance_bound CollatzAnalysis.Table.Broad.close","related":"time-cut"},
   {"ids":"N122","lean":"CollatzAnalysis.Table.vote_miss CollatzAnalysis.Table.forecast_error CollatzAnalysis.Table.Broad.every_forecast","related":"predict"},
   {"ids":"N123","lean":"CollatzAnalysis.Table.Broad.opposite CollatzAnalysis.Table.Broad.both CollatzAnalysis.Table.four_quarters","related":"quarters"},
-  {"ids":"N124","partial":"CollatzAnalysis.Table.distance_bound CollatzAnalysis.Table.layer_uniform CollatzAnalysis.Table.fresh_below_error","related":"prediction-size","detail":"The finite bound and binomial comparison are checked. The normal limit and sharp prediction asymptotic are a written argument."},
+  {"ids":"N124","lean":"FirstRows.cheaper_total FirstRows.price_example CollatzAnalysis.Table.least_bill CollatzAnalysis.Table.Fits.interior CollatzAnalysis.Table.Fits.prediction","related":"prediction-size"},
   {"ids":"N125","lean":"ResidueProduct.high_only ResidueProduct.top_three ResidueProduct.fourth","related":"top-three"},
   {"ids":"N126","lean":"ResidueProduct.path_word ResidueProduct.Line.window","related":"high-window"},
   {"ids":"N127","lean":"ResidueProduct.endpoint_unique CollatzAnalysis.Near.ballot CollatzAnalysis.Near.inside CollatzAnalysis.Near.separate CollatzAnalysis.Near.ballot_lower","related":"band-count"},
@@ -144,5 +144,10 @@
   {"ids":"N139","lean":"CollatzAnalysis.Table.dyadic_charge CollatzAnalysis.Table.dyadic_total","related":"group-means"},
   {"ids":"N140","lean":"CollatzAnalysis.Table.early_uniform CollatzAnalysis.Table.early_mean CollatzAnalysis.Table.late_mean","related":"group-means"},
   {"ids":"N141","lean":"CollatzAnalysis.Visits.ramp_step CollatzAnalysis.Visits.ramp_gain CollatzAnalysis.Visits.ramp_tally","related":"walk-ramp"},
-  {"ids":"N142","lean":"CollatzAnalysis.Visits.ramp_terminal CollatzAnalysis.Visits.ramp_center","related":"walk-ramp"}
+  {"ids":"N142","lean":"CollatzAnalysis.Visits.ramp_terminal CollatzAnalysis.Visits.ramp_center","related":"walk-ramp"},
+  {"ids":"N143","lean":"CollatzAnalysis.Table.walk_price CollatzAnalysis.Table.Fits.no_worse CollatzAnalysis.Table.Fits.savings","related":"endpoint-price"},
+  {"ids":"N144","lean":"CollatzAnalysis.Table.window_step CollatzAnalysis.Table.window_sum CollatzAnalysis.Table.window_bound CollatzAnalysis.Table.narrow_band","related":"narrow-band"},
+  {"ids":"N145","lean":"CollatzAnalysis.Table.combined_bounds CollatzAnalysis.Table.combined_far CollatzAnalysis.Table.small_combined CollatzAnalysis.Table.fixed_vote CollatzAnalysis.Table.cost_columns","related":"endpoint-price"},
+  {"ids":"N146","lean":"CollatzAnalysis.Table.center_ramp CollatzAnalysis.Table.stirling_identity CollatzAnalysis.Table.peak_value CollatzAnalysis.Table.scale_value","related":"center-height"},
+  {"ids":"N147","lean":"CollatzAnalysis.Table.Fits.center_mean CollatzAnalysis.Table.early_exact CollatzAnalysis.Table.Fits.center_height CollatzAnalysis.Table.early_height","related":"center-height"}
 ]

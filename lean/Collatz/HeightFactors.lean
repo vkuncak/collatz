@@ -101,6 +101,33 @@ At $k=4n$ and $x=4n\gamma$ only one binomial mass is needed
 to compute the expected excess exactly. It is [the same
 mass](results.html#r-center-factor) that explained the extra
 square root at the boundary (`CollatzAnalysis.Visits.ramp_center`).
+
+## The precise early mean
+
+Now the size of the earlier group has a second use.
+At its deadline $t=4n$, the [rule in Chapter 13](results.html#r-endpoint-price)
+accepts every entry. Its entire cost is the sum of the high
+entries. Divide by the earlier group's size. The unknown
+tail constant $K$ appears in both calculations and cancels.
+
+**Theorem.** Put $m_n=\binom{4n}{3n}(27/256)^n$. The early
+mean $\mu_A$ satisfies
+$$
+ \frac{\mu_A}{432^n\,n m_n}\longrightarrow\frac32\log 3.
+$$
+This form (`CollatzAnalysis.Table.early_exact`) uses no
+factorial approximation. With Stirling's formula it becomes
+$$
+ \frac{\mu_A}{432^n\sqrt{n+1}}\longrightarrow
+ 2\sqrt{2v/\pi},\qquad v=3(\log3)^2/16 .
+$$
+
+The [general result](results.html#r-center-height) uses the
+cut $X=N e^{\gamma t}$ for **any** growing deadline $t$ with
+$2^t=o(N\sqrt{t+1})$. Divide the mean of all distinct
+entries at least $X$ through $t$ by $X\sqrt{t+1}$. The
+limit is $\sqrt{2v/\pi}$ (`CollatzAnalysis.Table.Fits.center_height`).
+The factor two in our example comes from $\sqrt{4n+1}/\sqrt{n+1}$.
 -/
 
 end Collatz.FirstRows

@@ -863,10 +863,10 @@ is at most $2/\sqrt{i+1}$. This saves the factor we need.
 
 In fact, for any $N>0$ and $s\ge0$, let $H$ be the number
 of distinct values at least $sN$ through step $t$. Then
-$
+$$
  \left|sH/N-sE_t(s)\right|
  \le \frac{120\cdot2^t}{N\sqrt{t+1}}+\frac{5t\,2^t}{N^2}.
-$
+$$
 [The proof](../research_report/fall_clock.md#high-values-in-an-actual-table)
 works at all heights at once. All the profile limits for
 the scaled count carry over if $2^t/(N\sqrt{t+1})\to0$.
@@ -904,9 +904,9 @@ increases the fee only for values above the cap. This is
 exactly where the earlier **count** of high values helps.
 
 In the inverse profile the capped sum, scaled by $N^2$, is
-$
+$$
  J_t(x)=\tfrac12\operatorname{avg}\big[U_t^2-(U_t-e^x)_+^2\big].
-$
+$$
 The derivative is the familiar $e^xE_t(e^x)$. On the long
 interval from $0$ to $\gamma t$ it is close to $K$ away
 from the ends. Farther to the right it becomes small. In
@@ -933,9 +933,9 @@ See the [proofs](../research_report/fall_clock.md#two-different-means).
 In the sorted list put the **first** column number $j$ next
 to each $y$. Here is a test that uses both numbers. With
 $N=2^t$ starts and $t$ steps keep $y$ precisely when
-$
+$$
                       16^j y^4<27^j N^4 .
-$
+$$
 The sum kept is asymptotically **half** the total sum of
 the different values. Even if we stop keeping entries
 halfway through the time allowed, we get a quarter of the
@@ -1049,15 +1049,30 @@ the limit. Each also accepts half. This proves the equal
 quarters. See [all four Lean limits](../lean-mathlib/CollatzAnalysis/TwoTests.lean)
 and [the worked example](../lean/Collatz/FourGroups.lean).
 
-### The size of the prediction error [NoLean]
+### The size of the prediction error
 
 In the first test there is a more precise answer. For $t=8n$
 even the best time rule has error fraction asymptotic to
 $\sqrt{v/\pi}/(\gamma\sqrt t)$. The simple halfway rule has
 the same leading term. Only times within order $\sqrt t$ of
-the cut contribute significantly. The [written proof](../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut-nolean)
-uses the ordinary binomial central limit theorem to evaluate
-that contribution. The equal quarters do not need this step.
+the cut contribute significantly.
+
+A [small checked example](../lean/Collatz/BestCut.lean) shows
+why this is surprising. For $N=16,t=4,k=2$ the halfway
+rule costs 84. Optimizing each column costs 23. In an
+interior column with $k/t\to a\in(0,1)$, both error
+fractions multiplied by $\sqrt{t+1}$ tend to
+$\sqrt{2av/\pi}/\gamma$ when $2^t=o(N\sqrt{t+1})$.
+
+Why the same constant? Near the crossing, changing the
+answer helps very little. Away from it, the simple rule
+already has a small cost. An [estimate for adding those
+errors](../research_report/fall_clock.md#summing-small-errors-near-a-moving-center)
+makes this precise. [The proof](../research_report/fall_clock.md#two-endpoints-price-a-prediction)
+computes the answer by looking at just two times of the
+comparison walk. It uses [Stirling's formula in Lean](../lean-mathlib/CollatzAnalysis/StirlingCenter.lean).
+The [alternative argument](../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut)
+uses the classical normal limit outside Lean.
 
 ## The four largest entries
 
@@ -1237,3 +1252,24 @@ both counted as zero below the line. The result differs
 from the drift times the expected number of steps starting
 at or above the line by [at most two](../research_report/fall_clock.md#occupation-times-from-one-endpoint).
 That bound holds however long the walk runs.
+
+## The high mean from the cost of saying yes
+
+Suppose our rule always says yes because $k=t$. It pays
+exactly the sum of the entries at least $X=Ne^{\gamma t}$.
+There are no late columns. Only one of the two contributions
+to the interior prediction cost survives. The same unknown
+$K$ occurs in the count and the sum. Divide to get the mean
+$\mu$ of the distinct high entries. Under $2^t=o(N\sqrt{t+1})$,
+
+$$
+ \frac{\mu}{X\sqrt{t+1}} \longrightarrow \sqrt{2v/\pi},
+ \qquad v=3(\log3)^2/16.
+$$
+
+Apply this with $N=256^n,t=4n$. It [evaluates the earlier
+mean](../research_report/fall_clock.md#the-interior-constant-and-the-boundary-mean)
+in our two-list example. Even without evaluating the constant
+in Stirling's formula we can divide that early mean by
+$432^n n\binom{4n}{3n}(27/256)^n$. The limit is
+$\tfrac32\log3$ ([Lean](../lean-mathlib/CollatzAnalysis/CenterValues.lean)).

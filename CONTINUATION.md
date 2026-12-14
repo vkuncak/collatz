@@ -268,11 +268,26 @@ and [analysis](lean-mathlib/README.md#waiting-for-a-first-loss)
 passed replay including the special case of Karamata's theorem.
 There are 993 core and 1,688 Mathlib queries in the two receipts.
 
-**Next questions.** Stop the exponential average after $n$
-to get a Laplace transform for the conditional score. Use a
-free final block with $m\to\infty$ and $m=o(\sqrt n)$ to compare
-the scores to actual heights and recover endpoint moments at
-critical bias. At the threshold, is there a corner? Compare the slope of
+[Height powers](research_report/height_powers.md) give the
+transition at $s_*=\log_3(1/v)<1/2$. Even square roots have
+a positive limiting winning share. The new Lemma
+`conditional_limit` tests only through $n-k$ with $k$ fixed,
+then uses $W_{n-k}/W_n\to1$. Thus the weighted source and
+endpoint each remain uniform at the threshold. See the
+[guide](guide/height_powers.md) and
+[proofs](lean-mathlib/README.md#powers-of-winning-heights).
+After replay the two receipts cover 995 core and 1,729 Mathlib queries.
+
+**Next questions.** Every genuinely new height at time
+$n$ in the table of $2^n$ starts should have a winning row.
+Compare the winning multiplier with the best one available
+strictly before $n$. Can the same first-meeting bound control
+late changes in that ratio? This may give a formula for the
+limit in [Chapter 14](research_report/power_limit.md) involving
+only one column. For subcritical powers use the centered score
+and the estimates in [the fair-bit comparison](research_report/surviving_words.md#comparison-with-the-unweighted-count-nolean).
+Stop the exponential average after $n$ to get a Laplace
+transform for the conditional score. At the threshold, is there a corner? Compare the slope of
 the infinite-time limit with the limiting slope of the finite
 polynomials. Control late first meetings uniformly in the bias
 using the two aligned parity streams.

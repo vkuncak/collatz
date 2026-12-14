@@ -509,3 +509,22 @@ final block of parities to be left free, with relative error
 tending to zero even though the total winning mass vanishes.
 This changes the endpoint distribution question. There is no
 successive improvement of a numerical constant in progress.
+
+## 26. A transition for actual height powers
+
+[Checkpoint 25](https://github.com/vkuncak/collatz/commit/0d463e3b4c26419eed8304b2c83ee009332ef7dd)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49384964812).
+An [estimate with a fixed final block](../../lean-mathlib/CollatzAnalysis/LateTest.lean)
+gives relative precision even when almost every word loses.
+The [height sums](../../research_report/height_powers.md)
+now have a transition in the exponent. The positive branch
+starts strictly before the square root weight.
+
+**Reassessment.** Freeing the last few letters worked without
+a speed of mixing. A different question is how to select from
+the winning heights those that are truly new. At four steps
+the winners for 16 starts end at 13, 20 and 80. Only 80 is
+new. Compare a winner with the strongest strictly earlier
+arrival. This may recover the distinct-height sum of Chapter 14
+and answer its question about late competitors. No sequence
+of improvements to the same constant is under way.

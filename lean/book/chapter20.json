@@ -10,10 +10,15 @@
     {
       "path": "Collatz/WaitingRows.lean",
       "title": "What if a word still wins after a long time?"
+    },
+    {
+      "path": "Collatz/PowerRows.lean",
+      "title": "A threshold between counting and summing"
     }
   ],
   "expected_exercises": [
     "20.1",
-    "20.2"
+    "20.2",
+    "20.3"
   ]
 }

@@ -990,4 +990,6 @@
 'Collatz.Multiplier.waitLoss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Multiplier.waitLoss_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Multiplier.waitLoss_fifteen' depends on axioms: [propext, Quot.sound]
+'Collatz.Multiplier.kept_le_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.powers_four' depends on axioms: [propext, Quot.sound]
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

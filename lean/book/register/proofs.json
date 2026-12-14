@@ -294,5 +294,9 @@
   {"ids":"N289","related":"root-tauberian","lean":"CollatzAnalysis.Survival.root_sample CollatzAnalysis.Survival.polynomial_model CollatzAnalysis.Survival.cut_integrals CollatzAnalysis.Survival.root_partial CollatzAnalysis.Survival.root_density CollatzAnalysis.Survival.root_tauberian"},
   {"ids":"N290","related":"wait-mean","lean":"Multiplier.waitLoss_le Multiplier.waitLoss_gt Multiplier.waitLoss_fifteen CollatzAnalysis.Survival.critical_cumulative CollatzAnalysis.Survival.elapsed_split CollatzAnalysis.Survival.loss_certain CollatzAnalysis.Survival.elapsed_limit CollatzAnalysis.Survival.mean_loss_infinite"},
   {"ids":"N291","related":"wait-multiple","lean":"CollatzAnalysis.Survival.continued_survival"},
-  {"ids":"N292","related":"finite-slope","lean":"CollatzAnalysis.Survival.pattern_slope CollatzAnalysis.Survival.finite_slope CollatzAnalysis.Survival.limiting_slope"}
+  {"ids":"N292","related":"finite-slope","lean":"CollatzAnalysis.Survival.pattern_slope CollatzAnalysis.Survival.finite_slope CollatzAnalysis.Survival.limiting_slope"},
+  {"ids":"N293","related":"power-columns","lean":"Multiplier.kept_le_full Multiplier.powers_four CollatzAnalysis.Survival.power_row CollatzAnalysis.Survival.full_normalized CollatzAnalysis.Survival.won_normalized CollatzAnalysis.Survival.full_moment CollatzAnalysis.Survival.won_moment"},
+  {"ids":"N294","related":"power-threshold","lean":"CollatzAnalysis.Survival.column_limit CollatzAnalysis.Survival.share_ratio CollatzAnalysis.Survival.subcritical_column CollatzAnalysis.Survival.threshold_column CollatzAnalysis.Survival.positive_column CollatzAnalysis.Survival.criticalPower_lt_half CollatzAnalysis.Survival.root_column"},
+  {"ids":"N295","related":"slow-conditioning","lean":"CollatzAnalysis.Survival.root_slow CollatzAnalysis.Survival.live_slow CollatzAnalysis.Survival.conditional_limit CollatzAnalysis.Survival.conditional_source CollatzAnalysis.Survival.conditional_endpoint"},
+  {"ids":"N296","related":"unit-powers","lean":"CollatzAnalysis.Survival.levels_area CollatzAnalysis.Survival.power_error CollatzAnalysis.Survival.uniform_power CollatzAnalysis.Survival.conditional_power"}
 ]

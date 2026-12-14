@@ -701,6 +701,29 @@ lake env leanchecker -v CollatzAnalysis.WinningSlope CollatzAnalysis.DiscountSco
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
+## Powers of winning heights
+
+The [report](../research_report/height_powers.md) and
+[guide](../guide/height_powers.md) compare all heights at a single
+time with those carrying a winning path.
+
+* `LateTest` proves `conditional_limit` for any test inherited
+  by prefixes whose probability changes by a vanishing fraction
+  over every fixed delay. See `conditional_source` and
+  `conditional_endpoint` even at critical bias.
+* `UnitPowers` passes from uniformity to all positive powers
+  using the area under the tail probability (`power_error`).
+* `ColumnPowers` identifies the two actual sums and proves
+  `full_moment` and `share_ratio`. `PowerThreshold` proves
+  `subcritical_column`, `threshold_column`, `positive_column`
+  and the example `root_column`.
+
+```sh
+lake build CollatzAnalysis.PowerThreshold
+lake env leanchecker -v CollatzAnalysis.LateTest CollatzAnalysis.UnitPowers CollatzAnalysis.ColumnPowers CollatzAnalysis.PowerThreshold
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

@@ -201,6 +201,10 @@ import CollatzAnalysis.RootPartial
 import CollatzAnalysis.RootDensity
 import CollatzAnalysis.CriticalConstant
 import CollatzAnalysis.LossClock
+import CollatzAnalysis.LateTest
+import CollatzAnalysis.UnitPowers
+import CollatzAnalysis.ColumnPowers
+import CollatzAnalysis.PowerThreshold
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1890,3 +1894,44 @@ import CollatzAnalysis.LossClock
 #print axioms CollatzAnalysis.Survival.elapsed_limit
 #print axioms CollatzAnalysis.Survival.mean_loss_infinite
 #print axioms CollatzAnalysis.Survival.continued_survival
+#print axioms CollatzAnalysis.Survival.positive_slow
+#print axioms CollatzAnalysis.Survival.root_slow
+#print axioms CollatzAnalysis.Survival.live_slow
+#print axioms CollatzAnalysis.Survival.early_interval
+#print axioms CollatzAnalysis.Survival.conditional_limit
+#print axioms CollatzAnalysis.Survival.conditional_uniform
+#print axioms CollatzAnalysis.Survival.conditional_source
+#print axioms CollatzAnalysis.Survival.conditional_endpoint
+#print axioms CollatzAnalysis.Survival.layer_integrable
+#print axioms CollatzAnalysis.Survival.layer_area
+#print axioms CollatzAnalysis.Survival.layer_cut
+#print axioms CollatzAnalysis.Survival.unit_curve
+#print axioms CollatzAnalysis.Survival.levels_int
+#print axioms CollatzAnalysis.Survival.levels_area
+#print axioms CollatzAnalysis.Survival.levels_cut
+#print axioms CollatzAnalysis.Survival.power_error
+#print axioms CollatzAnalysis.Survival.uniform_power
+#print axioms CollatzAnalysis.Survival.full_power
+#print axioms CollatzAnalysis.Survival.conditional_power
+#print axioms CollatzAnalysis.Survival.odds_positive
+#print axioms CollatzAnalysis.Survival.powerScale_pos
+#print axioms CollatzAnalysis.Survival.power_row
+#print axioms CollatzAnalysis.Survival.full_normalized
+#print axioms CollatzAnalysis.Survival.won_normalized
+#print axioms CollatzAnalysis.Survival.full_moment
+#print axioms CollatzAnalysis.Survival.won_moment
+#print axioms CollatzAnalysis.Survival.column_limit
+#print axioms CollatzAnalysis.Survival.share_ratio
+#print axioms CollatzAnalysis.Survival.critical_column
+#print axioms CollatzAnalysis.Survival.criticalPower_pos
+#print axioms CollatzAnalysis.Survival.powerOdds_cut
+#print axioms CollatzAnalysis.Survival.power_drift
+#print axioms CollatzAnalysis.Survival.zero_power_drift
+#print axioms CollatzAnalysis.Survival.below_power_drift
+#print axioms CollatzAnalysis.Survival.above_power_drift
+#print axioms CollatzAnalysis.Survival.column_upper
+#print axioms CollatzAnalysis.Survival.subcritical_column
+#print axioms CollatzAnalysis.Survival.threshold_column
+#print axioms CollatzAnalysis.Survival.positive_column
+#print axioms CollatzAnalysis.Survival.criticalPower_lt_half
+#print axioms CollatzAnalysis.Survival.root_column

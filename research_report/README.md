@@ -48,6 +48,8 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [What happens at zero drift?](critical_words.md) At rise probability $\log_3 2$ the winning mass has order $n^{-1/2}$. Lean proves that the winners keep a positive total score in the limit even as their probability goes to zero.
 
+[Which powers of heights matter?](height_powers.md) The full sum at time $n$ is asymptotic to $(1+3^s)^n/(1+s)$ for every fixed power $s>0$. The winning share has a threshold just below $1/2$, so even the square roots of winning heights retain a positive fraction.
+
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).

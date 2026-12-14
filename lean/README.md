@@ -34,11 +34,18 @@ gives the exact longest stopping time under a residue hypothesis.
 The [separate numerical proof](../research_directions/fall-clock-2026-12-14/RESIDUE.md)
 uses a reported delay record.
 
+[ClockLimits](Collatz/ClockLimits.lean) separates escape from
+repetition. [EventualShift](Collatz/EventualShift.lean) and
+[ClockLap](Collatz/ClockLap.lean) show how an actual lap controls
+the long-run rate. The [Mathlib proof](../lean-mathlib/CollatzAnalysis/SimpleResidue.lean)
+gives a finite test for repetition.
+
 ```sh
-lake build Collatz.ClockExamples Collatz.TwoLandings
+lake build Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
+lake env leanchecker -v Collatz.ClockLimits Collatz.EventualShift Collatz.ClockLap
 ```
 
 ## Counting small cycle values

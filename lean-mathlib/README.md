@@ -7,6 +7,20 @@ built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
 The [manifest](lake-manifest.json) pins the corresponding Mathlib
 release candidate.
 
+## Height and time on the fall clock
+
+[SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer
+sparsity bound over all sizes and proves a uniform correction bound
+on every simple positive path. It gives a finite criterion for
+eventual repetition throughout a bit-length band. This is independent
+of the external delay record used to [order terminal counts](../research_directions/fall-clock-2026-12-14/RESIDUE.md).
+
+```sh
+lake build CollatzAnalysis.SimpleResidue
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+lake env leanchecker -v CollatzAnalysis.SimpleResidue
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

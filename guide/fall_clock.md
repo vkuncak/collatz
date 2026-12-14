@@ -229,3 +229,35 @@ of one have independent Lean proofs with no numerical premise.
 **Open question** Does a gap of one occur for every convergent
 band of $k$-bit starts with $k\ge2$? It does [through 28 bits](../research_directions/fall-clock-2026-12-14/terminal.txt).
 The shifted interval shows why the actual endpoints matter.
+
+## If some rows never reach one
+
+Can the times alone tell a cycle from escape? For one fixed band
+keep the multiplier of a row running to the latest time,
+$$
+                   Q_b=3^{S_b-b}/2^{S_b}.
+$$
+Each rise contributes $3/2$ and each fall $1/2$. This leaves
+out the extra amount added on a rise. On a bounded path that
+extra amount matters forever. On a path escaping to infinity
+the total relative correction stays bounded by sparsity.
+[Lean proves](../lean/Collatz/ClockLimits.lean) that $Q_b$ has
+only two possible limits.
+
+* If every row eventually repeats, $Q_b$ tends to **zero**.
+  At least one entry must satisfy $2^{1000+k}Q_b\le1$.
+  Conversely just one such entry certifies that every row has
+  already repeated an input. This [Mathlib theorem](../lean-mathlib/CollatzAnalysis/SimpleResidue.lean)
+  uses no external table.
+* If even one row escapes, $Q_b$ tends to **infinity**.
+  This is a statement about the whole infinite table.
+
+In the first case the table eventually obeys $S_{b+q}=S_b+p$.
+Think of one actual lap with $p$ steps and $q$ falls, possibly
+covering a cycle several times. Its rate $p/q$ is the **largest**
+number of steps per fall of any reachable cycle. It is two when
+everyone reaches one. Otherwise it lies strictly between $8/3$
+and $\log_{3/2}3$. Even if the winning start changes repeatedly,
+the [rule for maxima](../lean/Collatz/EventualShift.lean)
+still applies. The [report](../research_report/fall_clock.md#reading-cycles-and-escape-from-times-alone)
+proves these distinctions without imposing a period bound.

@@ -1,7 +1,7 @@
 {
   "chapter": 3,
   "title": "How high can we climb?",
-  "subtitle": "Find the sharp exponential bound in shortcut time, attain it and arrange another climb after a return.",
+  "subtitle": "Compare height with time, construct long climbs, and see how the times of the falls distinguish stopping, cycles and escape.",
   "modules": [
     {
       "path": "Collatz/GrowthLab.lean",
@@ -86,6 +86,18 @@
     {
       "path": "Collatz/ClockExamples.lean",
       "title": "A coincidence of maxima and where it fails"
+    },
+    {
+      "path": "Collatz/ClockLimits.lean",
+      "title": "What happens to the time multiplier in the long run?"
+    },
+    {
+      "path": "Collatz/EventualShift.lean",
+      "title": "A rule for maxima of sequences"
+    },
+    {
+      "path": "Collatz/ClockLap.lean",
+      "title": "Reading a cycle's average from the time table"
     }
   ],
   "expected_exercises": [

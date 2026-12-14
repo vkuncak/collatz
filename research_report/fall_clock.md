@@ -401,3 +401,96 @@ This neither verifies the delay record from scratch nor proves
 the [strong residue conjecture](https://www.ericr.nl/wondrous/residues.html).
 The weaker assertion that a uniform finite bound exists already
 follows from orbit sparsity, with no external input.
+
+## Reading cycles and escape from times alone
+
+For fixed $k>0$ define
+$$
+             Q_b=3^{S_b-b}/2^{S_b}.
+$$
+This is the multiplier on a row attaining the latest time. It
+excludes every additive correction. The following alternatives
+exhaust the possibilities. None requires a residue table.
+
+| Behavior of the band | Test on the times |
+|---|---|
+| Every start reaches 1 | $S_{b+1}=S_b+2$ eventually |
+| Every row is bounded, some row enters a nontrivial cycle | $S_{b+q}=S_b+p$ eventually for some $q>0$ with $8q<3p$ and $3^{p-q}<2^p$ |
+| At least one row escapes | $Q_b\to+\infty$ |
+
+In the first two cases $Q_b\to0$. The third includes possible
+mixtures with bounded rows. For a deterministic map of the
+naturals an orbit with no repetition eventually leaves every
+finite set. Thus an unbounded orbit escapes in this strong sense.
+
+### The multiplier has only two possible limits
+
+If all rows are bounded, finitely many rows give a common bound
+$B$. At every odd input the correction factor is at least
+$1+1/(3B)$. On a path with $h$ rises this gives
+$$
+                 (3B+h)3^h x\le 3B\cdot2^t T^t x.
+$$
+With $b$ falls the height can be at most $2^{h-b}x$, so $b<h+k$.
+Choosing a row attaining $S_b$ shows that $Q_b<1/a$ for each
+positive integer $a$ once $b\ge k+3B^2a$.
+
+If a row escapes, its inputs are distinct. Beyond some fixed
+time $n$ all are at least $2^{500}$. The correction on any
+finite part of this tail is bounded by $10/9$. Consequently
+$3^{h_t}/2^t$ grows to infinity, since the omitted prefix is
+fixed and the endpoint tends to infinity. Evaluate at
+$s_b(x)\ge b$, then increase the time to $S_b$ at fixed
+fall count. Each extra step increases the expression by $3/2$.
+See [ClockLimits](../lean/Collatz/ClockLimits.lean).
+
+### A finite certificate for eventual repetition
+
+The band is bounded iff some $b$ has
+$$
+                      2^{1000+k}Q_b\le1 .
+$$
+In that case every row repeats two inputs at times $i<j<s_b(x)$.
+Indeed, on any positive segment with distinct inputs,
+$\log R_t\le3712/9$ by the
+[reciprocal sum](../research_directions/fall-clock-2026-12-14/RESIDUE.md#why-the-weak-bound-was-already-available).
+This gives $R_t<2^{1000}$. At $t=s_b(x)$ simplicity would
+then force $T^t x<2^{1000+k}Q_b\le1$, impossible. Conversely
+a bounded band has $Q_b\to0$. The new
+[Mathlib proof](../lean-mathlib/CollatzAnalysis/SimpleResidue.lean)
+also formalizes the weak residue bound through first arrival
+to one. This certificate can require a very long wait.
+Unlike the earlier test $3S_b+5k\le8b$ it allows any cycle.
+
+### The maximum follows an actual lap
+
+Every bounded row repeats a compressed state after some number
+$q$ of ticks. If they cost $p$ steps, this gives an eventual
+shift $s_{b+q}=s_b+p$. The sampled return is a shortcut lap
+with $p$ steps and $q$ falls. Multiplication of the step
+inequalities around the lap gives $3^{p-q}\le2^p$, with
+equality impossible by parity.
+
+To combine two rows, repeat their laps to a common number $q$
+of ticks. Suppose their eventual shifts are $p\le r$. Put
+$d_b=\max(0,f_b-g_b)$ for the difference between the two
+time sequences. Eventually $d_{b+q}\le d_b$, so the sum
+of $q$ consecutive differences can only decrease as we slide
+the window. It is a natural number, hence eventually constant.
+Then $d_{b+q}=d_b$ and the maximum $g_b+d_b$ gains $r$.
+This [sequence lemma](../lean/Collatz/EventualShift.lean)
+allows a change of winner at every tick. Induction through
+the finite band realizes the maximal shift on a real lap.
+No accessible lap can have a greater average, since its row
+would eventually exceed $S_b$ along a common progression.
+
+Conversely, an eventual shift satisfying $0<q\le p$ and
+$3^{p-q}\le 2^p$ keeps $Q_b$ bounded on an infinite progression,
+excluding escape. If there is a row avoiding one, its cycle
+lies above 32. On such a lap `Excursion.growth_score` gives
+$5p<8(p-q)$, or $8q<3p$. The maximum rate therefore exceeds
+$8/3$. In the usual loop the rate is exactly two.
+[ClockLap](../lean/Collatz/ClockLap.lean) checks the
+characterization, including the strict upper bound on the
+rate $\log_{3/2}3$. There is no bound here on the period or
+the start of the eventual regime.

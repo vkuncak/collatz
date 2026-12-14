@@ -65,6 +65,10 @@ ask how a word of rises and falls produces a high endpoint.
 Then compare the [maximum after a fixed number of falls](results.html#r-fall-clock)
 with the [last two possible times](results.html#r-two-times) and the
 [earliest time to a target height](results.html#r-first-height).
+For the long run there are separate time tests for
+[reaching one](results.html#r-clock-finish), [repetition](results.html#r-weak-residue)
+and [escape](results.html#r-clock-limits). [The limiting rate](results.html#r-clock-lap)
+comes from an accessible lap when the band is bounded.
 The [landing maximum](results.html#r-two-landings) uses the bit length
 of an index and measures a different set of endpoints.
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)

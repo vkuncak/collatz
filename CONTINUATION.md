@@ -35,8 +35,8 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-Sixteen core modules including `ClockExamples` and `TwoLandings` passed
-kernel replay, including 110 [axiom checks](lean/fall_clock_verification.txt).
+Nineteen core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 149 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
@@ -67,9 +67,21 @@ the longest time to one equals $S_{n-2}+2$ under the explicit
 residue limit $4/3$. [Read its proof and external input](research_directions/fall-clock-2026-12-14/RESIDUE.md)
 before using it. A high-segment bound was derived to reach that
 ordering threshold. Work on the numerical threshold stopped after
-about ten minutes, well within the two-hour rule. Focus next on
-the structural consequences of the order, on first arrivals and on
-what the time table says about possible nonconverging trajectories.
+about ten minutes, well within the two-hour rule.
+
+The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-times-alone)
+are now formal. In a bounded band the latest times eventually
+follow an actual lap with maximal steps per fall. An escaping
+band has multipliers tending to infinity. The
+[nine Mathlib results](lean-mathlib/clock_verification.txt)
+include a uniform log correction and a test of eventual repetition by
+a single low multiplier. These use no external computation.
+
+Investigate how far a word is from all rises followed by all
+falls. Relate the minimum number of changes, the maximum prefix
+balance, the highest actual state and the coefficient maximum.
+Compare failures of coefficient prediction with the work of
+Rozier and Terracol.
 
 ## Reading, resuming and publishing
 

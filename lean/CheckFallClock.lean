@@ -9,6 +9,9 @@ import Collatz.TerminalClock
 import Collatz.LastTwoTicks
 import Collatz.TerminalOrder
 import Collatz.ClockExamples
+import Collatz.ClockLimits
+import Collatz.EventualShift
+import Collatz.ClockLap
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -119,4 +122,43 @@ import Collatz.ClockExamples
 #print axioms Collatz.FallClock.terminal_five
 #print axioms Collatz.FallClock.five_latest
 #print axioms Collatz.FallClock.separated_maxima
+#print axioms Collatz.FallClock.repeat_bounded
+#print axioms Collatz.FallClock.bounded_iff_repeat
+#print axioms Collatz.FallClock.bounded_or_escaping
+#print axioms Collatz.FallClock.height_cost
+#print axioms Collatz.FallClock.at_most_double
+#print axioms Collatz.FallClock.rises_needed
+#print axioms Collatz.FallClock.fades_of_bounded
+#print axioms Collatz.FallClock.escape_product
+#print axioms Collatz.FallClock.multiplier_later
+#print axioms Collatz.FallClock.grows_of_escape
+#print axioms Collatz.FallClock.opposite
+#print axioms Collatz.FallClock.fades_iff
+#print axioms Collatz.FallClock.grows_iff
+#print axioms Collatz.FallClock.loop_of_miss
+#print axioms Collatz.FallClock.loop_iff
+#print axioms Collatz.FallClock.trichotomy
+#print axioms Collatz.Sequences.level
+#print axioms Collatz.Sequences.stride_level
+#print axioms Collatz.Sequences.Shift.times
+#print axioms Collatz.Sequences.Shift.max_right
+#print axioms Collatz.Sequences.Shift.maximum
+#print axioms Collatz.Sequences.Shift.same_rate
+#print axioms Collatz.Sequences.Shift.rate_le
+#print axioms Collatz.FallClock.time_add
+#print axioms Collatz.FallClock.Returns.forward
+#print axioms Collatz.FallClock.Returns.many
+#print axioms Collatz.FallClock.Returns.shift
+#print axioms Collatz.FallClock.Lap.scale
+#print axioms Collatz.FallClock.Lap.shortcut
+#print axioms Collatz.FallClock.Lap.lengths
+#print axioms Collatz.FallClock.FollowsLap.maximum
+#print axioms Collatz.FallClock.row_repeat
+#print axioms Collatz.FallClock.one_row
+#print axioms Collatz.FallClock.band_lap
+#print axioms Collatz.FallClock.greatest_rate
+#print axioms Collatz.FallClock.shift_test
+#print axioms Collatz.FallClock.bounded_iff_shift
+#print axioms Collatz.FallClock.loop_rate
+#print axioms Collatz.FallClock.other_iff_shift
 #print axioms Collatz.Modification.count_by_weight

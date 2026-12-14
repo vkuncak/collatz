@@ -66,6 +66,9 @@ $$
  \le \frac{3712}{9}(29/32)^m.
 $$
 This bounds the log residue at $m=0$, without the delay input.
+[SimpleResidue](../../lean-mathlib/CollatzAnalysis/SimpleResidue.lean)
+proves the uniform bound in Lean and applies it to a finite test
+for eventual repetition.
 It also proves convergence of the reciprocal sum along an escaping
 trajectory. Compare [Garcia and Tal](https://doi.org/10.4064/aa-90-3-245-250)
 on orbit sparsity. We make no priority claim for the weak bound.

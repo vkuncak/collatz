@@ -85,9 +85,9 @@ implies a bound for every smaller start. Replaying that start
 alone could never verify its status as a record.
 
 [Nadir, §6 and Corollary 7.1](cite:nadir2026) bounds the high part
-of the product and treats the weak residue conjecture. A finite
-uniform bound on terminating trajectories also follows by summing
-the [sparse path count](results.html#r-arc-charge). We use his
+of the product and treats the weak residue conjecture. The [weak residue bound](results.html#r-weak-residue)
+on terminating trajectories also follows by summing the
+[sparse path count](results.html#r-arc-charge). We use his
 inverse potential in a [binary count](statements.html#note-N102)
 on the shortcut clock. Combined with the reported delay record,
 it gives [a residue below four thirds](statements.html#note-N101).

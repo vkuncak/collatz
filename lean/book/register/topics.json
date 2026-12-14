@@ -128,5 +128,10 @@
     "id":"neighbors","chapter":15,"title":"Neighboring heights and isolated peaks",
     "report":"","guide":"",
     "intro":"Fix the number $t$ of shortcut steps and take every start $0\\le x<2^t$. Compare the two heights at $x$ and $x+d$ without wrapping the second start. [Most neighbors agree](statements.html#guide-D10) when all rows count equally. The [product limit](results.html#r-neighbor-products) and [squared differences](results.html#r-neighbor-differences) tell us what the exceptions contribute. A balanced meeting means agreement of both heights and rise counts (`Neighbors.Met`). The [sum over all gaps](results.html#r-gap-series) leads to [isolated heights](results.html#r-isolated-share). [Count each height once](results.html#r-peak-rate), then [construct a peak](results.html#r-wide-peak) near two fixed-time maxima in a growing neighborhood. [Count how many high starts](results.html#r-growing-share) are isolated and unique."
+  },
+  {
+    "id":"fibers","chapter":16,"title":"Exact counts with a fixed number of falls",
+    "report":"","guide":"",
+    "intro":"Fix the number $d$ of falls among $t=h+d$ steps and use the $(t+1)$-bit starts. Count each height once and also count its witnesses. Read one [digit per rise](results.html#r-fall-digits), compare two lists by [an integer carry](results.html#r-fiber-carry) and use [stability in long blocks](results.html#r-long-digit) to get [exact polynomials](results.html#r-fiber-poly) in the number of rises $h$."
   }
 ]

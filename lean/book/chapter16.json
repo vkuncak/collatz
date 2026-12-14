@@ -1,0 +1,28 @@
+{
+  "chapter": 16,
+  "title": "How often is a height repeated?",
+  "subtitle": "Read one digit per rise. Count the different heights and work out how many starting values give each one.",
+  "modules": [
+    {
+      "path": "Collatz/FallDigits.lean",
+      "title": "One digit for each rise"
+    },
+    {
+      "path": "Collatz/FiberCarry.lean",
+      "title": "A carry in place of a large modulus"
+    },
+    {
+      "path": "Collatz/CarryRank.lean",
+      "title": "How long can the carry keep changing?"
+    },
+    {
+      "path": "Collatz/LongDigit.lean",
+      "title": "Why one more copy of a digit eventually costs nothing"
+    }
+  ],
+  "expected_exercises": [
+    "16.1",
+    "16.2",
+    "16.3"
+  ]
+}

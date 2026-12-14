@@ -105,3 +105,30 @@ Improving its numerical constant would still leave the exact
 number of coincidences undetermined. Investigate this count
 using the affine equations and cumulative fall counts before
 successive rises.
+
+## 9. Exact polynomials for a fixed fall count
+
+The [counting theorem](../../research_report/fixed_falls.md) resolves
+the question about exact coincidences. Use one digit per rise, the
+number of preceding falls. Read from the last rise to the first.
+A bounded integer carry tests equality in the given band. For a
+constant observed digit there is at most one loop along a path.
+The number of witnesses is unchanged by lengthening any block
+of at least $(d+1)(d+2)$ copies. Summing over the lists gives
+an eventual polynomial for **each** multiplicity.
+
+```sh
+python3 -I -S fibers.py | diff -u fibers.txt -
+```
+
+The independent program constructs generating functions by
+iterating a vector of state counts to stability. It checks all
+117 small layers with $d\le8$ and $t\le16$ by direct iteration.
+All six Mathlib modules and four core modules passed replay.
+
+**Reassessment.** Counting works uniformly for fixed $d$, even
+though the period of starts grows exponentially with $h$. The
+proof leaves the coefficients undetermined. Study the first
+unequal digit in a colliding pair. Can the two-fall example
+explain most repetitions for larger $d$? Keep the question
+of maximum multiplicity distinct from counting the lost heights.

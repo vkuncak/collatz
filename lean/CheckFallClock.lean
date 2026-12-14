@@ -68,6 +68,10 @@ import Collatz.FewFalls
 import Collatz.TwoLongRuns
 import Collatz.WidePeaks
 import Collatz.PadClimbs
+import Collatz.FallDigits
+import Collatz.FiberCarry
+import Collatz.CarryRank
+import Collatz.LongDigit
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -641,4 +645,50 @@ import Collatz.PadClimbs
 #print axioms Collatz.Neighbors.short_word_peak
 #print axioms Collatz.Neighbors.peak_height_inj
 #print axioms Collatz.Neighbors.in_upper_band
+#print axioms Collatz.Fibers.read_example
+#print axioms Collatz.Fibers.totals
+#print axioms Collatz.Fibers.more_rise
+#print axioms Collatz.Fibers.more_fall
+#print axioms Collatz.Fibers.final_falls
+#print axioms Collatz.Fibers.all_falls
+#print axioms Collatz.Fibers.assembled
+#print axioms Collatz.Fibers.levels_assemble
+#print axioms Collatz.Fibers.assemble_more
+#print axioms Collatz.Fibers.legal_more
+#print axioms Collatz.Fibers.normal
+#print axioms Collatz.Fibers.levels_length
+#print axioms Collatz.Fibers.zero_C
+#print axioms Collatz.Fibers.digits_value
+#print axioms Collatz.Fibers.col_value
+#print axioms Collatz.Fibers.same_residue
+#print axioms Collatz.Fibers.output_value
+#print axioms Collatz.Fibers.output_eq
+#print axioms Collatz.Fibers.two_sources
+#print axioms Collatz.Fibers.difference_pair
+#print axioms Collatz.Fibers.three_cancel
+#print axioms Collatz.Fibers.take_carry
+#print axioms Collatz.Fibers.passes
+#print axioms Collatz.Fibers.test_output
+#print axioms Collatz.Fibers.fits
+#print axioms Collatz.Fibers.carry_size
+#print axioms Collatz.Fibers.next_size
+#print axioms Collatz.Fibers.six_test
+#print axioms Collatz.Fibers.lower_rank
+#print axioms Collatz.Fibers.upper_rank
+#print axioms Collatz.Fibers.below_cap
+#print axioms Collatz.Fibers.distance_lt
+#print axioms Collatz.Fibers.twos_room
+#print axioms Collatz.Fibers.move_difference
+#print axioms Collatz.Fibers.same_level
+#print axioms Collatz.Fibers.rank_drops
+#print axioms Collatz.Fibers.leaving
+#print axioms Collatz.Fibers.on_loop
+#print axioms Collatz.Fibers.sum_zero
+#print axioms Collatz.Fibers.copies_succ
+#print axioms Collatz.Fibers.off_loop_pos
+#print axioms Collatz.Fibers.dies
+#print axioms Collatz.Fibers.same_at_loop
+#print axioms Collatz.Fibers.stable
+#print axioms Collatz.Fibers.stable_inside
+#print axioms Collatz.Fibers.long_digit
 #print axioms Collatz.Modification.count_by_weight

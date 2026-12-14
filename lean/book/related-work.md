@@ -470,6 +470,25 @@ then gives a [proportion approaching one](results.html#r-growing-share)
 with unique, isolated heights for certain growing parameters.
 This regime has far fewer falls than the entropy example above.
 
+### How many repetitions survive with few falls?
+
+The parity correspondence of [Terras](cite:terras1976) and
+[Everett](cite:everett1977) gives one start in a full period
+for every word. Several such starts can give one height.
+The entropy comparison with [Leen](cite:leen2026tilted)
+concerns exponential rates. When the number of falls is
+fixed the rise frequency tends to one and the entropy per
+step goes to zero. [Chapter 16](Chapter16.html) gives the
+[exact eventual polynomials](results.html#r-fiber-poly)
+for the distinct heights and for each multiplicity in
+the second period. Its [finite carry](results.html#r-fiber-carry)
+can be compared with rational-base arithmetic in
+[Akiyama, Frougny and Sakarovitch](cite:akiyama2008)
+and [Marsault and Sakarovitch](cite:marsault2013).
+Here the digits count earlier falls. Their order prevents
+a rival path from leaving one loop and reaching another
+while the observed digit stays fixed.
+
 ## What can a cycle word tell us? {#cycles}
 
 [Böhm and Sontacchi, Propositions 4–5](cite:bohm1978) write down the

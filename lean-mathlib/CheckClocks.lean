@@ -132,6 +132,12 @@ import CollatzAnalysis.PeakTest
 import CollatzAnalysis.HighBand
 import CollatzAnalysis.PeakShare
 import CollatzAnalysis.GrowingShare
+import CollatzAnalysis.DigitLists
+import CollatzAnalysis.BandFibers
+import CollatzAnalysis.FiberWeights
+import CollatzAnalysis.CountInterpolation
+import CollatzAnalysis.ShiftedCounts
+import CollatzAnalysis.FiberPolynomial
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1280,3 +1286,39 @@ import CollatzAnalysis.GrowingShare
 #print axioms CollatzAnalysis.Peaks.growing_error
 #print axioms CollatzAnalysis.Peaks.growing_share
 #print axioms CollatzAnalysis.Peaks.growing_limit
+#print axioms CollatzAnalysis.Collisions.mem_lists
+#print axioms CollatzAnalysis.Collisions.sum_lists
+#print axioms CollatzAnalysis.Collisions.sum_step
+#print axioms CollatzAnalysis.Collisions.count_routes
+#print axioms CollatzAnalysis.Collisions.mult_eq
+#print axioms CollatzAnalysis.Collisions.mult_pos
+#print axioms CollatzAnalysis.Collisions.row_length
+#print axioms CollatzAnalysis.Collisions.mem_bandRows
+#print axioms CollatzAnalysis.Collisions.actual_height
+#print axioms CollatzAnalysis.Collisions.row_in_band
+#print axioms CollatzAnalysis.Collisions.row_unique
+#print axioms CollatzAnalysis.Collisions.every_row
+#print axioms CollatzAnalysis.Collisions.all_heights
+#print axioms CollatzAnalysis.Collisions.all_witnesses
+#print axioms CollatzAnalysis.Collisions.by_witness
+#print axioms CollatzAnalysis.Collisions.total_histogram
+#print axioms CollatzAnalysis.Collisions.total_distinct
+#print axioms CollatzAnalysis.Collisions.score_stable
+#print axioms CollatzAnalysis.Collisions.diff_zero
+#print axioms CollatzAnalysis.Collisions.diff_step
+#print axioms CollatzAnalysis.Collisions.shift_add
+#print axioms CollatzAnalysis.Collisions.propagate
+#print axioms CollatzAnalysis.Collisions.higher_zero
+#print axioms CollatzAnalysis.Collisions.interpolate
+#print axioms CollatzAnalysis.Collisions.formula_degree
+#print axioms CollatzAnalysis.Collisions.formula_eval
+#print axioms CollatzAnalysis.Collisions.prefix_add
+#print axioms CollatzAnalysis.Collisions.prefix_zero
+#print axioms CollatzAnalysis.Collisions.prefix_stable
+#print axioms CollatzAnalysis.Collisions.in_run
+#print axioms CollatzAnalysis.Collisions.prefix_diff
+#print axioms CollatzAnalysis.Collisions.total_diff
+#print axioms CollatzAnalysis.Collisions.total_formula
+#print axioms CollatzAnalysis.Collisions.distinct_formula
+#print axioms CollatzAnalysis.Collisions.histogram_formula
+#print axioms CollatzAnalysis.Collisions.actual_formula

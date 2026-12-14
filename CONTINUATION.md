@@ -69,13 +69,22 @@ zero even for some growing fall budgets, factors and radii.
 passed replay. The cumulative receipts cover 573 core and
 1,147 Mathlib queries.
 
-**Next question.** At a fixed fall count, can the exact number
-of different heights and their multiplicities be recovered?
-Use cumulative fall counts before each rise as the digits.
-For equal rise and fall counts, equality of endpoint residues
-asks for a bounded integer carry. Look for a proof that long
-constant blocks of digits have a repeatable effect. Keep
-the question about the lower entropy band separate. The earlier
+### Exact counts for fixed falls
+
+After [the proportion bound](https://github.com/vkuncak/collatz/commit/6672324717d1e2609581c6b3a3b3d4bd887ae55d),
+[the exact counting theorem](research_report/fixed_falls.md)
+settles the question for fixed $d$. For $(t+1)$-bit starts
+at $t=h+d$ with $d$ falls, the number of different heights
+and the full multiplicity histogram are polynomials in $h$
+from $(d+1)^2(d+2)$ onward. [Chapter 16](lean/book/Chapter16.html)
+explains the carry test and stability in every long block.
+[Lean and Mathlib](lean-mathlib/README.md#fixed-fall-counts)
+passed replay. The receipts cover 619 and 1,183 queries.
+
+**Next question.** Prove the exact two-fall formula in Lean.
+Determine how its pairs occur with more falls and how much
+of the total loss they explain. Keep the question about
+the lower entropy band separate. The earlier
 question about late competitors in the distinct sum is still open.
 No successive refinement of one constant is in progress.
 

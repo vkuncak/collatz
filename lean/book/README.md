@@ -31,6 +31,7 @@ and see how to [certify a record among 64-bit starts](Chapter04.html#module-coll
 For a different view, [Chapter 13](Chapter13.html) counts each number once across all paths.
 [Chapter 14](Chapter14.html) returns to the upper end of the same table.
 [Chapter 15](Chapter15.html) compares neighboring rows, isolated heights and differences in a single column.
+[Chapter 16](Chapter16.html) counts the different heights and their multiplicities at fixed fall counts.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -49,6 +50,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [13](Chapter13.html) | How many high values appear, and when? | [FirstRows](../Collatz/FirstRows.lean), [InverseProfile](../Collatz/InverseProfile.lean), [HeightTable](../Collatz/HeightTable.lean), [BestCut](../Collatz/BestCut.lean) |
 | [14](Chapter14.html) | How many values lie near the maximum? | [OnePeriod](../Collatz/OnePeriod.lean), [ThreeHigh](../Collatz/ThreeHigh.lean), [HighWindow](../Collatz/HighWindow.lean), [BoundaryTime](../Collatz/BoundaryTime.lean), [HighSplit](../Collatz/HighSplit.lean), [HeightFactors](../Collatz/HeightFactors.lean), [TimeAndHeight](../Collatz/TimeAndHeight.lean), [PowerSample](../Collatz/PowerSample.lean), [PrefixOrder](../Collatz/PrefixOrder.lean), [SourceDigits](../Collatz/SourceDigits.lean), [PowerLimit](../Collatz/PowerLimit.lean) |
 | [15](Chapter15.html) | How similar are neighboring trajectories? | [BalancedRows](../Collatz/BalancedRows.lean), [QuietRows](../Collatz/QuietRows.lean), [PairWeights](../Collatz/PairWeights.lean), [HeightNeighbors](../Collatz/HeightNeighbors.lean), [ReachRight](../Collatz/ReachRight.lean), [IsolatedRows](../Collatz/IsolatedRows.lean), [HeightFilters](../Collatz/HeightFilters.lean), [PeakValues](../Collatz/PeakValues.lean), [FewFalls](../Collatz/FewFalls.lean), [TwoLongRuns](../Collatz/TwoLongRuns.lean), [WidePeaks](../Collatz/WidePeaks.lean), [PadClimbs](../Collatz/PadClimbs.lean) |
+| [16](Chapter16.html) | How often is a height repeated? | [FallDigits](../Collatz/FallDigits.lean), [FiberCarry](../Collatz/FiberCarry.lean), [CarryRank](../Collatz/CarryRank.lean), [LongDigit](../Collatz/LongDigit.lean) |
 
 ### Reading path for cycle bounds
 

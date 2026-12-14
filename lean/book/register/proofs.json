@@ -211,5 +211,13 @@
   {"ids":"N206","related":"high-band-size","lean":"Neighbors.upper_band_iff CollatzAnalysis.Peaks.layer_size CollatzAnalysis.Peaks.high_count"},
   {"ids":"N207","related":"many-wide","lean":"Neighbors.pad_inj Neighbors.peak_height_inj CollatzAnalysis.Peaks.padded_count"},
   {"ids":"N208","related":"wide-share","lean":"CollatzAnalysis.Peaks.relative_delete"},
-  {"ids":"N209","related":"growing-share","lean":"CollatzAnalysis.Peaks.growing_share CollatzAnalysis.Peaks.growing_limit"}
+  {"ids":"N209","related":"growing-share","lean":"CollatzAnalysis.Peaks.growing_share CollatzAnalysis.Peaks.growing_limit"},
+  {"ids":"N210","related":"fiber-poly","lean":"CollatzAnalysis.Collisions.total_formula CollatzAnalysis.Collisions.distinct_formula CollatzAnalysis.Collisions.histogram_formula CollatzAnalysis.Collisions.actual_formula"},
+  {"ids":"N211","related":"fall-digits","lean":"Fibers.assembled Fibers.normal Fibers.output_eq CollatzAnalysis.Collisions.all_heights"},
+  {"ids":"N212","related":"fiber-carry","lean":"Fibers.test_output Fibers.next_size CollatzAnalysis.Collisions.mult_eq CollatzAnalysis.Collisions.all_witnesses"},
+  {"ids":"N213","related":"carry-rank","lean":"Fibers.below_cap Fibers.rank_drops Fibers.leaving"},
+  {"ids":"N214","related":"long-digit","lean":"Fibers.stable_inside Fibers.long_digit"},
+  {"ids":"N215","related":"fiber-diff","lean":"CollatzAnalysis.Collisions.total_diff CollatzAnalysis.Collisions.interpolate"},
+  {"ids":"N216","related":"two-falls"},
+  {"ids":"N217","related":"fiber-poly"}
 ]

@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [1,147 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,183 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -445,6 +445,28 @@ radius together. See the [statement and proof](../research_report/many_peaks.md)
 ```sh
 lake build CollatzAnalysis.GrowingShare
 lake env leanchecker -v CollatzAnalysis.HighBand CollatzAnalysis.PeakShare CollatzAnalysis.GrowingShare
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Fixed fall counts
+
+[DigitLists](CollatzAnalysis/DigitLists.lean) counts rivals via
+the [core carry test](../lean/Collatz/FiberCarry.lean).
+[BandFibers](CollatzAnalysis/BandFibers.lean) proves that the
+height set and multiplicities count actual starts.
+[FiberWeights](CollatzAnalysis/FiberWeights.lean) distributes
+a rational weight on a height among its witnesses.
+[CountInterpolation](CollatzAnalysis/CountInterpolation.lean)
+gives a finite difference criterion and its polynomial.
+[ShiftedCounts](CollatzAnalysis/ShiftedCounts.lean) applies the
+[long block lemma](../lean/Collatz/LongDigit.lean) to verify
+the criterion. [FiberPolynomial](CollatzAnalysis/FiberPolynomial.lean)
+gives the [counting theorem](../research_report/fixed_falls.md)
+for all weights, in particular every fixed multiplicity.
+
+```sh
+lake build CollatzAnalysis.FiberPolynomial
+lake env leanchecker -v CollatzAnalysis.DigitLists CollatzAnalysis.BandFibers CollatzAnalysis.FiberWeights CollatzAnalysis.CountInterpolation CollatzAnalysis.ShiftedCounts CollatzAnalysis.FiberPolynomial
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

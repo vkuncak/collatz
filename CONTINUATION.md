@@ -35,8 +35,8 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-Twenty-two core modules including `ClockExamples` and `TwoLandings` passed
-kernel replay, including 192 [axiom checks](lean/fall_clock_verification.txt).
+Twenty-six core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 228 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
@@ -73,7 +73,7 @@ The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-t
 are now formal. In a bounded band the latest times eventually
 follow an actual lap with maximal steps per fall. An escaping
 band has multipliers tending to infinity. The
-[21 Mathlib results](lean-mathlib/clock_verification.txt)
+[41 Mathlib results](lean-mathlib/clock_verification.txt)
 include a uniform log correction and a test of eventual repetition by
 a single low multiplier. These use no external computation.
 
@@ -87,11 +87,22 @@ with an unconditional uniform constant through the first peak.
 Both scores compose across ticks. Sharpness examples for
 variable endpoints are written proofs.
 
-Compare failures of multiplier prediction with the work of
-Rozier and Terracol. A strict band record stays above the band.
-Ask whether a new height there must also set a multiplier
-record. Use bounds on all inputs of the exceptional suffix
-and check the relation to the earlier cycle arguments.
+[Order on high segments](research_report/fall_clock.md#when-the-word-orders-every-pair)
+now follows from the same power gaps. In the band record problem
+one integer counter candidate per start per block suffices.
+Use blocks of $2^{33}$ steps for $k\ge64$ or 114,208,327,603
+for $k\ge71$. An integer determinant gives blocks of length
+$\sqrt N$ at arbitrarily large dyadic floors $N$ without an
+external logarithm estimate. The first-drop threshold under
+Rozier and Terracol's small-start input overlaps Gurwell.
+See [the comparison](research_report/fall_clock.md#where-this-fits-in-the-literature).
+
+Next check whether the counter can be used at **every** bit
+length under just the reported delay record. It suffices to
+check a row until its first return below the upper edge of the
+starting band. Reassess the report before choosing a direction
+beyond this comparison. There is no active refinement of a
+single constant.
 
 ## Reading, resuming and publishing
 

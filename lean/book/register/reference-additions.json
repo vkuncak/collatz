@@ -409,6 +409,51 @@
       "title": "A 2-Adic Shadow Reformulation of the Collatz Map and an Unconditional Resolution of the Weak Residue Conjecture",
       "doi": "10.5281/zenodo.24989605",
       "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "garner1981",
+      "authors": "Lynn E. Garner",
+      "sort": "Garner",
+      "year": 1981,
+      "title": "On the Collatz 3n + 1 algorithm",
+      "venue": "Proceedings of the American Mathematical Society 82, 19–22",
+      "doi": "10.1090/S0002-9939-1981-0603593-2"
+    },
+    {
+      "id": "gurwell2026",
+      "authors": "Griff Gurwell",
+      "sort": "Gurwell",
+      "year": 2026,
+      "title": "An Affine-Remainder Refinement of Coefficient Stopping Time in the Collatz Problem",
+      "doi": "10.5281/zenodo.22022716",
+      "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "hikawa2026",
+      "authors": "Kazunobu Hikawa",
+      "sort": "Hikawa",
+      "year": 2026,
+      "title": "Research Notes on Terras' Coefficient Stopping Time Problem II: Construction of Finite Candidate Sets Using Parity Vectors and Number-Theoretic Analysis",
+      "doi": "10.5281/zenodo.24774800",
+      "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "said2026cst",
+      "authors": "Omar Javier Said Duran",
+      "sort": "Said Duran",
+      "year": 2026,
+      "title": "On Terras's coefficient stopping time conjecture for Collatz sequences with few local maxima",
+      "doi": "10.5281/zenodo.25028196",
+      "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "said2026injective",
+      "authors": "Omar Javier Said Duran",
+      "sort": "Said Duran",
+      "year": 2026,
+      "title": "Injective Collatz orbits: an explicit collision count, a finite normalized limit, and a formally verified reduction to the coefficient stopping time",
+      "doi": "10.5281/zenodo.25071969",
+      "kind": "Zenodo manuscript"
     }
   ]
 }

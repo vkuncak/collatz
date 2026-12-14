@@ -347,3 +347,79 @@ pay for every fall in the left one. Take the cheaper option,
 keeping the earlier cut on a tie. The [report](../research_report/fall_clock.md#the-cost-of-the-order-of-a-word)
 explains how this works for both scores and which conclusions
 are independent of the delay record.
+
+## Can an integer counter select the peak?
+
+There is a practical consequence of reusing the power comparisons
+from the cycle proofs. Consider one interval of $n$ shortcut steps
+during which every halving **lands** at or above $N$. Rises may
+start lower. For $n\le L$ in either row of the table below, we can
+compare **any two states** by keeping a counter that starts at zero.
+
+| Floor $N$ | Allowed length $L$ | Add on a rise | Subtract on a fall |
+|---:|---:|---:|---:|
+| $2^{64}$ | $2^{33}$ | 232,565,518 | 397,573,379 |
+| $2^{71}$ | 114,208,327,603 | 3,853,041,921 | 6,586,818,670 |
+
+The larger counter value wins. **On a tie the earlier time wins.**
+The first counter fits in signed 64 bits. The second has magnitude
+below $2^{70}$. These sizes refer to the counter only. Reading
+the parities still requires the trajectory or another way to
+find its word. The [proof](../lean/Collatz/IntegerScore.lean)
+uses an upper fraction $p/q$ for $\log_2 3$, so the changes
+are $p-q$ and $-q$. Over a run of $a$ rises, add $a(p-q)$
+at once. Only the top of the run can improve the score.
+
+**Why do small corrections never change the order here?**
+Suppose a segment with multiplier below one ends no lower than
+it began. Then the added ones must recover the loss. Each
+halving from $v$ retains slightly more than half the shifted
+height $v+1$. Since $v\ge2N$, the possible saving is too small
+even for the [closest powers](../lean-mathlib/CollatzAnalysis/ScoreRanges.lean)
+in the stated range. A similar argument gives exact comparisons
+with $2^a3^g$ times the initial **shifted** value when $n+a\le L$.
+
+### Keeping just one candidate per block
+
+Let $R(k,u)=\max_{t\le u}M(k,t)$. To extend the deadline
+from $a$ to $a+n$, start the counter at zero on each row at
+time $a$. Retain the actual state at the first highest score.
+Take the larger of the best retained value and $R(k,a)$.
+This is **exact**, for every deadline built from such blocks,
+if $k\ge64$ in the first row of the table or $k\ge71$ in the
+second.
+
+A losing row might reach small values quickly. That is harmless.
+To see why, consider the earliest time at which anyone sets the
+new overall record. On its winning row every step after the
+start is above the band, right through the record. The counter
+agrees up to that point. Any higher score replacing it later
+already guarantees a higher actual value. This is the
+[block theorem](../lean/Collatz/PeakRecords.lean). It selects
+a candidate on every row. It does not remove the exponential
+number of possible starts or recover a single column that is
+below a previous record.
+
+## What about the first time a number decreases?
+
+[Terras](https://doi.org/10.4064/aa-30-3-241-252) asked if the
+first prefix with multiplier below one is exactly the first drop
+below the start. The key is **first**. From 7, both tests first
+succeed at step 7. At step 8 the multiplier is still below one
+and the actual value is 8.
+
+Through either allowed length, the [two searches](../lean/Collatz/CoefficientSearch.lean)
+agree for every start at least the corresponding floor. Before
+the first drop every state is at least the starting value.
+If a drop occurs, the multiplier must contract. The searches
+can also both report no drop. For all starts $x\ge2$ through
+10,439,860,590 steps, we recover the time bound of
+[Gurwell](https://doi.org/10.5281/zenodo.22022716) under
+[Rozier and Terracol's published small-start result](https://arxiv.org/pdf/2502.00948v5#page=17).
+The [report](../research_report/fall_clock.md#when-the-word-orders-every-pair)
+compares these claims and explains how to get arbitrarily large
+square-root ranges without a table.
+
+**Open question** Do the two first times agree for every start
+and every search budget? A positive answer would still leave
+open the existence of a drop for an arbitrary start.

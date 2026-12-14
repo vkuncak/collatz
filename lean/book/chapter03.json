@@ -110,6 +110,18 @@
     {
       "path": "Collatz/OneClimb.lean",
       "title": "Which paths to one attain equality?"
+    },
+    {
+      "path": "Collatz/WordComparison.lean",
+      "title": "Ordering high states by their multipliers"
+    },
+    {
+      "path": "Collatz/PeakRecords.lean",
+      "title": "One multiplier candidate per block for the running maximum"
+    },
+    {
+      "path": "Collatz/IntegerScore.lean",
+      "title": "An integer counter in place of powers"
     }
   ],
   "expected_exercises": [

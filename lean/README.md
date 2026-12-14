@@ -46,13 +46,22 @@ brackets the time of the first maximum. [OneClimb](Collatz/OneClimb.lean)
 classifies equality for a path ending at one, using the existing
 power-of-two order calculation in [Extremal](Collatz/Extremal.lean).
 
+[WordComparison](Collatz/WordComparison.lean) turns a power gap
+into an order theorem. [PeakRecords](Collatz/PeakRecords.lean)
+then proves the exact block formula for a running maximum.
+[IntegerScore](Collatz/IntegerScore.lean) replaces exponentiation
+in this selection step with addition. [CoefficientSearch](Collatz/CoefficientSearch.lean)
+compares the two first-drop tests. See [Mathlib](../lean-mathlib/README.md#height-and-time-on-the-fall-clock)
+for the concrete ranges.
+
 ```sh
-lake build Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb
+lake build Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
 lake env leanchecker -v Collatz.ClockLimits Collatz.EventualShift Collatz.ClockLap
 lake env leanchecker -v Collatz.WordShape Collatz.PeakPosition Collatz.OneClimb
+lake env leanchecker -v Collatz.WordComparison Collatz.PeakRecords Collatz.IntegerScore Collatz.CoefficientSearch
 ```
 
 ## Counting small cycle values

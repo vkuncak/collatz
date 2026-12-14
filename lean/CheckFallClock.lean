@@ -15,6 +15,10 @@ import Collatz.ClockLap
 import Collatz.WordShape
 import Collatz.PeakPosition
 import Collatz.OneClimb
+import Collatz.WordComparison
+import Collatz.PeakRecords
+import Collatz.IntegerScore
+import Collatz.CoefficientSearch
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -207,4 +211,40 @@ import Collatz.OneClimb
 #print axioms Collatz.WordShape.admissible_length
 #print axioms Collatz.WordShape.unique_climb
 #print axioms Collatz.WordShape.example_151
+#print axioms Collatz.WordComparison.ratio
+#print axioms Collatz.WordComparison.gap_cost
+#print axioms Collatz.WordComparison.price
+#print axioms Collatz.WordComparison.miss
+#print axioms Collatz.WordComparison.bigger
+#print axioms Collatz.WordComparison.accurate
+#print axioms Collatz.WordComparison.Accurate.higher_floor
+#print axioms Collatz.WordComparison.Accurate.comparison
+#print axioms Collatz.WordComparison.subfloor
+#print axioms Collatz.WordComparison.Accurate.pair
+#print axioms Collatz.WordComparison.Accurate.strict
+#print axioms Collatz.WordComparison.Accurate.near
+#print axioms Collatz.WordComparison.Accurate.peak
+#print axioms Collatz.WordComparison.candidate_le
+#print axioms Collatz.WordComparison.candidate_mono
+#print axioms Collatz.WordComparison.Accurate.covers
+#print axioms Collatz.WordComparison.running_spec
+#print axioms Collatz.WordComparison.block_le
+#print axioms Collatz.WordComparison.running_mono
+#print axioms Collatz.WordComparison.record_spec
+#print axioms Collatz.WordComparison.Accurate.winner
+#print axioms Collatz.WordComparison.Accurate.first_block
+#print axioms Collatz.WordComparison.Accurate.extend
+#print axioms Collatz.WordComparison.score_add
+#print axioms Collatz.WordComparison.score_one
+#print axioms Collatz.WordComparison.Separates.later
+#print axioms Collatz.WordComparison.Separates.best_eq
+#print axioms Collatz.WordComparison.score_bound
+#print axioms Collatz.WordComparison.Separates.block
+#print axioms Collatz.WordComparison.by_score
+#print axioms Collatz.WordComparison.score_71_range
+#print axioms Collatz.WordComparison.score_64_range
+#print axioms Collatz.WordComparison.drops
+#print axioms Collatz.WordComparison.Accurate.next
+#print axioms Collatz.WordComparison.Accurate.search
+#print axioms Collatz.WordComparison.seven_later
 #print axioms Collatz.Modification.count_by_weight

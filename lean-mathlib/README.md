@@ -20,10 +20,17 @@ predictions to bound the peak in terms of elapsed time and both
 endpoints. A weighted distance gives an error controlled by the
 residue. The bound for the first peak even allows later repetitions.
 
+[Accurate](CollatzAnalysis/Accurate.lean) uses an existing Farey
+certificate and gives square-root ranges for arbitrarily large
+floors. A separate theorem uses the explicit `RhinTwo` premise.
+[ScoreRanges](CollatzAnalysis/ScoreRanges.lean) certifies the
+integer counter for band records and uses `SmallStartCST` only
+for the all-starts first-drop result.
+
 ```sh
-lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss
+lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
-lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss
+lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges
 ```
 
 ## Counting small cycle values

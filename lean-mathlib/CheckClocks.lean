@@ -1,5 +1,7 @@
 import CollatzAnalysis.SimpleResidue
 import CollatzAnalysis.PeakLoss
+import CollatzAnalysis.Accurate
+import CollatzAnalysis.ScoreRanges
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -22,3 +24,23 @@ import CollatzAnalysis.PeakLoss
 #print axioms CollatzAnalysis.Clock.deviation_bounds
 #print axioms CollatzAnalysis.Clock.residue_uniform
 #print axioms CollatzAnalysis.Clock.terminal_prediction
+#print axioms CollatzAnalysis.Comparison.at_71
+#print axioms CollatzAnalysis.Comparison.block_71
+#print axioms CollatzAnalysis.Comparison.growing
+#print axioms CollatzAnalysis.Comparison.rhin_gap
+#print axioms CollatzAnalysis.Comparison.rhin
+#print axioms CollatzAnalysis.Comparison.determinant
+#print axioms CollatzAnalysis.Comparison.lam_log
+#print axioms CollatzAnalysis.Comparison.before_close
+#print axioms CollatzAnalysis.Comparison.arbitrarily_good
+#print axioms CollatzAnalysis.Comparison.square_root
+#print axioms CollatzAnalysis.Comparison.score_of_farey
+#print axioms CollatzAnalysis.Comparison.long_counter
+#print axioms CollatzAnalysis.Comparison.long_block
+#print axioms CollatzAnalysis.Comparison.short_cert
+#print axioms CollatzAnalysis.Comparison.short_counter
+#print axioms CollatzAnalysis.Comparison.short_gap
+#print axioms CollatzAnalysis.Comparison.at_64
+#print axioms CollatzAnalysis.Comparison.short_block
+#print axioms CollatzAnalysis.Comparison.at_record
+#print axioms CollatzAnalysis.Comparison.all_starts

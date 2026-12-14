@@ -74,6 +74,15 @@ The [power exponent interpretation](statements.html#note-N99)
 is about exceptional starts, a different statistic from a
 typical trajectory's maximum.
 
+[Said Duran, Theorems A–B](cite:said2026injective) also weights
+parity words, obtains an explicit sparse image count, and proves
+that on an injective orbit the multiplier tends to infinity. His
+December 2026 manuscript reports Lean proofs. Our finite path
+count uses weights three and two. It applies to the part before
+a first peak even on an orbit that will later repeat. The
+[limit test](results.html#r-clock-limits) then combines all
+the rows of one band on the clock that counts falls.
+
 ### How long does the highest or slowest trajectory need?
 
 The [sharp bound in time](results.html#r-sharp) controls an endpoint.
@@ -318,6 +327,33 @@ infinitely many such segments starting at numbers of the form $2^k n$.
 So finiteness would suffice for Collatz (Corollary 3.3). A count
 over a bounded range leaves that finiteness question open.
 [Niu’s preprint](cite:niu2026withdrawn) was withdrawn.
+
+### What about the very first drop?
+
+[Terras](cite:terras1976) conjectured that the first contracting
+multiplier predicts the first actual drop below the starting
+number. See also [Garner](cite:garner1981). [Rozier and
+Terracol, Corollary 5.4](cite:rozierterracol2026) give agreement
+up to starting value $2.8\cdot10^{19}$. Combining this with a
+pair of neighboring fractions, [Gurwell, Corollary 4.2](cite:gurwell2026)
+requires a counterexample to take at least 10,439,860,591 steps.
+Our [bounded searches](results.html#r-first-coefficient) recover
+that time threshold in Lean with the small-start result explicit.
+Gurwell's Theorem 6.4 also gives a sharper starting-size
+threshold for the next range by summing a rotation sequence.
+We use a different hypothesis, a floor at the outputs of falls,
+to [order all pairs](results.html#r-word-order) in a block and
+compute [band records with a counter](results.html#r-integer-score).
+
+Two further December manuscripts illustrate other parameters.
+[Hikawa](cite:hikawa2026) groups candidate words by their number
+of odd steps, retaining their compatible starting residues.
+[Said Duran, Theorems A–C](cite:said2026cst) transfers cycle
+arguments to the number of runs of odd steps. He reports a
+Lean formalization with an explicit lower bound for a linear
+form in logarithms and separate finite hypotheses for the
+stronger cases. None of these first-drop results forces a
+contracting prefix to occur.
 
 **[NoLean] A restricted comparison.** Under the external numerical and
 logarithmic inputs in our [return calculation](note:05-returns), the

@@ -629,3 +629,160 @@ These summaries compose in any parenthesization since each
 formula returns the optimum for the concatenated word. This
 gives a recursive measure of the **word**, with no assertion
 that its optimal cut is cheap to realize in a given bit band.
+
+## When the word orders every pair
+
+[WordComparison](../lean/Collatz/WordComparison.lean) transfers a
+power gap from the previous [inverse and cycle analysis](inverse_word.md)
+to arbitrary high segments. Assume every halving in a segment of
+$t>0$ steps from $x$ to $y$ has output at least $N$. With $h$
+rises, $e$ falls and $A=2(N+1)$, the earlier allowance bound gives
+$$
+ (A-e)2^t(y+1)\le A3^h(x+1).
+$$
+Suppose $y+1\ge W(x+1)$ for $W=2^a3^g$ but $Q=3^h<B=2^t W$.
+Then $A(B-Q)\le eB$. If $Q<c(B-Q)$, necessarily $A<e(c+1)$.
+This argument does not require the path to close, or the start
+to be a minimum.
+
+Let `GapThrough L c` mean $3^b<c(2^s-3^b)$ whenever $0<s\le L$,
+$b\le s$ and $3^b<2^s$. For $t+a\le L$, cancelling powers of
+three gives the required scaled gap. Take
+$$
+ 201L\le2(N+1),\qquad 3L(c+1)\le16(N+1).
+$$
+When $8h\le5t$, use the elementary gap with $c=200$ and the
+first inequality. Otherwise $8e<3t$ and the second suffices.
+The opposite sign of the multiplier strictly forces the opposite
+ordering by the lower estimate on the shifted value. Equality of
+the powers is impossible by parity. Thus
+$$
+  y+1>2^a3^g(x+1)\quad\Longleftrightarrow\quad
+  3^h>2^{t+a}3^g,
+$$
+and similarly for $<$. In particular **all pairs of states** at
+distance at most $L$ are strictly ordered by the corresponding
+prefix multipliers. A disagreement at a peak requires a longer
+separation from the coefficient maximum, unless the floor fails.
+
+### Taking a maximum in blocks
+
+Fix $k>0$ with $2^k\ge N$ and $n\le L$. For each original
+$k$-bit start $x$ write $c_x$ for the time, measured from $a$,
+of maximum multiplier starting afresh at $T^a x$ and continuing
+through time $a+n$. Then
+$$
+ R(k,a+n)=\max\bigl(R(k,a),\max_{x\in I_k}T^{a+c_x}x\bigr).
+$$
+For $a=0$ the second maximum suffices. Indeed, if the new
+maximum first occurs at time $t\ge a$, the winning row has
+the required floor up to $t$. It has height no larger than the
+candidate found by time $t$. Enlarging the block can only raise
+the candidate height, even if the required floor fails later.
+[PeakRecords](../lean/Collatz/PeakRecords.lean) proves this
+without any assumption on the paths that lose. Repeating the
+identity permits arbitrarily many blocks.
+
+### Two certificates and a small counter
+
+Take neighboring fractions $p/q>\log_2 3>r/s$ with
+$ps-qr=1$. No fraction strictly between them can have numerator
+less than $p+r$. At every $0<t<p+r$ we therefore have
+$3^h>2^t$ exactly when $ph>qt$. The same pair bounds the
+positive form $t\log 2-h\log 3$ below by $p\log 2-q\log 3$.
+It suffices that this exceed $1/c$ since $\log v\le v-1$.
+The [rational certificates](../lean-mathlib/CollatzAnalysis/ScoreRanges.lean)
+use the existing enclosure of $\log_2 3$ and give the following.
+
+| $p$ | $q$ | $r$ | $s$ | $c$ | $N$ | $L$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 630138897 | 397573379 | 9809721694 | 6189245291 | $10^{10}$ | $2^{64}$ | $2^{33}$ |
+| 630138897 | 397573379 | 9809721694 | 6189245291 | $10^{10}$ | $28\cdot10^{18}$ | 10439860590 |
+| 10439860591 | 6586818670 | 103768467013 | 65470613321 | $10^{11}$ | $2^{71}$ | 114208327603 |
+
+The first two rows share the same counter. Compute $ph_i-qi$
+at each time $i$. For $i<j$ the later multiplier is larger iff
+the counter increased strictly. Ties go to the earlier time. The
+counter starts at zero at the left boundary of the block. It
+can be updated by addition on each letter, or over whole runs.
+[IntegerScore](../lean/Collatz/IntegerScore.lean) bounds its
+magnitude by $qL$, below $2^{62}$ for the first two rows and
+$2^{70}$ for the third. These estimates govern the cost of
+selecting the time, leaving word generation and the actual
+size of the states as separate problems.
+
+### Square-root lengths at infinitely many floors
+
+For arbitrarily large $m$, the whole order theorem holds with
+$N=2^{2m}$ and $L=2^m$. A one-sided best approximation is useful
+even without a quantitative irrationality measure.
+
+Put $\Lambda(t,h)=t\log 2-h\log 3$. Given a size $B$, take
+$C=3^B+1$. Find the least $q$ with a positive gap
+$2^q/3^b-1\le1/C$. Necessarily $q>B$. For $0<t<q$ with
+$\Lambda(t,h)>0$, minimality gives
+$\Lambda(t,h)>\Lambda(q,b)>0$. Thus
+$$
+ q\Lambda(t,h)=t\Lambda(q,b)+(tb-qh)\log 3
+$$
+forces $tb-qh\ge1$, whence $\Lambda(t,h)>1/q$.
+This proves `GapThrough (q-1) q`. If no such $q$ exists, the
+gap with constant $C$ holds at every length. In either case
+there are arbitrarily large $J$ with `GapThrough J (J+1)`.
+Choose $2^m\le J<2^{m+1}$, $m\ge8$. The budget inequalities
+hold with $L=2^m$, $N=L^2$ and $c=J+1$.
+
+[Accurate](../lean-mathlib/CollatzAnalysis/Accurate.lean) gives
+this argument and two distinct all-scale statements.
+
+* For every $u\ge341$ take $N=2^{2u}$ and $L=u2^{79}$, using
+  the existing verified Gelfond bound.
+* Under [`RhinTwo`](../lean-mathlib/CollatzAnalysis/Rhin.lean),
+  take any $L\ge2$ with $L^{15}\le4(N+1)$. Here $c=L^{14}+1$
+  suffices. This is a weaker exponent than the quoted 13.3,
+  used as a separate explicit hypothesis.
+
+The square-root result specifies neither all large bit lengths
+nor a bound on gaps between the successful ones.
+
+### Where this fits in the literature
+
+The first-drop question is classical, going back to
+[Terras](https://doi.org/10.4064/aa-30-3-241-252) and
+[Garner](https://doi.org/10.1090/S0002-9939-1981-0603593-2).
+A contraction without actual descent is a paradoxical segment
+in the sense of [Rozier and Terracol, Definition 1.1](https://arxiv.org/pdf/2502.00948v5#page=2)
+for starts above two. If the first drop has not yet occurred,
+every earlier state is at least the start. If the next state is
+also that large, the order theorem rules out contraction.
+Conversely a drop implies contraction from the lower multiplier
+bound. [CoefficientSearch](../lean/Collatz/CoefficientSearch.lean)
+proves agreement of the two bounded searches, including no hit.
+This is a time bound on a possible disagreement only.
+
+For all $x\ge2$ through 10,439,860,590 steps use the second
+row of the table above and the explicit input `SmallStartCST`
+from [Rozier and Terracol, Corollary 5.4](https://arxiv.org/pdf/2502.00948v5#page=17).
+The time threshold is already in [Gurwell, Corollary 4.2](https://doi.org/10.5281/zenodo.22022716).
+His Theorem 6.4 uses Denjoy–Koksma and Ostrowski estimates on a
+rotation sum to give a stronger numerical restriction for first
+crossings than the simple floor argument gives. Compare the
+ordered-offset maximum already in [the report](sections/arithmetic_approximation.tex).
+[Hikawa](https://doi.org/10.5281/zenodo.24774800) studies
+finite candidate sets for the corresponding layers.
+[Said Duran](https://doi.org/10.5281/zenodo.25028196) transfers
+cycle arguments to few runs through the first crossing, using a
+linear-form bound and separate verification assumptions. We use
+the floor to handle all pairs, comparisons with scaled targets and
+records attained from different starts. These claims do not give
+the next first crossing, and the [32-landing test](../research_directions/related-work-notes-2026-12-12/05-returns.md)
+bounds a different clock.
+
+A [second manuscript by Said Duran](https://doi.org/10.5281/zenodo.25071969)
+also proves an explicit sparse count by weighting parity words
+and deduces growth of the multiplier on an injective orbit.
+His result includes convergence of the normalized size. Our
+finite path estimate counts the inputs even on a prefix that
+will later repeat, and the clock classification then ranges
+over a band. These four 2026 manuscripts are cited as comparisons.
+No unverified result of theirs enters the Lean proofs.

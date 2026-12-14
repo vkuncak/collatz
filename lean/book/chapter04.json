@@ -22,6 +22,10 @@
     {
       "path": "Collatz/BinaryRoot.lean",
       "title": "Selecting a binary residue one bit at a time"
+    },
+    {
+      "path": "Collatz/CoefficientSearch.lean",
+      "title": "The first actual drop and the first coefficient drop"
     }
   ],
   "expected_exercises": [

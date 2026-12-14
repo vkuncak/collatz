@@ -75,6 +75,9 @@ when the sampling rule is fixed in advance.
 
 The full limits here have written proofs. [The finite bounds](../lean-mathlib/CollatzAnalysis/ThreeClocks.lean)
 and the word lemmas identified below have Lean proofs.
+[The uniformity proof in Lean](biased_sources.md) also handles
+arbitrarily long prescribed prefixes and cutoffs chosen after
+the first random letters are revealed.
 The standard normal limit is used only for the distribution
 of log heights. No convergence assumption about trajectories
 enters any of the arguments.
@@ -123,6 +126,10 @@ $$
 the pair $(X(w)/2^i,Z_i)$ tends in distribution to independent
 uniform and standard normal variables. The same statements hold
 with $Y(w)/3^{h(w)}$ in place of $X(w)/2^i$.
+
+The separate uniform marginals now have
+[Lean proofs](biased_sources.md#uniformity-with-an-arbitrary-prefix).
+Here is a second proof that treats the rise count as well.
 
 **Proof.** Fix $\ell\ge3$, and split the word as $uv$ with
 $|v|=\ell$, $M=2^\ell$. With $H=h(u)$ the [high bits](../lean/Collatz/SourceDigits.lean)

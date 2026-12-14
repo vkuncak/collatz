@@ -367,7 +367,7 @@ the uniform law.
 
 The [full limit for powers above one](results.html#r-power-limit)
 requires a further fact about a **biased** choice of parity word.
-The least source, divided by the period, [fills the real interval](results.html#r-biased-source)
+The least source, divided by the period, [fills the real interval](results.html#r-source-uniform)
 even though individual words retain different probabilities.
 Compare [Tao's work on almost all orbits](cite:tao2022), which
 uses Fourier estimates on powers of three. Here the modulus is
@@ -376,6 +376,21 @@ the first part of the word mixes the high bits of the source.
 The [proof](results.html#r-source-digits) of the digit formula
 is elementary. The distributional application concerns
 [weighted distinct values](results.html#r-power-location).
+
+The proof in Lean has a second connection. In multiply-shift
+hashing a random multiplication and addition send integers
+to buckets chosen by the high bits of the result.
+See [Dietzfelbinger](cite:dietzfelbinger1996) and
+[Thorup, §3.3, Theorem 3.5](cite:arxiv1504.06804). The latter
+uses independent uniform choices and enough extra bits to
+give independent outputs for distinct inputs. Here the
+[auxiliary pair count](results.html#r-source-pairs) allows
+exceptions sharing low bits. We control their weight.
+In the actual parity calculation a single prefix supplies
+both the shift and the multiplier. A bound valid for **every**
+shift lets us [choose a cutoff after seeing that prefix](results.html#r-predict-source).
+Our earlier [count of successful lengths](results.html#r-many-starts)
+used a common residue condition to remove a shift.
 
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and

@@ -12,7 +12,7 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [Which columns matter?](fall_clock.md#which-columns-matter) By halfway we eventually see almost all the distinct entries, half their sum and a vanishing share of their squares. The proof covers every real power $p\ge0$ and counts each value once, even when paths merge.
 
-[One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. It uses a uniform distribution of the least starts of biased parity words and a comparison between competing paths that persists under extension.
+[One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).
 

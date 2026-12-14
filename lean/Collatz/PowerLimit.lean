@@ -46,21 +46,51 @@ already used such an integral with a fixed number of steps.
 Now the last column has only **one** source for each word.
 An average across many words must replace the missing points.
 
-## How one source per word can be enough [NoLean]
+## How one source per word can be enough
 
 Give a word with $h$ rises weight $9^h$. Choosing each bit
 independently with a nine in ten chance of a rise gives
-exactly these proportions. At this bias, even after any
-fixed prefix, the least source divided by its period
-[becomes uniform](results.html#r-biased-source) on $[0,1]$.
+exactly these proportions. The all-rise word of length
+$t$ picks the start $2^t-1$ with probability $(9/10)^t$.
+That can be much more than the probability $2^{-t}$ for
+a fair coin. What if we ask only whether the start lies
+in the lower half of its range?
 
-Here is the mechanism. Keep the last few letters separate.
-The number of rises in the initial part decides the odd
-multiplier acting on the [remaining digits](results.html#r-source-digits).
-This multiplier samples a large group of permutations.
-An estimate on finite Fourier sums works for **any** shift
-chosen by that initial part. This matters because the shift
-and the multiplier use the same bits.
+The probability tends to **one half**. More generally divide
+the least start by its period (`CollatzAnalysis.Mixing.source`).
+For each $0\le a\le1$ the probability this fraction lies
+below $a$ [tends to $a$](results.html#r-source-uniform).
+The same holds for the least endpoint divided by $3^h$
+(`CollatzAnalysis.Mixing.endpoint`). Either assertion holds
+for any fixed rise probability strictly between zero and one.
+
+We can prescribe as many initial letters as we like. Only
+the number of **fresh** letters has to tend to infinity.
+The prescribed part fixes low bits of the start, while our
+question concerns its high bits.
+
+## Can we pick the cutoff after seeing the word?
+
+Hide just the last block. Allow a reader to see a prescribed
+prefix and then $n$ fresh letters before choosing $a$. For
+example, the reader could choose $1/2$ after an odd number
+of rises and $1/3$ otherwise. For each choice, compare $a$
+with the fraction of hidden completions below the cutoff,
+using the same biased probabilities. Take the absolute
+difference **before** averaging over the visible letters.
+[Even this error](results.html#r-predict-source) can be made
+arbitrarily small. First choose a long enough hidden block,
+then take $n$ large depending on its length.
+
+The [digit formula](results.html#r-source-digits) lets the
+visible letters multiply and translate the high bits.
+The power of three in this formula comes from counting
+rises. [Averaging around a circle](results.html#r-rise-mixing)
+explains why those powers become equally frequent. The
+[interval estimate](results.html#r-source-pairs) works
+even when the same visible letters choose the translation.
+
+## Using the cutoff to count distinct values [NoLean]
 
 Now recall the [priority rule](results.html#r-preferred-word).
 The competitors impose a lower cutoff on the heights that

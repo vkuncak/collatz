@@ -77,6 +77,32 @@ new laws say about the number of entries needed to carry a
 given fraction of the weight. These are distinct questions.
 No sequence of constant refinements is active.
 
+The [power limit checkpoint](https://github.com/vkuncak/collatz/commit/cd9f15a3ee671f971d276bb275edc144f2cee92e)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49301280533).
+[The new interval proof](research_report/biased_sources.md)
+checks the two marginal uniform limits in Lean for **arbitrary**
+prescribed prefixes, plus a quantitative bound when the reader
+chooses the threshold after seeing all but the final block.
+[Eleven Mathlib modules](lean-mathlib/README.md#biased-parity-words)
+passed kernel replay. The cumulative Mathlib audit now has
+937 queries. The joint statement with the standardized rise
+count remains a written proof. [The hashing comparison](research_report/biased_sources.md#what-we-reuse)
+explains what transfers from the earlier count of successful
+lengths.
+
+**Priority reassessment.** The finite estimate gives relative
+precision on intervals shrinking as a small power of time.
+To transfer this to distinct powers at narrower widths,
+estimate the chance of a late competitor under the biased
+word law. A competitor with the same final bit should be
+testable one letter earlier. With different final bits,
+compare the two source paths as functions of the same random
+input. Every parity disagreement changes the relative
+likelihood under a bias. See whether this gives quantitative
+control of the new competitors. In parallel as a mathematical
+goal, use the uniform laws for the Lean proof of the distinct
+power limit. No constant refinement sequence is active.
+
 ## 14 December 2026 · How many high values appear by a deadline?
 
 The user merged [#69](https://github.com/vkuncak/collatz/pull/69)

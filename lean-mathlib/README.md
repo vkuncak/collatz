@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [846 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [937 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -332,6 +332,32 @@ starts below $N$ and one copy of each value through step $t$.
 lake exe cache get Mathlib.Analysis.Convex.SpecificFunctions.Pow
 lake build CollatzAnalysis.PowerPeak
 lake env leanchecker -v CollatzAnalysis.PowerFactor CollatzAnalysis.PowerWords CollatzAnalysis.PowerSlots CollatzAnalysis.PowerTables CollatzAnalysis.PowerBounds CollatzAnalysis.PowerClocks CollatzAnalysis.ThreeClocks CollatzAnalysis.PowerPeak
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Biased parity words
+
+[FiniteLaw](CollatzAnalysis/FiniteLaw.lean) defines independent
+draws with relative rise weight $z>0$. [RiseMixing](CollatzAnalysis/RiseMixing.lean)
+and [RiseRate](CollatzAnalysis/RiseRate.lean) give a uniform
+finite error for the distribution of the rise count modulo
+any period. [CircleAverages](CollatzAnalysis/CircleAverages.lean),
+[CircleSmooth](CollatzAnalysis/CircleSmooth.lean) and
+[CirclePairs](CollatzAnalysis/CirclePairs.lean) bound the
+discrepancy of an affine image for every translation.
+
+[OddMultiplier](CollatzAnalysis/OddMultiplier.lean) restricts
+the multipliers to powers of three. [SourceWindow](CollatzAnalysis/SourceWindow.lean)
+locates a real cutoff on the grid. [PredictSource](CollatzAnalysis/PredictSource.lean)
+gives the finite error with an adaptive cutoff.
+[SourceUniform](CollatzAnalysis/SourceUniform.lean) and
+[EndpointUniform](CollatzAnalysis/EndpointUniform.lean)
+prove `Mixing.source_uniform` and `Mixing.endpoint_uniform`.
+See [the statements, parameters and comparison with hashing](../research_report/biased_sources.md).
+
+```sh
+lake build CollatzAnalysis.EndpointUniform
+lake env leanchecker -v CollatzAnalysis.FiniteLaw CollatzAnalysis.RiseMixing CollatzAnalysis.RiseRate CollatzAnalysis.CircleAverages CollatzAnalysis.CircleSmooth CollatzAnalysis.CirclePairs CollatzAnalysis.OddMultiplier CollatzAnalysis.SourceWindow CollatzAnalysis.PredictSource CollatzAnalysis.SourceUniform CollatzAnalysis.EndpointUniform
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

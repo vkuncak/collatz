@@ -67,3 +67,21 @@ noise, an alternative to the Fourier calculation.
   effectively from the finite profile?
 - What changes if the deadline exceeds the bit length?
   The lower estimate currently uses a full binary period.
+
+## Biased words and real cutoffs
+
+[The interval proof](../../research_report/biased_sources.md)
+handles arbitrary prescribed prefixes. It comes from revisiting
+[the earlier hashing argument](../word-growth-2026-12-13/HASH.md)
+with a moving interval in place of the common residue condition.
+The frequency of a short interval averaged over all multipliers
+and translations controls the worst translation after averaging
+over the powers of three. The [eleven Mathlib modules](../../lean-mathlib/README.md#biased-parity-words)
+give an explicit finite bound and both uniform limits. The
+separate joint limit involving the standardized rise count
+has a written proof.
+
+This allows estimating the biased weight of starts strictly
+below $2^t/t^\lambda$ for small positive $\lambda$. To extend
+the result to the first occurrence of each value, control
+late changes to the threshold from competing words.

@@ -78,7 +78,7 @@
     },
     {
       "id": "arxiv1504.06804",
-      "authors": "Thorup",
+      "authors": "Thorup, Mikkel",
       "year": 2015,
       "title": "High Speed Hashing for Integers and Strings",
       "url": "https://arxiv.org/abs/1504.06804"
@@ -463,6 +463,14 @@
       "title": "Injective Collatz orbits: an explicit collision count, a finite normalized limit, and a formally verified reduction to the coefficient stopping time",
       "doi": "10.5281/zenodo.25071969",
       "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "dietzfelbinger1996",
+      "authors": "Dietzfelbinger, Martin",
+      "year": 1996,
+      "title": "Universal hashing and k-wise independent random variables via integer arithmetic without primes",
+      "venue": "STACS 96, LNCS 1046, 569–580",
+      "doi": "10.1007/3-540-60922-9_46"
     }
   ]
 }

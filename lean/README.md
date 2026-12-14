@@ -108,7 +108,8 @@ squares on a single list. [ThreeClocks](../lean-mathlib/README.md#which-columns-
 covers every nonnegative real power.
 [PrefixOrder](Collatz/PrefixOrder.lean) and [SourceDigits](Collatz/SourceDigits.lean)
 prove the two word calculations in the [written limit argument](../research_report/power_limit.md).
-[PowerLimit](Collatz/PowerLimit.lean) compares two small totals.
+[PowerLimit](Collatz/PowerLimit.lean) compares two small totals and
+introduces [the source and endpoint laws](../lean-mathlib/README.md#biased-parity-words).
 The [general limits for the sum](../lean-mathlib/README.md#how-the-sum-is-distributed)
 use Mathlib. The [finite comparison](../lean-mathlib/README.md#estimates-for-the-actual-table)
 uses Mathlib.

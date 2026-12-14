@@ -1406,6 +1406,30 @@ The [high-bit formula](../lean/Collatz/SourceDigits.lean)
 connects this observation to the powers of three used
 earlier to coordinate two climbs.
 
+**A stronger question.** Prescribe a prefix. Toss $n$ biased
+coins and show the result. Leave a further $\ell$ tosses
+hidden. The reader can now choose **any** cutoff $a$ between
+zero and one using the visible letters. For those letters,
+compute the conditional probability that the normalized start
+is below $a$. How far can that probability be from $a$?
+
+Take the absolute difference before averaging over the $n$
+visible tosses. For a long enough hidden block, followed by
+choosing $n$ sufficiently large for that block, this average
+error is arbitrarily small. The [finite estimate](../research_report/biased_sources.md#choosing-the-cutoff-after-seeing-the-first-letters)
+holds uniformly in the prescribed prefix. In particular the
+ordinary uniform law also holds for prefixes growing with
+the total length. For the endpoint use $Y/3^h$ in place of
+$X/2^i$. The expected difference is at most $(1-q/2)^n$
+after $n$ fresh letters, where $q$ is the rise probability.
+
+The proof revisits [shared prefixes](coordinated_climbs.md)
+and [multiply-shift hashing](https://arxiv.org/abs/1504.06804v9).
+An auxiliary translation lets us count pairs of hits. In
+this application sliding a short interval across the residues
+removes that translation, even if the visible letters choose
+the actual one. See [the comparison with Dietzfelbinger](../research_report/biased_sources.md#what-we-reuse).
+
 Another difficulty is counting each value once. Compare
 competing words by fewer rises first. If a preferred word's
 endpoint residue test works on one eligible value, it works
@@ -1428,6 +1452,7 @@ covers all fixed powers above one. At one itself the geometric
 argument stops working and the [earlier uniform law](#write-the-time-on-each-entry)
 applies instead.
 
-The full limits are **[NoLean]**. Lean checks the finite
-power estimates, the source calculation, the comparison of
-words and the bound on the additive correction.
+The distinct power limit and the joint normal law are
+**[NoLean]**. Lean checks the finite power estimates, the
+comparison of words, the shift bound and [both uniform laws
+with the prediction estimate](../lean-mathlib/README.md#biased-parity-words).

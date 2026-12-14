@@ -170,9 +170,14 @@
   {"ids":"N165","lean":"ResidueProduct.Precedes.trans ResidueProduct.priority ResidueProduct.Precedes.append ResidueProduct.covers_iff ResidueProduct.Line.append ResidueProduct.Line.split ResidueProduct.Covers.append","related":"preferred-word"},
   {"ids":"N166","lean":"ResidueProduct.shift_ceiling","related":"preferred-word"},
   {"ids":"N167","lean":"ResidueProduct.Line.source ResidueProduct.source_path ResidueProduct.source_inj ResidueProduct.source_join","related":"source-digits"},
-  {"ids":"N168","partial":"ResidueProduct.source_join PowerLift.period ResidueProduct.shift_ceiling","detail":"Lean checks the digit formula, the lifting identity and the shift bound. The mixing argument is written.","related":"biased-source"},
+  {"ids":"N168","partial":"CollatzAnalysis.Mixing.source_uniform CollatzAnalysis.Mixing.endpoint_uniform","detail":"Both uniform laws hold in Lean, even for growing prefixes. The joint normal law has a written proof.","related":"biased-source"},
   {"ids":"N169","partial":"ResidueProduct.Covers.append ResidueProduct.Precedes.append ResidueProduct.covers_iff","detail":"Lean checks the two extension rules and testing a single endpoint. The combined threshold argument is written.","related":"preferred-word"},
   {"ids":"N170","partial":"CollatzAnalysis.Powers.whole_lower CollatzAnalysis.Powers.periods_upper","detail":"The finite lower and upper estimates are formal. The matching limit is written.","related":"power-limit"},
   {"ids":"N171","related":"profile-powers"},
-  {"ids":"N172","related":"power-location"}
+  {"ids":"N172","related":"power-location"},
+  {"ids":"N173","lean":"CollatzAnalysis.Mixing.source_uniform CollatzAnalysis.Mixing.endpoint_uniform CollatzAnalysis.Mixing.endpoint_gap CollatzAnalysis.Mixing.slack_suffix CollatzAnalysis.Mixing.slack_mean","related":"source-uniform"},
+  {"ids":"N174","lean":"CollatzAnalysis.Mixing.predict_binary CollatzAnalysis.Mixing.prediction_uniform","related":"predict-source"},
+  {"ids":"N175","lean":"CollatzAnalysis.Mixing.solve_step CollatzAnalysis.Mixing.pair_exact CollatzAnalysis.Mixing.deviation_bound CollatzAnalysis.Mixing.smooth","related":"source-pairs"},
+  {"ids":"N176","lean":"CollatzAnalysis.Mixing.energy_drop CollatzAnalysis.Mixing.walk_bound","related":"rise-mixing"},
+  {"ids":"N177","partial":"CollatzAnalysis.Mixing.predict_binary","detail":"The explicit error bound is in Lean. The asymptotic choice of block lengths is written.","related":"shrinking-source"}
 ]

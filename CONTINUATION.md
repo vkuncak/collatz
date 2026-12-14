@@ -35,8 +35,8 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-Twenty-eight core modules including `ClockExamples` and `TwoLandings` passed
-kernel replay, including 234 [axiom checks](lean/fall_clock_verification.txt).
+Thirty-two core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 282 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
@@ -73,7 +73,7 @@ The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-t
 are now formal. In a bounded band the latest times eventually
 follow an actual lap with maximal steps per fall. An escaping
 band has multipliers tending to infinity. The
-[48 Mathlib results](lean-mathlib/clock_verification.txt)
+[57 Mathlib results](lean-mathlib/clock_verification.txt)
 include a uniform log correction and a test of eventual repetition by
 a single low multiplier. These use no external computation.
 
@@ -102,6 +102,23 @@ Use blocks of at most 2,500 steps with no external table.
 For 19–63 bits, $2^{33}$ also works assuming the reported
 delay record. The [separate native check](lean-mathlib/score_native_verification.txt)
 supplies only the bands below 19 bits.
+
+The [search by deadline](research_report/fall_clock.md#a-list-for-all-later-records)
+uses the exact gap to the negative trajectory to eliminate starts.
+The prefix list for all late records coincides with the Chapter 7
+change set, proved in [Active](lean-mathlib/CollatzAnalysis/Active.lean)
+without external or native input. [SixtyFour](lean/Collatz/SixtyFour.lean)
+gives the exact maximum through step 73 over 64-bit starts. The
+[64-bit axiom check](lean/record64_verification.txt) isolates the
+native upper certificate from the single witness. All these
+maxima use the unchanged map $T$. Reproduce the independent
+calculations with [records.py](research_directions/fall-clock-2026-12-14/records.py).
+
+Next distinguish a sharp count for a relaxation from the number of
+rows still able to win. Test earlier arrivals from the same band.
+Relate the longest time before the first return below the upper edge
+to escape, boundedness and height. This does not require assuming a
+finite first return for arbitrary individual starts.
 
 [Reassessment and next questions](research_directions/fall-clock-2026-12-14/PRIORITIES.md)
 separate how to choose candidate starts, what forces the length

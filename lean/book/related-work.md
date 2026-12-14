@@ -83,6 +83,30 @@ a first peak even on an orbit that will later repeat. The
 [limit test](results.html#r-clock-limits) then combines all
 the rows of one band on the clock that counts falls.
 
+### Which starts can set later records?
+
+[Terras, Definitions 1.5 and 1.12 and Theorem 1.17](cite:terras1976)
+studied the words whose multiplier exceeds one on every nonempty
+prefix. His term is *active*. This is a classical test. The
+[positive-prefix count](results.html#r-record-count) also fits
+the fluctuation identity of [Sparre Andersen, Theorem 1](cite:andersen1954sums).
+The project applies those words to an additional question.
+A winner setting a new record must stay above the **whole band**.
+Pairing its start with a negative trajectory (compare
+[Stérin and Woods, Example 47](cite:sterinwoods2020)) gives
+[an exact ceiling](results.html#r-dyadic-pair). This makes the
+active prefixes necessary, even without assuming agreement of
+all coefficient and actual stopping times. A [second test](results.html#r-record-filter)
+uses the time remaining to beat a known height.
+
+At length $d$ this selects a subset of the starts from $2^d$
+through $2^{d+1}-1$. For late deadlines we prove that the list
+is exactly the set where [the modified map](results.html#r-record-tree)
+changes its rule. One [native verification](results.html#r-maximum-64)
+finds the largest value through step 73 for 64-bit starts.
+A convergence check of an initial interval, such as Bařina's,
+has a different stopping rule and a different output.
+
 ### How long does the highest or slowest trajectory need?
 
 The [sharp bound in time](results.html#r-sharp) controls an endpoint.

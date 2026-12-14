@@ -3,6 +3,7 @@ import CollatzAnalysis.PeakLoss
 import CollatzAnalysis.Accurate
 import CollatzAnalysis.ScoreRanges
 import CollatzAnalysis.AllBands
+import CollatzAnalysis.Active
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -52,3 +53,12 @@ import CollatzAnalysis.AllBands
 #print axioms CollatzAnalysis.Comparison.all_records
 #print axioms CollatzAnalysis.Comparison.all_blocks
 #print axioms CollatzAnalysis.Comparison.table_free
+#print axioms CollatzAnalysis.Comparison.initial_gap
+#print axioms CollatzAnalysis.Comparison.log_accuracy
+#print axioms CollatzAnalysis.Comparison.above_start
+#print axioms CollatzAnalysis.Comparison.active_iff
+#print axioms CollatzAnalysis.Comparison.changed_iff
+#print axioms CollatzAnalysis.Comparison.list_iff
+#print axioms CollatzAnalysis.Comparison.change_index
+#print axioms CollatzAnalysis.Comparison.list_sufficient
+#print axioms CollatzAnalysis.Comparison.list_recurrent

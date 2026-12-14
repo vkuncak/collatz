@@ -144,3 +144,34 @@ starts through 18 bits by direct shortcut steps and exact powers.
 The separate Lean computation uses the integer counter.
 [The output](counter.txt) counts strict increases of the running
 height on a row before exit, summed across each band.
+
+## Search by deadline
+
+[records.py](records.py) implements [the prefix tests](../../research_report/fall_clock.md#a-list-for-all-later-records).
+For the size alone it computes a constrained Pascal triangle.
+To find the record, it carries the current value and its
+multiplier numerator with each partial start. The last bit
+places the row in the required band. From step $k$ only the
+final $r$ steps are needed.
+
+```sh
+python3 -B records.py | diff -u records.txt -
+python3 -B records.py --count 64 63
+python3 -B records.py --search 64 9
+```
+
+The four fields for a search are the number of candidates, the
+running maximum, its earliest time and the least start attaining
+it then. The script compares the generator with an unpruned scan
+for 180 small cases. It checks the large examples a second way
+using inverse parity words without the positive-prefix filter,
+and whole runs. The case at 17 bits and 36 extra
+steps instead uses a complete scan for comparison.
+
+[The output](records.txt) gives further examples with different
+time budgets. The [Lean certificate](../../lean/Collatz/SixtyFour.lean)
+checks the 64-bit, nine-extra-step maximum, its earliest time
+and a witness. Minimality of the witness among ties and the
+other large numerical examples are separate computations.
+The [axiom output](../../lean/record64_verification.txt)
+records the native dependency. See [the Lean commands](../../lean/README.md#checking-the-64-bit-record).

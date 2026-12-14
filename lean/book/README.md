@@ -76,6 +76,10 @@ The [integer counter](results.html#r-integer-score) selects one
 candidate per row per block and leads to a [first-drop comparison](results.html#r-first-coefficient).
 See the [uniform rule](results.html#r-uniform-counter) for the native
 check and what changes with an external delay input.
+[The two signs](results.html#r-dyadic-pair) and
+[the prefix tests](results.html#r-record-filter) select starts.
+Follow [the resulting list](results.html#r-record-tree) to a
+[64-bit maximum](results.html#r-maximum-64) with an isolated native check.
 The [landing maximum](results.html#r-two-landings) uses the bit length
 of an index and measures a different set of endpoints.
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)

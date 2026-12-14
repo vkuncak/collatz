@@ -11,6 +11,9 @@ A fall uses an even one. Instead of stopping after a prescribed
 time we could stop immediately after the fourth fall. Which
 start wins then? Would it be one that took the longest?
 
+For a concrete application, [skip to the 64-bit maximum](#a-calculation-with-64-bit-starts).
+It combines the upper bound in time with a search in the starting band.
+
 ## How to skip a thousand rises
 
 Factor $x+1=2^a d$ with $d$ odd. The shortcut $T$ takes the
@@ -452,3 +455,79 @@ input the longer blocks are still proved below 19 bits and from
 64 bits on. The 64-bit storage guarantee applies to the signed
 score. We still need exact orbit arithmetic and a way to choose
 which starting rows to follow.
+
+## Can we discard almost all starts before following the long part?
+
+Yes, for the **running maximum**. We even know which familiar
+list to use. Take all starts in $[2^{k-1},2^k)$ that have not
+dropped below their own starting value by step $k-1$. These are
+exactly the places where the [modified map](../lean/Collatz/Modification.lean)
+in Chapter 7 changes the rule, for $k\ge2$. Keep $3^k-1$ as
+the initial record. At **every** later deadline it suffices to
+look at the original, unchanged trajectories of this list.
+
+Here is how to construct a smaller list when we are given $r$
+more steps after time $k$. Imagine the $k$-bit starts arranged
+in rows, with one shortcut step per column. A new winner must
+beat the entire rectangle of earlier entries.
+
+### Use both signs
+
+Start $x$ at 27 in the five-bit band. Put the distance
+$32-x=5$ on a second row. In the second row subtract one
+at odd inputs in place of adding one. The sum is even
+until we use all five bits.
+
+| Step | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| $T$ from 27 | 27 | 41 | 62 | 31 | 47 | 71 |
+| Minus rule from 5 | 5 | 7 | 10 | 5 | 7 | 10 |
+| Sum | 32 | 48 | 72 | 36 | 54 | 81 |
+
+If both inputs are odd the added and subtracted ones cancel.
+Thus at step $i\le k$ the sum is exactly $2^{k-i}3^{h_i}$ where
+$h_i$ is the number of rises. The second row stays positive.
+That gives an [integer ceiling](../lean/Collatz/DyadicPair.lean)
+on the first row.
+
+### Two reasons to discard a start
+
+* A later record winner cannot go back below $2^k$ on the way.
+  Combining this with the ceiling forces $3^{h_i}>2^i$ on
+  **every** nonempty prefix through step $k$.
+* At step $k$ the shifted value $T^k x+1$ is at most $3^{k-e}$
+  if $e$ falls have occurred. The best possible $r$ steps multiply
+  that value by $(3/2)^r$. We must beat the shifted record $3^k$.
+  This forces $3^e<(3/2)^r$.
+
+We can safely use both tests on just the first $k-1$ bits.
+Each surviving word identifies one start. At length $d=k-1$
+there are at most $2^{19d/20}$ of them, by a [Lean count](../lean/Collatz/RecordTree.lean).
+With $r$ fixed, there are only polynomially many in $k$ because
+only a bounded number of positions can be falls. For unrestricted
+deadlines the number can still be enormous.
+
+### A calculation with 64-bit starts
+
+Suppose we want the greatest value reached through step 73.
+After step 64 there are nine steps left. Three early falls
+could still be recovered. Four would cost $3^4=81$ while
+$(3/2)^9$ is less than 39. The [counting table](../lean/Collatz/RecordCount.lean)
+leaves **37,694** starts out of $2^{63}$. The [tree](../lean/Collatz/RecordNodes.lean)
+carries along the state at the cut, so there is no need to
+replay each start from time zero.
+
+[Lean verifies](../lean/Collatz/SixtyFour.lean) that the first
+maximum is at step 73. One witness gives
+$$
+ T^{73}(18045084708591108095)
+   =14347569155284272339461489915042.
+$$
+The witness proof uses just the kernel. The upper bound uses
+a short native computation. This is an exact statement about
+iteration height, independent of how long the orbits take
+to reach one. [Reproduce the other examples](../research_directions/fall-clock-2026-12-14/README.md#search-by-deadline).
+
+**Open question** How much further can one reduce the list
+for all deadlines by comparing the actual states on different
+rows, including arrivals at different times?

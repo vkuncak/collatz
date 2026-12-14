@@ -26,11 +26,14 @@ floors. A separate theorem uses the explicit `RhinTwo` premise.
 [ScoreRanges](CollatzAnalysis/ScoreRanges.lean) certifies the
 integer counter for band records and uses `SmallStartCST` only
 for the all-starts first-drop result.
+[Active](CollatzAnalysis/Active.lean) identifies the late-record list
+with exactly the starts changed by the map in Chapter 7. It uses
+neither a delay record nor a native computation.
 
 ```sh
-lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands
+lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
-lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands
+lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 ```
 
 ### Optional native check for the uniform counter

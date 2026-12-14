@@ -34,6 +34,22 @@
     {
       "path": "Collatz/ScoreNative.lean",
       "title": "An optional native check through 18 bits"
+    },
+    {
+      "path": "Collatz/RecordTree.lean",
+      "title": "Generating all possible records without scanning the band"
+    },
+    {
+      "path": "Collatz/RecordCount.lean",
+      "title": "Counting surviving words by their falls"
+    },
+    {
+      "path": "Collatz/RecordNodes.lean",
+      "title": "Carrying the state as we extend a parity word"
+    },
+    {
+      "path": "Collatz/SixtyFour.lean",
+      "title": "A 64-bit maximum with a native check"
     }
   ],
   "expected_exercises": [

@@ -849,3 +849,142 @@ discharges the small-band hypothesis. For an executable version
 with a compressed inner loop, see [counter.py](../research_directions/fall-clock-2026-12-14/counter.py).
 The individual row maximum can differ from $C$, as it does for
 $x=387,n=36$.
+
+## A list for all later records
+
+Fix $d=k-1$, $k>0$. The first $k$ columns after the start
+are won by $2^k-1$, culminating in $3^k-1$. Write $e_i=i-h_i$
+for the number of falls through step $i$. For an extra allowance
+$r\ge0$ retain the starts
+$$
+ C(d,r)=\{2^d\le x<2^{d+1}:
+    (\forall 1\le i\le d,\ 3^{h_i}>2^i),\
+    3^{e_d}2^r<3^r\}.
+$$
+The exact pruning identity is
+$$
+ R(k,k+r)=\max\bigl(\{3^k-1\}\cup
+      \{ T^t x:x\in C(d,r),\ k<t\le k+r\}\bigr).
+$$
+The term for $t=k$ in the implementation is harmless. A fixed
+column that is below a previous record can lose its own winner
+under these tests.
+
+### Pair a positive and a negative trajectory
+
+Let $J$ be the shortcut on the magnitudes of negative inputs,
+halving an even $j$ and sending odd $j$ to $(3j-1)/2$.
+If $x+j=2^k$ then
+$$
+ T^i x+J^i j=2^{k-i}3^{h_i},\quad 0\le i\le k.
+$$
+Whenever the sum is even the parities match. The updates of the
+sum are halving or multiplication by $3/2$. At step $k$ the sum
+is odd, so this is the exact common prefix length. This is the
+usual affine lift on the integers with opposite signs, extending
+the use of the negative cycle through $-5$ in [ReturnChain](../lean/Collatz/ReturnChain.lean).
+For $x<2^k$ we get $T^i x+1\le2^{k-i}3^{h_i}$.
+The lower bound $T^i x\ge2^{k-i-1}3^{h_i}$ for band starts
+follows by dropping all added ones. Thus more rises always wins
+at a common time through $k$. With equal counts the smaller
+companion wins. See [DyadicPair](../lean/Collatz/DyadicPair.lean).
+
+### The two tests
+
+A strict record at time $k+s$, $0<s\le r$, has a winner
+with every state after the start through the record at least
+$2^k$. At every $1\le i\le k$ the ceiling forces $3^{h_i}>2^i$.
+Further,
+$$
+  3^k < T^{k+s}x+1
+    \le (3/2)^s(T^k x+1)\le(3/2)^r3^{k-e_k}.
+$$
+The two strict tests therefore hold even through length $k$.
+They weaken monotonically on shortening the prefix. At $d=k-1$
+each word specifies one start in the band. Use the first time
+of the largest height through $k+r$ to get the pruning identity.
+See [BandFilter](../lean/Collatz/BandFilter.lean). This argument
+uses no numerical coefficient stopping theorem.
+
+### A single list with two purposes
+
+Once $r\ge d>0$ the last multiplier test implies the fall
+budget. The resulting list is exactly the active words of
+[Terras, Definitions 1.5 and 1.12 and Theorem 1.17](https://doi.org/10.4064/aa-30-3-241-252),
+read on the original band. Moreover
+$$
+ C(d,d)=\{2^d\le x<2^{d+1}:\ T^i x\ge x\ (0\le i\le d)\}
+       =\{x\text{ in that band}:\ \text{Modification.Change}(x)\}.
+$$
+For the forward implication, drop the additive correction. For
+the converse, a nondecreasing comparison with the start ensures
+the floor $2^d$ at each fall. At $19\le d\le2500$ use the
+medium gap above. At $d>2500$ use the verified Gelfond bound
+with $u=\lfloor d/2\rfloor$. At smaller $d$ a kernel reduction
+only over pairs of counts $1\le t\le18$, $h\le t$ shows that
+if $3^h\le2^t$ then $D=2^t-3^h>0$ and $D\ge t-h$.
+A nondecrease would require
+$2(2^d+1)D\le(t-h)2^t$, impossible.
+
+[Active](../lean-mathlib/CollatzAnalysis/Active.lean) proves the
+equivalence even for shorter test lengths, with no delay or
+native input. By [the modification theorem](../lean/Collatz/Modification.lean)
+every orbit avoiding 1 visits this union arbitrarily late. Thus
+the list which suffices for all late records also suffices for
+the convergence question. The change of map was originally studied
+for [Vasilyev's questions](../research_directions/sparse-formalization-2026-12-12/VASILYEV.md).
+The list with a shorter deadline need not have that property by
+this argument.
+
+### Counting and checking
+
+At depth $i$ and fall count $e$ write $A(i,e)$ for the number
+of active words. Begin at $A(0,0)=1$, with invalid indices zero.
+For $i>0$,
+$$
+ A(i,e)={\bf1}_{3^e2^i<3^i}
+       \big(A(i-1,e)+A(i-1,e-1)\big),\qquad
+ |C(d,r)|=\sum_{\substack{0\le e\le d\\3^e2^r<3^r}} A(d,e).
+$$
+Each residue lifts twice with opposite new parities.
+[RecordCount](../lean/Collatz/RecordCount.lean) proves the
+recurrence and the correctness of an executable table.
+[RecordTree](../lean/Collatz/RecordTree.lean) proves that
+constructing just the surviving prefixes returns the correct
+maximum, with at most $2^{19i/20}$ entries at depth $i$.
+For fixed positive $r$, all starts considered have at most
+$b=\lfloor r\log_3(3/2)\rfloor$ falls through the cut at $d$,
+so there are at most $\sum_{j\le b}\binom dj$ possibilities.
+The sharper [ballot argument](../research_directions/sparse-formalization-2026-12-12/VASILYEV.md#the-ballot-estimate)
+for the unrestricted count is written mathematics.
+
+The upper check can reuse a whole prefix. At depth $i$ keep
+the low bits $z$, the state $y=T^i z$ and $p=3^{h_i}$,
+$q=3^{e_i}$. Adding the new bit $2^i$ adds $p$ to $y$,
+before taking the next step. Once $d$ low bits have been
+chosen, add the high bit and take one step to obtain the
+state at time $k$. [RecordNodes](../lean/Collatz/RecordNodes.lean)
+proves correctness of this procedure and gives a certificate
+that a height is not exceeded and cannot be reached earlier.
+
+### The 64-bit example
+
+With $k=64,r=9$ the initial three-fall budget and growing
+prefixes leave 37,694 starts. The surviving nodes are checked
+only from time 64 through time 73. The result is
+$$
+ R(64,73)=M(64,73)=14347569155284272339461489915042.
+$$
+Every earlier column is strictly smaller.
+[SixtyFour](../lean/Collatz/SixtyFour.lean) proves attainment from
+$18045084708591108095$ by kernel reduction. The upper check
+uses [one separate native axiom](../lean/record64_verification.txt).
+The [two Python calculations](../research_directions/fall-clock-2026-12-14/records.py)
+also agree. No part of this proof uses the published verification
+of convergence on an initial interval. This is a different
+finite question from verifying convergence through $2^{64}$.
+
+**Open question** Can one systematically compare the surviving
+rows to each other, at costs lower than following all their
+continuations? The prefix count limits this particular list.
+It is not a lower bound on the number of actual record setters.

@@ -126,6 +126,14 @@
     {
       "path": "Collatz/RecordScores.lean",
       "title": "What must be checked on potential record winners?"
+    },
+    {
+      "path": "Collatz/DyadicPair.lean",
+      "title": "The distance to the upper edge follows the minus map"
+    },
+    {
+      "path": "Collatz/BandFilter.lean",
+      "title": "Two tests before following a possible winner"
     }
   ],
   "expected_exercises": [

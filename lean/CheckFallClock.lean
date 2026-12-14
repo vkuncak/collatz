@@ -21,6 +21,11 @@ import Collatz.IntegerScore
 import Collatz.CoefficientSearch
 import Collatz.RecordScores
 import Collatz.SmallScores
+import Collatz.DyadicPair
+import Collatz.BandFilter
+import Collatz.RecordTree
+import Collatz.RecordCount
+import Collatz.RecordNodes
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -255,4 +260,52 @@ import Collatz.SmallScores
 #print axioms Collatz.WordComparison.ExitBy.records
 #print axioms Collatz.WordComparison.scan_sound
 #print axioms Collatz.WordComparison.small_records
+#print axioms Collatz.BandRecord.minus_pos
+#print axioms Collatz.BandRecord.pair_sum
+#print axioms Collatz.BandRecord.companion
+#print axioms Collatz.BandRecord.prefix_ceiling
+#print axioms Collatz.BandRecord.ceiling_scaled
+#print axioms Collatz.BandRecord.parity_pair
+#print axioms Collatz.BandRecord.parity_split
+#print axioms Collatz.BandRecord.by_count
+#print axioms Collatz.BandRecord.order_iff
+#print axioms Collatz.BandRecord.growing_after
+#print axioms Collatz.BandRecord.Room.more
+#print axioms Collatz.BandRecord.room_of_record
+#print axioms Collatz.BandRecord.potential
+#print axioms Collatz.BandRecord.filtered_eq
+#print axioms Collatz.BandRecord.room_iff
+#print axioms Collatz.BandRecord.possible_step
+#print axioms Collatz.BandRecord.lift_counts
+#print axioms Collatz.BandRecord.possible_lift
+#print axioms Collatz.BandRecord.tree_eq
+#print axioms Collatz.BandRecord.mem_starts
+#print axioms Collatz.BandRecord.bestOn_le
+#print axioms Collatz.BandRecord.records_eq
+#print axioms Collatz.BandRecord.late_possible
+#print axioms Collatz.BandRecord.late_starts
+#print axioms Collatz.BandRecord.Growing.slope
+#print axioms Collatz.BandRecord.tree_size
+#print axioms Collatz.BandRecord.starts_size
+#print axioms Collatz.BandRecord.grow_step
+#print axioms Collatz.BandRecord.grow_lift
+#print axioms Collatz.BandRecord.two_lifts
+#print axioms Collatz.BandRecord.total_step
+#print axioms Collatz.BandRecord.paths_first
+#print axioms Collatz.BandRecord.paths_zero
+#print axioms Collatz.BandRecord.paths_step
+#print axioms Collatz.BandRecord.starts_count
+#print axioms Collatz.BandRecord.truncate
+#print axioms Collatz.BandRecord.paths_above
+#print axioms Collatz.BandRecord.row_spec
+#print axioms Collatz.BandRecord.sizeAt_eq
+#print axioms Collatz.BandRecord.child_state
+#print axioms Collatz.BandRecord.node_ok
+#print axioms Collatz.BandRecord.nodes_eq
+#print axioms Collatz.BandRecord.at_cut
+#print axioms Collatz.BandRecord.suffix_bound
+#print axioms Collatz.BandRecord.covers_list
+#print axioms Collatz.BandRecord.Below.weaken
+#print axioms Collatz.BandRecord.certificate_bound
+#print axioms Collatz.BandRecord.certified
 #print axioms Collatz.Modification.count_by_weight

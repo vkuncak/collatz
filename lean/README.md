@@ -60,13 +60,33 @@ a row and proves the checker sound. The separate optional
 See the [dedicated verification](../lean-mathlib/README.md#optional-native-check-for-the-uniform-counter).
 
 ```sh
-lake build Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
+lake build Collatz.RecordNodes Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
 lake env leanchecker -v Collatz.ClockLimits Collatz.EventualShift Collatz.ClockLap
 lake env leanchecker -v Collatz.WordShape Collatz.PeakPosition Collatz.OneClimb
 lake env leanchecker -v Collatz.WordComparison Collatz.PeakRecords Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
+lake env leanchecker -v Collatz.DyadicPair Collatz.BandFilter Collatz.RecordTree Collatz.RecordCount Collatz.RecordNodes
+```
+
+### Checking the 64-bit record
+
+[DyadicPair](Collatz/DyadicPair.lean) pairs a start with a
+negative trajectory. [BandFilter](Collatz/BandFilter.lean)
+and [RecordTree](Collatz/RecordTree.lean) select the starts
+that can still win by a deadline. [RecordCount](Collatz/RecordCount.lean)
+sizes the search before enumerating any starts. The general
+[certificate proof](Collatz/RecordNodes.lean) is in the
+ordinary axiom check above. [SixtyFour](Collatz/SixtyFour.lean)
+checks one witness by kernel reduction. Only its upper check
+needs a native computation. The target is a maximum through
+step 73 on 64-bit starts.
+
+```sh
+lake build Collatz.SixtyFour
+lake env lean Check64.lean | diff -u record64_verification.txt -
+lake env leanchecker -v Collatz.SixtyFour
 ```
 
 ## Counting small cycle values

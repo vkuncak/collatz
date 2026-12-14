@@ -1452,7 +1452,9 @@ covers all fixed powers above one. At one itself the geometric
 argument stops working and the [earlier uniform law](#write-the-time-on-each-entry)
 applies instead.
 
-The distinct power limit and the joint normal law are
-**[NoLean]**. Lean checks the finite power estimates, the
+The [distinct power limit](discovery_sums.md#why-do-cubes-answer-a-question-about-squares)
+and the limiting distribution of time left now have Lean
+proofs. The joint law involving normal fluctuations remains
+**[NoLean]**. Lean also checks the finite power estimates, the
 comparison of words, the shift bound and [both uniform laws
 with the prediction estimate](../lean-mathlib/README.md#biased-parity-words).

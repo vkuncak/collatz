@@ -260,6 +260,30 @@ at its first date exactly once by a word and a copy number.
 at 40 starts and four steps. The [discovery limit](../research_report/discovery_mean.md)
 and positivity threshold are in the Mathlib project.
 
+[WholeLayers](Collatz/WholeLayers.lean) checks the decomposition
+by first date and the examples with 16 and 40 starts. See
+[the sum read backwards](../research_report/discovery_sums.md)
+for the Mathlib proof with a moving cutoff.
+
+[ProfileSums](Collatz/ProfileSums.lean) recovers a discovery
+mean from consecutive profiles. [The analytic proof](../lean-mathlib/README.md#adding-all-the-columns)
+connects this identity to the share of the last column
+and both limits in [PowerLimit](Collatz/PowerLimit.lean).
+
+[ThreeSums](Collatz/ThreeSums.lean) checks the small inverse
+profiles and introduces the [intercept and the omitted tail](../research_report/discovery_sums.md#at-one-there-is-a-common-intercept).
+The series identities and asymptotics are proved with Mathlib.
+
+[FixedRivals](Collatz/FixedRivals.lean) proves that the best
+earlier ratio eventually stops changing on an escaping path.
+[CopyCutoff](Collatz/CopyCutoff.lean) gives a rational rule
+for all periods at once. [CopyPrefix](Collatz/CopyPrefix.lean)
+reduces boundedness to one failure per pair.
+[ScreenRivals](Collatz/ScreenRivals.lean) bounds the required
+sources, lifts the meeting of 31 and 27 in `earlier31`
+and checks the 51-depth plateau for 27.
+See [the argument](../research_report/fixed_copies.md).
+
 The [polynomial formula](../lean-mathlib/README.md#fixed-fall-counts)
 is proved in the separate Mathlib project.
 
@@ -269,7 +293,7 @@ uses Mathlib.
 
 ```sh
 lake build Collatz.RecordNodes Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
-lake build Collatz.VolumeHeight Collatz.IndexRate Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls Collatz.TopFraction Collatz.ZeroDigit Collatz.HiddenDigits Collatz.BlockSources Collatz.MissingValues Collatz.ForcedEnd Collatz.FirstLoss Collatz.InverseLengths Collatz.FirstTime Collatz.ArrivalGaps Collatz.SyracuseCost Collatz.ExactCosts Collatz.LastGap Collatz.FirstCompanion Collatz.BinaryDelays Collatz.DelayedRecords Collatz.RecordCompanion Collatz.PathOrder Collatz.BestSource Collatz.BestProfile Collatz.WordTest Collatz.FreeTest Collatz.WordChoice Collatz.WinnerWord Collatz.WinningColumn Collatz.NewRival Collatz.PairOffset Collatz.WinningMass Collatz.WinningRows Collatz.WaitingRows Collatz.PowerRows Collatz.FirstWinner Collatz.CopyGap Collatz.RisingFloor Collatz.MarginCode Collatz.PartialPeriod Collatz.OnlyVisit Collatz.CornerRule Collatz.DueCopies Collatz.FirstSquares
+lake build Collatz.VolumeHeight Collatz.IndexRate Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls Collatz.TopFraction Collatz.ZeroDigit Collatz.HiddenDigits Collatz.BlockSources Collatz.MissingValues Collatz.ForcedEnd Collatz.FirstLoss Collatz.InverseLengths Collatz.FirstTime Collatz.ArrivalGaps Collatz.SyracuseCost Collatz.ExactCosts Collatz.LastGap Collatz.FirstCompanion Collatz.BinaryDelays Collatz.DelayedRecords Collatz.RecordCompanion Collatz.PathOrder Collatz.BestSource Collatz.BestProfile Collatz.WordTest Collatz.FreeTest Collatz.WordChoice Collatz.WinnerWord Collatz.WinningColumn Collatz.NewRival Collatz.PairOffset Collatz.WinningMass Collatz.WinningRows Collatz.WaitingRows Collatz.PowerRows Collatz.FirstWinner Collatz.CopyGap Collatz.RisingFloor Collatz.MarginCode Collatz.PartialPeriod Collatz.OnlyVisit Collatz.CornerRule Collatz.DueCopies Collatz.FirstSquares Collatz.WholeLayers Collatz.ProfileSums Collatz.ThreeSums Collatz.FixedRivals Collatz.CopyCutoff Collatz.CopyPrefix Collatz.ScreenRivals
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
@@ -278,7 +302,7 @@ lake env leanchecker -v Collatz.WordShape Collatz.PeakPosition Collatz.OneClimb
 lake env leanchecker -v Collatz.WordComparison Collatz.PeakRecords Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
 lake env leanchecker -v Collatz.DyadicPair Collatz.BandFilter Collatz.RecordTree Collatz.RecordCount Collatz.RecordNodes
 lake env leanchecker -v Collatz.AboveBand Collatz.FirstRows Collatz.NewStates Collatz.FirstBand Collatz.VolumeHeight Collatz.SameRate Collatz.IndexRate
-lake env leanchecker -v Collatz.InverseProfile Collatz.ProfileVolume Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls Collatz.TopFraction Collatz.ZeroDigit Collatz.HiddenDigits Collatz.BlockSources Collatz.MissingValues Collatz.ForcedEnd Collatz.FirstLoss Collatz.InverseLengths Collatz.FirstTime Collatz.ArrivalGaps Collatz.SyracuseCost Collatz.ExactCosts Collatz.LastGap Collatz.FirstCompanion Collatz.BinaryDelays Collatz.DelayedRecords Collatz.RecordCompanion Collatz.PathOrder Collatz.BestSource Collatz.BestProfile Collatz.WordTest Collatz.FreeTest Collatz.WordChoice Collatz.WinnerWord Collatz.WinningColumn Collatz.NewRival Collatz.PairOffset Collatz.WinningMass Collatz.WinningRows Collatz.WaitingRows Collatz.PowerRows Collatz.FirstWinner Collatz.CopyGap Collatz.RisingFloor Collatz.MarginCode Collatz.PartialPeriod Collatz.OnlyVisit Collatz.CornerRule Collatz.DueCopies Collatz.FirstSquares
+lake env leanchecker -v Collatz.InverseProfile Collatz.ProfileVolume Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls Collatz.TopFraction Collatz.ZeroDigit Collatz.HiddenDigits Collatz.BlockSources Collatz.MissingValues Collatz.ForcedEnd Collatz.FirstLoss Collatz.InverseLengths Collatz.FirstTime Collatz.ArrivalGaps Collatz.SyracuseCost Collatz.ExactCosts Collatz.LastGap Collatz.FirstCompanion Collatz.BinaryDelays Collatz.DelayedRecords Collatz.RecordCompanion Collatz.PathOrder Collatz.BestSource Collatz.BestProfile Collatz.WordTest Collatz.FreeTest Collatz.WordChoice Collatz.WinnerWord Collatz.WinningColumn Collatz.NewRival Collatz.PairOffset Collatz.WinningMass Collatz.WinningRows Collatz.WaitingRows Collatz.PowerRows Collatz.FirstWinner Collatz.CopyGap Collatz.RisingFloor Collatz.MarginCode Collatz.PartialPeriod Collatz.OnlyVisit Collatz.CornerRule Collatz.DueCopies Collatz.FirstSquares Collatz.WholeLayers Collatz.ProfileSums Collatz.ThreeSums Collatz.FixedRivals Collatz.CopyCutoff Collatz.CopyPrefix Collatz.ScreenRivals
 ```
 
 ### Checking the 64-bit record

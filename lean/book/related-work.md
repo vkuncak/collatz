@@ -364,6 +364,18 @@ best ratio of their multipliers can improve while the path
 continues to win. Controlling the probability of any
 improvement gives a [discrete limiting law](results.html#r-ratio-atoms).
 
+[Chapter 23](Chapter23.html) asks what happens at **one
+fixed start** as the deadline grows. Compare the component
+argument of [Alhawarat and Schimmelpfennig](cite:alhawaratSchimmelpfennig2026costs)
+and the finite comparisons of [152](cite:mahler2026ballot) and
+[167](cite:weaver2026ballot). A [bound for simple high paths](results.html#r-arc-charge)
+leaves finitely many relevant earlier competitors on an escaping
+trajectory. Each has just one possible time offset. This yields
+[exact stabilization](results.html#r-fixed-ratio) and a
+[simultaneous cutoff](results.html#r-fixed-cutoff) for all
+numbers of periods. The proof works for fixed integers without
+any random-word assumption.
+
 The [discovery limit](results.html#r-discovery-mean) links
 this law to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of
@@ -371,7 +383,18 @@ rise odds $3^s$ exactly. Compare the multiplier models of
 of mixing by [Tao](cite:tao2022). Our finite average weights
 each height once at its first date across a table. The positive
 limit for that layer starts above $s_*\approx0.4881$, while
-the scale itself starts growing above one.
+the scale itself starts growing above one. The
+[finite identity](results.html#r-profile-series) counts the
+same total by inverse residues or by first appearances.
+It yields [the share of the final column](results.html#r-power-limit)
+in the actual table for every fixed power above one, even
+with a fixed fraction of a binary period. The same argument
+gives a [constant term at power one](results.html#r-sum-intercept)
+and a [signed tail below one](results.html#r-omitted-tail).
+The calculation of the [waiting-time moment](results.html#r-rejection-date)
+uses elementary summation by parts. The identification of
+that moment with a correction for sums of distinct heights
+depends on controlling repeated visits in the table.
 
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)

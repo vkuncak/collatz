@@ -15,11 +15,116 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 14 December 2026 · Closing review of PR #73
+
+[PR #73](https://github.com/vkuncak/collatz/pull/73) ends with
+[Chapter 23](lean/book/Chapter23.html). The [reading path](lean/book/README.md#reading-path-from-records-to-discoveries)
+starts with records and ends with two appearances of 242.
+The [small reproducible checks](research_directions/discovery-sums-2026-12-14/review.py)
+compare direct iteration, inverse branches and parity words.
+The print edition is a fallback generated from the same
+book. HTML and Lean are authoritative.
+
+### Keep the three questions together
+
+1. **Height and time.** For $M(k,t)$ keep the $k$-bit band
+   and exactly $t$ shortcut steps. For the maximum through
+   time $t$, keep the attaining time and row. With a fall
+   budget compare [both clocks](guide/fall_clock.md).
+   An inverse bound can miss the [unique peak from 27](guide/corner_records.md).
+   An estimate that loses only a few rows may lose the one
+   we need. Investigate how changes of the maximizing row
+   relate to new meetings.
+2. **How much of the table is new?** The [two finite expressions](research_report/discovery_sums.md#an-exact-identity-at-every-depth)
+   agree exactly. The estimate for an actual table has a
+   separate error. At $s=2$ the last column has limiting
+   share $1/5$. At $s=1$ there is a common intercept, and
+   below one a second threshold governs the remainder.
+   The next analytic target is the first nonzero correction
+   at $s_*$, with the error from the actual starting grid
+   kept separate. The joint fluctuation law still has a
+   written proof.
+3. **One orbit.** For boundedness it is necessary and
+   sufficient to find [one failure per pair](research_report/fixed_copies.md#one-finite-failure-per-pair).
+   Both the low part $x>0$ and the number of periods $M>0$
+   are fixed before the depth is chosen. The example
+   [from 27 and 31](guide/fixed_copies.md#who-got-there-first)
+   shows how an earlier rival rules out whole families.
+   It also shows why fifty unchanged answers are insufficient.
+   Nontrivial cycles are a separate question. Keep the
+   [landing approach](guide/README.md#where-to-start)
+   for that obligation.
+
+### What to try on the next branch
+
+Start with the third question. A competitor that matches
+the best multiplier lies below the target divided by that
+multiplier. Can we bound this quotient in terms of $x$
+at every deadline? Use a shortest arrival from an initial
+interval and the [simple high path estimate](lean/Collatz/ArcBudget.lean).
+Then separate the number of possible rivals from the number
+of times the best rival can change and from how late a
+change can occur. If a finite pool is available, ask what
+an escaping component would have to supply in each large
+range of starting numbers. Any such representative has a
+common future. It need not preserve the original starting
+band, the elapsed time or the maximum.
+
+No series of refinements of one constant is in progress.
+
+## 14 December 2026 · How discoveries add up
+
+[PR #72](https://github.com/vkuncak/collatz/pull/72) was merged
+at `70b0fea669c1c290710e58a88d4f04fab0a43301`. The tree is identical
+to the reviewed head `36d1c260eaae55b0a076b0c965ca6a31aacef040`.
+Its [check](https://github.com/vkuncak/collatz/actions/runs/49400858721)
+and [deployment](https://github.com/vkuncak/collatz/actions/runs/49401320588)
+passed. All 30 public files matched the staged site byte for
+byte, including the PDF pinned to `b926ac1`. The merge review
+covered 53 core and 101 Mathlib modules. A single batch of all
+Mathlib modules exceeded the local resource budget. Sequential
+kernel replay with Lean's `replayFromImports` covered the full
+list. Both clock receipts matched.
+
+[PR #73](https://github.com/vkuncak/collatz/pull/73) uses the branch
+`research/discovery-sums-2026-12-14` from that merge. [The new log](research_directions/discovery-sums-2026-12-14/README.md)
+follows the [three research questions](#three-different-questions).
+The [whole-table comparison](research_report/discovery_sums.md)
+now proves the target from [the closing review](#next-investigation).
+See the [worked example](guide/discovery_sums.md) and
+[Lean inventory](lean-mathlib/README.md#adding-all-the-columns).
+The current receipts cover 1,145 core and 1,922 Mathlib queries.
+
+[The finite identity](research_report/discovery_sums.md#an-exact-identity-at-every-depth)
+connects the first appearances in Chapter 22 to the profile
+in Chapter 13. Chapter 14's limit for squares and cubes and
+the last column's share of one fifth now have Lean proofs.
+The joint limit involving normal fluctuations is still written.
+
+[At one](research_report/discovery_sums.md#at-one-there-is-a-common-intercept)
+we now have $J_1=\gamma K$ and a positive limiting intercept.
+It equals half the first moment of the finite rejection dates
+from a nested interval experiment. [Below one](guide/discovery_sums.md#which-power-changes-what)
+the signed error reveals the smaller threshold at $s_*$.
+These are results about whole tables.
+
+[Chapter 23](lean/book/Chapter23.html) returns to one fixed
+integer. The [rational cutoff](research_report/fixed_copies.md)
+settles the comparison for all numbers of periods at once.
+[Insert zeros](guide/fixed_copies.md) between two binary blocks.
+If every fixed pair ever loses a race then every orbit is bounded.
+For $x=27$ the cutoff $8/9$ persists for 51 steps before the
+word loses. This is a conditional test for boundedness. It
+does not supply the universal failure or exclude cycles.
+
+The [next branch](#what-to-try-on-the-next-branch) takes up
+the question of an effective bound on the rival starts.
+
 ## 14 December 2026 · Closing review of PR #72
 
 [PR #72](https://github.com/vkuncak/collatz/pull/72) ends with
-[Chapter 22](lean/book/Chapter22.html). Keep the release head
-fixed for review and put further work on one new PR.
+[Chapter 22](lean/book/Chapter22.html). The release head
+was kept fixed for review.
 [The research log](research_directions/isolated-peaks-2026-12-14/README.md)
 records the checkpoints. For a short tour see
 [the reading path](lean/book/README.md#reading-path-from-records-to-discoveries).

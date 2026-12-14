@@ -807,6 +807,46 @@ lake build CollatzAnalysis.DiscoveryMean
 lake env leanchecker -v CollatzAnalysis.CopyGrid CollatzAnalysis.GridCount CollatzAnalysis.CutCurve CollatzAnalysis.GridPowers CollatzAnalysis.MovingGrid CollatzAnalysis.DiscoveryMean
 ```
 
+## Adding all the columns
+
+[The report](../research_report/discovery_sums.md) and
+[guide](../guide/discovery_sums.md) explain the normalization.
+[WideLayer](CollatzAnalysis/WideLayer.lean) controls the error
+for any one column by the reciprocal of the number of binary
+periods. [BackwardSum](CollatzAnalysis/BackwardSum.lean)
+gives the reusable `weighted_backward` lemma.
+[WholeComparison](CollatzAnalysis/WholeComparison.lean)
+applies it in `CollatzAnalysis.Survival.table_comparison` for
+every fixed positive exponent.
+
+[GrowingTotal](CollatzAnalysis/GrowingTotal.lean) proves
+`total_above`, `through_fraction` and `last_fifth`.
+[PowerPrimitive](CollatzAnalysis/PowerPrimitive.lean)
+estimates sums at fixed depth. [ProfileIdentity](CollatzAnalysis/ProfileIdentity.lean)
+uses that estimate to prove `profile_series` at every depth.
+Its `square_total` and `cube_profile` give the limits from
+[Chapter 14](../lean/Collatz/PowerLimit.lean) for the core
+definitions. The joint normal fluctuations still have a
+[written proof](../research_report/power_limit.md#the-clock-and-the-height-together).
+
+[CalibratedSlope](CollatzAnalysis/CalibratedSlope.lean)
+proves `first_slope` and `tail_by_discovery`.
+[ColumnIntercept](CollatzAnalysis/ColumnIntercept.lean)
+gives `total_intercept` with the model error in `intercept_rate`.
+[RejectionDate](CollatzAnalysis/RejectionDate.lean) identifies
+twice the constant as a first moment in `rejection_moment`.
+The general sequence bound in
+[DiscountTail](CollatzAnalysis/DiscountTail.lean) supplies the
+lower powers in [BelowOne](CollatzAnalysis/BelowOne.lean),
+especially `total_tail`.
+
+```sh
+lake build CollatzAnalysis.RejectionDate CollatzAnalysis.BelowOne
+lake env leanchecker -v CollatzAnalysis.WideLayer CollatzAnalysis.BackwardSum CollatzAnalysis.WholeComparison
+lake env leanchecker -v CollatzAnalysis.GrowingTotal CollatzAnalysis.PowerPrimitive CollatzAnalysis.ProfileIdentity
+lake env leanchecker -v CollatzAnalysis.CalibratedSlope CollatzAnalysis.ColumnIntercept CollatzAnalysis.RejectionDate CollatzAnalysis.DiscountTail CollatzAnalysis.BelowOne
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

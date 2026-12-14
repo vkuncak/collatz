@@ -22,7 +22,7 @@ The answer below is yes. Two ideas make the proof work.
    uniform. This holds even after reading any fixed prefix.
    One source per word is enough.
 
-## Statement and scope [NoLean]
+## Statement and scope
 
 Let $T(x)=x/2$ at even $x$ and $(3x+1)/2$ at odd $x$. Put
 
@@ -54,6 +54,15 @@ partial periods. In particular $W_2(2^t,t)/10^t\to L_2$.
 The [finite bounds](fall_clock.md#squares-and-the-contribution-of-the-maximum)
 give $1/50\le L_2\le 5$.
 
+The [formal proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share)
+also gives the inverse profile limit, the geometric law for
+time left and an explicit expression $L_p=J_p/(1-\alpha^{-1})$.
+It counts first discoveries directly. The original argument
+below uses an assignment of words which can ignore the time
+of first discovery.
+
+### Joint distribution of height and time [NoLean]
+
 Give $y$ probability $y^p/W_p(N,t)$, and write $J(y)$ for
 its **first** column anywhere. Zero has probability zero.
 There is a stronger statement. For each fixed integer $d\ge0$
@@ -75,7 +84,8 @@ when the sampling rule is fixed in advance.
 
 [The separate one-column theorem](discovery_mean.md) now
 has a Lean proof for every $p>0$, with an exact positivity
-threshold. The whole-table and joint limits here have written proofs. [The finite bounds](../lean-mathlib/CollatzAnalysis/ThreeClocks.lean)
+threshold. The joint limit involving normal fluctuations is
+still a written proof. [The finite bounds](../lean-mathlib/CollatzAnalysis/ThreeClocks.lean)
 and the word lemmas identified below have Lean proofs.
 [The uniformity proof in Lean](biased_sources.md) also handles
 arbitrarily long prescribed prefixes and cutoffs chosen after

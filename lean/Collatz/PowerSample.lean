@@ -124,7 +124,7 @@ See [the bound for other powers](results.html#r-few-powers).
 
 These bounds leave room for variation from one length
 to the next. We will now see [why the ratio converges](results.html#r-power-limit).
-The last step of that argument has a written proof.
+[Chapter 22](Chapter22.html) gives the proof via discovery times.
 -/
 
 end Collatz.FirstRows

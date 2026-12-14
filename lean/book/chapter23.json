@@ -1,0 +1,27 @@
+{
+  "chapter": 23,
+  "title": "Can a fixed copy keep making first appearances?",
+  "subtitle": "Fix the low bits, lengthen the word and compare all the copies at once.",
+  "modules": [
+    {
+      "path": "Collatz/FixedRivals.lean",
+      "title": "A finite set of earlier rivals"
+    },
+    {
+      "path": "Collatz/CopyCutoff.lean",
+      "title": "A cutoff for all copies at once"
+    },
+    {
+      "path": "Collatz/CopyPrefix.lean",
+      "title": "A failure lasts forever"
+    },
+    {
+      "path": "Collatz/ScreenRivals.lean",
+      "title": "Fifty-one depths from one small check"
+    }
+  ],
+  "expected_exercises": [
+    "23.1",
+    "23.2"
+  ]
+}

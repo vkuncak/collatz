@@ -486,4 +486,25 @@
 'Collatz.ResidueProduct.source_join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.ResidueProduct.source_example' does not depend on any axioms
 'Collatz.FirstRows.squares_and_cubes' does not depend on any axioms
+'Collatz.Neighbors.four_five' does not depend on any axioms
+'Collatz.Neighbors.Met.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.met_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.Met.later' depends on axioms: [propext]
+'Collatz.Neighbors.two_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.same_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.quiet_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.quiet_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.same_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.mod_digit' depends on axioms: [propext]
+'Collatz.Neighbors.read_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.parity_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.Quiet.congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.cancel_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.Quiet.equal_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.square_scale' depends on axioms: [propext]
+'Collatz.Neighbors.banked_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.square_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.product_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.three_rounds' does not depend on any axioms
+'Collatz.Neighbors.eight_pairs' does not depend on any axioms
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

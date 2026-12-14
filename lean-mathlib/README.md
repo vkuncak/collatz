@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [937 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,011 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -358,6 +358,30 @@ See [the statements, parameters and comparison with hashing](../research_report/
 ```sh
 lake build CollatzAnalysis.EndpointUniform
 lake env leanchecker -v CollatzAnalysis.FiniteLaw CollatzAnalysis.RiseMixing CollatzAnalysis.RiseRate CollatzAnalysis.CircleAverages CollatzAnalysis.CircleSmooth CollatzAnalysis.CirclePairs CollatzAnalysis.OddMultiplier CollatzAnalysis.SourceWindow CollatzAnalysis.PredictSource CollatzAnalysis.SourceUniform CollatzAnalysis.EndpointUniform
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Products of neighboring heights
+
+[NeighborMass](CollatzAnalysis/NeighborMass.lean) defines three finite sums.
+[QuietCount](CollatzAnalysis/QuietCount.lean) bounds the number
+of unresolved pairs that keep choosing equal parities.
+[NeighborLimit](CollatzAnalysis/NeighborLimit.lean) proves a
+common limit and an interval for gap one.
+[UniformSquare](CollatzAnalysis/UniformSquare.lean) and
+[FrozenRows](CollatzAnalysis/FrozenRows.lean) prove convergence of
+the squared height contribution from balanced meetings up to
+a fixed time. [HeightProducts](CollatzAnalysis/HeightProducts.lean)
+uses this for the actual product limits (`Pairs.cross_limit` and
+`Pairs.neighbors`). [NeighborDifferences](CollatzAnalysis/NeighborDifferences.lean)
+computes the limit for squared differences and
+[NeighborExamples](CollatzAnalysis/NeighborExamples.lean) states
+both results for the executable functions in Chapter 15.
+See [the report](../research_report/neighbor_heights.md).
+
+```sh
+lake build CollatzAnalysis.NeighborExamples
+lake env leanchecker -v CollatzAnalysis.NeighborMass CollatzAnalysis.QuietCount CollatzAnalysis.NeighborLimit CollatzAnalysis.UniformSquare CollatzAnalysis.FrozenRows CollatzAnalysis.HeightProducts CollatzAnalysis.NeighborDifferences CollatzAnalysis.NeighborExamples
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

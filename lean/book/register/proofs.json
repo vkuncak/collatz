@@ -179,5 +179,13 @@
   {"ids":"N174","lean":"CollatzAnalysis.Mixing.predict_binary CollatzAnalysis.Mixing.prediction_uniform","related":"predict-source"},
   {"ids":"N175","lean":"CollatzAnalysis.Mixing.solve_step CollatzAnalysis.Mixing.pair_exact CollatzAnalysis.Mixing.deviation_bound CollatzAnalysis.Mixing.smooth","related":"source-pairs"},
   {"ids":"N176","lean":"CollatzAnalysis.Mixing.energy_drop CollatzAnalysis.Mixing.walk_bound","related":"rise-mixing"},
-  {"ids":"N177","partial":"CollatzAnalysis.Mixing.predict_binary","detail":"The explicit error bound is in Lean. The asymptotic choice of block lengths is written.","related":"shrinking-source"}
+  {"ids":"N177","partial":"CollatzAnalysis.Mixing.predict_binary","detail":"The explicit error bound is in Lean. The asymptotic choice of block lengths is written.","related":"shrinking-source"},
+  {"ids":"N178","related":"neighbor-products","lean":"CollatzAnalysis.Pairs.cross_limit CollatzAnalysis.Pairs.cross_exact CollatzAnalysis.Pairs.neighbor_ratios CollatzAnalysis.Pairs.rho_zero"},
+  {"ids":"N179","related":"neighbor-differences","lean":"CollatzAnalysis.Pairs.changes_exact CollatzAnalysis.Pairs.changes_bounds CollatzAnalysis.Pairs.adjacent_difference"},
+  {"ids":"N180","related":"balanced-pair","lean":"Neighbors.two_lifts Neighbors.Met.lift Neighbors.Met.later"},
+  {"ids":"N181","related":"pair-factor","lean":"Neighbors.product_step CollatzAnalysis.Pairs.mass_step"},
+  {"ids":"N182","related":"quiet-rows","lean":"CollatzAnalysis.Pairs.code_inj CollatzAnalysis.Pairs.unresolved_card CollatzAnalysis.Pairs.residue_small"},
+  {"ids":"N183","related":"neighbor-brackets","lean":"CollatzAnalysis.Pairs.bracket CollatzAnalysis.Pairs.upper_limit CollatzAnalysis.Pairs.lower_limit CollatzAnalysis.Pairs.adjacent_bounds"},
+  {"ids":"N184","related":"column-square","lean":"CollatzAnalysis.Pairs.frozen_limit CollatzAnalysis.Pairs.one_column"},
+  {"ids":"N185","related":"neighbor-numbers"}
 ]

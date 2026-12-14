@@ -85,3 +85,29 @@ This allows estimating the biased weight of starts strictly
 below $2^t/t^\lambda$ for small positive $\lambda$. To extend
 the result to the first occurrence of each value, control
 late changes to the threshold from competing words.
+
+## Neighboring heights
+
+[The guide](../../guide/neighbor_heights.md) asks how close the
+sum of adjacent products is to the sum of squares. This time
+use a **single column** $t$ and all $2^t$ starts with repetitions.
+The normalized product limit for each fixed gap $d$ equals
+the probability of a balanced meeting for parity letters with
+rise probability $9/10$. The [proof](../../research_report/neighbor_heights.md)
+combines the earlier synchronization question, the product
+of two slope factors and the uniform endpoint law. See
+[the Lean proof inventory](../../lean-mathlib/README.md#products-of-neighboring-heights).
+
+```sh
+python3 -I -S neighbors.py | diff -u neighbors.txt -
+```
+
+[The integer script](neighbors.py) compares weighted pairs on
+the complete binary tree with a calculation using the exponent
+gap and signed offset. All 216 tests agree. The [output](neighbors.txt)
+reports enclosures of the limit through 64 steps with at most
+2,000 retained unresolved states. When we discard a state,
+keep its full possible contribution in the upper bound.
+The factor 1/3 from the endpoint law cancels in the ratio.
+The numerical bounds from this script are separate from
+the three-step bounds proved in Lean.

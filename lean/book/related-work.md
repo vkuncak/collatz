@@ -258,6 +258,24 @@ shortcut time and equal odd count. [Chapter 9](results.html#r-best)
 instead fixes the balance $2h-t$ for $h$ rises in $t$ steps.
 We compare time first and break ties by the start.
 
+[Gao's question](cite:gao1993) and the
+[formalized density theorem of Said Duran](cite:said2026gao)
+concern the ordinary clock. On the shortcut clock
+[Leen, Theorem A and Lemma 2.3](cite:leen2026synchronization)
+uses balanced meetings, meaning equal outputs and equal rise
+counts. The manuscript gives a sharp tail of order $1/\sqrt t$
+under fair binary digits. Our [earlier result for affine pairs](statements.html#guide-D10)
+includes all fixed gaps.
+
+[Chapter 15](results.html#r-neighbor-products) weights each
+starting class with $h$ rises by $9^h/10^t$. We get that
+weight by squaring the slope numerator. The probability
+of ever meeting in balance under this rule equals the
+limiting ratio of the sum of neighboring products to the
+sum of squares. [The limit for squared differences](results.html#r-neighbor-differences)
+shows why the exceptional pairs still matter even though
+their fraction by count tends to zero.
+
 For [first arrivals](results.html#r-new-states) from an interval we
 allow **all** times and odd counts. Count each endpoint once, even
 when several histories or a cycle revisit it. The elementary

@@ -123,5 +123,10 @@
     "id":"summit","chapter":14,"title":"How many values lie near the maximum?",
     "report":"","guide":"",
     "intro":"For $2^t$ starts and $t$ shortcut steps the largest entry is $3^t-1$. Count each distinct value once, at its first appearance. Use a cutoff that is itself a power of three. The [three largest entries](results.html#r-top-three) occur on the same row. For a lower cutoff count some [separate paths](results.html#r-band-count), then bound how much earlier columns can add."
+  },
+  {
+    "id":"neighbors","chapter":15,"title":"Products of neighboring heights",
+    "report":"","guide":"",
+    "intro":"Fix the number $t$ of shortcut steps and take every start $0\\le x<2^t$. Compare the two heights at $x$ and $x+d$ without wrapping the second start. [Most neighbors agree](statements.html#guide-D10) when all rows count equally. The [product limit](results.html#r-neighbor-products) and [squared differences](results.html#r-neighbor-differences) tell us what the exceptions contribute. A balanced meeting means agreement of both heights and rise counts (`Neighbors.Met`)."
   }
 ]

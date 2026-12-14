@@ -56,6 +56,10 @@ import Collatz.PowerSample
 import Collatz.PrefixOrder
 import Collatz.SourceDigits
 import Collatz.PowerLimit
+import Collatz.BalancedRows
+import Collatz.QuietRows
+import Collatz.PairWeights
+import Collatz.HeightNeighbors
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -545,4 +549,25 @@ import Collatz.PowerLimit
 #print axioms Collatz.ResidueProduct.source_join
 #print axioms Collatz.ResidueProduct.source_example
 #print axioms Collatz.FirstRows.squares_and_cubes
+#print axioms Collatz.Neighbors.four_five
+#print axioms Collatz.Neighbors.Met.lift
+#print axioms Collatz.Neighbors.met_mod
+#print axioms Collatz.Neighbors.Met.later
+#print axioms Collatz.Neighbors.two_lifts
+#print axioms Collatz.Neighbors.same_lift
+#print axioms Collatz.Neighbors.quiet_step
+#print axioms Collatz.Neighbors.quiet_lift
+#print axioms Collatz.Neighbors.same_next
+#print axioms Collatz.Neighbors.mod_digit
+#print axioms Collatz.Neighbors.read_bit
+#print axioms Collatz.Neighbors.parity_prefix
+#print axioms Collatz.Neighbors.Quiet.congruent
+#print axioms Collatz.Neighbors.cancel_common
+#print axioms Collatz.Neighbors.Quiet.equal_counts
+#print axioms Collatz.Neighbors.square_scale
+#print axioms Collatz.Neighbors.banked_le
+#print axioms Collatz.Neighbors.square_step
+#print axioms Collatz.Neighbors.product_step
+#print axioms Collatz.Neighbors.three_rounds
+#print axioms Collatz.Neighbors.eight_pairs
 #print axioms Collatz.Modification.count_by_weight

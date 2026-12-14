@@ -103,6 +103,37 @@ control of the new competitors. In parallel as a mathematical
 goal, use the uniform laws for the Lean proof of the distinct
 power limit. No constant refinement sequence is active.
 
+[The uniform laws](https://github.com/vkuncak/collatz/commit/9a4655076f572c194dfbcf0df75fe3e12bc20a36)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49305970999).
+
+### Neighboring heights
+
+[The product theorem](research_report/neighbor_heights.md) and
+[Chapter 15](lean/book/chapter15.json) use all starts below $2^t$
+and a **single** column at time $t$. For fixed $d\ge0$ the sum
+of products of heights at starts $x,x+d$ divided by the sum of
+squares tends to the probability $\rho(d)$ of a balanced
+meeting under independent rise choices with probability $9/10$.
+The second start can lie outside the interval. The ratio of
+adjacent squared differences to squares tends to $2(1-\rho(1))$.
+Almost all neighboring outputs agree by the earlier written
+density theorem. The rare disagreements matter greatly by
+height. The product and difference limits have Lean proofs,
+including $0.009\le\rho(1)\le0.128$. The [integer calculation](research_directions/power-clocks-2026-12-14/neighbors.txt)
+gives $0.099050\le\rho(1)\le0.099257$ [NoLean].
+The two refreshed audits cover 510 core and 1,011 Mathlib
+axiom queries. These results concern correlations across rows
+and give no new descent bound.
+
+**Priority reassessment.** Study the dependence on the gap.
+Can a single row meet many different neighbors under this bias?
+A bound on the sum over gaps would tell us whether large heights
+typically occur in groups. Also use the loss at disagreements
+to control competitors arriving late in the distinct power
+calculation. Keep the question about actual heights separate
+from one about slope factors. No constant refinement sequence
+is active.
+
 ## 14 December 2026 · How many high values appear by a deadline?
 
 The user merged [#69](https://github.com/vkuncak/collatz/pull/69)

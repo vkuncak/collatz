@@ -494,3 +494,138 @@ $8/3$. In the usual loop the rate is exactly two.
 characterization, including the strict upper bound on the
 rate $\log_{3/2}3$. There is no bound here on the period or
 the start of the eventual regime.
+
+## The cost of the order of a word
+
+Fix $y_i=T^i x$ for $0\le i\le n$, $x>0$. Write $z=y_n$,
+$Y=\max_i y_i$, $h_i$ for the number of rises in the first $i$
+steps, $H=h_n$, $E=n-H$, $\kappa=\log_2 3$ and $\alpha=\kappa-1$.
+At cut $i$ put $b_i=i-h_i$, $g_i=H-h_i$. Measure distance from
+a word of rises followed by falls by
+$$
+ d=\min_i(b_i+g_i)=H-\max_i(2h_i-i),\qquad
+ \delta=\min_i(b_i+\alpha g_i)=\alpha H-\max_i(\kappa h_i-i).
+$$
+The first distance is the Hamming distance to the binary language
+$1^*0^*$. Its balance maximum is the same statistic used for
+[record returns](../lean/Collatz/Record.lean). For the second
+distance each mistake costs the change in the log multiplier.
+In particular $\alpha d\le\delta\le d$.
+
+For **any** cut, both ratios
+$$
+ \frac{2^E z}{y_i},\qquad
+ \frac{(3/2)^H(x+1)}{y_i+1}
+$$
+lie in $[(3/2)^{b_i+g_i},2^{b_i+g_i}]$. In the first ratio
+the tail halvings cancel. Each remaining rise multiplies by
+$(3+1/y_j)/2$ and each earlier fall leaves a factor two. In
+the second, each prefix rise cancels. Each earlier fall has
+factor $2(y_j+1)/(y_j+2)$ with $y_j\ge2$ and each remaining
+rise contributes $3/2$. Take the lower bound at the actual
+peak and the upper bound at a cheapest cut. Both ratios with
+$y_i$ replaced by $Y$ lie in $[(3/2)^d,2^d]$. Multiplying
+with weights $\alpha,1$ in the displayed order gives
+$$
+ \kappa\alpha d\le
+ \log_2\frac{(x+1)(3/2)^n z^\alpha}{(Y+1)Y^\alpha}
+ \le\kappa d .
+$$
+
+[WordShape](../lean/Collatz/WordShape.lean) proves the integer
+inequalities and [PeakLoss](../lean-mathlib/CollatzAnalysis/PeakLoss.lean)
+the logarithmic statement (`time_loss` and `zero_iff`). The
+time-only sharp envelope controls a state at time $n$. Here
+the endpoints and duration control the **largest intermediate
+state**, including when the endpoint is one. Equivalently the
+elapsed time exceeds
+$\log_{3/2}((Y+1)/(x+1))+\log_2(Y/z)$ by between $\kappa d$
+and $\kappa d/\alpha$ steps.
+
+### Sharpness of the cost per change [NoLean]
+
+Both coefficients are best possible over finite positive walks.
+For $m\ge1$ start at $x=2^m(2^h-1)$, halve $m$ times and
+rise $h$ times to $z=3^h-1$. Then $d=\min(m,h)$. If $h=m$,
+$Y=x$ and the two ratios divided by $(3/2)^m$ tend to one.
+If $h=2m$, $Y=z$ and both ratios divided by $2^m$ tend to one.
+Indeed $2^m(2^m-1)\ge3^m-1$ by the geometric sum formula
+(or induction), and $3^{2m}-1>2^m(2^{2m}-1)$. Taking logs
+and dividing by $m$ yields the two limits. These are sharpness
+examples with variable endpoint. They do not prove optimality
+under a first-arrival condition.
+
+### Which paths attain zero loss?
+
+Either exact prediction, or zero log loss, forces $d=0$.
+There are $H$ rises followed by $E$ falls, and $P=H$ is the
+first peak time. For $z=1$ this means
+$3^H(x+1)=2^H(2^E+1)$. Conversely, coprimality forces a full
+run of $H$ rises followed by $E$ halvings. For $H=0$ the
+start is $2^E$. For $H>0$ the allowed values are exactly
+$E=3^{H-1}(2m+1)$ for $m\ge0$. Square $2^E\equiv-1\bmod3^H$
+and use the order $2\cdot3^{H-1}$, then exclude even multiples
+of $3^{H-1}$. For sufficiency, cube the congruence inductively
+and take odd powers. Each pair gives one start with $x+1\ge2^H$.
+This is a first hit for $x>1$. The pair $(H,E)=(1,1)$ gives
+a return from one. The elementary lifting argument reuses
+[Extremal.order](../lean/Collatz/Extremal.lean). The correspondence
+and first hit are in [OneClimb](../lean/Collatz/OneClimb.lean).
+
+### Peak time and weighted distance
+
+Write $C,P,A$ for the first maximizers of $U_i=3^{h_i}/2^i$,
+$y_i$ and $2h_i-i$. The multiplier maximum is unique since
+$2^u\ne3^v$ for $u>0$. From each $i<C$, the multiplier to
+$C$ exceeds one. After $A$, even doubling at every rise
+cannot beat $y_A$. Therefore
+$$
+          C\le P\le A,\qquad H-d/\alpha\le P\le H+d.
+$$
+For the latter use $A=H+b_A-g_A$. At an early peak $P<H$
+there are at least $H-P$ mistakes, giving
+$(3/2)^{H-P}\le 2^d$. [PeakPosition](../lean/Collatz/PeakPosition.lean)
+proves the bracket, this power inequality, the integer version
+$P\ge H-2d$, and the examples $(C,P,A)=(2,29,36)$ from 387
+and $(45,45,45)$ from 27.
+
+Dropping the positive corrections up to $C$ and after $P$ gives
+$$
+ xU_C\le Y\le zU_P/U_n\le z U_C/U_n .
+$$
+Let $r=\log_2(z/(xU_n))$. With $\ell=\log_2$, the two forms
+of the weighted estimate are
+$$
+ 0\le\ell Y-\ell x-\alpha H+\delta\le r,\qquad
+ -\alpha r\le \kappa(\ell Y+\delta)-\ell x-\alpha(n+\ell z)\le r.
+$$
+The second expression eliminates $H$ using $\kappa H=n+\ell z-\ell x-r$.
+The [Mathlib development](../lean-mathlib/CollatzAnalysis/PeakLoss.lean)
+proves both, and gives $r<1000$ for a simple segment. Even
+with repetition the **first** expression is always less than
+1000, by applying the simple-segment bound through the first
+peak. This constant is a convenient uniform bound. For first
+arrival at 1, the [external delay input](../research_directions/fall-clock-2026-12-14/RESIDUE.md)
+instead gives $r<\log_2(4/3)$. Neither that input nor any
+convergence assumption occurs in the Lean peak theorems.
+
+### A score computable block by block
+
+For two words $u,v$ use $H(v)$ for the rises in the second
+and $E(u)$ for the falls in the first. With cost $\lambda$
+per misplaced rise and one per misplaced fall, the minimum
+satisfies
+$$
+ d_\lambda(uv)=\min(d_\lambda(u)+\lambda H(v),E(u)+d_\lambda(v)).
+$$
+This follows by placing the cut in each piece in turn.
+`WordShape.distance_add` proves $\lambda=1$. For $\lambda=\alpha$
+the equivalent recursion is $U^*(uv)=\max(U^*(u),U(u)U^*(v))$
+for largest prefix multiplier $U^*$ and final multiplier $U$.
+One can compare powers of 2 and 3 exactly. In particular a
+fall tick $1^a0$ has both costs zero, $H=a$, $E=1$ and
+$U^*=(3/2)^a$. A terminal partial tick is just a run of rises.
+These summaries compose in any parenthesization since each
+formula returns the optimum for the concatenated word. This
+gives a recursive measure of the **word**, with no assertion
+that its optimal cut is cheap to realize in a given bit band.

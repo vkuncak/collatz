@@ -261,3 +261,89 @@ and $\log_{3/2}3$. Even if the winning start changes repeatedly,
 the [rule for maxima](../lean/Collatz/EventualShift.lean)
 still applies. The [report](../research_report/fall_clock.md#reading-cycles-and-escape-from-times-alone)
 proves these distinctions without imposing a period bound.
+
+## Why some words reach a higher peak sooner
+
+For a moment follow a **single** start $x$. Stop after $n$
+shortcut steps at $z$, and write $Y$ for the largest state
+seen, including both endpoints. Let $H$ be the number of rises
+and $E$ the number of falls.
+
+A path with all rises before all falls is easy to read. At the
+peak the state plus one is $(3/2)^H(x+1)$, and tracing the
+halvings back from the end gives the peak $2^E z$. The two
+calculations have to agree. How far off are they for other paths?
+
+At each cut, count the falls on its left and the rises on its
+right. Let $d$ be the smallest total. This counts the fewest
+parities to change to get a word of the form $11\ldots100\ldots0$.
+The lengths of the two parts may change. The altered word
+need not arise at the same start. [Both estimates](../lean/Collatz/WordShape.lean)
+overpredict the height by a factor between $(3/2)^d$ and $2^d$,
+using $Y+1$ for the estimate from the left and $Y$ from the right.
+
+There is a useful consequence for the **elapsed time**. Write
+$\alpha=\log_2(3/2)$ and $\kappa=\log_2 3$. Multiply the
+estimate from the left by the estimate from the right raised to
+$\alpha$. The counts combine to give $H+E=n$. Thus
+$$
+ (3/2)^{\kappa d}
+ \ \le\ \frac{(x+1)(3/2)^n z^\alpha}{(Y+1)Y^\alpha}
+ \ \le\ 2^{\kappa d}.
+$$
+The [Mathlib proof](../lean-mathlib/CollatzAnalysis/PeakLoss.lean)
+uses logarithms. If $z=1$, this bounds the peak in terms of
+the starting value and how long the walk took to finish.
+Even with $d$ unknown, the middle expression is at least one.
+
+**When is it exactly one?** Precisely for a climb followed by
+a descent, allowing either part to be empty. For a nonempty
+climb to $2^E$ and then a descent to 1, the allowed $E$ are
+the odd multiples of $3^{H-1}$. The unique start is
+$2^H(2^E+1)/3^H-1$. For instance $151$ rises three times to
+$512$ and falls nine times to one. The [classification](../lean/Collatz/OneClimb.lean)
+explains why longer perfect climbs cost so much time to finish.
+
+## Can we read the time of the peak from the word?
+
+Use $h_i$ for the number of rises in the first $i$ steps.
+
+* The time $C$ maximizes the multiplier $U_i=3^{h_i}/2^i$.
+  It treats each rise as multiplication by $3/2$.
+* The first time $A$ maximizing $2h_i-i$ treats each rise
+  as a doubling. This is also the first cut with $d$ mistakes.
+* The first actual peak time $P$ lies between them. Indeed,
+  before $C$ the multiplier alone guarantees a higher state at
+  $C$. After $A$ even doubling at every rise cannot do better
+  than the state at $A$.
+
+| $x$ | $n$ | $C$ | $P$ | $A$ | $Y$ | $d$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 151 | 12 | 3 | 3 | 3 | 512 | 0 |
+| 27 | 70 | 45 | 45 | 45 | 4616 | 20 |
+| 387 | 36 | 2 | 29 | 36 | 890 | 13 |
+
+The last row gives 872, 890 and 566 at the three times.
+[Lean checks](../lean/Collatz/PeakPosition.lean) both strict
+inequalities in the bracket. It also proves $H-2d\le P\le H+d$.
+
+A better score charges each early fall one bit, each late rise
+$\alpha$ bits. Its minimum $\delta$ occurs at $C$, since
+$\log_2 U_C=\alpha H-\delta$. For 27 there are 12 early falls
+and eight late rises there. The crude cost is 20, the weighted
+cost about 16.68. The two endpoints now give
+$$
+            xU_C \le Y \le z U_C/U_n.
+$$
+For 27 this predicts an interval from about 4266 to 5114.
+Its width as a factor is the residue $z/(xU_n)$, about 1.199.
+Unlike the unweighted estimate, this need not deteriorate as
+the number of misplaced steps grows.
+
+**How to compute it on compressed blocks.** Store the counts
+and best cut of each block. A cut in the left block must pay
+for every rise in the right one. A cut in the right block must
+pay for every fall in the left one. Take the cheaper option,
+keeping the earlier cut on a tie. The [report](../research_report/fall_clock.md#the-cost-of-the-order-of-a-word)
+explains how this works for both scores and which conclusions
+are independent of the delay record.

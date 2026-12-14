@@ -40,12 +40,19 @@ repetition. [EventualShift](Collatz/EventualShift.lean) and
 the long-run rate. The [Mathlib proof](../lean-mathlib/CollatzAnalysis/SimpleResidue.lean)
 gives a finite test for repetition.
 
+[WordShape](Collatz/WordShape.lean) bounds the height loss by the
+distance to one climb and descent. [PeakPosition](Collatz/PeakPosition.lean)
+brackets the time of the first maximum. [OneClimb](Collatz/OneClimb.lean)
+classifies equality for a path ending at one, using the existing
+power-of-two order calculation in [Extremal](Collatz/Extremal.lean).
+
 ```sh
-lake build Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap
+lake build Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
 lake env leanchecker -v Collatz.ClockLimits Collatz.EventualShift Collatz.ClockLap
+lake env leanchecker -v Collatz.WordShape Collatz.PeakPosition Collatz.OneClimb
 ```
 
 ## Counting small cycle values

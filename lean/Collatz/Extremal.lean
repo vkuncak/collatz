@@ -58,7 +58,8 @@ theorem four_block (d j : Nat) :
     rw [Nat.pow_succ _ j,e,Nat.pow_succ 3 d]
     grind
 
-private theorem order {a d w : Nat} (e : 2^a = 1+3^(d+1)*w) :
+/-- Read the exponent and the next ternary digit from a return to one modulo $3^{d+1}$. -/
+theorem order {a d w : Nat} (e : 2^a = 1+3^(d+1)*w) :
     ∃ j, a = 2*3^d*j ∧ w%3=j%3 := by
   have witness : ∃ j, a=2*3^d*j := by
     induction d generalizing w with

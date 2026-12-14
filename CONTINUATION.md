@@ -35,8 +35,8 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-Nineteen core modules including `ClockExamples` and `TwoLandings` passed
-kernel replay, including 149 [axiom checks](lean/fall_clock_verification.txt).
+Twenty-two core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 192 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
@@ -73,15 +73,25 @@ The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-t
 are now formal. In a bounded band the latest times eventually
 follow an actual lap with maximal steps per fall. An escaping
 band has multipliers tending to infinity. The
-[nine Mathlib results](lean-mathlib/clock_verification.txt)
+[21 Mathlib results](lean-mathlib/clock_verification.txt)
 include a uniform log correction and a test of eventual repetition by
 a single low multiplier. These use no external computation.
 
-Investigate how far a word is from all rises followed by all
-falls. Relate the minimum number of changes, the maximum prefix
-balance, the highest actual state and the coefficient maximum.
-Compare failures of coefficient prediction with the work of
-Rozier and Terracol.
+[Order, height and peak time](research_report/fall_clock.md#the-cost-of-the-order-of-a-word)
+now fit together. The unweighted distance $d$ from $1^*0^*$
+controls the loss in the joint bound from both endpoints.
+[OneClimb](lean/Collatz/OneClimb.lean) classifies equality on
+a path to 1. The weighted cost $\delta$ at the maximum
+multiplier approximates the log height up to the residue,
+with an unconditional uniform constant through the first peak.
+Both scores compose across ticks. Sharpness examples for
+variable endpoints are written proofs.
+
+Compare failures of multiplier prediction with the work of
+Rozier and Terracol. A strict band record stays above the band.
+Ask whether a new height there must also set a multiplier
+record. Use bounds on all inputs of the exceptional suffix
+and check the relation to the earlier cycle arguments.
 
 ## Reading, resuming and publishing
 

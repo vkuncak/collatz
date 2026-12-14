@@ -76,8 +76,17 @@ typical trajectory's maximum.
 
 ### How long does the highest or slowest trajectory need?
 
+The [sharp bound in time](results.html#r-sharp) controls an endpoint.
+For a single walk with known endpoints the [order of its parities](results.html#r-peak-loss)
+controls the highest state **in between**. The equality case uses the
+classical order of two modulo powers of three. Counting mistakes at
+the best cut distinguishes near equality from a large loss.
+
 [Roosendaal](cite:roosendaalResidue) calls the product of the extra
 odd factors $1+1/(3x)$ before the first visit to 1 the **residue**.
+The ratio of the upper and lower [weighted predictions](results.html#r-weighted-peak)
+for the peak is just this residue. Our estimates also apply at earlier
+endpoints with the product stopped there.
 His ordinary delay equals our shortcut time plus the number of rises.
 His [delay records](cite:roosendaalDelay) are used by [Rozier and Terracol, proof of Theorem 5.3](cite:rozierterracol2026).
 The ordinary delay of 2456 at a confirmed record above $2^{64}$

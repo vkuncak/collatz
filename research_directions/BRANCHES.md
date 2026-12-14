@@ -6,7 +6,9 @@
 [#68](https://github.com/vkuncak/collatz/pull/68) at
 `38305f52dd247fde3037661d952021aad1d84ec5`. It covers the
 fall clock, the two maxima and their relation to the original
-shortcut and landing clocks. The lead maintains the Lean modules,
+shortcut and landing clocks. It also covers the classification by
+latest times, stopping-time tests and how the order of a word
+affects its peak. The lead maintains the Lean modules,
 notes, book and checks. See the [standing priorities](../AGENTS.md#research-goals-and-the-two-hour-rule)
 and the [current checkpoint](../CONTINUATION.md). No other branch
 heads were imported.

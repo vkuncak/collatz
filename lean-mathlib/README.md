@@ -15,10 +15,15 @@ on every simple positive path. It gives a finite criterion for
 eventual repetition throughout a bit-length band. This is independent
 of the external delay record used to [order terminal counts](../research_directions/fall-clock-2026-12-14/RESIDUE.md).
 
+[PeakLoss](CollatzAnalysis/PeakLoss.lean) combines the two integer
+predictions to bound the peak in terms of elapsed time and both
+endpoints. A weighted distance gives an error controlled by the
+residue. The bound for the first peak even allows later repetitions.
+
 ```sh
-lake build CollatzAnalysis.SimpleResidue
+lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
-lake env leanchecker -v CollatzAnalysis.SimpleResidue
+lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss
 ```
 
 ## Counting small cycle values

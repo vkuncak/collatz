@@ -98,6 +98,18 @@
     {
       "path": "Collatz/ClockLap.lean",
       "title": "Reading a cycle's average from the time table"
+    },
+    {
+      "path": "Collatz/WordShape.lean",
+      "title": "The distance from one climb followed by one descent"
+    },
+    {
+      "path": "Collatz/PeakPosition.lean",
+      "title": "Locating the peak from two simpler scores"
+    },
+    {
+      "path": "Collatz/OneClimb.lean",
+      "title": "Which paths to one attain equality?"
     }
   ],
   "expected_exercises": [

@@ -105,5 +105,6 @@
   {"ids":"N94","lean":"StepCounts.expand StepCounts.contract StepCounts.compress StepCounts.transfer CollatzAnalysis.Grid.Local.ordinary_length","related":"step-counts"},
   {"ids":"N95","lean":"CollatzAnalysis.Grid.weighted_values CollatzAnalysis.Grid.bands CollatzAnalysis.Grid.of_sparse CollatzAnalysis.Grid.weighted CollatzAnalysis.Grid.Local.ordinary_weighted","related":"weighted-coverage"},
   {"ids":"N98","partial":"BandRecord.record_bound BandRecord.first_peak BandRecord.aligned_all BandRecord.arc_at_500","related":"any-depth","detail":"The rational summation at 71 bits is outside Lean. The independent Lean bound from 500 bits needs no external calculation."},
-  {"ids":"N99","partial":"BandRecord.by_budget BandRecord.record_bound_500","related":"time-envelope","detail":"Lean checks the finite inequalities. The logarithms and passage to a limsup are given in the report."}
+  {"ids":"N99","partial":"BandRecord.by_budget BandRecord.record_bound_500","related":"time-envelope","detail":"Lean checks the finite inequalities. The logarithms and passage to a limsup are given in the report."},
+  {"ids":"N103","partial":"WordShape.peak_from_start WordShape.peak_from_end","related":"peak-loss","detail":"The integer bounds are checked. The two limits are written arguments."}
 ]

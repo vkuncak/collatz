@@ -12,6 +12,9 @@ import Collatz.ClockExamples
 import Collatz.ClockLimits
 import Collatz.EventualShift
 import Collatz.ClockLap
+import Collatz.WordShape
+import Collatz.PeakPosition
+import Collatz.OneClimb
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -161,4 +164,47 @@ import Collatz.ClockLap
 #print axioms Collatz.FallClock.bounded_iff_shift
 #print axioms Collatz.FallClock.loop_rate
 #print axioms Collatz.FallClock.other_iff_shift
+#print axioms Collatz.WordShape.firstMax_spec
+#print axioms Collatz.WordShape.peak_spec
+#print axioms Collatz.WordShape.miss_balance
+#print axioms Collatz.WordShape.distance_spec
+#print axioms Collatz.WordShape.cut_left
+#print axioms Collatz.WordShape.cut_right
+#print axioms Collatz.WordShape.distance_add
+#print axioms Collatz.WordShape.Window.adjoin_falls
+#print axioms Collatz.WordShape.Window.adjoin_rises
+#print axioms Collatz.WordShape.suffix
+#print axioms Collatz.WordShape.from_end
+#print axioms Collatz.WordShape.prefix_bound
+#print axioms Collatz.WordShape.from_start
+#print axioms Collatz.WordShape.Window.lower
+#print axioms Collatz.WordShape.of_cuts
+#print axioms Collatz.WordShape.peak_from_end
+#print axioms Collatz.WordShape.peak_from_start
+#print axioms Collatz.WordShape.Window.exact_iff
+#print axioms Collatz.WordShape.sorted_iff
+#print axioms Collatz.WordShape.weight_lt_iff
+#print axioms Collatz.WordShape.weight_gt_iff
+#print axioms Collatz.WordShape.odd_ne_even
+#print axioms Collatz.WordShape.coefficient_spec
+#print axioms Collatz.WordShape.increases
+#print axioms Collatz.WordShape.excess_pos
+#print axioms Collatz.WordShape.bracket
+#print axioms Collatz.WordShape.early_peak
+#print axioms Collatz.WordShape.location
+#print axioms Collatz.WordShape.exact_time
+#print axioms Collatz.WordShape.peak_simple
+#print axioms Collatz.WordShape.weight_max
+#print axioms Collatz.WordShape.weighted_lower
+#print axioms Collatz.WordShape.weighted_upper
+#print axioms Collatz.WordShape.three_times
+#print axioms Collatz.WordShape.twenty_seven
+#print axioms Collatz.WordShape.minus_one
+#print axioms Collatz.WordShape.allowed
+#print axioms Collatz.WordShape.one_climb
+#print axioms Collatz.WordShape.climb_time
+#print axioms Collatz.WordShape.climb_first
+#print axioms Collatz.WordShape.admissible_length
+#print axioms Collatz.WordShape.unique_climb
+#print axioms Collatz.WordShape.example_151
 #print axioms Collatz.Modification.count_by_weight

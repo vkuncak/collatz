@@ -36,7 +36,7 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [Three exceptions below a power of two](three_exceptions.md) settles the initial block. Restricting $1\le x<2^t$ to odd starts loses exactly three different heights from step five onward. Two are the same formulas at every time. The third depends on the parity of $t$.
 
-[Which exact inverse costs occur?](inverse_lengths.md) Fix a target prime to three and at least two rises. From odd starts either every time from the minimum works, or exactly the delays one and three are missing. Two divisibility tests decide.
+[Which exact inverse costs occur?](inverse_lengths.md) Fix a target prime to three and at least two rises. From odd starts either every time from the minimum works, or exactly the delays one and three are missing. Two divisibility tests decide. If the odd source must also be prime to three, every delay from six onwards works at depth three or higher. Five can fail.
 
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

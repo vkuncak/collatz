@@ -301,3 +301,21 @@ The extra restriction on the ancestor in the minimum-cost
 literature changes the answer. Bound the delays in that
 setting by replacing the prefix through a fixed number
 of rises. Look for sharpness at unbounded depths.
+
+## 18. How late can a cost still fail?
+
+[The coprime ancestor theorem](../../research_report/inverse_lengths.md#exact-costs-with-a-coprime-odd-source)
+leaves six candidate costs for three or more rises and ten
+for two rises. These ranges are sharp. A failed delay of
+five after a successful cost forces the same failure along
+every prefix. This gives an exact classification at every
+depth at least three. Both Lean modules use kernel reduction.
+[The independent check](arrivals.py) now also covers 720
+coprime cases. Use the command in §17.
+
+**Reassessment.** Replacing a prefix works for all suffixes.
+Try to describe the actual sources near the minimum. If the
+first fall is followed by a rise, compare $x$ with $2x+1$.
+A constructive pairing could explain the shape of the
+remaining gaps and let us prescribe more of the source
+modulo powers of three.

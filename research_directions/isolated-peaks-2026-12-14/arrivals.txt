@@ -21,3 +21,9 @@ Two rises to 17, first odd sources
 10 [1877, 1933]
 11 [3861]
 12 [7509, 7733]
+Coprime odd sources
+h targets bound cutoff failures-of-delay-five
+2 18 10 23 -
+3 54 6 21 2
+4 162 6 23 2
+5 486 6 25 2

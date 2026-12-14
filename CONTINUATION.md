@@ -172,11 +172,21 @@ Four new modules passed core replay. There are 795 clock
 queries in the core receipt. The $4h$ bound uses Alhawarat
 and Schimmelpfennig's proof of Theorem 3.1.
 
-**Next questions.** Determine which times have an odd
-ancestor prime to three. Test whether every delay from six
-on works for three or more rises, by replacing the prefix
-through three rises. Treat two rises separately. Then
-return to the loss formula with a growing fall budget. When $d\ge5$ and $h\ge2$, count
+After [the odd-source result](https://github.com/vkuncak/collatz/commit/622e4ab1709a7c305ae9e9987e504161d1b7da62)
+and [its Pages check](https://github.com/vkuncak/collatz/actions/runs/49353359794),
+the [coprimality condition](research_report/inverse_lengths.md#exact-costs-with-a-coprime-odd-source)
+leaves only six costs to test from the first odd arrival
+for $h\ge3$, or ten for $h=2$. Both bounds are sharp even
+relative to the coprime minimum. After a successful cost
+the delay five fails only in two classes modulo $3^{h+1}$
+at depth at least three. Two new modules passed core replay.
+There are 829 core and 1,362 Mathlib queries in the receipts.
+The proof changes only the prefix through the third rise.
+
+**Next questions.** Look at the actual path from a first
+odd source $x$. When the first fall is followed by a rise,
+try $2x+1$ for one more step. Can we also prescribe the
+source modulo $3^k$? Then return to the loss formula with a growing fall budget. When $d\ge5$ and $h\ge2$, count
 collisions just among odd starts. Try pairing prefixes
 $10100\,1^s01$ and $1100\,1^{s+1}00$.
 Keep the question about

@@ -18,10 +18,20 @@
     {
       "path": "Collatz/SyracuseCost.lean",
       "title": "The same question for the odd map"
+    },
+    {
+      "path": "Collatz/ExactCosts.lean",
+      "title": "One extra ternary digit for an exact cost"
+    },
+    {
+      "path": "Collatz/LastGap.lean",
+      "title": "When a delay of five fails"
     }
   ],
   "expected_exercises": [
     "18.1",
-    "18.2"
+    "18.2",
+    "18.3",
+    "18.4"
   ]
 }

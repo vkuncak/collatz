@@ -87,6 +87,8 @@ import Collatz.InverseLengths
 import Collatz.FirstTime
 import Collatz.ArrivalGaps
 import Collatz.SyracuseCost
+import Collatz.ExactCosts
+import Collatz.LastGap
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -882,4 +884,38 @@ import Collatz.SyracuseCost
 #print axioms Collatz.InverseTime.odd_map_cost
 #print axioms Collatz.InverseTime.unit_map_cost
 #print axioms Collatz.InverseTime.syracuse_spectrum
+#print axioms Collatz.InverseTime.last_count
+#print axioms Collatz.InverseTime.possible_iff
+#print axioms Collatz.InverseTime.possible_odd
+#print axioms Collatz.InverseTime.possible_unit
+#print axioms Collatz.InverseTime.same_trit
+#print axioms Collatz.InverseTime.same_prior
+#print axioms Collatz.InverseTime.possible_period
+#print axioms Collatz.InverseTime.scan_le
+#print axioms Collatz.InverseTime.scan_correct
+#print axioms Collatz.InverseTime.depth_two
+#print axioms Collatz.InverseTime.depth_three
+#print axioms Collatz.InverseTime.UnitStart.plus_six
+#print axioms Collatz.InverseTime.UnitStart.pad
+#print axioms Collatz.InverseTime.six_suffice
+#print axioms Collatz.InverseTime.change_prefix
+#print axioms Collatz.InverseTime.every_cost
+#print axioms Collatz.InverseTime.every_cost_two
+#print axioms Collatz.InverseTime.cost_list
+#print axioms Collatz.InverseTime.AnyStart.suffix
+#print axioms Collatz.InverseTime.no_final_fall
+#print axioms Collatz.InverseTime.no_five_top
+#print axioms Collatz.InverseTime.no_five_half
+#print axioms Collatz.InverseTime.UnitStart.halve
+#print axioms Collatz.InverseTime.UnitStart.rise
+#print axioms Collatz.InverseTime.top_costs
+#print axioms Collatz.InverseTime.quarter_costs
+#print axioms Collatz.InverseTime.LastGap.first
+#print axioms Collatz.InverseTime.LastGap.three
+#print axioms Collatz.InverseTime.top_rise
+#print axioms Collatz.InverseTime.half_rise
+#print axioms Collatz.InverseTime.LastGap.classes
+#print axioms Collatz.InverseTime.last_gap
+#print axioms Collatz.InverseTime.sharp_every_depth
+#print axioms Collatz.InverseTime.sharp_two
 #print axioms Collatz.Modification.count_by_weight

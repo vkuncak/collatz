@@ -458,6 +458,12 @@ function of the target modulo $3^{h+1}$. Their proof of
 changes an inverse exponent $a$ to $a+2$ when necessary,
 replacing the source $x$ by $4x+1$. We use the same argument.
 
+With that restriction on the ancestor we also study the
+costs **above** $E_h$. For $h\ge3$ the [six-step theorem](results.html#r-unit-window)
+guarantees every cost from $E_h+6$ onwards and even from
+six past the unrestricted minimum. The [last gap](results.html#r-last-gap)
+at $E_h+5$ occurs in exactly two classes modulo $3^{h+1}$.
+
 [Chapter 18](Chapter18.html) also considers **all odd
 sources**, allowing multiples of three. For this version
 the target modulo $3^h$ suffices. The [two-gap theorem](results.html#r-odd-times)

@@ -142,6 +142,6 @@
   {
     "id":"arrivals","chapter":18,"title":"Exact inverse costs and possible arrival times",
     "report":"","guide":"",
-    "intro":"Prescribe the destination and number of rises. The [deadline](results.html#r-odd-deadline) can be met from an odd start if the same target can be hit on the dot with an arbitrary initial parity. From the earliest odd start onward, [exact times](results.html#r-odd-times) have either two gaps or none, for two or more rises. The [odd-to-odd clock](results.html#r-cost-clock) gives the same answer about total divisions for odd destinations."
+    "intro":"Prescribe the destination and number of rises. The [deadline](results.html#r-odd-deadline) can be met from an odd start if the same target can be hit on the dot with an arbitrary initial parity. From the earliest odd start onward, [exact times](results.html#r-odd-times) have either two gaps or none, for two or more rises. The [odd-to-odd clock](results.html#r-cost-clock) gives the same answer about total divisions for odd destinations. With the source also prime to three, [six consecutive tests](results.html#r-unit-window) suffice from depth three, and we know [when five extra steps fail](results.html#r-last-gap)."
   }
 ]

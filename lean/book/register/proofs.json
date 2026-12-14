@@ -257,5 +257,8 @@
   {"ids":"N252","related":"odd-times","lean":"InverseTime.odd_times InverseTime.odd_spectrum InverseTime.one_rise"},
   {"ids":"N253","related":"odd-deadline","lean":"InverseTime.by_deadline InverseTime.at_length"},
   {"ids":"N254","related":"cost-clock","lean":"InverseTime.cost_iff InverseTime.syracuse_spectrum"},
-  {"ids":"N255","related":"inverse-min","lean":"InverseTime.unit_nearby InverseTime.unit_bound InverseTime.first_exists"}
+  {"ids":"N255","related":"inverse-min","lean":"InverseTime.unit_nearby InverseTime.unit_bound InverseTime.first_exists"},
+  {"ids":"N256","related":"unit-window","lean":"InverseTime.every_cost InverseTime.every_cost_two InverseTime.sharp_every_depth InverseTime.sharp_two"},
+  {"ids":"N257","related":"cost-test","lean":"InverseTime.possible_period InverseTime.depth_three InverseTime.six_suffice InverseTime.change_prefix"},
+  {"ids":"N258","related":"last-gap","lean":"InverseTime.last_gap"}
 ]

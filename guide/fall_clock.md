@@ -645,8 +645,9 @@ stores $2^t U_t$. It repeats modulo $3^t$. For $N$ a multiple
 of $6^t$, the exact count per start is the **average** of
 $U_t$ over that period. Taking the supremum over all $t$
 gives $C$. The [finite table](../research_directions/fall-clock-2026-12-14/profiles.txt)
-already gives $C>1.5$ at step 12. The earlier estimate near
-1.589 comes from a different experiment, following small
+already gives $C>1.5$ at step 12. A [compressed tree](../lean/Collatz/TernaryProfile.lean)
+checks the integer count in the kernel. The earlier estimate
+near 1.589 comes from a different experiment, following small
 bands until no new values appear.
 
 To see why the growing deadline works, return to the forward
@@ -663,3 +664,25 @@ This gives the limiting count **below** twice the cutoff.
 Subtract from $C$ to count the rest. The
 [height theorem](../lean-mathlib/CollatzAnalysis/HeightSample.lean)
 works at any positive rational multiple of the cutoff.
+
+## How rare are very high states?
+
+Suppose we ask for different states at least a hundred
+times the starting cutoff. In the growing-window limit,
+there is at most **one per hundred starts**. More generally
+the number above $s$ times the cutoff, divided by the cutoff,
+has limiting value $E(s)\le 1/s$ for rational $s>0$.
+All distinct states together give $3/2<C\le2$.
+
+Look back one step from a destination. The even predecessor
+is always possible. The odd one is possible a third of
+the time. We count a destination only once, so adding
+both contributions can only overestimate the count.
+The resulting inequality for $s\ge1$ is
+$$
+ E(s)\le \tfrac12 E(2s)+\tfrac12 E(2s/3).
+$$
+Try substituting $1/s$ on both sides. You get equality.
+The [proof](../research_report/fall_clock.md#how-many-states-reach-very-high-levels)
+uses induction on the inverse depth before taking limits.
+The ceiling leaves room for a few enormous records.

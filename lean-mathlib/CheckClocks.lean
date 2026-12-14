@@ -7,6 +7,8 @@ import CollatzAnalysis.Active
 import CollatzAnalysis.VolumeTail
 import CollatzAnalysis.VolumeLimit
 import CollatzAnalysis.HeightSample
+import CollatzAnalysis.ProfileAverage
+import CollatzAnalysis.ProfileExcess
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -84,3 +86,33 @@ import CollatzAnalysis.HeightSample
 #print axioms CollatzAnalysis.Visits.volume_limit
 #print axioms CollatzAnalysis.Visits.clipped_blocks
 #print axioms CollatzAnalysis.Visits.height_limit
+#print axioms CollatzAnalysis.Visits.one_le_U
+#print axioms CollatzAnalysis.Visits.U_mod
+#print axioms CollatzAnalysis.Visits.U_step
+#print axioms CollatzAnalysis.Visits.sum_period
+#print axioms CollatzAnalysis.Visits.sum_triple
+#print axioms CollatzAnalysis.Visits.sum_third
+#print axioms CollatzAnalysis.Visits.average_even
+#print axioms CollatzAnalysis.Visits.average_odd
+#print axioms CollatzAnalysis.Visits.average_add
+#print axioms CollatzAnalysis.Visits.average_scale
+#print axioms CollatzAnalysis.Visits.average_const
+#print axioms CollatzAnalysis.Visits.average_le
+#print axioms CollatzAnalysis.Visits.as_average
+#print axioms CollatzAnalysis.Visits.mean
+#print axioms CollatzAnalysis.Visits.clipped_mean
+#print axioms CollatzAnalysis.Visits.half_more
+#print axioms CollatzAnalysis.Visits.U_le_next
+#print axioms CollatzAnalysis.Visits.average_repeat
+#print axioms CollatzAnalysis.Visits.average_increasing
+#print axioms CollatzAnalysis.Visits.excess_base
+#print axioms CollatzAnalysis.Visits.excess_nonneg
+#print axioms CollatzAnalysis.Visits.excess_coeff
+#print axioms CollatzAnalysis.Visits.excess_step
+#print axioms CollatzAnalysis.Visits.excess_bound
+#print axioms CollatzAnalysis.Visits.excess_mono
+#print axioms CollatzAnalysis.Visits.excess_limit
+#print axioms CollatzAnalysis.Visits.E_bounds
+#print axioms CollatzAnalysis.Visits.E_step
+#print axioms CollatzAnalysis.Visits.height_difference
+#print axioms CollatzAnalysis.Visits.constant_bound

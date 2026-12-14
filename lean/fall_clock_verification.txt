@@ -386,4 +386,18 @@
 'Collatz.FirstRows.tail_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.FirstRows.below_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.FirstRows.below_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.Chart.run_pack' depends on axioms: [propext, Classical.choice]
+'Collatz.FirstRows.Chart.run_digit' does not depend on any axioms
+'Collatz.FirstRows.Chart.run_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.Chart.run_scale' does not depend on any axioms
+'Collatz.FirstRows.Chart.run_floor' depends on axioms: [propext, Classical.choice]
+'Collatz.FirstRows.Chart.run_join' depends on axioms: [propext, Classical.choice]
+'Collatz.FirstRows.Chart.run_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.Chart.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.Chart.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.Chart.total_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.Chart.mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.Chart.compute' depends on axioms: [propext, Classical.choice]
+'Collatz.FirstRows.mass_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.count_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

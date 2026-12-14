@@ -106,6 +106,10 @@
     {
       "path": "Collatz/DiscoveryWidth.lean",
       "title": "A bound on all later discoveries"
+    },
+    {
+      "path": "Collatz/TernaryProfile.lean",
+      "title": "A kernel check of more than three billion distinct states"
     }
   ],
   "expected_exercises": [

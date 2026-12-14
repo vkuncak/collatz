@@ -37,13 +37,18 @@ with $h^{20}/N\to0$. The limit is the supremum of computable
 finite averages with an explicit error estimate.
 [HeightSample](CollatzAnalysis/HeightSample.lean) obtains the height
 distribution below each fixed rational multiple of $N$.
+[ProfileAverage](CollatzAnalysis/ProfileAverage.lean) computes the two
+branch averages. [ProfileExcess](CollatzAnalysis/ProfileExcess.lean)
+gives $3/2<C\le2$ and a reciprocal upper bound on the limiting number
+of very high states per start.
 
 ```sh
 lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
-lake build CollatzAnalysis.HeightSample
+lake build CollatzAnalysis.ProfileExcess
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake env leanchecker -v CollatzAnalysis.VolumeTail CollatzAnalysis.VolumeLimit CollatzAnalysis.HeightSample
+lake env leanchecker -v CollatzAnalysis.ProfileAverage CollatzAnalysis.ProfileExcess
 ```
 
 ### Optional native check for the uniform counter

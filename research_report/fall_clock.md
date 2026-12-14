@@ -1298,15 +1298,74 @@ this calculation is the exact finite test and the common
 growing-window law for that union. No stochastic independence
 or priority claim is needed.
 
-### Finite means [NoLean]
+### An exact mean from compressed ternary residues
 
 The [integer table](../research_directions/fall-clock-2026-12-14/profiles.txt)
-gives $C_{12}=3265634232/2176782336>3/2$. The small examples
-$A_0=1,A_1=7,A_2=45$ are also checked in Lean. A finite mean
-is a lower bound, distinct from the observed all-time ratios
-for small starting intervals.
+gives $C_{12}=3265634232/2176782336>3/2$.
+[TernaryProfile](../lean/Collatz/TernaryProfile.lean) verifies
+the exact count directly in the kernel. Store $P_t$ in a
+ternary tree, low digit first. Fold three identical constant
+branches into one leaf. Transform the tree under $y\mapsto 2y$
+and $y\mapsto 2y+1$ by propagating the carry. Combine these
+by the same maximum as in the profile recursion. At depth 12
+we can sum 923 leaves instead of evaluating 531,441 residues
+separately. The finite computation and the proof that this
+representation works at every depth use no native input.
+A finite mean gives a lower bound for the growing-window law,
+distinct from the observed all-time ratios at small cutoffs.
 
 **Open question** Can we control discoveries beyond all these
 deadlines, including a possible very long tail of terminating
 trajectories? The proof does not interchange the all-time union
 with the limit in $N$.
+
+## How many states reach very high levels?
+
+Define $E_t(s)$ to be the mean over $y\bmod 3^t$ of
+$(U_t(y)-s)_+$, the excess above height $s$ in units of
+the starting interval. As $t$ increases, $U_t$ increases
+pointwise and its period triples. Thus $E_t(s)$ increases
+to $E(s)=\sup_t E_t(s)$. For $s\ge0$ these averages are
+bounded by $C$. For rational $s>0$ the preceding result
+identifies $E(s)=C-C(s)$ with the limiting number of
+different states per start at least $\lfloor sN\rfloor$.
+
+**Theorem.** For every real $s>0$,
+$$
+  0\le E(s)\le 1/s,\qquad \tfrac32<C=1+E(1)\le2.
+$$
+The lower bound on $C$ uses only the first twelve steps.
+The upper bound allows paths of arbitrary length in the
+inverse tree.
+
+For $s\ge1$ the empty path makes zero contribution to the
+excess. Replace the maximum of the remaining two contributions
+by the sum. The even argument $2y$ visits each residue modulo
+$3^t$ three times as $y$ runs modulo $3^{t+1}$. For the
+odd predecessor, $y=3j+2$ gives $2j+1$, visiting each residue
+once. Hence
+$$
+ E_{t+1}(s)\le \tfrac12 E_t(2s)+\tfrac12 E_t(2s/3).
+$$
+Each factor has an explanation. A halving has multiplier
+$1/2$ and is always possible. The last rise has multiplier
+$3/2$ and is possible on a third of the targets. This uses
+marginals only. The gap between the two sides is the mean
+**overlap**, namely the smaller of the two nonnegative
+contributions where both are present.
+
+Induct on $t$ to prove $E_t(s)\le 1/s$. The right side of
+the recursion sends the function $1/s$ to itself, proving
+the step for $s\ge1$. Once the bound is known at 1, use
+$E_t(s)=E_t(1)+1-s\le 2-s\le 1/s$ for $0<s<1$.
+The base case is $E_0(s)=(1-s)_+$. Now take limits.
+[ProfileAverage](../lean-mathlib/CollatzAnalysis/ProfileAverage.lean)
+checks both marginal identities and the strict lower bound.
+[ProfileExcess](../lean-mathlib/CollatzAnalysis/ProfileExcess.lean)
+checks the recursion, bound and passage to the limiting height
+distribution.
+
+**Open question** Does $sE(s)$ have a limit as $s$ grows?
+If it does, is that limit positive? Bounding a fraction of
+the visited states never bounds a lone record without a
+uniform estimate at a height depending on $N$.

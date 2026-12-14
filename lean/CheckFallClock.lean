@@ -36,6 +36,7 @@ import Collatz.IndexRate
 import Collatz.InverseProfile
 import Collatz.ProfileVolume
 import Collatz.DiscoveryWidth
+import Collatz.TernaryProfile
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -425,4 +426,18 @@ import Collatz.DiscoveryWidth
 #print axioms Collatz.FirstRows.tail_volume
 #print axioms Collatz.FirstRows.below_increment
 #print axioms Collatz.FirstRows.below_extra
+#print axioms Collatz.FirstRows.Chart.run_pack
+#print axioms Collatz.FirstRows.Chart.run_digit
+#print axioms Collatz.FirstRows.Chart.run_twice
+#print axioms Collatz.FirstRows.Chart.run_scale
+#print axioms Collatz.FirstRows.Chart.run_floor
+#print axioms Collatz.FirstRows.Chart.run_join
+#print axioms Collatz.FirstRows.Chart.run_next
+#print axioms Collatz.FirstRows.Chart.correct
+#print axioms Collatz.FirstRows.Chart.triple
+#print axioms Collatz.FirstRows.Chart.total_correct
+#print axioms Collatz.FirstRows.Chart.mass_eq
+#print axioms Collatz.FirstRows.Chart.compute
+#print axioms Collatz.FirstRows.mass_twelve
+#print axioms Collatz.FirstRows.count_twelve
 #print axioms Collatz.Modification.count_by_weight

@@ -35,8 +35,8 @@ No sequence of constant refinements is in progress.
 [PR #69](https://github.com/vkuncak/collatz/pull/69) gives the
 [fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
 and [tables](research_directions/fall-clock-2026-12-14/README.md).
-Forty-two core modules including `ClockExamples` and `TwoLandings` passed
-kernel replay, including 389 [axiom checks](lean/fall_clock_verification.txt).
+Forty-three core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 403 [axiom checks](lean/fall_clock_verification.txt).
 The highest peak with $b+3\le k$ occurs in the final two possible
 times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
 be reached with that count at its earliest possible time. Keep
@@ -73,7 +73,7 @@ The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-t
 are now formal. In a bounded band the latest times eventually
 follow an actual lap with maximal steps per fall. An escaping
 band has multipliers tending to infinity. The
-[76 Mathlib results](lean-mathlib/clock_verification.txt)
+[106 Mathlib results](lean-mathlib/clock_verification.txt)
 include a uniform log correction and a test of eventual repetition by
 a single low multiplier. These use no external computation.
 
@@ -132,8 +132,14 @@ Use the active-word bound on all later discoveries. The
 [limit](lean-mathlib/CollatzAnalysis/VolumeLimit.lean) also
 applies below each fixed rational multiple of the cutoff.
 
-Next study how the height distribution constrains large
-records and what changes on the compressed clocks. Distinguish
+[An exact check](lean/Collatz/TernaryProfile.lean) compresses
+the 12-step profile to 923 leaves. The limiting count per start
+satisfies $3/2<C\le2$. At heights of $sN$ and above there are asymptotically
+at most $1/s$ distinct states per start for each fixed rational
+$s>0$. See [the height bound](research_report/fall_clock.md#how-many-states-reach-very-high-levels).
+
+Next study the far tail of the limiting height distribution
+and what changes on the compressed clocks. Distinguish
 a fixed shortcut budget with marked states from a fixed
 number of actual jumps. Keep these questions separate from
 counting the full infinite union.

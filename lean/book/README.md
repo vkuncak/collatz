@@ -87,6 +87,9 @@ The [inverse profile](results.html#r-inverse-profile) counts
 reachable destinations exactly at aligned cutoffs. A
 [common limit](results.html#r-volume-limit) describes the
 distribution of their heights for growing time windows.
+See how a [ternary tree](results.html#r-profile-twelve) and
+[the two inverse branches](results.html#r-profile-excess)
+bound the limiting count per start between $3/2$ and 2.
 The [landing maximum](results.html#r-two-landings) uses the bit length
 of an index and measures a different set of endpoints.
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)

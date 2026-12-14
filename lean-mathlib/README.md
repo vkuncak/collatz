@@ -7,6 +7,90 @@ built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
 The [manifest](lake-manifest.json) pins the corresponding Mathlib
 release candidate.
 
+## Height and time on the fall clock
+
+[SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer
+sparsity bound over all sizes and proves a uniform correction bound
+on every simple positive path. It gives a finite criterion for
+eventual repetition throughout a bit-length band. This is independent
+of the external delay record used to [order terminal counts](../research_directions/fall-clock-2026-12-14/RESIDUE.md).
+
+[PeakLoss](CollatzAnalysis/PeakLoss.lean) combines the two integer
+predictions to bound the peak in terms of elapsed time and both
+endpoints. A weighted distance gives an error controlled by the
+residue. The bound for the first peak even allows later repetitions.
+
+[Accurate](CollatzAnalysis/Accurate.lean) uses an existing Farey
+certificate and gives square-root ranges for arbitrarily large
+floors. A separate theorem uses the explicit `RhinTwo` premise.
+[ScoreRanges](CollatzAnalysis/ScoreRanges.lean) certifies the
+integer counter for band records and uses `SmallStartCST` only
+for the all-starts first-drop result.
+[Active](CollatzAnalysis/Active.lean) identifies the late-record list
+with exactly the starts changed by the map in Chapter 7. It uses
+neither a delay record nor a native computation.
+
+[VolumeTail](CollatzAnalysis/VolumeTail.lean) applies that comparison
+to sources of new destinations. [VolumeLimit](CollatzAnalysis/VolumeLimit.lean)
+proves convergence of the distinct-state ratio as both cutoffs grow
+with $h^{20}/N\to0$. The limit is the supremum of computable
+finite averages with an explicit error estimate.
+[HeightSample](CollatzAnalysis/HeightSample.lean) obtains the height
+distribution below each fixed rational multiple of $N$.
+[ProfileAverage](CollatzAnalysis/ProfileAverage.lean) computes the two
+branch averages. [ProfileExcess](CollatzAnalysis/ProfileExcess.lean)
+gives $3/2<C\le2$ and a reciprocal upper bound on the limiting number
+of very high states per start.
+
+[ShiftExtrema](CollatzAnalysis/ShiftExtrema.lean), [ShiftSizes](CollatzAnalysis/ShiftSizes.lean)
+and [ShiftIntegral](CollatzAnalysis/ShiftIntegral.lean) are a separate
+two-shift convergence criterion. [HighTail](CollatzAnalysis/HighTail.lean)
+applies it and [MultiplierTail](CollatzAnalysis/MultiplierTail.lean)
+shows that the scaled fraction of inverse roots has the same
+limit. The [strict lower bound](../research_report/fall_clock.md#why-the-common-coefficient-is-positive)
+is proved in three more steps. [TiltedWords](CollatzAnalysis/TiltedWords.lean)
+bounds the total weight of a family with a prescribed number of
+rises. [TiltedOverlap](CollatzAnalysis/TiltedOverlap.lean) proves that
+a positive fraction remains when all earlier conflicts in a given
+range are excluded. [PositiveTail](CollatzAnalysis/PositiveTail.lean)
+sums over scales and gives $K\ge1/4000$ for the coefficient in
+both limits.
+
+[DepthExcess](CollatzAnalysis/DepthExcess.lean) compares the
+improvements at two deadlines for a monotone observable of
+the best inverse multiplier. [DepthRate](CollatzAnalysis/DepthRate.lean)
+gives a pair of finite inequalities and two limiting regimes
+for both scaled statistics. The [normal transition](../research_report/fall_clock.md#the-normal-transition-between-the-two-regimes-nolean)
+between them is a separate written result.
+
+```sh
+lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
+lake build CollatzAnalysis.DepthRate
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
+lake env leanchecker -v CollatzAnalysis.VolumeTail CollatzAnalysis.VolumeLimit CollatzAnalysis.HeightSample
+lake env leanchecker -v CollatzAnalysis.ProfileAverage CollatzAnalysis.ProfileExcess
+lake env leanchecker -v CollatzAnalysis.ShiftExtrema CollatzAnalysis.ShiftSizes CollatzAnalysis.ShiftIntegral CollatzAnalysis.HighTail CollatzAnalysis.MultiplierTail
+lake env leanchecker -v CollatzAnalysis.TiltedWords CollatzAnalysis.TiltedOverlap CollatzAnalysis.PositiveTail
+lake env leanchecker -v CollatzAnalysis.DepthExcess CollatzAnalysis.DepthRate
+```
+
+### Optional native check for the uniform counter
+
+[AllBands](CollatzAnalysis/AllBands.lean) proves the reductions
+under explicit assumptions. [CounterNative](CollatzAnalysis/CounterNative.lean)
+uses [one native computation](../lean/Collatz/ScoreNative.lean)
+to cover bands below 19 bits. The resulting 2,500-step formula
+uses no external inputs. Its extension to $2^{33}$ in all bands
+also assumes a [reported delay bound](../research_report/fall_clock.md#one-counter-for-all-bands).
+The separate axiom output includes the compiler dependency.
+
+```sh
+lake build CollatzAnalysis.CounterNative
+lake env lean CheckScoreNative.lean | diff -u score_native_verification.txt -
+lake env leanchecker -v Collatz.ScoreNative CollatzAnalysis.CounterNative
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

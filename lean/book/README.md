@@ -25,12 +25,17 @@ The first four chapters form a short course. The remaining
 chapters are a guided tour of the research, with links to the actual
 definitions and theorems. The conjecture is open.
 
+To follow **height and time**, start with [four three-bit numbers](Chapter01.html#module-collatz-fixedtime-878a848667),
+compare [the highest and latest peaks](Chapter03.html#module-collatz-twotimes-7ee5ac005a),
+and see how to [certify a record among 64-bit starts](Chapter04.html#module-collatz-sixtyfour-4591d5dd66).
+For a different view, [Chapter 13](Chapter13.html) counts each number once across all paths.
+
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
 | [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean), [FixedTime](../Collatz/FixedTime.lean) |
 | [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean), [RationalDigits](../Collatz/RationalDigits.lean) |
 | [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean), [Realize](../Collatz/Realize.lean), [WordGrowth](../Collatz/WordGrowth.lean), [OneFall](../Collatz/OneFall.lean) |
-| [4](Chapter04.html) | What does a finite search certify? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean), [BinaryRoot](../Collatz/BinaryRoot.lean) |
+| [4](Chapter04.html) | Can we certify a maximum over $2^{63}$ starts? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean), [BinaryRoot](../Collatz/BinaryRoot.lean), [SixtyFour](../Collatz/SixtyFour.lean) |
 | [5](Chapter05.html) | How sparse can a sufficient set be? | [Sparse](../Collatz/Sparse.lean), [DigitCover](../Collatz/DigitCover.lean), [FallLengths](../Collatz/FallLengths.lean) |
 | [6](Chapter06.html) | Which inputs can share a first landing? | [MinimumRules](../Collatz/MinimumRules.lean) |
 | [7](Chapter07.html) | Which changes preserve the convergence question? | [Accelerate](../Collatz/Accelerate.lean), [Modification](../Collatz/Modification.lean) |
@@ -39,6 +44,7 @@ definitions and theorems. The conjecture is open.
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
 | [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 | [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
+| [13](Chapter13.html) | How many high values appear, and when? | [FirstRows](../Collatz/FirstRows.lean), [InverseProfile](../Collatz/InverseProfile.lean), [HeightTable](../Collatz/HeightTable.lean) |
 
 ### Reading path for cycle bounds
 
@@ -62,10 +68,54 @@ takes just $J$ steps.
 Start at [§1.3](Chapter01.html#module-collatz-fixedtime-878a848667)
 for the definition of $M(k,t)$. [§§3.6–9](Chapter03.html#module-collatz-coordinated-fa5b662ee2)
 ask how a word of rises and falls produces a high endpoint.
+Then compare the [maximum after a fixed number of falls](results.html#r-fall-clock)
+with the [last two possible times](results.html#r-two-times) and the
+[earliest time to a target height](results.html#r-first-height).
+For the long run there are separate time tests for
+[reaching one](results.html#r-clock-finish), [repetition](results.html#r-weak-residue)
+and [escape](results.html#r-clock-limits). [The limiting rate](results.html#r-clock-lap)
+comes from an accessible lap when the band is bounded.
+For one trajectory, see the [peak cost](results.html#r-peak-loss),
+the [three times](results.html#r-peak-position) and the
+[words attaining equality](results.html#r-one-climb).
+The [integer counter](results.html#r-integer-score) selects one
+candidate per row per block and leads to a [first-drop comparison](results.html#r-first-coefficient).
+See the [uniform rule](results.html#r-uniform-counter) for the native
+check and what changes with an external delay input.
+[The two signs](results.html#r-dyadic-pair) and
+[the prefix tests](results.html#r-record-filter) select starts.
+Follow [the resulting list](results.html#r-record-tree) to a
+[64-bit maximum](results.html#r-maximum-64) with an isolated native check.
+The [landing maximum](results.html#r-two-landings) uses the bit length
+of an index and measures a different set of endpoints.
+
+### Reading path for the distribution of heights
+
+Start with [eight rows](Chapter13.html#module-collatz-newstates-039db07541).
+Count [new states](results.html#r-new-states) to measure the whole
+set visited by a band. Compare [height](results.html#r-volume-height),
+[clocks](results.html#r-same-rate) and [indices](results.html#r-index-rate).
+The [inverse profile](results.html#r-inverse-profile) counts
+reachable destinations exactly at aligned cutoffs. A
+[common limit](results.html#r-volume-limit) describes the
+distribution of their heights for growing time windows.
+See how a [ternary tree](results.html#r-profile-twelve) and
+[the two inverse branches](results.html#r-profile-excess)
+bound the limiting count per start between $3/2$ and 2.
+[Two tails](results.html#r-two-tails) share a coefficient thanks
+to a [general limit criterion](results.html#r-two-shifts).
+[Counting disjoint classes](results.html#r-positive-tail) proves
+that the coefficient is positive. See [the time scale](results.html#r-depth-rate)
+and [the transition](results.html#r-depth-normal) for a growing height.
+The [closing lesson](Chapter13.html#module-collatz-heighttable-d8daacccf7)
+explains the two powers of height using just two steps.
+
+### Returning to competing starts
+
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)
 ask when two paths can reach the same state at the same balance.
 
-The two questions meet in Chapters 11 and 12. Here is a direct
+The growth and competition questions meet in Chapters 11 and 12. Here is a direct
 route from the construction to the comparisons. The last column
 opens the statements and their Lean proofs.
 

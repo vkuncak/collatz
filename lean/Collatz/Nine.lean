@@ -20,11 +20,14 @@ number is smaller than a number visited earlier.
 One record step on indices (`Record.step`) can pass earlier
 visits to the section. When we compare starts after $k$ record
 steps (`Record.K`), we must therefore preserve this count.
-We will see what a least starting point would force.
+We prove that the absence of a permanent least source for
+positive outputs is equivalent to the Collatz conjecture
+(`Record.intersection_empty_iff`). Compare [Chapter 13](Chapter13.html),
+where we keep the first arrival at each number, regardless
+of the number of balance records in its history.
 
 **Open question** Can one fixed start stay least for a positive
-output at every record depth? We prove that ruling this out is
-equivalent to the Collatz conjecture (`Record.intersection_empty_iff`).
+output at every record depth?
 -/
 
 /-!

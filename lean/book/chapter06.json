@@ -1,7 +1,7 @@
 {
   "chapter": 6,
   "title": "Smaller sources for a return",
-  "subtitle": "Trace a landing backwards and ask which sources could be minimal. Separate a feasible inverse rule from a winning one.",
+  "subtitle": "Find the smallest possible source for a first landing. See how one class of starts can cover every index in two jumps.",
   "modules": [
     {
       "path": "Collatz/AdjacentLanding.lean",
@@ -50,6 +50,10 @@
     {
       "path": "Collatz/MinimumRules.lean",
       "title": "Feasibility of the 48 inverse rules for section landings"
+    },
+    {
+      "path": "Collatz/TwoLandings.lean",
+      "title": "Two landings from the single class and maxima at fixed depth"
     }
   ],
   "expected_exercises": [

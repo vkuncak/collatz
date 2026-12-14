@@ -8,6 +8,112 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## Height and time on three clocks
+
+[FallClock](Collatz/FallClock.lean) implements a shortcut through a
+whole run of rises followed by one fall. [ClockMaximum](Collatz/ClockMaximum.lean)
+defines the two maxima and [TwoTimes](Collatz/TwoTimes.lean) locates
+every highest peak when $b+3\le k$. [BandRecord](Collatz/BandRecord.lean)
+compares the first successful time with the fewest falls for a given
+height. [TwoLandings](Collatz/TwoLandings.lean) handles the landing
+index, the full two-step image and maxima on that clock.
+
+[HighArc](Collatz/HighArc.lean) removes the fall limit at strict
+records given an explicit correction bound. [ArcCount](Collatz/ArcCount.lean)
+and [ArcBudget](Collatz/ArcBudget.lean) discharge it at $2^{500}$.
+[TimeEnvelope](Collatz/TimeEnvelope.lean) estimates the running
+maximum at every deadline from the table of times alone.
+The written $2^{71}$ estimate and the limsup reformulation are
+separate [report results](../research_report/fall_clock.md).
+
+[TerminalClock](Collatz/TerminalClock.lean) characterizes convergence
+of a band. [LastTwoTicks](Collatz/LastTwoTicks.lean) detects coincident
+maxima and [ClockExamples](Collatz/ClockExamples.lean) checks two
+intervals by kernel reduction. [TerminalOrder](Collatz/TerminalOrder.lean)
+gives the exact longest stopping time under a residue hypothesis.
+The [separate numerical proof](../research_directions/fall-clock-2026-12-14/RESIDUE.md)
+uses a reported delay record.
+
+[ClockLimits](Collatz/ClockLimits.lean) separates escape from
+repetition. [EventualShift](Collatz/EventualShift.lean) and
+[ClockLap](Collatz/ClockLap.lean) show how an actual lap controls
+the long-run rate. The [Mathlib proof](../lean-mathlib/CollatzAnalysis/SimpleResidue.lean)
+gives a finite test for repetition.
+
+[WordShape](Collatz/WordShape.lean) bounds the height loss by the
+distance to one climb and descent. [PeakPosition](Collatz/PeakPosition.lean)
+brackets the time of the first maximum. [OneClimb](Collatz/OneClimb.lean)
+classifies equality for a path ending at one, using the existing
+power-of-two order calculation in [Extremal](Collatz/Extremal.lean).
+
+[WordComparison](Collatz/WordComparison.lean) turns a power gap
+into an order theorem. [PeakRecords](Collatz/PeakRecords.lean)
+then proves the exact block formula for a running maximum.
+[IntegerScore](Collatz/IntegerScore.lean) replaces exponentiation
+in this selection step with addition. [CoefficientSearch](Collatz/CoefficientSearch.lean)
+compares the two first-drop tests. See [Mathlib](../lean-mathlib/README.md#height-and-time-on-the-fall-clock)
+for the concrete ranges. [RecordScores](Collatz/RecordScores.lean)
+proves that only winning rows need accurate comparisons.
+[SmallScores](Collatz/SmallScores.lean) checks the first part of
+a row and proves the checker sound. The separate optional
+[ScoreNative](Collatz/ScoreNative.lean) runs it through 18 bits.
+See the [dedicated verification](../lean-mathlib/README.md#optional-native-check-for-the-uniform-counter).
+
+[FirstRows](Collatz/FirstRows.lean) and [NewStates](Collatz/NewStates.lean)
+give a general method for counting the union of many paths.
+[FirstBand](Collatz/FirstBand.lean) applies it to shortcut maxima,
+using [AboveBand](Collatz/AboveBand.lean) to bound the number of
+possible sources. [VolumeHeight](Collatz/VolumeHeight.lean)
+bounds the size of the union in terms of an earlier height.
+[SameRate](Collatz/SameRate.lean) compares the three clocks.
+[IndexRate](Collatz/IndexRate.lean) changes the starting set.
+
+[InverseProfile](Collatz/InverseProfile.lean) tests membership
+at a given destination. [ProfileVolume](Collatz/ProfileVolume.lean)
+counts the exact union and [DiscoveryWidth](Collatz/DiscoveryWidth.lean)
+bounds later discoveries. See [the limit proof](../lean-mathlib/CollatzAnalysis/VolumeLimit.lean)
+in the separate project. [TernaryProfile](Collatz/TernaryProfile.lean)
+compresses the residue table and checks the 12-step count in the kernel.
+[WordCredit](Collatz/WordCredit.lean) separates all words at
+fixed counts that pass the prefix score. [WordRoot](Collatz/WordRoot.lean)
+converts their congruences to lower bounds on the inverse profile.
+[HeightTable](Collatz/HeightTable.lean) checks the examples in
+[Chapter 13](book/Chapter13.html), including the counts above the
+threshold after two shortcut steps.
+
+```sh
+lake build Collatz.RecordNodes Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
+lake build Collatz.VolumeHeight Collatz.IndexRate Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable
+lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
+lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
+lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
+lake env leanchecker -v Collatz.ClockLimits Collatz.EventualShift Collatz.ClockLap
+lake env leanchecker -v Collatz.WordShape Collatz.PeakPosition Collatz.OneClimb
+lake env leanchecker -v Collatz.WordComparison Collatz.PeakRecords Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
+lake env leanchecker -v Collatz.DyadicPair Collatz.BandFilter Collatz.RecordTree Collatz.RecordCount Collatz.RecordNodes
+lake env leanchecker -v Collatz.AboveBand Collatz.FirstRows Collatz.NewStates Collatz.FirstBand Collatz.VolumeHeight Collatz.SameRate Collatz.IndexRate
+lake env leanchecker -v Collatz.InverseProfile Collatz.ProfileVolume Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable
+```
+
+### Checking the 64-bit record
+
+[DyadicPair](Collatz/DyadicPair.lean) pairs a start with a
+negative trajectory. [BandFilter](Collatz/BandFilter.lean)
+and [RecordTree](Collatz/RecordTree.lean) select the starts
+that can still win by a deadline. [RecordCount](Collatz/RecordCount.lean)
+sizes the search before enumerating any starts. The general
+[certificate proof](Collatz/RecordNodes.lean) is in the
+ordinary axiom check above. [SixtyFour](Collatz/SixtyFour.lean)
+checks one witness by kernel reduction. Only its upper check
+needs a native computation. The target is a maximum through
+step 73 on 64-bit starts.
+
+```sh
+lake build Collatz.SixtyFour
+lake env lean Check64.lean | diff -u record64_verification.txt -
+lake env leanchecker -v Collatz.SixtyFour
+```
+
 ## Counting small cycle values
 
 [StepCounts](Collatz/StepCounts.lean) translates exact lengths

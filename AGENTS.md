@@ -2,13 +2,28 @@
 
 This repository belongs to the Collatz research project.
 
-## Goal and autonomous checkpoints
+## Research goals and the two-hour rule
 
-The ultimate research goal is to prove the Collatz conjecture by completing
-this strategy, including every implication needed for universal coverage.
-A source-family result or conditional endpoint exclusion is an intermediate
-milestone; completion means a valid argument for every positive integer.
-Do not infer closeness to a proof from the number of intermediate results.
+Study how the Collatz maps and their iterates behave. Bounds, extremal
+examples, the structure of orbits, and the relation between the
+largest value reached and the number of iterations required to reach
+it are research goals in their own right. Specify the starting set,
+the clock and whether a maximum is taken at one time or up to that
+time. Translate between clocks when compressing a trajectory.
+
+Proving the Collatz conjecture remains a goal. A proof requires a valid
+argument for every positive integer. A theorem for a family of starts
+or a conditional exclusion can be valuable independently. Do not infer
+closeness to a universal proof from the number of intermediate results.
+
+**Two-hour rule for every continuation.** If successive improvements to
+the same constant would take the investigation past two hours, pause
+that line before continuing. Count the whole sequence of refinements
+across checkpoints and sessions. Review the [research report](research_report/README.md),
+including its supplements, across all findings. Reassess priorities.
+Record what the refinements changed, which other approaches now look
+promising and why to resume or redirect the work in [CONTINUATION.md](CONTINUATION.md).
+Carry the elapsed work forward there if a sequence is in progress.
 
 ## Maintaining the research record
 
@@ -34,6 +49,16 @@ mathematics. Keep the HTML and Lean sources authoritative and refresh
 the [print fallback](lean/book/README.md#print-edition) at publication.
 
 ## Current research priority
+
+Compare maximum height with iteration count. Use the same starting
+band for $M(k,t)$ at a fixed shortcut time, the maximum after a fixed
+number of falls and the latest time attainable with that fall budget.
+Look for structural relations between them. Record which iteration
+attains a bound and which starting number witnesses it. Distinguish
+true samples from replacements by a different source with a common
+future. See [the latest checkpoint](CONTINUATION.md) before resuming.
+
+## Earlier ordinal priority
 
 For ordinal questions read [the finite tuple test](research_directions/optimal-prefixes-2026-12-13/TUPLES.md)
 and guide S59–S62. State the computation allowed for the labels.

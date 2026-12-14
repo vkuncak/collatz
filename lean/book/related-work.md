@@ -53,6 +53,96 @@ The additional project result is a [test for later times](results.html#r-cut)
 in terms of the number of even inputs. [Coordinating the climbs](results.html#r-coverage)
 then gives an increasing gain over $x^{\log_2 3}$ at almost all bit lengths.
 
+[Bařina](cite:barina2025) batches a run of odd steps using the factors
+of two in $x+1$, then batches the following halvings. See the
+[algorithm comparison](statements.html#note-N12). Our [fall clock](results.html#r-fall-clock)
+counts just **one** halving after such a run so that every tick has
+the same cost in falls. The arithmetic for the run is familiar.
+We use it to compare two optimizations in the same starting band.
+The [last two times](results.html#r-two-times) locate the highest
+peak at a fixed fall count. The [first time at a height](results.html#r-first-height)
+asks when a single walk can attain both minima. Neither comparison
+assumes that the walk eventually reaches one.
+
+[Garcia and Tal](cite:garciatal1999) give an early sparsity
+result. In a single path with no repeated input, few values can
+be small. We [count these inputs](results.html#r-arc-charge) by
+weighting parity words. Summing over sizes controls the added
+ones along a whole record path. This is why a [table of times](results.html#r-time-envelope)
+suffices to estimate the largest height reached by any deadline.
+The [power exponent interpretation](statements.html#note-N99)
+is about exceptional starts, a different statistic from a
+typical trajectory's maximum.
+
+[Said Duran, Theorems A–B](cite:said2026injective) also weights
+parity words, obtains an explicit sparse image count, and proves
+that on an injective orbit the multiplier tends to infinity. His
+December 2026 manuscript reports Lean proofs. Our finite path
+count uses weights three and two. It applies to the part before
+a first peak even on an orbit that will later repeat. The
+[limit test](results.html#r-clock-limits) then combines all
+the rows of one band on the clock that counts falls.
+
+### Which starts can set later records?
+
+[Terras, Definitions 1.5 and 1.12 and Theorem 1.17](cite:terras1976)
+studied the words whose multiplier exceeds one on every nonempty
+prefix. His term is *active*. This is a classical test. The
+[positive-prefix count](results.html#r-record-count) also fits
+the fluctuation identity of [Sparre Andersen, Theorem 1](cite:andersen1954sums).
+The project applies those words to an additional question.
+A winner setting a new record must stay above the **whole band**.
+Pairing its start with a negative trajectory (compare
+[Stérin and Woods, Example 47](cite:sterinwoods2020)) gives
+[an exact ceiling](results.html#r-dyadic-pair). This makes the
+active prefixes necessary, even without assuming agreement of
+all coefficient and actual stopping times. A [second test](results.html#r-record-filter)
+uses the time remaining to beat a known height.
+
+At length $d$ this selects a subset of the starts from $2^d$
+through $2^{d+1}-1$. For late deadlines we prove that the list
+is exactly the set where [the modified map](results.html#r-record-tree)
+changes its rule. One [native verification](results.html#r-maximum-64)
+finds the largest value through step 73 for 64-bit starts.
+A convergence check of an initial interval, such as Bařina's,
+has a different stopping rule and a different output.
+
+### How long does the highest or slowest trajectory need?
+
+The [sharp bound in time](results.html#r-sharp) controls an endpoint.
+For a single walk with known endpoints the [order of its parities](results.html#r-peak-loss)
+controls the highest state **in between**. The equality case uses the
+classical order of two modulo powers of three. Counting mistakes at
+the best cut distinguishes near equality from a large loss.
+
+[Roosendaal](cite:roosendaalResidue) calls the product of the extra
+odd factors $1+1/(3x)$ before the first visit to 1 the **residue**.
+The ratio of the upper and lower [weighted predictions](results.html#r-weighted-peak)
+for the peak is just this residue. Our estimates also apply at earlier
+endpoints with the product stopped there.
+His ordinary delay equals our shortcut time plus the number of rises.
+His [delay records](cite:roosendaalDelay) are used by [Rozier and Terracol, proof of Theorem 5.3](cite:rozierterracol2026).
+The ordinary delay of 2456 at a confirmed record above $2^{64}$
+implies a bound for every smaller start. Replaying that start
+alone could never verify its status as a record.
+
+[Nadir, §6 and Corollary 7.1](cite:nadir2026) bounds the high part
+of the product and treats the weak residue conjecture. The [weak residue bound](results.html#r-weak-residue)
+on terminating trajectories also follows by summing the
+[sparse path count](results.html#r-arc-charge). We use his
+inverse potential in a [binary count](statements.html#note-N102)
+on the shortcut clock. Combined with the reported delay record,
+it gives [a residue below four thirds](statements.html#note-N101).
+This threshold also occurs in his Theorem 4.3. The stronger
+claim that the largest residue occurs at 993 remains open here.
+
+Our [ordering theorem](results.html#r-terminal-order) takes the
+four-thirds bound as a premise. It recovers the longest stopping
+time from the latest time two entries before the first compressed
+column of ones. The [common winner test](results.html#r-two-entries)
+and [counterexample in a shifted interval](results.html#r-clock-examples)
+use neither the reported record nor a residue hypothesis.
+
 **Open question** Do some unbounded starts reach $x^{1.585+\epsilon}$
 for a fixed $\epsilon>0$? Exponent 2 in the repeated random walk model
 of Kontorovich and Lagarias is a theorem for that model. Their
@@ -148,6 +238,46 @@ meeting times in a descent criterion for the odd map.
 shortcut time and equal odd count. [Chapter 9](results.html#r-best)
 instead fixes the balance $2h-t$ for $h$ rises in $t$ steps.
 We compare time first and break ties by the start.
+
+For [first arrivals](results.html#r-new-states) from an interval we
+allow **all** times and odd counts. Count each endpoint once, even
+when several histories or a cycle revisit it. The elementary
+breadth-first search leaves one permanent row per escaping tail.
+The [height test](results.html#r-volume-height) then uses the sparse
+path estimates of [Chapter 3](results.html#r-above-band) to constrain the rate
+at which those rows discover new states.
+
+[Kontorovich and Lagarias, §6 and Theorem 6.1](cite:arxiv0910.1944)
+explain the classical inverse tree. In the pruned tree they
+count leaves at a fixed depth and omit multiples of three.
+[Our backward test](results.html#r-inverse-profile) keeps both
+predecessors whenever possible, then takes the largest forward
+multiplier over all depths through the deadline, including zero.
+Averaging that multiplier measures the **union** of the forward
+columns from a starting interval. A separate forward estimate
+gives [a common limit for growing deadlines](results.html#r-volume-limit).
+These are deterministic counts. We do not sample different
+branches independently.
+
+The **order of the limits** also separates the
+[scaled height tails](results.html#r-two-tails) from the
+maximum excursion predictions in [§4.3](cite:arxiv0910.1944).
+We first pass to large starting intervals and growing time
+windows at a **fixed** multiple of the initial cutoff. We
+then send that multiple to infinity. A maximum excursion
+record could depend on one start in the whole interval.
+The [positivity proof](results.html#r-positive-tail) uses
+weights $3/4,1/4$ as a counting device. It controls actual
+overlaps of classes at different depths by splitting a word
+after a prescribed number of odd steps.
+
+[Theorems 3.2 and 5.4 of the same survey](cite:arxiv0910.1944)
+discuss Gaussian limits for a stopping time in a model and for
+accelerated trajectories sampled by density. Our [transition
+curve](results.html#r-depth-normal) concerns the time needed to
+see high **distinct destinations** or large multipliers at
+inverse roots. Its normal law comes from iterating an inequality
+that compares two deadlines on the same roots.
 
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
@@ -261,6 +391,33 @@ infinitely many such segments starting at numbers of the form $2^k n$.
 So finiteness would suffice for Collatz (Corollary 3.3). A count
 over a bounded range leaves that finiteness question open.
 [Niu’s preprint](cite:niu2026withdrawn) was withdrawn.
+
+### What about the very first drop?
+
+[Terras](cite:terras1976) conjectured that the first contracting
+multiplier predicts the first actual drop below the starting
+number. See also [Garner](cite:garner1981). [Rozier and
+Terracol, Corollary 5.4](cite:rozierterracol2026) give agreement
+up to starting value $2.8\cdot10^{19}$. Combining this with a
+pair of neighboring fractions, [Gurwell, Corollary 4.2](cite:gurwell2026)
+requires a counterexample to take at least 10,439,860,591 steps.
+Our [bounded searches](results.html#r-first-coefficient) recover
+that time threshold in Lean with the small-start result explicit.
+Gurwell's Theorem 6.4 also gives a sharper starting-size
+threshold for the next range by summing a rotation sequence.
+We use a different hypothesis, a floor at the outputs of falls,
+to [order all pairs](results.html#r-word-order) in a block and
+compute [band records with a counter](results.html#r-integer-score).
+
+Two further December manuscripts illustrate other parameters.
+[Hikawa](cite:hikawa2026) groups candidate words by their number
+of odd steps, retaining their compatible starting residues.
+[Said Duran, Theorems A–C](cite:said2026cst) transfers cycle
+arguments to the number of runs of odd steps. He reports a
+Lean formalization with an explicit lower bound for a linear
+form in logarithms and separate finite hypotheses for the
+stronger cases. None of these first-drop results forces a
+contracting prefix to occur.
 
 **[NoLean] A restricted comparison.** Under the external numerical and
 logarithmic inputs in our [return calculation](note:05-returns), the

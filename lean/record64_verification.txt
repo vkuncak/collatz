@@ -1,0 +1,6 @@
+'Collatz.BandRecord.witness64' does not depend on any axioms
+'Collatz.BandRecord.checked64' depends on axioms: [Collatz.BandRecord.checked64._native.native_decide.ax_1_1]
+'Collatz.BandRecord.maximum64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.BandRecord.checked64._native.native_decide.ax_1_1]

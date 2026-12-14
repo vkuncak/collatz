@@ -1,5 +1,11 @@
 # Collatz research guide
 
+Understanding the behavior of the iterates and their bounds is a research goal in its own right, alongside the convergence question. [How high, and after how many steps?](fall_clock.md) compares shortcut time, the number of falls and landing depth. It gives an exact rule for the last two possible peak times and a theorem on reaching a height as early as possible with the fewest falls. The same time table estimates the running maximum at every deadline within a factor of $9/4$ for large starting bands. [One path with both endpoints known](fall_clock.md#why-some-words-reach-a-higher-peak-sooner) gives a complementary peak bound. [The counter](fall_clock.md#can-an-integer-counter-select-the-peak) selects one candidate per row in very long blocks.
+
+A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).
+
+[Counting each visited state once](fall_clock.md#a-limit-we-can-prove-without-assuming-convergence) leads to a common limit for a growing number of shortcut steps. [Chapter 13](../lean/book/Chapter13.html) follows this count from eight starts to [two tail laws](fall_clock.md#why-there-really-is-a-tail) and [the time needed to see them](fall_clock.md#a-time-scale-for-seeing-high-values). Doubling a very high threshold roughly halves the limiting count above it per start.
+
 [How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.
 
 [When is the multiplier enough to find a smaller source?](inverse_word.md) The longer inverse word test and the test on a suffix give a formal list of possible step and odd counts for short cycles with large minima.

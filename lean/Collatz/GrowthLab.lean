@@ -19,12 +19,22 @@ $x^{\log_2 3}$. What if we tolerate a fall, then arrange another
 long climb? The output of the first climb has to supply the
 low binary digits that make the second one possible.
 
-The last sections put a number on this trade. Count the falls
+The first nine sections put a number on this trade. Count the falls
 (`WordGrowth.falls`), subtract three times this count from the
 time, then subtract $k$. The result (`WordGrowth.score`) tells
 us when combinations of climbs cross a specific height threshold.
 A bound in **time** and a bound in **starting size** answer
-different questions. This distinction drives the later examples.
+different questions.
+
+There are three further ways to use the word. Stop at the
+next fall (`FallClock.step`) and [compare the highest peak
+with the latest one](results.html#r-two-times). Keep only
+the latest times (`FallClock.latest`) and see what they imply
+about [height](results.html#r-time-envelope) and [eventual
+repetition](results.html#r-clock-limits). Finally, keep the
+order of the letters. It controls [where a peak occurs](results.html#r-peak-position)
+and lets us [select starts](results.html#r-record-tree) for
+the search in Chapter 4.
 -/
 
 /-!

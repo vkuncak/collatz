@@ -1,7 +1,7 @@
 {
   "chapter": 3,
   "title": "How high can we climb?",
-  "subtitle": "Find the sharp exponential bound in shortcut time, attain it and arrange another climb after a return.",
+  "subtitle": "Compare height with time, construct long climbs, and see how the times of the falls distinguish stopping, cycles and escape.",
   "modules": [
     {
       "path": "Collatz/GrowthLab.lean",
@@ -38,6 +38,106 @@
     {
       "path": "Collatz/OneFall.lean",
       "title": "The first fall and the next winner"
+    },
+    {
+      "path": "Collatz/FallClock.lean",
+      "title": "One tick per halving, with exact shortcut time"
+    },
+    {
+      "path": "Collatz/ClockMaximum.lean",
+      "title": "Maximizing on the fall clock"
+    },
+    {
+      "path": "Collatz/TwoTimes.lean",
+      "title": "Why the last two times suffice"
+    },
+    {
+      "path": "Collatz/BandRecord.lean",
+      "title": "What a new record tells us about the starting number"
+    },
+    {
+      "path": "Collatz/HighArc.lean",
+      "title": "First passage beyond any fixed budget"
+    },
+    {
+      "path": "Collatz/ArcCount.lean",
+      "title": "How many small values can one path contain?"
+    },
+    {
+      "path": "Collatz/ArcBudget.lean",
+      "title": "Paying for an entire simple path at once"
+    },
+    {
+      "path": "Collatz/TimeEnvelope.lean",
+      "title": "Estimating record heights from times alone"
+    },
+    {
+      "path": "Collatz/TerminalClock.lean",
+      "title": "What the latest times remember about convergence"
+    },
+    {
+      "path": "Collatz/LastTwoTicks.lean",
+      "title": "The two entries before everyone arrives"
+    },
+    {
+      "path": "Collatz/TerminalOrder.lean",
+      "title": "Ordering the stopping times by their rise and fall counts"
+    },
+    {
+      "path": "Collatz/ClockExamples.lean",
+      "title": "A coincidence of maxima and where it fails"
+    },
+    {
+      "path": "Collatz/ClockLimits.lean",
+      "title": "What happens to the time multiplier in the long run?"
+    },
+    {
+      "path": "Collatz/EventualShift.lean",
+      "title": "A rule for maxima of sequences"
+    },
+    {
+      "path": "Collatz/ClockLap.lean",
+      "title": "Reading a cycle's average from the time table"
+    },
+    {
+      "path": "Collatz/WordShape.lean",
+      "title": "The distance from one climb followed by one descent"
+    },
+    {
+      "path": "Collatz/PeakPosition.lean",
+      "title": "Locating the peak from two simpler scores"
+    },
+    {
+      "path": "Collatz/OneClimb.lean",
+      "title": "Which paths to one attain equality?"
+    },
+    {
+      "path": "Collatz/WordComparison.lean",
+      "title": "Ordering high states by their multipliers"
+    },
+    {
+      "path": "Collatz/PeakRecords.lean",
+      "title": "One multiplier candidate per block for the running maximum"
+    },
+    {
+      "path": "Collatz/IntegerScore.lean",
+      "title": "An integer counter in place of powers"
+    },
+    {
+      "path": "Collatz/RecordScores.lean",
+      "title": "What must be checked on potential record winners?"
+    },
+    {
+      "path": "Collatz/DyadicPair.lean",
+      "title": "The distance to the upper edge follows the minus map"
+    },
+    {
+      "path": "Collatz/BandFilter.lean",
+      "title": "Two tests before following a possible winner"
+    },
+    {
+      "path": "Collatz/AboveBand.lean",
+      "title": "How many starts can stay above the band?"
     }
   ],
   "expected_exercises": [

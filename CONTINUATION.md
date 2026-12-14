@@ -1,5 +1,180 @@
 # Research continuation checkpoint
 
+## Standing priorities for every continuation
+
+Understanding the maps, their iterates and their bounds is a research
+goal in its own right. In particular, study how the maximum value
+reached depends on iteration depth, and how much time a high value
+requires. Continue investigating universal convergence as a separate
+goal. Keep the starting set, the clock and the witnesses explicit.
+
+**Two-hour pause.** When successive improvements to the same constant
+reach two hours, pause before going further. The sequence spans
+commits, PRs and sessions. Read the [report and supplements](research_report/README.md)
+across all findings, reassess the research priorities, and record the
+comparison and decision here. If a handoff interrupts such a sequence,
+pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
+
+## 14 December 2026 · Height and iteration depth
+
+The user merged [#68](https://github.com/vkuncak/collatz/pull/68)
+at `38305f52dd247fde3037661d952021aad1d84ec5`. Its tree agrees
+with `6fb13e12739584831f10ee6bf1440966ddc25221`.
+The [Pages deployment](https://github.com/vkuncak/collatz/actions/runs/49219655829)
+succeeded. New work starts from that merge on
+`research/fall-clock-2026-12-14`. The previous branch is inactive.
+
+Compare $M(k,t)$ with the height and elapsed time at a fixed
+number of falls. Use exact samples of the shortcut path. The two
+extrema can occur at different starts. The immediate research
+question is which lengths admit many coordinated climbs and how
+the attainable time for a given fall budget controls record heights.
+This is a change of question from successive period estimates.
+No sequence of constant refinements is in progress.
+
+[PR #69](https://github.com/vkuncak/collatz/pull/69) is the book and
+research checkpoint. Keep further research on a new branch.
+[Chapter 13](lean/book/Chapter13.html) introduces first arrivals
+and the height distribution. Two small tables in
+[HeightTable](lean/Collatz/HeightTable.lean) give a quick entry
+point after [the original maximum](lean/Collatz/FixedTime.lean).
+See the
+[fall-clock guide](guide/fall_clock.md), [report](research_report/fall_clock.md)
+and [tables](research_directions/fall-clock-2026-12-14/README.md).
+Forty-six core modules including `ClockExamples` and `TwoLandings` passed
+kernel replay, including 422 [axiom checks](lean/fall_clock_verification.txt).
+The highest peak with $b+3\le k$ occurs in the final two possible
+times. For $3b<2^{k+1}$ a target first possible with $b$ falls can
+be reached with that count at its earliest possible time. Keep
+this separate from the height at a fixed landing depth. In
+particular $F^2(83+128\mathbb N_0)=\mathbb N_0$. The size
+restriction on an initial source still matters.
+
+The [time envelope](research_report/fall_clock.md#a-time-estimate-for-height-at-every-deadline)
+bounds the running maximum from just the latest times $S_j(k)$ at
+every deadline. For $k\ge500$, Lean proves the bound, simultaneous
+minima at all budgets, and the two-time rule at new peak records.
+The earlier written simple-path estimate lowers this threshold
+to 71 bits. [The exponent criterion](research_report/fall_clock.md#the-exponent-question-in-terms-of-time-nolean)
+uses the surplus $S_j(k)-k-\rho j$ with $\rho=\log_{3/2}3$.
+Study how $S_j$ grows for a fixed band as well as across bands.
+There is no ongoing attempt to lower either threshold.
+
+[Terminal results](research_report/fall_clock.md#a-finite-convergence-certificate-for-a-band)
+now characterize convergence of a band by one low $S_b$ and by
+eventual increments of two. Two neighboring entries test whether a
+single start maximizes the number of falls and the final excess of
+rises over falls. [Counts](research_directions/fall-clock-2026-12-14/terminal.txt)
+agree through 28 bits. The shifted interval $[325,650)$ is a
+kernel-checked counterexample to the wider claim.
+
+When the compressed maximum first becomes one at tick $n\ge2$,
+the longest time to one equals $S_{n-2}+2$ under the explicit
+residue limit $4/3$. [Read its proof and external input](research_directions/fall-clock-2026-12-14/RESIDUE.md)
+before using it. A high-segment bound was derived to reach that
+ordering threshold. Work on the numerical threshold stopped after
+about ten minutes, well within the two-hour rule.
+
+The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-times-alone)
+are now formal. In a bounded band the latest times eventually
+follow an actual lap with maximal steps per fall. An escaping
+band has multipliers tending to infinity. The
+[218 Mathlib results](lean-mathlib/clock_verification.txt)
+include a uniform log correction and a test of eventual repetition by
+a single low multiplier. These use no external computation.
+
+[Order, height and peak time](research_report/fall_clock.md#the-cost-of-the-order-of-a-word)
+now fit together. The unweighted distance $d$ from $1^*0^*$
+controls the loss in the joint bound from both endpoints.
+[OneClimb](lean/Collatz/OneClimb.lean) classifies equality on
+a path to 1. The weighted cost $\delta$ at the maximum
+multiplier approximates the log height up to the residue,
+with an unconditional uniform constant through the first peak.
+Both scores compose across ticks. Sharpness examples for
+variable endpoints are written proofs.
+
+[Order on high segments](research_report/fall_clock.md#when-the-word-orders-every-pair)
+now follows from the same power gaps. In the band record problem
+one integer counter candidate per start per block suffices.
+Use blocks of $2^{33}$ steps for $k\ge64$ or 114,208,327,603
+for $k\ge71$. An integer determinant gives blocks of length
+$\sqrt N$ at arbitrarily large dyadic floors $N$ without an
+external logarithm estimate. The first-drop threshold under
+Rozier and Terracol's small-start input overlaps Gurwell.
+See [the comparison](research_report/fall_clock.md#where-this-fits-in-the-literature).
+
+[One counter works for all bit lengths](research_report/fall_clock.md#one-counter-for-all-bands).
+Use blocks of at most 2,500 steps with no external table.
+For 19–63 bits, $2^{33}$ also works assuming the reported
+delay record. The [separate native check](lean-mathlib/score_native_verification.txt)
+supplies only the bands below 19 bits.
+
+The [search by deadline](research_report/fall_clock.md#a-list-for-all-later-records)
+uses the exact gap to the negative trajectory to eliminate starts.
+The prefix list for all late records coincides with the Chapter 7
+change set, proved in [Active](lean-mathlib/CollatzAnalysis/Active.lean)
+without external or native input. [SixtyFour](lean/Collatz/SixtyFour.lean)
+gives the exact maximum through step 73 over 64-bit starts. The
+[64-bit axiom check](lean/record64_verification.txt) isolates the
+native upper certificate from the single witness. All these
+maxima use the unchanged map $T$. Reproduce the independent
+calculations with [records.py](research_directions/fall-clock-2026-12-14/records.py).
+
+[First arrivals](research_report/fall_clock.md#first-arrivals-above-a-band)
+relate the size of the set visited to its height. The first $k$
+values staying above the band give the same order of magnitude
+as the active-word count, before deduplicating. For every fixed
+starting interval, the eventual number of new states per step
+counts escaping tails and is the same on all three clocks.
+[The finite table](research_directions/fall-clock-2026-12-14/frontier.txt)
+suggests about 59 distinct extra shortcut states per 100 starts.
+
+[The limit law](research_report/fall_clock.md#a-limit-law-for-the-union-of-growing-columns)
+answers the growing-window question. For every $N,h\to\infty$
+with $h^{20}/N\to0$, the number of distinct shortcut values per
+start tends to the same computable constant. Average the largest
+inverse multiplier over one ternary period at fixed time.
+Use the active-word bound on all later discoveries. The
+[limit](lean-mathlib/CollatzAnalysis/VolumeLimit.lean) also
+applies below each fixed rational multiple of the cutoff.
+
+[An exact check](lean/Collatz/TernaryProfile.lean) compresses
+the 12-step profile to 923 leaves. The limiting count per start
+satisfies $3/2<C\le2$. At heights of $sN$ and above there are asymptotically
+at most $1/s$ distinct states per start for each fixed rational
+$s>0$. See [the height bound](research_report/fall_clock.md#how-many-states-reach-very-high-levels).
+
+[Two scaled tails](research_report/fall_clock.md#two-tails-with-one-coefficient)
+have a common limiting coefficient $K$ in $[0,1]$, with the
+starting-size limit taken first. The proof uses a general
+two-shift criterion. The fixed-time profile need not model
+the maximum when the threshold grows with the cutoff.
+
+[The positive lower bound](research_report/fall_clock.md#why-the-common-coefficient-is-positive)
+uses disjoint ternary classes at a common multiplier scale.
+[The Lean proof](lean-mathlib/CollatzAnalysis/PositiveTail.lean)
+gives $K\ge1/4000$. It combines [same-count separation](lean/Collatz/WordCredit.lean)
+with the exclusion between different rise counts and averaging.
+
+[The time scale](research_report/fall_clock.md#the-time-needed-to-see-a-high-state)
+is $\log s\sim\gamma t$ with $\gamma=(3/4)\log3-\log2$.
+The two sides are formal at distances much larger than
+$\sqrt t$. A [separate proof](research_report/fall_clock.md#the-normal-transition-between-the-two-regimes-nolean)
+gives a normal transition on the intervening scale. This is a
+profile theorem. Transfer it to actual starting intervals
+when the threshold and deadline vary together. Compare
+the sum of all distinct destinations with the sum contributed
+by one new layer.
+Also investigate the compressed clocks. Distinguish
+a fixed shortcut budget with marked states from a fixed
+number of actual jumps. Keep these questions separate from
+counting the full infinite union.
+
+[Reassessment and next questions](research_directions/fall-clock-2026-12-14/PRIORITIES.md)
+separate how to choose candidate starts, what forces the length
+of a high segment and what excludes eventual escape. No sequence
+of improvements to one constant is active.
+
 ## Reading, resuming and publishing
 
 Start with [Collatz in Lean](https://vkuncak.github.io/collatz/).

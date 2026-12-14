@@ -54,7 +54,8 @@ def Along {k : Nat} (label : Nat → Tuple k) (x : Nat) : Prop :=
 def allowance {k : Nat} (label : Nat → Tuple k) (x : Nat) : Nat :=
   cost x (TupleBound.deadline jump label x) + 100
 
-private theorem base : ∀ x < 33, 0 < x → ∃ i < 101, walk i x = 1 := by
+/-- A finite base case shared with the convergence test on the fall clock. -/
+theorem small_finishes : ∀ x < 33, 0 < x → ∃ i < 101, walk i x = 1 := by
   decide +kernel
 
 theorem done_of_exit {x d : Nat} (start : Exceptional x)
@@ -71,7 +72,7 @@ theorem done_of_exit {x d : Nat} (start : Exceptional x)
   obtain ⟨t,lt,e⟩ := arrive x j pre
   have pos : 0 < x := Nat.lt_trans (by decide) start.1
   have p : 0 < atJump x j := e ▸ walk_pos pos t
-  obtain ⟨s,ls,last⟩ := base _ (by omega) p
+  obtain ⟨s,ls,last⟩ := small_finishes _ (by omega) p
   refine ⟨t+s,Nat.add_le_add (Nat.le_trans lt (cost_mono x bound)) (by omega),?_⟩
   rw [show walk (t+s) x = walk s (walk t x) from orbit_add T _ _ _, e,last]
 

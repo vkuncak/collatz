@@ -83,6 +83,25 @@ a first peak even on an orbit that will later repeat. The
 [limit test](results.html#r-clock-limits) then combines all
 the rows of one band on the clock that counts falls.
 
+### How many different entries get close to the maximum?
+
+The [last three entries of one row](results.html#r-top-three) settle
+the highest cutoff. Below it we use the classical ballot problem.
+Give a rise one point and charge a fall two. To count words that
+never go into debt, put one extra rise first and ask that the
+score stay strictly positive. This is the cycle lemma of
+[Dvoretzky and Motzkin](cite:dvoretzkymotzkin1947). Lean checks
+the exact count here by a recurrence.
+
+What makes this useful for the shortcut is a separate fact.
+At fixed length and fixed rise count those words produce
+[different values in the chosen interval](results.html#r-band-count).
+Counting arbitrary words would count several histories of one
+value. Counting starts whose trajectories pass a threshold
+would also give a different statistic. The [binomial bounds](results.html#r-high-count)
+count each high value once across the table and locate
+[when most first appear](results.html#r-last-columns).
+
 ### Which starts can set later records?
 
 [Terras, Definitions 1.5 and 1.12 and Theorem 1.17](cite:terras1976)

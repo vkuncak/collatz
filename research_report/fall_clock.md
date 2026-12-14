@@ -2429,3 +2429,206 @@ preceding this last argument have Lean proofs.
 
 **Open question** Which features besides time can predict
 the moving test with a limiting advantage?
+
+## Near the maximum of a finite table
+
+Fix $N=b2^t$, with integers $b\ge1$ and $t\ge1$. The table
+contains $T^i(x)$ for $0\le x<N$ and $0\le i\le t$. Use
+the [shortcut](../lean/Collatz/Basic.lean). Count a value once
+even if several rows or columns reach it.
+
+### The last three entries of one row
+
+**Theorem.** For $b=1$, $t\ge2$ every occurrence at height
+at least $3^{t-1}$ has $x=2^t-1$ and $i\ge t-2$.
+The four largest distinct entries, in descending order, are
+
+$$
+ 3^t-1,\quad 2\cdot3^{t-1}-1,\quad 4\cdot3^{t-2}-1,\quad 3^{t-1}-1 .
+$$
+
+Deleting the last row leaves the fourth value as the maximum.
+In particular the gap between third and fourth is $3^{t-2}$.
+
+**Proof.** A parity word $w$ of length $i$ with $s$ odd
+inputs gives exactly the destinations $r+3^s k$ for
+$0\le k<b2^{t-i}$, where $0\le r<3^s$. Indeed the first
+source is less than $2^i$, and increasing the source by
+$2^i$ increases the destination by $3^s$ and preserves the word.
+Every solution of the affine equation gives a valid path.
+[OnePeriod](../lean/Collatz/OnePeriod.lean) proves both directions
+using the [description of the first source](../lean/Collatz/RootPath.lean).
+
+Put $j=t-i$ and let $f=i-s$ be the number of falls.
+Every value is strictly below $b2^j3^{t-j-f}$. For $b=1$,
+one fall already rules out the required height. So does
+$j\ge3$ because $2^j\le3^{j-1}$. On an all-odd path
+$x+1=2^i a$, $y+1=3^i a$, $a\le 2^j$. To exceed $3^{t-1}$
+after adding one forces $a=2^j$ for $j=0,1,2$. All
+three occurrences exist. The fourth entry is reached by
+$3\cdot 2^{t-2}-1$ in $t-2$ steps. See
+[ThreeHigh](../lean/Collatz/ThreeHigh.lean), in particular
+`high_only`, `top_three` and `fourth`.
+
+### A window for every occurrence
+
+For $0\le d\le t$, reaching $b3^{t-d}$ forces
+
+$$
+  3^{j+f}<2^j 3^d,\qquad j+3f<3d.
+$$
+
+The first inequality follows from the strict progression
+bound. Cube and use $8^j\le 9^j$ for the second.
+Thus at most $d-1$ falls and fewer than $3d$ unused steps
+are possible. See [`Line.window`](../lean/Collatz/HighWindow.lean).
+This applies to individual paths and allows repetitions.
+
+### The ballot lower bound
+
+Let $m=t-1$ and $0\le h\le m$. Write $H$ for the number of
+different entries at least $b3^h$. Count words of length $m$
+with $h$ rises, earning one per rise and paying two per fall.
+Let $G(m,h)$ be the number whose score never goes negative
+from zero. Then
+
+$$
+ H\ \ge\ bG(m,h)
+ = b\,\frac{(3h+1-2m)_+}{h+1}\binom mh .
+$$
+
+**Proof.** In column $m$ the slots $b$ through $2b-1$ of
+each such word give entries in $[b3^h,2b3^h)$. Different
+slots within a word give different entries. Different
+eligible words at these common counts have different
+destination residues by [the credit lemma](../lean/Collatz/WordCredit.lean).
+Their destination sets are therefore disjoint.
+
+The formula for $G$ is the classical ballot count. Prepend
+a rise and ask for strict positivity. The
+[cycle lemma of Dvoretzky and Motzkin](https://doi.org/10.1215/s0012-7094-47-01423-3)
+gives $(3h+1-2m)/(m+1)$ times $\binom{m+1}{h+1}$ for
+nonnegative final score of the original walk. In Lean
+[Ballot](../lean-mathlib/CollatzAnalysis/Ballot.lean) proves
+the formula directly by removing the last step. A negative
+final score gives zero. Otherwise the two predecessor counts
+add, with $G(0,0)=1$ and out-of-range indices contributing
+zero. Substitution with Pascal's rule gives
+$(h+1)G=(3h+1-2m)_+\binom mh$. For $4h\ge3m$ this is at least
+$(h+1)\binom mh/3$.
+
+### A binomial bound uniform up to the maximum
+
+**Theorem.** Fix $3/4<p<1$. For all $b,m,h$ as above with $pm\le h$,
+
+$$
+  \tfrac13 b\binom mh \le H \le C_p b\binom mh .
+$$
+
+For example, fix an integer $d\ge1$ and take $h=t-d$.
+For sufficiently large $t$ one can take $p=4/5$. The
+binomial coefficient becomes $\binom{t-1}{d-1}$. For
+$d=2$ the count grows linearly, even though
+[the examples](../research_directions/height-front-2026-12-14/near.txt)
+show decreases from one deadline to the next.
+
+**Proof of the upper bound.** At $i=m-l$, a necessary
+condition for a word with $s$ rises to contribute is
+$2^{l+1}3^s>3^h$. The number of potential entries in this
+column is at most
+
+$$
+  B_l=b2^{l+1}\sum_{s:\ 2^{l+1}3^s>3^h}\binom{m-l}s .
+$$
+
+Include only $0\le s\le m-l$. If the final column reaches
+the threshold, its predecessor passes the test at $l=0$.
+Indeed otherwise $2\cdot3^s\le 3^h$, hence $3^{s+1}\le3^h$.
+The predecessor is at most $2b3^s-1$ and so its successor
+is below $b3^{s+1}$. We can thus use
+$H\le 2\sum_{l=0}^m B_l$. This cover, which allows
+overlaps, is [HighCover](../lean-mathlib/CollatzAnalysis/HighCover.lean).
+
+Choose $u>1$ with $3u^3(1-p)\le p$. Choose $z=3v^3$ with
+$v\ge u$ so that $\binom mh z^h$ is maximal among
+$\binom mk z^k$. Take $z=h/(m-h)$ if $h<m$, otherwise
+take any $z\ge\max(m,3u^3)$. Complete a word of length
+$i=m-l$ in every possible way. For each $0\le k\le l$,
+$\binom is\binom lk\le\binom m{s+k}$. Weight by $z^{s+k}$
+and sum over $k$ to obtain
+
+$$
+ \binom is z^s(1+z)^l\le(l+1)\binom mh z^h .
+$$
+
+When the eligible set is nonempty take its least element $a$.
+Since $z\ge2$, summing the resulting geometric upper bounds
+over $s\ge a$ costs at most twice the bound at $a$.
+See [ModeCover](../lean-mathlib/CollatzAnalysis/ModeCover.lean).
+
+Write $D=\max(h-a,0)$. Then $3^D<2^{l+1}$, so $D\le l$
+and $3D\le2(l+1)$ by cubing. Therefore
+$2^{l+1} z^D\le4^{l+1} v^{2(l+1)}$.
+Also $1+3v^3\ge(3+u)v^2$ by
+$1+2v^3-3v^2=(v-1)^2(2v+1)$. When $l\ge2$, use
+$1+3v^3\ge3v^3$ on two factors and the preceding
+bound on the others. Including $l=0,1$ directly gives
+
+$$
+ 2^{l+1}\frac{z^D}{(1+z)^l}\le(3+u)^2 r^l,\qquad
+ r=\frac4{3+u}<1 .
+$$
+
+Thus $B_l\le 2(3+u)^2 b\binom mh(l+1)r^l$ by
+[ColumnBound](../lean-mathlib/CollatzAnalysis/ColumnBound.lean).
+Sum over $l$ to obtain $C_p=4(3+u)^2/(1-r)^2$.
+No normal approximation or assumption on the distribution
+of the first sources enters the argument.
+
+### Most large entries are new near the end
+
+Count the high values already seen through $m-D$ for any
+$0\le D\le m$. They are covered by $\sum_{l=D}^m B_l$
+without the factor of two for successors. Dividing by
+the ballot lower bound, their fraction is at most
+
+$$
+ 6(3+u)^2\,r^D\frac{1+D(1-r)}{(1-r)^2}.
+$$
+
+Given any $\varepsilon>0$ choose $D$ using just
+$p,\varepsilon$. At most $\varepsilon H$ have been seen
+through column $m-D$. Equivalently the last $D+1$
+columns contain at least $(1-\varepsilon)H$ **first**
+appearances, uniformly in the number of starts and the
+deadline. See [NearMaximum](../lean-mathlib/CollatzAnalysis/NearMaximum.lean),
+`uniform_count`, `early_fraction`, `late` and `uniform_time`.
+The theorem in Lean defines the earlier set as empty when
+$D>m$. All estimates are unconditional.
+
+### How the two regions meet [NoLean]
+
+The restriction $p>3/4$ matters. Take $b=1$, $t=4n$,
+$h=3n$. The [center theorem](#sixteen-starts-become-a-family)
+gives $H\sim (K/2)(256/27)^n$. In contrast
+$\binom{4n-1}{3n}=\tfrac14\binom{4n}{3n}$
+has order $(256/27)^n/\sqrt n$ by Stirling's formula.
+The extra factor of order $\sqrt n$ in the count rules out
+the same uniform binomial bound at $3/4$. Both the center
+law and the upper-region bounds have Lean proofs. This
+asymptotic comparison uses Stirling outside Lean.
+
+The [earlier entropy argument](../research_directions/inverse-competition-2026-12-13/ENTROPY.md)
+and [ballot construction](../research_directions/inverse-competition-2026-12-13/LOWER.md)
+also use multiplicities of words. Here the sets are actual
+distinct values in a table, including all earlier columns.
+[Terras](https://doi.org/10.4064/aa-30-3-241-252) counts
+parity patterns for stopping questions. The maximum excursion
+in [Kontorovich and Lagarias](https://arxiv.org/abs/0910.1944)
+varies time on one trajectory. Those questions and this
+two-parameter count have different quantifiers. We make
+no priority claim for the ballot or binomial methods.
+
+**Open question** For $b=1$, $h=\lceil pm\rceil$ and
+$3/4<p<1$, does $H/\binom mh$ converge? The cover and the
+disjoint subfamily do not determine a leading constant.

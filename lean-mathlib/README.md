@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [534 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [578 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -195,6 +195,25 @@ The separate axiom output includes the compiler dependency.
 lake build CollatzAnalysis.CounterNative
 lake env lean CheckScoreNative.lean | diff -u score_native_verification.txt -
 lake env leanchecker -v Collatz.ScoreNative CollatzAnalysis.CounterNative
+```
+
+### Near the maximum of the table
+
+[Ballot](CollatzAnalysis/Ballot.lean) proves the classical exact
+count of words of nonnegative score and separates their large
+values. [HighCover](CollatzAnalysis/HighCover.lean) covers the
+whole table with a union indexed by words. [ModeCover](CollatzAnalysis/ModeCover.lean)
+compares earlier words with their completions. [ColumnBound](CollatzAnalysis/ColumnBound.lean)
+pays for earlier columns using the number of unused steps.
+[NearMaximum](CollatzAnalysis/NearMaximum.lean) sums the bounds.
+See `Near.uniform_count` and `Near.uniform_time` for the [two
+conclusions](../research_report/fall_clock.md#a-binomial-bound-uniform-up-to-the-maximum).
+They require no unproved hypotheses.
+
+```sh
+lake build CollatzAnalysis.NearMaximum
+lake env leanchecker -v CollatzAnalysis.Ballot CollatzAnalysis.HighCover CollatzAnalysis.ModeCover CollatzAnalysis.ColumnBound CollatzAnalysis.NearMaximum
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
 ## Counting small cycle values

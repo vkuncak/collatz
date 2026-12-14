@@ -44,6 +44,9 @@ import Collatz.RootPath
 import Collatz.HeightShare
 import Collatz.DiscoveryHeight
 import Collatz.FourGroups
+import Collatz.OnePeriod
+import Collatz.ThreeHigh
+import Collatz.HighWindow
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -486,4 +489,19 @@ import Collatz.FourGroups
 #print axioms Collatz.FirstRows.discovery_example
 #print axioms Collatz.FirstRows.higher_cut
 #print axioms Collatz.FirstRows.four_sums
+#print axioms Collatz.ResidueProduct.endpoint_bounds
+#print axioms Collatz.ResidueProduct.endpoint_hits
+#print axioms Collatz.ResidueProduct.Line.slot
+#print axioms Collatz.ResidueProduct.endpoint_seen
+#print axioms Collatz.ResidueProduct.endpoint_unique
+#print axioms Collatz.ResidueProduct.five_witnesses
+#print axioms Collatz.ResidueProduct.Line.bound
+#print axioms Collatz.ResidueProduct.full_shift
+#print axioms Collatz.ResidueProduct.Line.full
+#print axioms Collatz.ResidueProduct.high_rises
+#print axioms Collatz.ResidueProduct.high_only
+#print axioms Collatz.ResidueProduct.last_value
+#print axioms Collatz.ResidueProduct.top_three
+#print axioms Collatz.ResidueProduct.fourth
+#print axioms Collatz.ResidueProduct.Line.window
 #print axioms Collatz.Modification.count_by_weight

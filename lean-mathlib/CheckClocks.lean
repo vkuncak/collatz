@@ -51,6 +51,11 @@ import CollatzAnalysis.TimeCut
 import CollatzAnalysis.TimeVote
 import CollatzAnalysis.HalfVote
 import CollatzAnalysis.TwoTests
+import CollatzAnalysis.Ballot
+import CollatzAnalysis.HighCover
+import CollatzAnalysis.ModeCover
+import CollatzAnalysis.ColumnBound
+import CollatzAnalysis.NearMaximum
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -586,3 +591,47 @@ import CollatzAnalysis.TwoTests
 #print axioms CollatzAnalysis.Table.only_moving
 #print axioms CollatzAnalysis.Table.neither
 #print axioms CollatzAnalysis.Table.four_quarters
+#print axioms CollatzAnalysis.Near.credit_last
+#print axioms CollatzAnalysis.Near.mem_allowed
+#print axioms CollatzAnalysis.Near.reversal
+#print axioms CollatzAnalysis.Near.budget
+#print axioms CollatzAnalysis.Near.split_allowed
+#print axioms CollatzAnalysis.Near.counted
+#print axioms CollatzAnalysis.Near.ballot
+#print axioms CollatzAnalysis.Near.inside
+#print axioms CollatzAnalysis.Near.separate
+#print axioms CollatzAnalysis.Near.ballot_lower
+#print axioms CollatzAnalysis.Near.third
+#print axioms CollatzAnalysis.Near.high_lower
+#print axioms CollatzAnalysis.Near.mem_level
+#print axioms CollatzAnalysis.Near.level_size
+#print axioms CollatzAnalysis.Near.candidates_size
+#print axioms CollatzAnalysis.Near.one_row
+#print axioms CollatzAnalysis.Near.covered
+#print axioms CollatzAnalysis.Near.high_le_cover
+#print axioms CollatzAnalysis.Near.early_covered
+#print axioms CollatzAnalysis.Near.adjacent
+#print axioms CollatzAnalysis.Near.Mode.maximal
+#print axioms CollatzAnalysis.Near.choose_pair
+#print axioms CollatzAnalysis.Near.Mode.complete
+#print axioms CollatzAnalysis.Near.few_terms
+#print axioms CollatzAnalysis.Near.Mode.tail
+#print axioms CollatzAnalysis.Near.choose_odds
+#print axioms CollatzAnalysis.Near.ratio_range
+#print axioms CollatzAnalysis.Near.missed
+#print axioms CollatzAnalysis.Near.cost_exponent
+#print axioms CollatzAnalysis.Near.pay
+#print axioms CollatzAnalysis.Near.Steep.thirds
+#print axioms CollatzAnalysis.Near.one_column
+#print axioms CollatzAnalysis.Near.candidates_le
+#print axioms CollatzAnalysis.Near.remaining_pos
+#print axioms CollatzAnalysis.Near.remaining_zero
+#print axioms CollatzAnalysis.Near.remaining_step
+#print axioms CollatzAnalysis.Near.remaining_sum
+#print axioms CollatzAnalysis.Near.cover_bound
+#print axioms CollatzAnalysis.Near.high_count
+#print axioms CollatzAnalysis.Near.early_fraction
+#print axioms CollatzAnalysis.Near.late
+#print axioms CollatzAnalysis.Near.steep_for
+#print axioms CollatzAnalysis.Near.uniform_count
+#print axioms CollatzAnalysis.Near.uniform_time

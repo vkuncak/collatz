@@ -1058,3 +1058,77 @@ the same leading term. Only times within order $\sqrt t$ of
 the cut contribute significantly. The [written proof](../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut-nolean)
 uses the ordinary binomial central limit theorem to evaluate
 that contribution. The equal quarters do not need this step.
+
+## The four largest entries
+
+Take the table with starts $0,\ldots,2^t-1$ and columns
+$0,\ldots,t$ of the shortcut. We know its maximum $3^t-1$.
+Delete just the last row. How far does the maximum drop?
+
+For $t=4$ the row we removed is $15,23,35,53,80$. It
+takes **all three** values at or above 27 with it. The
+remaining maximum is 26, reached in two steps from 11.
+
+[The same thing happens for every $t\ge2$](../research_report/fall_clock.md#the-last-three-entries-of-one-row).
+The last row supplies the three largest values and every
+occurrence of them. The new maximum after deletion is
+$3^{t-1}-1$. See the [Lean proof](../lean/Collatz/ThreeHigh.lean)
+and [Chapter 14](../lean/book/Chapter14.html).
+
+The key is that the starts contain whole repetitions of
+every parity word up to length $t$. If the word has $s$
+rises and there are $j$ steps left, its destinations are
+strictly below $2^j3^s$. To see $3^{t-d}$ with $f$ falls
+we need $j+3f<3d$. For the highest cutoff $d=1$, we can
+afford no falls and at most two unused steps.
+
+## How many entries come close?
+
+Here are [exact counts](../research_directions/height-front-2026-12-14/near.txt).
+Each column in the display counts the different values at
+least as high as its heading, including all earlier steps.
+
+| $t$ | $3^{t-1}$ | $3^{t-2}$ | $3^{t-3}$ |
+|---:|---:|---:|---:|
+| 4 | 3 | 14 | 20 |
+| 8 | 3 | 26 | 133 |
+| 12 | 3 | 37 | 229 |
+| 15 | 3 | 45 | 336 |
+| 16 | 3 | 40 | 370 |
+
+Why is the second count broadly linear and the third quadratic?
+Write $m=t-1$. In column $m$, any word with $h$ rises
+has two sources. Its second destination lies between $3^h$
+and $2\cdot 3^h$. For $h=m-1$, the only decision is
+where to put one fall. For $h=m-2$, choose two positions.
+
+There are two obstacles. Different words may give the same
+destination. Also, the other columns may add many values.
+To handle the first, [earn one point per rise and spend two
+per fall](../lean/Collatz/WordCredit.lean). Keeping a
+nonnegative balance separates the endpoints at fixed counts.
+[The classical ballot count](https://doi.org/10.1215/s0012-7094-47-01423-3)
+shows that at least a third of the words survive this test
+when $4h\ge3m$. To handle the second, [complete earlier
+words in all possible ways](../lean-mathlib/CollatzAnalysis/ModeCover.lean)
+and compare their weighted counts with the largest term
+of a binomial expansion.
+
+[The resulting theorem](../research_report/fall_clock.md#a-binomial-bound-uniform-up-to-the-maximum)
+is uniform. Fix $3/4<p<1$. For $pm\le h\le m$, the count
+above or at $3^h$ lies between $\tfrac13\binom mh$
+and $C_p\binom mh$. Even the time needed has a simple
+description. To capture 99% of these values at their
+**first** appearance, it suffices to keep a fixed number
+of final columns, depending only on $p$. The same holds
+with any prescribed fraction below one. Both results have
+[Lean proofs](../lean-mathlib/CollatzAnalysis/NearMaximum.lean).
+
+### What happens at three quarters? [NoLean]
+
+[The central example](#a-high-count-with-no-rounding-of-the-question)
+answers this. At $t=4n,h=3n$ there are more entries than
+the binomial comparison predicts by a factor of order
+$\sqrt n$. See [the calculation](../research_report/fall_clock.md#how-the-two-regions-meet-nolean).
+The constant above cannot stay bounded as $p$ decreases to
+three quarters.

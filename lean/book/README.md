@@ -29,6 +29,7 @@ To follow **height and time**, start with [four three-bit numbers](Chapter01.htm
 compare [the highest and latest peaks](Chapter03.html#module-collatz-twotimes-7ee5ac005a),
 and see how to [certify a record among 64-bit starts](Chapter04.html#module-collatz-sixtyfour-4591d5dd66).
 For a different view, [Chapter 13](Chapter13.html) counts each number once across all paths.
+[Chapter 14](Chapter14.html) returns to the upper end of the same table.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -45,6 +46,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 | [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
 | [13](Chapter13.html) | How many high values appear, and when? | [FirstRows](../Collatz/FirstRows.lean), [InverseProfile](../Collatz/InverseProfile.lean), [HeightTable](../Collatz/HeightTable.lean) |
+| [14](Chapter14.html) | How many values lie near the maximum? | [OnePeriod](../Collatz/OnePeriod.lean), [ThreeHigh](../Collatz/ThreeHigh.lean), [HighWindow](../Collatz/HighWindow.lean) |
 
 ### Reading path for cycle bounds
 
@@ -117,6 +119,12 @@ lesson puts [a time on each entry](results.html#r-own-height) and
 uses a different cut for each new column. Their combination
 leads to [four equal shares](results.html#r-quarters) and a
 [comparison of prediction rules](results.html#r-predict).
+
+For the opposite end of the distribution start with [the top three](results.html#r-top-three).
+Lowering the threshold opens a [window at the end](results.html#r-high-window).
+[A ballot count](results.html#r-band-count) certifies many different
+entries in this window. A [matching upper bound](results.html#r-high-count)
+also shows that [most of them arrive very late](results.html#r-last-columns).
 
 ### Returning to competing starts
 

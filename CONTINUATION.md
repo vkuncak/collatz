@@ -38,7 +38,7 @@ constant refinements is in progress.
 now has a Lean proof. The two profile statistics have the
 same transition under the classical binomial limit as an
 explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
-and [534 checked statements](lean-mathlib/clock_verification.txt)
+and [578 checked statements](lean-mathlib/clock_verification.txt)
 including the preceding development.
 
 [PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
@@ -51,7 +51,7 @@ now answers Chapter 13's question for $N=2^t$ and more generally
 when $2^t=o(N\sqrt{t+1})$. [RootPath](lean/Collatz/RootPath.lean)
 and the seven new [Mathlib modules](lean-mathlib/README.md#estimates-for-the-actual-table)
 passed kernel replay. The [core checks](lean/fall_clock_verification.txt)
-now cover 442 statements. At the center the count above or at
+now cover 457 statements. At the center the count above or at
 $27^n$ from $16^n$ starts through $4n$ steps grows as
 $(K/2)(256/27)^n$. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49267767844)
 passed at `0d0a8dc791ec42abe4c69a50b3c9897dbb831fe1`.
@@ -91,6 +91,25 @@ which could emphasize the last few columns and connect to the
 separate maximum problem. The exact last step of a single binary
 period is still delicate because of integer rounding. No sequence
 of constant refinements is in progress.
+
+[Four equal shares](https://github.com/vkuncak/collatz/commit/0512cc761b22e7c59c6211a46ca5911671d9f694)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49276518469).
+[Chapter 14](lean/book/Chapter14.html) now answers the upper-end
+question. The [four largest entries](research_report/fall_clock.md#the-last-three-entries-of-one-row)
+are exact. Lower the target to $b3^h$ for $b2^{m+1}$ starts and
+$m+1$ steps. For $h/m$ bounded above three quarters, the count is
+within constant factors of $b\binom mh$ uniformly to the very top.
+The [Lean bounds on the time](lean-mathlib/CollatzAnalysis/NearMaximum.lean)
+give a fixed number of final columns for any prescribed fraction
+below one. See [the exact examples](research_directions/height-front-2026-12-14/near.txt).
+
+**Priority reassessment.** Compare count and time at exactly
+three quarters with the region above it. The center seems to
+require a square-root number of columns. Try to prove the
+contrast in Lean using the already checked mass recurrence.
+Then ask how these different scales affect the sum of squares
+of the actual distinct values. No sequence of improvements to
+a constant is in progress.
 
 ## 14 December 2026 · Height and iteration depth
 

@@ -118,5 +118,10 @@
     "id":"discoveries","chapter":13,"title":"Counting different destinations",
     "report":"","guide":"",
     "intro":"Run the shortcut from every start below $N$, including zero. Count each number once, the first time it occurs anywhere (`FirstRows.layer`). The cumulative count (`FirstRows.volume`) tells us how many different values we have seen. The inverse search (`FirstRows.profile`) lets us count the ones above a specified height. Follow the [two limiting laws](results.html#r-two-tails) and their [time scale](results.html#r-depth-rate) in Results by question."
+  },
+  {
+    "id":"summit","chapter":14,"title":"How many values lie near the maximum?",
+    "report":"","guide":"",
+    "intro":"For $2^t$ starts and $t$ shortcut steps the largest entry is $3^t-1$. Count each distinct value once, at its first appearance. Use a cutoff that is itself a power of three. The [three largest entries](results.html#r-top-three) occur on the same row. For a lower cutoff count some [separate paths](results.html#r-band-count), then bound how much earlier columns can add."
   }
 ]

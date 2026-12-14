@@ -93,6 +93,29 @@ fixed height, and the cost of picking the heavier side of the
 moving test at every step. [The more precise leading term](../../research_report/fall_clock.md#the-best-time-rule-for-a-fixed-cut-nolean)
 for the fixed cut is a written consequence of the normal law.
 
+## Near the maximum
+
+[Chapter 14](../../lean/book/Chapter14.html) counts the largest
+entries. [The exact top three](../../lean/Collatz/ThreeHigh.lean)
+and [the window for every path](../../lean/Collatz/HighWindow.lean)
+are core Lean results. [Ballot counting and the binomial bound](../../lean-mathlib/README.md#near-the-maximum-of-the-table)
+give matching orders for the number of different values. The
+[proof and comparisons](../../research_report/fall_clock.md#near-the-maximum-of-a-finite-table)
+explain how this changes the interpretation of the central count.
+
+Check every multiplicity independently with forward paths and
+affine progressions, including the strict occurrence window, the
+exact top three, the ballot lower bound and the finite cover.
+
+```sh
+python3 -B -S near.py | diff -u near.txt -
+```
+
+In [the output](near.txt), “guaranteed” is the ballot count
+at the second threshold, “earliest” the first column to reach it,
+and “new at t” counts high entries that are missing at all earlier
+times. Even for $d=2$ the actual counts fluctuate.
+
 ## Questions to separate
 
 - Can the same law hold when the deadline exceeds the bit length

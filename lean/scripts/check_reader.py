@@ -129,9 +129,11 @@ class Page(HTMLParser):
                 if anchor.startswith(("decl-Collatz.", "lookup-CollatzAnalysis.", "lookup-CollatzOrdinal.")):
                     if "data-lemma" not in attr:
                         raise ValueError(f"{self.name}: no preview of {anchor}")
-                if self.article and not self.in_disclosure and anchor.startswith("decl-"):
-                    # The renderer shortens only the root Collatz namespace.
-                    lemma = anchor.removeprefix("decl-").removeprefix("Collatz.")
+                if (self.article and not self.in_disclosure
+                        and anchor.startswith(("decl-", "lookup-CollatzAnalysis."))):
+                    # Core links drop the root Collatz namespace. Leave the
+                    # full name on links to the separate Mathlib project.
+                    lemma = anchor.split("-", 1)[1].removeprefix("Collatz.")
                     self.result_lemmas[self.article].add(lemma)
         if ((tag in {"script", "img", "iframe"} and "src" in attr)
                 or (tag == "link" and "href" in attr)):

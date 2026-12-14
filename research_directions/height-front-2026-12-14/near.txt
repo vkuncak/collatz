@@ -1,0 +1,16 @@
+All multiplicities, cutoffs and windows passed for t=2..10 and b=1..4
+b=1    counts above or at 3^(t-d)     detail for d=2
+ t      d=1      d=2      d=3    guaranteed   earliest   new at t
+ 4        3       14       20             1          0          1
+ 5        3       19       37             2          0          1
+ 6        3       23       68             3          1          2
+ 7        3       26      109             4          2          3
+ 8        3       26      133             5          3          3
+ 9        3       29      157             6          4          3
+10        3       29      176             7          5          3
+11        3       33      198             8          6          5
+12        3       37      229             9          7          5
+13        3       38      256            10          8          4
+14        3       39      295            11          9          6
+15        3       45      336            12         10          7
+16        3       40      370            13         11          4

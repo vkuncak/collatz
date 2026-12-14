@@ -6,6 +6,8 @@ Understanding the behavior of the iterates and their bounds is a research goal i
 
 [An integer family](fall_clock.md#sixteen-starts-become-a-family) counts the different values at least $27^n$ reached in at most $4n$ steps from starts below $16^n$. The estimate for actual tables is uniform in the height threshold. [Almost all the values carry half the sum](fall_clock.md#almost-all-the-values-carry-half-the-sum) explains why a cutoff of $432^n$ has this property for $256^n$ starts and $8n$ steps. [A second rule](fall_clock.md#height-at-the-moment-of-discovery) uses the first time each value appears. For $2^t=o(tN)$ its limiting share is one half. Applying both rules to the same list gives [four equal shares](fall_clock.md#two-tests-give-four-equal-shares).
 
+[The top three values](fall_clock.md#the-last-three-entries-of-one-row) in the table with $2^t$ starts through $t$ steps occur only on the last row for $t\ge2$. Lower the target a little and [a binomial count](fall_clock.md#a-binomial-bound-uniform-up-to-the-maximum) gives the number of different high entries up to constant factors. Most of them first appear in a bounded number of final columns above the three-quarter threshold.
+
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).
 
 [How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.

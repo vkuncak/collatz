@@ -126,5 +126,11 @@
   {"ids":"N121","lean":"CollatzAnalysis.Table.distance_eq CollatzAnalysis.Table.distance_bound CollatzAnalysis.Table.Broad.close","related":"time-cut"},
   {"ids":"N122","lean":"CollatzAnalysis.Table.vote_miss CollatzAnalysis.Table.forecast_error CollatzAnalysis.Table.Broad.every_forecast","related":"predict"},
   {"ids":"N123","lean":"CollatzAnalysis.Table.Broad.opposite CollatzAnalysis.Table.Broad.both CollatzAnalysis.Table.four_quarters","related":"quarters"},
-  {"ids":"N124","partial":"CollatzAnalysis.Table.distance_bound CollatzAnalysis.Table.layer_uniform CollatzAnalysis.Table.fresh_below_error","related":"prediction-size","detail":"The finite bound and binomial comparison are checked. The normal limit and sharp prediction asymptotic are a written argument."}
+  {"ids":"N124","partial":"CollatzAnalysis.Table.distance_bound CollatzAnalysis.Table.layer_uniform CollatzAnalysis.Table.fresh_below_error","related":"prediction-size","detail":"The finite bound and binomial comparison are checked. The normal limit and sharp prediction asymptotic are a written argument."},
+  {"ids":"N125","lean":"ResidueProduct.high_only ResidueProduct.top_three ResidueProduct.fourth","related":"top-three"},
+  {"ids":"N126","lean":"ResidueProduct.path_word ResidueProduct.Line.window","related":"high-window"},
+  {"ids":"N127","lean":"ResidueProduct.endpoint_unique CollatzAnalysis.Near.ballot CollatzAnalysis.Near.inside CollatzAnalysis.Near.separate CollatzAnalysis.Near.ballot_lower","related":"band-count"},
+  {"ids":"N128","lean":"CollatzAnalysis.Near.Mode.complete CollatzAnalysis.Near.one_column CollatzAnalysis.Near.high_count CollatzAnalysis.Near.uniform_count","related":"high-count"},
+  {"ids":"N129","lean":"CollatzAnalysis.Near.early_fraction CollatzAnalysis.Near.late CollatzAnalysis.Near.uniform_time","related":"last-columns"},
+  {"ids":"N130","partial":"CollatzAnalysis.Visits.central_unconditional","detail":"The comparison uses Stirling’s formula outside Lean.","related":"high-count"}
 ]

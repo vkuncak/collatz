@@ -1,0 +1,22 @@
+{
+  "chapter": 14,
+  "title": "How many values lie near the maximum?",
+  "subtitle": "Count the top three values exactly. Then lower the threshold and find the effect of merging paths.",
+  "modules": [
+    {
+      "path": "Collatz/OnePeriod.lean",
+      "title": "Near the top of the table"
+    },
+    {
+      "path": "Collatz/ThreeHigh.lean",
+      "title": "The top three, all on one row"
+    },
+    {
+      "path": "Collatz/HighWindow.lean",
+      "title": "Lowering the threshold"
+    }
+  ],
+  "expected_exercises": [
+    "14.1"
+  ]
+}

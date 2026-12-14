@@ -417,4 +417,6 @@
 'Collatz.ResidueProduct.Root.even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.ResidueProduct.Root.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.ResidueProduct.Root.profile_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.eight_starts' does not depend on any axioms
+'Collatz.FirstRows.two_columns' does not depend on any axioms
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

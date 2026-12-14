@@ -183,6 +183,26 @@ different time. Chapter 11 explains the count. The proofs in
 the companion Mathlib project are available in Results by question.
 This concerns which **lengths** have a high winner. Even one
 extra power of $k$ would still be only a logarithmic factor in $x$.
+
+## Four readings of the same table
+
+* **At one time**, look down a column for $M(k,t)$.
+* **By a deadline**, look through all columns up to $t$.
+  This gives the running maximum (`WordComparison.runningMax`).
+  [Chapter 4](results.html#r-maximum-64) computes both maxima
+  for 64-bit starts at step 73.
+* **With a fixed number of falls**, stop each row just before
+  its next fall (`FallClock.lastTime`). Different rows can stop
+  in different columns. The [two-time rule](results.html#r-two-times)
+  limits where a winner can occur.
+* **Across all rows**, circle each number the first time anyone
+  reaches it. [Chapter 13](Chapter13.html) includes all starts
+  below $2^k$ and counts those circles (`FirstRows.volume`).
+  A column can add new values even as its maximum drops.
+
+These are questions about finite tables. We can study how the
+answers change as the table grows even without knowing whether
+every trajectory eventually reaches 1.
 -/
 
 end Collatz.WordGrowth

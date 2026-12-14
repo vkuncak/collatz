@@ -19,11 +19,18 @@ so $x$ would reach 1 too. The two arrival times may differ.
 Sharing a first landing is stronger. Neither path can have
 passed an earlier stop.
 
-We start with simple ways to find a smaller source. The final
+We start with simple ways to find a smaller source. Later
 sections give a finite list of formulas (`MinimumRules.rules`).
 Check three questions separately. Does the formula give a
 positive integer? Does it give the required **first** landing?
 Has every smaller possibility been ruled out?
+
+The last section reverses the question. Start from one
+class of indices, $83\bmod128$. Can we predict the index
+after two landings (`indexStep`)? [Every target is possible](results.html#r-two-landings)
+(`ClassImage.two`). Chapter 7 explains why proving convergence
+on this class would still suffice. Restricting the initial
+size makes all the difference when asking for a maximum.
 -/
 
 /-!

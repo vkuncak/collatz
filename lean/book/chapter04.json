@@ -1,7 +1,7 @@
 {
   "chapter": 4,
   "title": "Search with a certificate",
-  "subtitle": "Find a first decrease or an incoming edge. Use one inequality to check a whole progression of starts.",
+  "subtitle": "Check whole progressions at once. Certify convergence on an interval and a maximum over all 64-bit starts through step 73.",
   "modules": [
     {
       "path": "Collatz/SearchLab.lean",

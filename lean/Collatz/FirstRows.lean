@@ -1,6 +1,37 @@
 import Collatz.Landing
 
 /-!
+# Chapter overview
+
+Return to the table in Chapter 1. In each column we found
+the **largest** entry (`WordGrowth.M`). Now circle a number
+the first time it appears anywhere in the table, and ignore
+all its later occurrences. How many circles lie above a given
+height? When do they appear?
+
+Use the shortcut (`T`) on every start $0\le x<N$. We include
+the fixed point zero to make complete blocks of residues.
+Keep the initial column. The number of circles through step
+$t$ is $V(N,t)$ (`FirstRows.volume`). A number seen in several
+rows contributes just one, even if each row reaches it at a
+different time.
+
+There are two ways into the chapter. Follow the rows to see
+[what an escaping trajectory would force](results.html#r-volume-height).
+Or fix a possible destination and [look backwards](results.html#r-inverse-profile)
+to find the smallest starting interval that could reach it.
+This second view gives a distribution of heights and a
+[time scale for very high states](results.html#r-depth-rate).
+Neither calculation assumes that all rows reach 1.
+
+For the second question we must specify which quantities grow.
+First we keep the height a fixed multiple of $N$. Later we
+ask how large this multiple can get as we give the paths
+more steps. A claim about **how many** different high values
+occur can leave room for a few exceptionally high records.
+-/
+
+/-!
 # Who got to this value first?
 
 Here we return to the maximum problem of Chapter 3. To study

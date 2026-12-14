@@ -1,13 +1,54 @@
 import Collatz.FirstRows
 
 /-!
-# Counting new states, not visits
+# How many different values have appeared?
 
 Take every start $x<N$, including zero. Call $V(t)$ the number
 of **distinct** values anywhere through time $t$, including the
 initial column. A periodic orbit can have arbitrarily many visits
 without contributing any new states. Two rows that merge have
 only one suffix to contribute.
+
+Try all eight starts below 8. At the first step the only
+new values are 8 and 11. At the second step the path from
+6 visits 5 and the path from 7 visits 17. Only 17 is new.
+Here is the rest of the count through step 5.
+
+$
+\begin{array}{c|r|r|r}
+t & \text{new values} & V(8,t) & M(3,t)\\\hline
+0 & 0,\ldots,7 & 8 & 7 \\
+1 & 8,11 & 10 & 11 \\
+2 & 17 & 11 & 17 \\
+3 & 26 & 12 & 26 \\
+4 & 13 & 13 & 13 \\
+5 & 20 & 14 & 20
+\end{array}
+$
+
+The last column still compares just the four three-bit
+starts. The maximum falls at time 4 while the number of
+different values keeps growing.
+
+## Exercise 13.1
+
+**Statement.** Which numbers first appear at steps 6 and 7?
+Why can we stop the table at that point?
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+The only new number at step 5 is 20. A repeated number
+has an already seen successor by the following step. Thus
+only $20\to10$ can give a new number at step 6, and 10 is
+indeed new. At step 7 we have $10\to5$, already in the
+initial column. The table has closed. All 15 numbers have
+their successors among those 15. See the check
+(`FirstRows.eight_starts`) in the final lesson.
+
+</details>
+
+## From this example to any deterministic map
 
 Here is an exact form of that observation. The increments of
 $V$ are nonincreasing. There are integers $s,a$ such that

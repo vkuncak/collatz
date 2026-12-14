@@ -15,10 +15,18 @@ two starting points give the same landing, we may choose one
 to represent that outgoing edge (`Deletion`). We have to prove
 which convergence and cycle questions survive each change.
 
-Finally we study a rule that changes the next value on selected
+In particular, it suffices to check [one class of landing
+indices](results.html#r-single). Compare this with [all
+possible outputs after two landings](results.html#r-two-landings)
+from Chapter 6. Having fewer starts to check does not mean
+that their later outputs stay in a small set.
+
+We also study a rule that changes the next value on selected
 inputs (`Modification.step`). Its convergence theorem concerns
 the changed rule. For an actual Collatz trajectory we must
-still justify every original step (`T`). In the final sections,
+still justify every original step (`T`). The [same selection of
+starts](results.html#r-record-tree) also serves an independent
+purpose in the original map, the search for records. Finally,
 writing $X=x+1$ makes it easier to see exactly what remains
 unchanged when we abbreviate a string of steps.
 -/

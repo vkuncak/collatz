@@ -70,54 +70,6 @@
     {
       "path": "Collatz/PositiveCompetition.lean",
       "title": "Positive competition at every depth"
-    },
-    {
-      "path": "Collatz/FirstRows.lean",
-      "title": "Who got to this value first?"
-    },
-    {
-      "path": "Collatz/NewStates.lean",
-      "title": "How many different values have appeared?"
-    },
-    {
-      "path": "Collatz/FirstBand.lean",
-      "title": "A finite test using all first arrivals above the band"
-    },
-    {
-      "path": "Collatz/VolumeHeight.lean",
-      "title": "Relating the first-arrival count to maximum height"
-    },
-    {
-      "path": "Collatz/SameRate.lean",
-      "title": "The same slope on the shortcut, fall and landing clocks"
-    },
-    {
-      "path": "Collatz/IndexRate.lean",
-      "title": "Changing the starting set when we switch to indices"
-    },
-    {
-      "path": "Collatz/InverseProfile.lean",
-      "title": "How small a start can reach a given value?"
-    },
-    {
-      "path": "Collatz/ProfileVolume.lean",
-      "title": "Adding up the reachable intervals"
-    },
-    {
-      "path": "Collatz/DiscoveryWidth.lean",
-      "title": "A bound on all later discoveries"
-    },
-    {
-      "path": "Collatz/TernaryProfile.lean",
-      "title": "A kernel check of more than three billion distinct states"
-    },
-    {
-      "path": "Collatz/WordCredit.lean",
-      "title": "A score that keeps roots apart"
-    },
-    {
-      "path": "Collatz/WordRoot.lean",
-      "title": "Which destinations admit a given word?"
     }
   ],
   "expected_exercises": [

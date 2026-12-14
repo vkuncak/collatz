@@ -39,6 +39,7 @@ import Collatz.DiscoveryWidth
 import Collatz.TernaryProfile
 import Collatz.WordCredit
 import Collatz.WordRoot
+import Collatz.HeightTable
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -459,4 +460,6 @@ import Collatz.WordRoot
 #print axioms Collatz.ResidueProduct.Root.even
 #print axioms Collatz.ResidueProduct.Root.odd
 #print axioms Collatz.ResidueProduct.Root.profile_le
+#print axioms Collatz.FirstRows.eight_starts
+#print axioms Collatz.FirstRows.two_columns
 #print axioms Collatz.Modification.count_by_weight

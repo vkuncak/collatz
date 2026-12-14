@@ -2,6 +2,7 @@
 
 [Guide](README.md) · [Proofs and scope](../research_report/fall_clock.md) ·
 [Chapter 3](../lean/book/Chapter03.html#decl-Collatz.FallClock.step) ·
+[Chapter 13](../lean/book/Chapter13.html) ·
 [Tables](../research_directions/fall-clock-2026-12-14/peaks.txt)
 
 Start with all $k$-bit integers. The largest entry in column $t$

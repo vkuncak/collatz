@@ -1972,6 +1972,12 @@
     "decl-Collatz.odd_run_shift": [[25,0,13]],
     "decl-Collatz.walk": [[13,0,4],[41,0,4],[91,0,4],[95,0,4],[127,0,4],[131,0,4],[159,1,4],[193,1,4],[214,1,4],[230,0,4],[234,0,4]]
   }},
+  "Collatz.HeightTable": {"tokens": "99cfc5e08afe03a981563886ea4a590142ae0a8454042cadecff3c3803af4195", "references": {
+    "decl-Collatz.FirstRows.layer": [[16,0,5],[23,0,5]],
+    "decl-Collatz.FirstRows.profile": [[38,1,7]],
+    "decl-Collatz.FirstRows.seen": [[9,0,4],[43,1,4]],
+    "decl-Collatz.T": [[10,0,1],[17,0,1],[24,0,1],[44,0,1]]
+  }},
   "Collatz.HighArc": {"tokens": "6ecd349609bc2ee858d83af562d734bab1887255580452dc981f1e41011528e9", "references": {
     "decl-Collatz.BandRecord.Aligned": [[678,0,7],[991,0,7]],
     "decl-Collatz.BandRecord.Aligned.simultaneous": [[793,3,12],[1012,3,12]],

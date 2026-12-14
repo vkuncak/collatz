@@ -113,5 +113,10 @@
     "id":"surplus","chapter":12,"title":"Different balances at a common return",
     "report":"","guide":"",
     "intro":"For the shortcut $T$, a rise starts at an odd input and a fall starts at an even one. Count a visit to $S=20+27\\mathbb N$ after each step, excluding the initial value. The landing map takes us to the next visit or to 1. In this chapter the reference word has at least two rises before the first fall and between falls. The second path is unrestricted. To compare their sizes we shift each start by one, so a rise has the exact multiplier $3/2$."
+  },
+  {
+    "id":"discoveries","chapter":13,"title":"Counting different destinations",
+    "report":"","guide":"",
+    "intro":"Run the shortcut from every start below $N$, including zero. Count each number once, the first time it occurs anywhere (`FirstRows.layer`). The cumulative count (`FirstRows.volume`) tells us how many different values we have seen. The inverse search (`FirstRows.profile`) lets us count the ones above a specified height. Follow the [two limiting laws](results.html#r-two-tails) and their [time scale](results.html#r-depth-rate) in Results by question."
   }
 ]

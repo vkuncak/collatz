@@ -23,6 +23,15 @@ A second way to save work is to join a path from a smaller
 start whose convergence is already known. We will use that
 idea again in Chapter 6. At the end we run a different search,
 for the starts that can maximize the height in Chapter 3.
+
+Here is the scale of that change. There are $2^{63}$
+positive integers with exactly 64 bits. To find the highest
+point any of them reaches through step 73, the
+[prefix tests](results.html#r-record-tree) leave 37,694
+candidates. A [short certificate](results.html#r-maximum-64)
+checks the maximum (`BandRecord.maximum64`). The proof
+separates the single winning trajectory from the native
+computation that checks the upper bound.
 -/
 
 /-!

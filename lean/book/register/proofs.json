@@ -108,5 +108,6 @@
   {"ids":"N99","partial":"BandRecord.by_budget BandRecord.record_bound_500","related":"time-envelope","detail":"Lean checks the finite inequalities. The logarithms and passage to a limsup are given in the report."},
   {"ids":"N103","partial":"WordShape.peak_from_start WordShape.peak_from_end","related":"peak-loss","detail":"The integer bounds are checked. The two limits are written arguments."},
   {"ids":"N104","partial":"BandRecord.survivors_lower BandRecord.survivors_upper FirstRows.width_bound","related":"above-band","detail":"Lean checks the finite comparison. The report applies the strict ballot estimate outside Lean."},
-  {"ids":"N106","lean":"FirstRows.Chart.compute FirstRows.mass_twelve FirstRows.count_twelve","related":"profile-twelve"}
+  {"ids":"N106","lean":"FirstRows.Chart.compute FirstRows.mass_twelve FirstRows.count_twelve","related":"profile-twelve"},
+  {"ids":"N107","related":"depth-normal"}
 ]

@@ -1,6 +1,7 @@
 # Height as a function of iteration depth
 
 [Report](README.md) · [Guide](../guide/fall_clock.md) ·
+[Height distribution in Chapter 13](../lean/book/Chapter13.html) ·
 [Experiments](../research_directions/fall-clock-2026-12-14/README.md) ·
 [Lean](../lean/README.md#height-and-time-on-three-clocks)
 

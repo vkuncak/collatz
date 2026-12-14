@@ -42,3 +42,38 @@ late ones. Then see what the argument forces in one hypothetical
 escaping component. Keep the elapsed time and the change
 of source explicit. No repeated constant refinement is in
 progress.
+
+## 2. A narrow interval and a sparse correction
+
+[Checkpoint 1](https://github.com/vkuncak/collatz/commit/3ac76d0abf03e651278b3639fad561c5b25249b5)
+was first reviewed locally against the release branch of
+[#73](https://github.com/vkuncak/collatz/pull/73).
+The merge at `c4842e06163e91462bc01ef8a8d407953594d9ff` preserved the reviewed tree.
+All 31 files in the [deployment](https://github.com/vkuncak/collatz/actions/runs/49414390061)
+matched the staged site. [PR #74](https://github.com/vkuncak/collatz/pull/74)
+now targets `main`.
+
+[The least-start estimate](../../research_report/recovery_rows.md)
+holds for all horizons. Only a final interval of vanishing
+relative size can contain a missed first arrival. Restrict
+its low bits using the old binary tree. This yields one list
+of extra forward starts for **all** deadlines, recovering the
+full set of heights and hence the running maximum. The older
+list works on its own for the running maximum. The new one
+needs the inverse predictions too.
+
+Run `python3 miss.py` here. The [small tables](miss.txt)
+suggested the last row alone could suffice. Screening the
+distance five with the actual affine error gave promising
+candidates. Some were eliminated by earlier arrivals.
+[ProfileCheck](../../lean/Collatz/ProfileCheck.lean)
+confirms an error of five at 46 bits and time 57 with
+a pruned kernel check. The [script](miss.py) gives a
+separate direct calculation.
+
+**Reassessment.** The error can vanish relatively and stay
+positive in integers. Avoid chasing examples at larger
+constants. Seek a theorem about its dependence on the target
+at a fixed deadline. The profile repeats every $3^n$ targets
+and inverse paths advance by integer increments. Then ask
+which such comparisons persist along a single forward path.

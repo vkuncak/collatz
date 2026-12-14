@@ -385,6 +385,15 @@ search](results.html#r-test-copy) does not assume a competitor
 is known in advance. Deciding whether two paths will ever
 meet is still a separate problem.
 
+The [least-start comparison](results.html#r-least-relative)
+is uniform in the target and deadline. Combining it with
+the prefix test of [Terras](cite:terras1976) and
+[the record search](results.html#r-record-tree) gives
+[one list](results.html#r-recovery-list) to correct the
+inverse estimate at all deadlines. This is a bound on the
+number of extra trajectories. The cost of evaluating the
+profile remains a separate question.
+
 The [discovery limit](results.html#r-discovery-mean) links
 this law to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

@@ -62,6 +62,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [A finite list for every deadline](rival_ranges.md) bounds all maximizing rivals without assuming escape. The executable first-visit test uses two short lists even with $9\cdot2^{58}$ rows.
 
+[One correction list for every deadline](recovery_rows.md) repairs the inverse profile in a binary table and recovers all first dates and running maxima. In a table of $2^{46}$ rows, checking the last four alone misses a height.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

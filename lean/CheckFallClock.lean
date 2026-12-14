@@ -126,6 +126,9 @@ import Collatz.ScreenRivals
 import Collatz.RivalRange
 import Collatz.SmallRivals
 import Collatz.TestCopies
+import Collatz.RelativeCost
+import Collatz.RecoveryRows
+import Collatz.ProfileCheck
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1290,4 +1293,43 @@ import Collatz.TestCopies
 #print axioms Collatz.Multiplier.earlierTooLarge_iff
 #print axioms Collatz.Multiplier.testCopy_iff
 #print axioms Collatz.Multiplier.tested_copy
+#print axioms Collatz.Multiplier.arcScale_pos
+#print axioms Collatz.Multiplier.arcScale_cut
+#print axioms Collatz.Multiplier.first_correction
+#print axioms Collatz.Multiplier.relative_cost
+#print axioms Collatz.Multiplier.least_by_exists
+#print axioms Collatz.Multiplier.LeastBy.unique
+#print axioms Collatz.Multiplier.profile_pos'
+#print axioms Collatz.Multiplier.AtProfile.le_start
+#print axioms Collatz.Multiplier.estimate_start
+#print axioms Collatz.Multiplier.predicted_start
+#print axioms Collatz.Multiplier.start_close
+#print axioms Collatz.Multiplier.LeastBy.sandwich
+#print axioms Collatz.Multiplier.arcError_small
+#print axioms Collatz.Multiplier.relative_approx
+#print axioms Collatz.Multiplier.missed_row
+#print axioms Collatz.Multiplier.uniform_strip
+#print axioms Collatz.Multiplier.by_blocks
+#print axioms Collatz.Multiplier.dyadic_strip
+#print axioms Collatz.Multiplier.enough_bits
+#print axioms Collatz.Multiplier.strip_source
+#print axioms Collatz.Multiplier.full_prediction
+#print axioms Collatz.Multiplier.recovery_inside
+#print axioms Collatz.Multiplier.end_remainder
+#print axioms Collatz.Multiplier.unpredicted_first
+#print axioms Collatz.Multiplier.active_size
+#print axioms Collatz.Multiplier.recovery_size
+#print axioms Collatz.Multiplier.recovery_power
+#print axioms Collatz.Multiplier.recovered_iff
+#print axioms Collatz.Multiplier.recovery_maximum
+#print axioms Collatz.Multiplier.recovery_date
+#print axioms Collatz.Multiplier.missing_record
+#print axioms Collatz.Multiplier.profileLe_iff
+#print axioms Collatz.Multiplier.cap46
+#print axioms Collatz.Multiplier.check46
+#print axioms Collatz.Multiplier.profile46
+#print axioms Collatz.Multiplier.estimate46
+#print axioms Collatz.Multiplier.strip46
+#print axioms Collatz.Multiplier.only46
+#print axioms Collatz.Multiplier.least46
 #print axioms Collatz.Modification.count_by_weight

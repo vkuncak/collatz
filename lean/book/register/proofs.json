@@ -340,5 +340,11 @@
   {"ids":"N335","related":"rival-range","lean":"Multiplier.AtProfile.source Multiplier.AtProfile.bounded Multiplier.AtProfile.small Multiplier.Attains.bound"},
   {"ids":"N336","related":"small-loss","lean":"Multiplier.small_loss Multiplier.smallRejected_iff Multiplier.same_rejection Multiplier.small_bits Multiplier.small_test27"},
   {"ids":"N337","related":"profile-winner","lean":"Multiplier.profile_winner"},
-  {"ids":"N338","related":"test-copy","lean":"Multiplier.earlierTooLarge_iff Multiplier.testCopy_iff Multiplier.tested_copy"}
+  {"ids":"N338","related":"test-copy","lean":"Multiplier.earlierTooLarge_iff Multiplier.testCopy_iff Multiplier.tested_copy"},
+  {"ids":"N339","related":"least-relative","lean":"Multiplier.arcScale_pos Multiplier.arcScale_cut Multiplier.first_correction Multiplier.relative_cost Multiplier.least_by_exists Multiplier.LeastBy.unique Multiplier.profile_pos' Multiplier.AtProfile.le_start Multiplier.estimate_start Multiplier.predicted_start Multiplier.start_close Multiplier.LeastBy.sandwich Multiplier.arcError_small Multiplier.relative_approx"},
+  {"ids":"N340","related":"all-strip","lean":"Multiplier.missed_row Multiplier.uniform_strip"},
+  {"ids":"N341","related":"miss-bits","lean":"Multiplier.by_blocks Multiplier.dyadic_strip Multiplier.enough_bits Multiplier.strip_source Multiplier.full_prediction Multiplier.recovery_inside Multiplier.end_remainder Multiplier.unpredicted_first"},
+  {"ids":"N342","related":"recovery-list","lean":"Multiplier.active_size Multiplier.recovery_size Multiplier.recovery_power Multiplier.recovered_iff Multiplier.recovery_maximum Multiplier.recovery_date Multiplier.missing_record"},
+  {"ids":"N343","related":"profile-bound","lean":"Multiplier.profileLe_iff"},
+  {"ids":"N344","related":"last-four","lean":"Multiplier.cap46 Multiplier.check46 Multiplier.profile46 Multiplier.estimate46 Multiplier.strip46 Multiplier.only46 Multiplier.least46"}
 ]

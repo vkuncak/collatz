@@ -14,10 +14,23 @@
     {
       "path": "Collatz/TestCopies.lean",
       "title": "Test one copy without building the table"
+    },
+    {
+      "path": "Collatz/RelativeCost.lean",
+      "title": "Estimating the least starting number"
+    },
+    {
+      "path": "Collatz/RecoveryRows.lean",
+      "title": "One correction list for all future records"
+    },
+    {
+      "path": "Collatz/ProfileCheck.lean",
+      "title": "The last four rows can all miss"
     }
   ],
   "expected_exercises": [
     "24.1",
-    "24.2"
+    "24.2",
+    "24.3"
   ]
 }

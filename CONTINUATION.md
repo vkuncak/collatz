@@ -17,7 +17,14 @@ pass on the accumulated time. See [the project instructions](AGENTS.md#research-
 
 ## 14 December 2026 · A finite list at all depths
 
-The [next branch](research_directions/rival-ranges-2026-12-14/README.md) starts at the
+[PR #74](https://github.com/vkuncak/collatz/pull/74) on
+`research/rival-ranges-2026-12-14` now targets `main`.
+[PR #73](https://github.com/vkuncak/collatz/pull/73) merged
+at `c4842e06163e91462bc01ef8a8d407953594d9ff` with the reviewed tree unchanged.
+After [deployment](https://github.com/vkuncak/collatz/actions/runs/49414390061)
+all 31 public files matched the final staged site byte for byte.
+
+The [research log](research_directions/rival-ranges-2026-12-14/README.md) starts at the
 [reviewed head of #73](https://github.com/vkuncak/collatz/commit/c69a04a5efff6ffa0749476e6cf7246d8b73cce3).
 The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49412206825)
 passed. The release fallback has 650 pages and 422 bookmarks.
@@ -33,11 +40,21 @@ This works on every trajectory. The proof looks at a
 uses a smaller bound from the rise count. See [the proof](research_report/rival_ranges.md)
 and the [Lean inventory](lean/README.md).
 
-**Next.** Compare the predicted least start with the
-actual least start uniformly in the target and deadline.
-Use the finite list to study how often the leading rival
-can change and what range of starts an escaping component
-would need to supply. Keep the [three questions](#keep-the-three-questions-together)
+The [least-start estimate](research_report/recovery_rows.md)
+is now uniform in target and deadline. The same sparse list of
+additional rows corrects every first date and running maximum
+within a binary table. It supplements the inverse test. The
+[46-bit example](guide/recovery_rows.md) proves that even the last
+four rows can be insufficient. The receipts now cover 1,203 core
+and 1,922 analysis queries.
+
+**Next.** At fixed deadline, shift the target by a power of
+three. All inverse paths persist but their sources move at
+different speeds. Can we locate exactly where the smallest
+source must have the largest multiplier? Then return to the
+changes of leading rival and to what an escaping component
+would have to supply in large starting intervals.
+Keep the [three questions](#keep-the-three-questions-together)
 separate. No repeated refinement of one constant is in progress.
 
 ## 14 December 2026 · Closing review of PR #73

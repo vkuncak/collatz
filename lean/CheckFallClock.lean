@@ -107,6 +107,8 @@ import Collatz.WinningMass
 import Collatz.WinningRows
 import Collatz.WaitingRows
 import Collatz.PowerRows
+import Collatz.FirstWinner
+import Collatz.CopyGap
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1102,4 +1104,32 @@ import Collatz.PowerRows
 #print axioms Collatz.Multiplier.waitLoss_fifteen
 #print axioms Collatz.Multiplier.kept_le_full
 #print axioms Collatz.Multiplier.powers_four
+#print axioms Collatz.Multiplier.rival_in_periods
+#print axioms Collatz.Multiplier.first_wins
+#print axioms Collatz.Multiplier.first_unseen
+#print axioms Collatz.Multiplier.first_count_le
+#print axioms Collatz.Multiplier.first_counts
+#print axioms Collatz.Multiplier.first_iff_winner
+#print axioms Collatz.Multiplier.unseen_iff
+#print axioms Collatz.Multiplier.first_profile_iff
+#print axioms Collatz.Multiplier.layer_winners
+#print axioms Collatz.Multiplier.winner_example
+#print axioms Collatz.Multiplier.previous_lt
+#print axioms Collatz.Multiplier.before_bound
+#print axioms Collatz.Multiplier.before_witness
+#print axioms Collatz.Multiplier.previous_step
+#print axioms Collatz.Multiplier.previous_period
+#print axioms Collatz.Multiplier.earlier_grid
+#print axioms Collatz.Multiplier.last_copy_iff
+#print axioms Collatz.Multiplier.last_copy
+#print axioms Collatz.Multiplier.universal_copy
+#print axioms Collatz.Multiplier.topRow_iff
+#print axioms Collatz.Multiplier.topRow_bound
+#print axioms Collatz.Multiplier.gap_data
+#print axioms Collatz.Multiplier.covers_all
+#print axioms Collatz.Multiplier.plus_one_covers
+#print axioms Collatz.Multiplier.covers_nineteen
+#print axioms Collatz.Multiplier.near_nineteen
+#print axioms Collatz.Multiplier.wins_nineteen
+#print axioms Collatz.Multiplier.sharp_nineteen
 #print axioms Collatz.Modification.count_by_weight

@@ -298,5 +298,11 @@
   {"ids":"N293","related":"power-columns","lean":"Multiplier.kept_le_full Multiplier.powers_four CollatzAnalysis.Survival.power_row CollatzAnalysis.Survival.full_normalized CollatzAnalysis.Survival.won_normalized CollatzAnalysis.Survival.full_moment CollatzAnalysis.Survival.won_moment"},
   {"ids":"N294","related":"power-threshold","lean":"CollatzAnalysis.Survival.column_limit CollatzAnalysis.Survival.share_ratio CollatzAnalysis.Survival.subcritical_column CollatzAnalysis.Survival.threshold_column CollatzAnalysis.Survival.positive_column CollatzAnalysis.Survival.criticalPower_lt_half CollatzAnalysis.Survival.root_column"},
   {"ids":"N295","related":"slow-conditioning","lean":"CollatzAnalysis.Survival.root_slow CollatzAnalysis.Survival.live_slow CollatzAnalysis.Survival.conditional_limit CollatzAnalysis.Survival.conditional_source CollatzAnalysis.Survival.conditional_endpoint"},
-  {"ids":"N296","related":"unit-powers","lean":"CollatzAnalysis.Survival.levels_area CollatzAnalysis.Survival.power_error CollatzAnalysis.Survival.uniform_power CollatzAnalysis.Survival.conditional_power"}
+  {"ids":"N296","related":"unit-powers","lean":"CollatzAnalysis.Survival.levels_area CollatzAnalysis.Survival.power_error CollatzAnalysis.Survival.uniform_power CollatzAnalysis.Survival.conditional_power"},
+  {"ids":"N297","related":"first-wins","lean":"Multiplier.first_counts Multiplier.first_profile_iff Multiplier.layer_winners Multiplier.winner_example"},
+  {"ids":"N298","related":"winner-copies","lean":"Multiplier.previous_lt Multiplier.previous_period Multiplier.earlier_grid Multiplier.last_copy_iff"},
+  {"ids":"N299","related":"last-row","lean":"Multiplier.universal_copy Multiplier.topRow_iff Multiplier.topRow_bound"},
+  {"ids":"N300","related":"copy-gaps","lean":"Multiplier.gap_data Multiplier.covers_all Multiplier.plus_one_covers"},
+  {"ids":"N301","related":"sharp-periods","lean":"Multiplier.covers_nineteen Multiplier.near_nineteen Multiplier.wins_nineteen Multiplier.sharp_nineteen"},
+  {"ids":"N302","related":"polynomial-copies","lean":"CollatzAnalysis.Survival.reverse_gap CollatzAnalysis.Survival.polynomial_covers CollatzAnalysis.Survival.polynomial_copies"}
 ]

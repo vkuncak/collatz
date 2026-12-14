@@ -528,3 +528,20 @@ new. Compare a winner with the strongest strictly earlier
 arrival. This may recover the distinct-height sum of Chapter 14
 and answer its question about late competitors. No sequence
 of improvements to the same constant is under way.
+
+## 27. From winners to first appearances
+
+[Checkpoint 26](https://github.com/vkuncak/collatz/commit/8af94ef87686ed9facf975d58a14a2f159622d75)
+passed [Pages checks](https://github.com/vkuncak/collatz/actions/runs/49387122974).
+[The comparison](../../research_report/first_winners.md) picks
+first rows out of winners exactly. A relative multiplier gap
+controls how many periods it takes to make every winner first.
+The elementary theorem and the exact minimum of 75 at depth 19
+are in core Lean. Mathlib gives a polynomial upper bound under
+`RhinTwo`. Both verification receipts and kernel replay passed.
+
+**Reassessment.** The gap is a new observable. On a fixed
+infinite word the ratio of the earlier profile to the winning
+multiplier can only increase until a loss. Control its increases
+to estimate the distinct-height constant instead of looking
+for larger examples of the minimum period count.

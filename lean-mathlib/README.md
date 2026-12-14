@@ -724,6 +724,23 @@ lake env leanchecker -v CollatzAnalysis.LateTest CollatzAnalysis.UnitPowers Coll
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
+## How many copies of a winning word?
+
+[PolynomialCopies](CollatzAnalysis/PolynomialCopies.lean)
+uses `RhinTwo` from [Rhin](CollatzAnalysis/Rhin.lean) explicitly.
+The reversed estimate `reverse_gap` applies when the power of
+three is larger. Then `polynomial_copies` gives a universal
+table of $(2+n^{14})2^n$ rows. See the
+[guide](../guide/first_winners.md) and
+[proofs](../research_report/first_winners.md).
+The elementary table and exact minimum at 19 are in
+[core Lean](../lean/Collatz/CopyGap.lean) without this hypothesis.
+
+```sh
+lake build CollatzAnalysis.PolynomialCopies
+lake env leanchecker -v CollatzAnalysis.PolynomialCopies
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

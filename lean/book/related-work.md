@@ -339,6 +339,15 @@ theorem and monotone density. The [Lean proof](results.html#r-root-tauberian)
 uses polynomial approximation and the Gaussian integral
 to prove the square root case needed here.
 
+[Chapter 21](Chapter21.html) uses a different consequence of
+near coincidences of powers of two and three. The two-logarithm
+estimate of [Rhin](cite:rhin1987), as quoted in
+[Siefken, Proposition 31](cite:siefken2015), bounds the number
+of periods needed to make [every winning word first](results.html#r-polynomial-copies).
+Here the power of three is larger. The [exact example at depth 19](results.html#r-sharp-periods)
+and the [elementary general bound](results.html#r-copy-gaps)
+use only integer arithmetic.
+
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)
 concern the ordinary clock. On the shortcut clock

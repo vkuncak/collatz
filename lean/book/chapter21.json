@@ -1,0 +1,18 @@
+{
+  "chapter": 21,
+  "title": "When does a winning path discover its height?",
+  "subtitle": "Compare a path with the best earlier arrival. How many starts let it become first?",
+  "modules": [
+    {
+      "path": "Collatz/FirstWinner.lean",
+      "title": "First appearances in complete binary periods"
+    },
+    {
+      "path": "Collatz/CopyGap.lean",
+      "title": "Near ties and a sharp table size"
+    }
+  ],
+  "expected_exercises": [
+    "21.1"
+  ]
+}

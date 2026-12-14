@@ -153,5 +153,10 @@
     "id":"critical","chapter":20,"title":"Winning at zero drift",
     "report":"","guide":"",
     "intro":"With independent rises of probability $\\alpha=\\log_3 2$, the log multiplier has mean zero. [Winning rows](results.html#r-winning-rows) have nonnegative score at every step. [Bounding visits to small scores](results.html#r-low-visits) shows that even after competition the [total weighted score](results.html#r-positive-reserve) stays positive in the limit. [Squaring the score](results.html#r-critical-second) gives [two bounds at every time](results.html#r-critical-order). The [exact constant](results.html#r-critical-constant) determines the [waiting time](results.html#r-wait-mean) and the chance of [surviving to a later multiple](results.html#r-wait-multiple). A [conditioning lemma](results.html#r-slow-conditioning) transfers the threshold to [powers of actual heights](results.html#r-power-threshold)."
+  },
+  {
+    "id":"firstwinners","chapter":21,"title":"When a winning path is first",
+    "report":"","guide":"",
+    "intro":"In a table of complete binary periods, a [first appearance](results.html#r-first-wins) has a winning row. Compare each winner with the best earlier arrival. The [gap](results.html#r-winner-copies) tells us which copies really are first. At 19 steps we need [75 periods](results.html#r-sharp-periods) to include every winning word this way. A [logarithm estimate](results.html#r-polynomial-copies) makes the required number at most polynomial at every depth."
   }
 ]

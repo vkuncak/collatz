@@ -278,10 +278,18 @@ endpoint each remain uniform at the threshold. See the
 [proofs](lean-mathlib/README.md#powers-of-winning-heights).
 After replay the two receipts cover 995 core and 1,729 Mathlib queries.
 
-**Next questions.** Every genuinely new height at time
-$n$ in the table of $2^n$ starts should have a winning row.
-Compare the winning multiplier with the best one available
-strictly before $n$. Can the same first-meeting bound control
+[First appearances](research_report/first_winners.md) are now
+an exact test on winners for $M$ full periods. In units of
+$2^{-n}$ let $B$ be the earlier profile. A winner with least
+endpoint $Y$ and $h$ rises is first in copy $j$ exactly when
+$MB\le Y+3^h j$. The last copy works for all winners when
+$M=2^n+1$ or, under `RhinTwo`, $M=2+n^{14}$. At 19 steps
+the minimum is 75. See [Chapter 21](lean/book/Chapter21.html)
+and [the guide](guide/first_winners.md). The receipts now
+cover 1,023 core and 1,732 Mathlib queries after replay.
+
+**Next questions.** Set the relative threshold to $B/3^h$
+on winners and one elsewhere. Can the same first-meeting bound control
 late changes in that ratio? This may give a formula for the
 limit in [Chapter 14](research_report/power_limit.md) involving
 only one column. For subcritical powers use the centered score

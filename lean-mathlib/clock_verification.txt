@@ -1727,3 +1727,6 @@
 'CollatzAnalysis.Survival.positive_column' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAnalysis.Survival.criticalPower_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAnalysis.Survival.root_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Survival.reverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Survival.polynomial_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Survival.polynomial_copies' depends on axioms: [propext, Classical.choice, Quot.sound]

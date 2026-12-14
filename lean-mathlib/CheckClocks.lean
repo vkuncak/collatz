@@ -205,6 +205,7 @@ import CollatzAnalysis.LateTest
 import CollatzAnalysis.UnitPowers
 import CollatzAnalysis.ColumnPowers
 import CollatzAnalysis.PowerThreshold
+import CollatzAnalysis.PolynomialCopies
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1935,3 +1936,6 @@ import CollatzAnalysis.PowerThreshold
 #print axioms CollatzAnalysis.Survival.positive_column
 #print axioms CollatzAnalysis.Survival.criticalPower_lt_half
 #print axioms CollatzAnalysis.Survival.root_column
+#print axioms CollatzAnalysis.Survival.reverse_gap
+#print axioms CollatzAnalysis.Survival.polynomial_covers
+#print axioms CollatzAnalysis.Survival.polynomial_copies

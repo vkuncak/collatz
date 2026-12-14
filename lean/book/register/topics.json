@@ -137,6 +137,6 @@
   {
     "id":"topvalues","chapter":17,"title":"Crossing out repeats near the maximum",
     "report":"","guide":"",
-    "intro":"At step $t$ mark all entries at least $3^{t-d}$ in the column of $(t+1)$-bit starts. Measure this [cutoff against the maximum](results.html#r-marked). Each marked height comes from just one fall count. [Add the contributions](results.html#r-loss-formula) from Chapter 16 to predict how many copies to cross out. The [share removed](results.html#r-loss-limit) and the error of this prediction have different orders of magnitude."
+    "intro":"At step $t$ mark all entries at least $3^{t-d}$ in the column of $(t+1)$-bit starts. Measure this [cutoff against the maximum](results.html#r-marked). Each marked height comes from just one fall count. [Add the contributions](results.html#r-loss-formula) from Chapter 16 to predict how many copies to cross out. The [share removed](results.html#r-loss-limit) and the error of this prediction have different orders of magnitude. If we discard every even start, an [odd partner](results.html#r-odd-copy) takes over for all but [six distinct heights](results.html#r-six-exceptions) from step six on."
   }
 ]

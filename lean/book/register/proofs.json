@@ -245,5 +245,10 @@
   {"ids":"N240","related":"top-size","lean":"CollatzAnalysis.Collisions.top_apart CollatzAnalysis.Collisions.top_size"},
   {"ids":"N241","related":"loss-formula","lean":"CollatzAnalysis.Collisions.top_losses CollatzAnalysis.Collisions.least_loss_iff CollatzAnalysis.Collisions.excess_lower"},
   {"ids":"N242","related":"loss-poly","lean":"CollatzAnalysis.Collisions.loss_top CollatzAnalysis.Collisions.excess_top CollatzAnalysis.Collisions.loss_polynomial CollatzAnalysis.Collisions.excess_polynomial"},
-  {"ids":"N243","related":"loss-limit","lean":"CollatzAnalysis.Collisions.loss_limit CollatzAnalysis.Collisions.excess_limit"}
+  {"ids":"N243","related":"loss-limit","lean":"CollatzAnalysis.Collisions.loss_limit CollatzAnalysis.Collisions.excess_limit"},
+  {"ids":"N244","related":"six-exceptions","lean":"CollatzAnalysis.Collisions.removed_heights CollatzAnalysis.Collisions.six_exceptions"},
+  {"ids":"N245","related":"six-values","lean":"Fibers.missing_is_lost Fibers.missing_iff"},
+  {"ids":"N246","related":"four-top","lean":"CollatzAnalysis.Collisions.four_at_top"},
+  {"ids":"N247","related":"odd-copy","lean":"Fibers.odd_representative"},
+  {"ids":"N248","related":"zero-digit","lean":"Fibers.hidden_iff Fibers.special_hidden"}
 ]

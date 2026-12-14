@@ -241,3 +241,26 @@ of falls before letting the time grow. Its coefficients and
 starting threshold depend on that choice. Return to the
 actual parity words. Can size and congruence constraints
 on the first few falls control the loss uniformly?
+
+## 15. Delete every even start
+
+[The classification](../../research_report/six_exceptions.md)
+reduces the image of a full column to that of its odd rows
+and at most six explicit entries. For every positive block
+there are exactly six from time six onward.
+[Direct iteration](odd_only.py) checks the result for five
+positive block numbers, plus the replacement rule in block
+zero, at each time from one through sixteen.
+
+```sh
+python3 -I -S odd_only.py | diff -u odd_only.txt -
+```
+
+**Reassessment.** The direction of the comparison matters.
+By reading the *first* letter, the binomial estimate from
+the last step acquires a concrete meaning. Above four falls,
+with two or more rises, there is no extra height at all.
+The remaining shortfall beyond one comes from repeated
+heights among first-rise words themselves. First determine
+what changes in block zero, where different layers can
+overlap. Then study repeated heights with an odd witness.

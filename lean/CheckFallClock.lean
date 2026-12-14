@@ -77,6 +77,10 @@ import Collatz.PairedCarries
 import Collatz.LoopSpacing
 import Collatz.FourFalls
 import Collatz.TopFraction
+import Collatz.ZeroDigit
+import Collatz.HiddenDigits
+import Collatz.BlockSources
+import Collatz.MissingValues
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -754,4 +758,48 @@ import Collatz.TopFraction
 #print axioms Collatz.Fibers.four_distinct
 #print axioms Collatz.Fibers.shifted_max
 #print axioms Collatz.Fibers.marked_iff
+#print axioms Collatz.Fibers.same_digits_value
+#print axioms Collatz.Fibers.SameDigits.refl
+#print axioms Collatz.Fibers.SameDigits.symm
+#print axioms Collatz.Fibers.SameDigits.trans
+#print axioms Collatz.Fibers.SameDigits.cons
+#print axioms Collatz.Fibers.SameDigits.oddCopy
+#print axioms Collatz.Fibers.OddCopy.cons
+#print axioms Collatz.Fibers.two_at_three
+#print axioms Collatz.Fibers.last_parity
+#print axioms Collatz.Fibers.repeat_last
+#print axioms Collatz.Fibers.repeat_end_legal
+#print axioms Collatz.Fibers.even_repeat
+#print axioms Collatz.Fibers.lower_copy
+#print axioms Collatz.Fibers.two_digit_shift
+#print axioms Collatz.Fibers.zero_tail
+#print axioms Collatz.Fibers.raised_copy
+#print axioms Collatz.Fibers.hidden_constant
+#print axioms Collatz.Fibers.hidden_list
+#print axioms Collatz.Fibers.no_after_one
+#print axioms Collatz.Fibers.no_zero_small
+#print axioms Collatz.Fibers.special_hidden
+#print axioms Collatz.Fibers.hidden_iff
+#print axioms Collatz.Fibers.block_source
+#print axioms Collatz.Fibers.read_zero
+#print axioms Collatz.Fibers.first_odd
+#print axioms Collatz.Fibers.block_digits
+#print axioms Collatz.Fibers.digits_block
+#print axioms Collatz.Fibers.finish_range
+#print axioms Collatz.Fibers.intervals_apart
+#print axioms Collatz.Fibers.same_interval
+#print axioms Collatz.Fibers.block_falls
+#print axioms Collatz.Fibers.equal_finish
+#print axioms Collatz.Fibers.odd_iff_copy
+#print axioms Collatz.Fibers.odd_representative
+#print axioms Collatz.Fibers.missing_range
+#print axioms Collatz.Fibers.constant_numerator
+#print axioms Collatz.Fibers.special_le
+#print axioms Collatz.Fibers.missing_small
+#print axioms Collatz.Fibers.equal_mod_of_sum
+#print axioms Collatz.Fibers.missing_mod
+#print axioms Collatz.Fibers.special_finish
+#print axioms Collatz.Fibers.missing_is_lost
+#print axioms Collatz.Fibers.missing_row
+#print axioms Collatz.Fibers.missing_iff
 #print axioms Collatz.Modification.count_by_weight

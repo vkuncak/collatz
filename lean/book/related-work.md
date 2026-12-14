@@ -510,11 +510,24 @@ differences erase the overlap. The proof uses
 For a [fixed threshold relative to the maximum](results.html#r-marked),
 we can add the exact counts from several disjoint layers.
 Every parity word occurs once, as in the classical
-[parity correspondence](cite:lagarias1990cycles). The [relative
+[parity correspondence](cite:terras1976). The [relative
 losses](results.html#r-loss-limit) measure the extra copies among
 the resulting integer heights in a single column. A limit for
 each fixed fall count alone gives no uniformity for a changing
 threshold.
+
+### Which heights have an odd witness?
+
+At $t\ge1$, [the parity bijection](cite:everett1977) leaves
+$2^{t-1}$ words when the first letter must be a rise. How
+many **different heights** are lost? [Six at most](results.html#r-six-exceptions),
+with an exact formula in every noninitial aligned block.
+[Replacing the starting number](results.html#r-odd-copy)
+keeps the time, block, height and number of rises fixed.
+Compare [Monks et al.](cite:Monks2012), who ask whether
+orbits must visit particular sets. Our partners need not
+be smaller and a visit to either one by the other trajectory
+is unnecessary.
 
 ## What can a cycle word tell us? {#cycles}
 

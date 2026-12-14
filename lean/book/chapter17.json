@@ -1,14 +1,31 @@
 {
   "chapter": 17,
   "title": "How many high entries are repeats?",
-  "subtitle": "Mark the entries above a fraction of the maximum. How many remain when we keep each value only once?",
+  "subtitle": "Count duplicates near the maximum. Then delete every even start and find exactly which six values disappear.",
   "modules": [
     {
       "path": "Collatz/TopFraction.lean",
       "title": "How high is the cutoff?"
+    },
+    {
+      "path": "Collatz/ZeroDigit.lean",
+      "title": "What if we start only at odd numbers?"
+    },
+    {
+      "path": "Collatz/HiddenDigits.lean",
+      "title": "The only possible exceptions"
+    },
+    {
+      "path": "Collatz/BlockSources.lean",
+      "title": "From the digit list back to a starting number"
+    },
+    {
+      "path": "Collatz/MissingValues.lean",
+      "title": "Which six values disappear?"
     }
   ],
   "expected_exercises": [
-    "17.1"
+    "17.1",
+    "17.2"
   ]
 }

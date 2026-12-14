@@ -141,10 +141,23 @@ passed replay with 677 and 1,346 axiom queries in the two
 receipts. [Chapter 17](lean/book/Chapter17.html) gives the
 example at $t=16$.
 
-**Next question.** Can one compare the losses to the
-same binomial prediction with uniform error when $d/t$
-is small? Try reading the words in time order and using
-both absolute size and divisibility to restrict collisions.
+After the [loss formula](https://github.com/vkuncak/collatz/commit/7d757f82a1b9658fb8bb47524274c0aa44e7c961)
+and its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49345111633),
+[the odd-start theorem](research_report/six_exceptions.md)
+classifies all missing heights in a positive aligned block.
+At $t\ge1$ their number is $\min(t,6)$. Every word with
+at least five falls and two rises has an odd representative
+of the same height, fall count and block, even in block
+zero. Four core modules and one Mathlib module passed
+replay with 721 and 1,357 axiom queries respectively
+in the cumulative receipts.
+
+**Next questions.** In block zero the number of rises
+can change while preserving a height. Determine which
+exceptions survive. Then return to the loss formula with
+a growing fall budget. When $d\ge5$ and $h\ge2$, count
+collisions just among odd starts. Try pairing prefixes
+$10100\,1^s01$ and $1100\,1^{s+1}00$.
 Keep the question about
 the lower entropy band separate. The earlier
 question about late competitors in the distinct sum is still open.

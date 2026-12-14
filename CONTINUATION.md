@@ -53,6 +53,30 @@ is active.
 passed. The print fallback includes Chapter 14 and links to
 the sources at this revision.
 
+[The print update](https://github.com/vkuncak/collatz/commit/1638b13ca4ea540530e9d1cc3026c52a9caee4d3)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49299083674).
+The [new proof](research_report/power_limit.md) gives an actual positive
+limit for all fixed powers above one. At $N=2^t$ the sum
+of distinct squares divided by $10^t$ converges. Moving the
+deadline back by $d$ with the same starts leaves fraction
+$(4/5)^d$ in the limit. The joint law separates the time left
+from normal fluctuations in log height. [Priority and coverage](lean/Collatz/PrefixOrder.lean)
+and the [digit calculation](lean/Collatz/SourceDigits.lean)
+have Lean proofs. The full asymptotic results remain written.
+The core axiom report now covers 489 declarations.
+[The independent checks](research_directions/power-clocks-2026-12-14/records.txt)
+compare every priority decision with set membership.
+
+**Priority reassessment.** A word can be assigned to a value
+even when a different word saw it first. Recover the real clock
+by taking differences of entire tables. The biased-source
+lemma uses only the elementary period for powers of three,
+the parity bijection and a finite Fourier estimate. Prioritize
+a Lean proof of this reusable estimate. Then test what the
+new laws say about the number of entries needed to carry a
+given fraction of the weight. These are distinct questions.
+No sequence of constant refinements is active.
+
 ## 14 December 2026 · How many high values appear by a deadline?
 
 The user merged [#69](https://github.com/vkuncak/collatz/pull/69)

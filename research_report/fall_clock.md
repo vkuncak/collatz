@@ -3419,9 +3419,12 @@ squares. The proof in [PowerPeak](../lean-mathlib/CollatzAnalysis/PowerPeak.lean
 allows the set to be chosen after examining the entire table.
 See [exact checks and rounded shares](../research_directions/power-clocks-2026-12-14/powers.txt).
 
-**Open question** Does $W_2(2^t,t)/10^t$ converge? The
-upper bound counts all occurrences and the lower one keeps
-only a special family of endpoints.
+The upper bound counts all occurrences and the lower one keeps
+only a special family of endpoints. The [subsequent argument](power_limit.md)
+proves that $W_2(2^t,t)/10^t$ converges, and that the exact
+limiting fraction from the last column is $1/5$. It also gives
+the height law. The full proof is written, with the word
+identities and the finite bounds checked in Lean.
 
 ### Relation to the multiplier model
 

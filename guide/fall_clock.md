@@ -1372,3 +1372,62 @@ is the part an argument counting with repetitions would miss.
 Even the largest entry $3^t-1$ contributes less than
 $50(9/10)^t$ of the sum of squares. The concentration in the
 last columns needs many different large values.
+
+## One fifth in the last column
+
+Now we can say exactly how much of the square weight comes
+at the very end. For $2^t$ starts keep only the values first
+seen at step $t$. Their limiting share of the sum of squares
+is **one fifth**. The last two columns together have share
+$1-(4/5)^2=9/25$ in the limit. The last ten have about
+89 percent. A single row has vanishing share even if we
+choose it after looking at the whole table.
+
+The [written proof](../research_report/power_limit.md) first
+proves that for any fixed $c>0$ and $N\ge c2^t$,
+$$
+ W_2(N,t)\sim L_2 N^3(5/4)^t,\qquad L_2>0.
+$$
+Use this twice, at $t$ and $t-1$ with the **same** $N$.
+The ratio of the earlier total to the later tends to $4/5$.
+The constant cancels. In particular we must keep the starting
+interval fixed when we move the deadline back.
+
+### Why the least start matters
+
+We already knew how to average over all sources of a word
+when there were many. At $N=2^t$ there is just **one** in
+the last column. Give an odd letter weight nine and an
+even letter weight one. The resulting list of all words
+makes the odd probability $9/10$. It is very far from
+uniform by word. Yet its least sources, divided by $2^t$,
+become uniform across the real interval from zero to one.
+The [high-bit formula](../lean/Collatz/SourceDigits.lean)
+connects this observation to the powers of three used
+earlier to coordinate two climbs.
+
+Another difficulty is counting each value once. Compare
+competing words by fewer rises first. If a preferred word's
+endpoint residue test works on one eligible value, it works
+on the whole class. [The comparison lasts](../lean/Collatz/PrefixOrder.lean)
+when both words are extended by the same suffix. The longer
+we read, the larger the list of such constraints can get.
+For a limiting argument we may still approximate the strongest
+constraint by reading a fixed long prefix. That leaves enough
+letters for the first argument about uniformity.
+
+### How high are the entries that matter?
+
+Among all distinct entries, choose one with probability
+proportional to its square. Its log height relative to the
+start bound $N$, divided by $t$, concentrates near
+$(9/10)\log 3-\log 2$. The [full law](../research_report/power_limit.md#the-clock-and-the-height-together)
+gives normal fluctuations on the square-root scale, independent
+in the limit of the number of columns left at discovery. It
+covers all fixed powers above one. At one itself the geometric
+argument stops working and the [earlier uniform law](#write-the-time-on-each-entry)
+applies instead.
+
+The full limits are **[NoLean]**. Lean checks the finite
+power estimates, the source calculation, the comparison of
+words and the bound on the additive correction.

@@ -32,11 +32,38 @@ The normalized sum of squares decreases across several
 successive examples and increases at the last one. No
 conclusion about convergence follows from these finite data.
 
+## Assigning a word to each value
+
+[The limit argument](../../research_report/power_limit.md)
+compares the actual squares with the cubes of the inverse
+profile. In [the check](records.py), every word receives the
+endpoints above the cutoffs of all preceding words and below
+its own. The priority uses fewer rises, then shorter length,
+then smaller affine constant. With all words up to time $t$
+this must give each different value once. We also add the
+increments in the cube of the maximum slope on the endpoint
+residues, with no enumeration of all $3^t$ residues.
+
+```sh
+python3 -I -S records.py | diff -u records.txt -
+```
+
+This checks all 529 tables with $0\le t\le8$ and
+$1\le N\le 2^t+2$, then the 16 binary tables through $t=16$.
+Each membership decision is compared to a set of endpoints.
+The final set must equal the result of direct iteration in
+all the rows. The [output](records.txt) gives the two normalized
+sums at each binary deadline. Their finite values need not
+agree. A separate modular check uses all signed powers of
+three with moduli $2$ through $128$ that are powers of two.
+It checks a collision identity for adding short uniform
+noise, an alternative to the Fourier calculation.
+
 ## Next comparisons
 
 - Can we relate the moment growth to a typical log height
   and to the number of entries carrying most of the weight?
-- Does the square sum divided by $10^t$ have a limit?
-  The rates on their own cannot ensure one.
+- Can the limiting constant for the square sum be enclosed
+  effectively from the finite profile?
 - What changes if the deadline exceeds the bit length?
   The lower estimate currently uses a full binary period.

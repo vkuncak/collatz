@@ -166,5 +166,13 @@
   {"ids":"N161","lean":"CollatzAnalysis.Powers.picked CollatzAnalysis.Powers.ordered CollatzAnalysis.Powers.distinct CollatzAnalysis.Powers.picked_lower CollatzAnalysis.Powers.whole_lower","related":"power-words"},
   {"ids":"N162","lean":"CollatzAnalysis.Powers.lower CollatzAnalysis.Powers.heavy_upper CollatzAnalysis.Powers.heavy CollatzAnalysis.Powers.heavy_clock","related":"power-clock"},
   {"ids":"N163","lean":"CollatzAnalysis.Powers.square_factor CollatzAnalysis.Powers.square_sum","related":"square-sum"},
-  {"ids":"N164","lean":"CollatzAnalysis.Powers.one_period_height CollatzAnalysis.Powers.bias_mem CollatzAnalysis.Powers.few CollatzAnalysis.Powers.sparse","related":"few-powers"}
+  {"ids":"N164","lean":"CollatzAnalysis.Powers.one_period_height CollatzAnalysis.Powers.bias_mem CollatzAnalysis.Powers.few CollatzAnalysis.Powers.sparse","related":"few-powers"},
+  {"ids":"N165","lean":"ResidueProduct.Precedes.trans ResidueProduct.priority ResidueProduct.Precedes.append ResidueProduct.covers_iff ResidueProduct.Line.append ResidueProduct.Line.split ResidueProduct.Covers.append","related":"preferred-word"},
+  {"ids":"N166","lean":"ResidueProduct.shift_ceiling","related":"preferred-word"},
+  {"ids":"N167","lean":"ResidueProduct.Line.source ResidueProduct.source_path ResidueProduct.source_inj ResidueProduct.source_join","related":"source-digits"},
+  {"ids":"N168","partial":"ResidueProduct.source_join PowerLift.period ResidueProduct.shift_ceiling","detail":"Lean checks the digit formula, the lifting identity and the shift bound. The mixing argument is written.","related":"biased-source"},
+  {"ids":"N169","partial":"ResidueProduct.Covers.append ResidueProduct.Precedes.append ResidueProduct.covers_iff","detail":"Lean checks the two extension rules and testing a single endpoint. The combined threshold argument is written.","related":"preferred-word"},
+  {"ids":"N170","partial":"CollatzAnalysis.Powers.whole_lower CollatzAnalysis.Powers.periods_upper","detail":"The finite lower and upper estimates are formal. The matching limit is written.","related":"power-limit"},
+  {"ids":"N171","related":"profile-powers"},
+  {"ids":"N172","related":"power-location"}
 ]

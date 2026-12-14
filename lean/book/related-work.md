@@ -365,6 +365,18 @@ credit test](results.html#r-power-words) supplies it for
 large powers. At power one the inverse profile gives
 the uniform law.
 
+The [full limit for powers above one](results.html#r-power-limit)
+requires a further fact about a **biased** choice of parity word.
+The least source, divided by the period, [fills the real interval](results.html#r-biased-source)
+even though individual words retain different probabilities.
+Compare [Tao's work on almost all orbits](cite:tao2022), which
+uses Fourier estimates on powers of three. Here the modulus is
+a power of two. Multiplication by a random power of three from
+the first part of the word mixes the high bits of the source.
+The [proof](results.html#r-source-digits) of the digit formula
+is elementary. The distributional application concerns
+[weighted distinct values](results.html#r-power-location).
+
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
 $1$ in any order. We obtain the [first two sources at fixed time](results.html#r-spaced-dominance)

@@ -53,6 +53,9 @@ import Collatz.HeightFactors
 import Collatz.BestCut
 import Collatz.TimeAndHeight
 import Collatz.PowerSample
+import Collatz.PrefixOrder
+import Collatz.SourceDigits
+import Collatz.PowerLimit
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -525,4 +528,21 @@ import Collatz.PowerSample
 #print axioms Collatz.FirstRows.top_times
 #print axioms Collatz.FirstRows.top_layers
 #print axioms Collatz.FirstRows.three_votes
+#print axioms Collatz.ResidueProduct.Precedes.le
+#print axioms Collatz.ResidueProduct.Precedes.trans
+#print axioms Collatz.ResidueProduct.Precedes.irrefl
+#print axioms Collatz.ResidueProduct.priority
+#print axioms Collatz.ResidueProduct.Precedes.append
+#print axioms Collatz.ResidueProduct.covers_iff
+#print axioms Collatz.ResidueProduct.Line.append
+#print axioms Collatz.ResidueProduct.Line.split
+#print axioms Collatz.ResidueProduct.Covers.append
+#print axioms Collatz.ResidueProduct.shift_ceiling
+#print axioms Collatz.ResidueProduct.source_lt
+#print axioms Collatz.ResidueProduct.Line.source
+#print axioms Collatz.ResidueProduct.source_path
+#print axioms Collatz.ResidueProduct.source_inj
+#print axioms Collatz.ResidueProduct.source_join
+#print axioms Collatz.ResidueProduct.source_example
+#print axioms Collatz.FirstRows.squares_and_cubes
 #print axioms Collatz.Modification.count_by_weight

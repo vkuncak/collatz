@@ -34,6 +34,18 @@
     {
       "path": "Collatz/PowerSample.lean",
       "title": "Which columns matter?"
+    },
+    {
+      "path": "Collatz/PrefixOrder.lean",
+      "title": "Count one representative per value"
+    },
+    {
+      "path": "Collatz/SourceDigits.lean",
+      "title": "Reading the high bits of a start"
+    },
+    {
+      "path": "Collatz/PowerLimit.lean",
+      "title": "One fifth in the last column"
     }
   ],
   "expected_exercises": [

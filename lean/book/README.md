@@ -46,7 +46,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 | [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
 | [13](Chapter13.html) | How many high values appear, and when? | [FirstRows](../Collatz/FirstRows.lean), [InverseProfile](../Collatz/InverseProfile.lean), [HeightTable](../Collatz/HeightTable.lean), [BestCut](../Collatz/BestCut.lean) |
-| [14](Chapter14.html) | How many values lie near the maximum? | [OnePeriod](../Collatz/OnePeriod.lean), [ThreeHigh](../Collatz/ThreeHigh.lean), [HighWindow](../Collatz/HighWindow.lean), [BoundaryTime](../Collatz/BoundaryTime.lean), [HighSplit](../Collatz/HighSplit.lean), [HeightFactors](../Collatz/HeightFactors.lean), [TimeAndHeight](../Collatz/TimeAndHeight.lean), [PowerSample](../Collatz/PowerSample.lean) |
+| [14](Chapter14.html) | How many values lie near the maximum? | [OnePeriod](../Collatz/OnePeriod.lean), [ThreeHigh](../Collatz/ThreeHigh.lean), [HighWindow](../Collatz/HighWindow.lean), [BoundaryTime](../Collatz/BoundaryTime.lean), [HighSplit](../Collatz/HighSplit.lean), [HeightFactors](../Collatz/HeightFactors.lean), [TimeAndHeight](../Collatz/TimeAndHeight.lean), [PowerSample](../Collatz/PowerSample.lean), [PrefixOrder](../Collatz/PrefixOrder.lean), [SourceDigits](../Collatz/SourceDigits.lean), [PowerLimit](../Collatz/PowerLimit.lean) |
 
 ### Reading path for cycle bounds
 
@@ -138,7 +138,9 @@ on a single high list, then [change the cutoff](results.html#r-top-clock)
 to leave just three entries.
 Finally [weight each entry by a power](results.html#r-three-clocks) and
 compare the first and last columns. [The sum of squares](results.html#r-square-sum)
-has particularly simple bounds.
+has particularly simple bounds. The [exact limiting share of the last column](results.html#r-power-limit)
+uses a [comparison of competing words](results.html#r-preferred-word)
+and [the distribution of their sources](results.html#r-biased-source).
 
 ### Returning to competing starts
 

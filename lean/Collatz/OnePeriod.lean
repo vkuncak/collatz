@@ -31,7 +31,10 @@ to see where that conversion breaks down.
 Finally consider every value again. Count each once, then
 weight it by its height, then by the square of its height.
 [Which columns matter](results.html#r-three-clocks) depends
-on which of these three questions we ask.
+on which of these three questions we ask. At the end we
+return to an individual word. Its [least starting point](results.html#r-source-digits)
+will help us find the share of the squares seen for the
+first time in the very last column.
 
 These counts describe rare large excursions in a specified
 amount of time. No claim about their eventual return to one

@@ -741,6 +741,29 @@ lake build CollatzAnalysis.PolynomialCopies
 lake env leanchecker -v CollatzAnalysis.PolynomialCopies
 ```
 
+## When the earlier ratio stops changing
+
+[The proof](../research_report/ratio_law.md) studies the best
+strictly earlier multiplier relative to the winner's. The
+[guide](../guide/ratio_law.md) works out the first 19 steps from 239.
+
+* `RivalCount` and `ChangeCost` prove `change_bound`. A change can
+  be a first loss or an improvement while still winning.
+* In `FixedRatio` the theorem `Survival.frozen_error`
+  bounds the chance of any future change using limits of
+  probabilities on finite words. `RatioTests` gives `always_frozen`
+  and `uniform_error` for every test in the unit interval.
+* `RatioAtoms` gives `candidate_count`, `test_clip`, `atoms_total`
+  and `live_atom`. The last proves that a ratio below one has
+  positive mass at positive drift. These are finite-law limits.
+  Identifying them with events on an infinite independent bit
+  sequence uses continuity of probability from above.
+
+```sh
+lake build CollatzAnalysis.RatioAtoms
+lake env leanchecker -v CollatzAnalysis.RivalCount CollatzAnalysis.ChangeCost CollatzAnalysis.FixedRatio CollatzAnalysis.RatioTests CollatzAnalysis.RatioAtoms
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

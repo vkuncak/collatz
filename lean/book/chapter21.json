@@ -10,9 +10,18 @@
     {
       "path": "Collatz/CopyGap.lean",
       "title": "Near ties and a sharp table size"
+    },
+    {
+      "path": "Collatz/RisingFloor.lean",
+      "title": "The ratio of the best earlier multiplier to the winner"
+    },
+    {
+      "path": "Collatz/MarginCode.lean",
+      "title": "Two ways to count close rivals"
     }
   ],
   "expected_exercises": [
-    "21.1"
+    "21.1",
+    "21.2"
   ]
 }

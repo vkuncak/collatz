@@ -288,11 +288,22 @@ the minimum is 75. See [Chapter 21](lean/book/Chapter21.html)
 and [the guide](guide/first_winners.md). The receipts now
 cover 1,023 core and 1,732 Mathlib queries after replay.
 
-**Next questions.** Set the relative threshold to $B/3^h$
-on winners and one elsewhere. Can the same first-meeting bound control
-late changes in that ratio? This may give a formula for the
-limit in [Chapter 14](research_report/power_limit.md) involving
-only one column. For subcritical powers use the centered score
+[The ratio law](research_report/ratio_law.md) controls
+all late changes. Set $b=B/3^h$ on winners and one elsewhere.
+Then $2/3\le b\le1$ for nonempty words. Late changes have
+an exponential bound at positive drift even when the winner
+never loses. At most $m+1$ values carry all but exponentially
+small limiting mass. See [the guide](guide/ratio_law.md)
+and [Mathlib proofs](lean-mathlib/README.md#when-the-earlier-ratio-stops-changing).
+The receipts now cover 1,044 core and 1,777 Mathlib queries.
+
+**Next questions.** Use `stable_test` to freeze $b$ before
+taking the mean of the truncated power $x^s$ for $x\ge b$,
+where $x=(Y/3^h+j)/M$ in copy $j$. Obtain the constant from
+$\nu_p(1-b^{s+1})/(s+1)$ with odds $3^s$. Recover the limit
+in [Chapter 14](research_report/power_limit.md) by differencing
+consecutive deadlines. Separate the rate for the constant
+from the rate of mixing of endpoints. For subcritical powers use the centered score
 and the estimates in [the fair-bit comparison](research_report/surviving_words.md#comparison-with-the-unweighted-count-nolean).
 Stop the exponential average after $n$ to get a Laplace
 transform for the conditional score. At the threshold, is there a corner? Compare the slope of

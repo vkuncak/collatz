@@ -545,3 +545,22 @@ infinite word the ratio of the earlier profile to the winning
 multiplier can only increase until a loss. Control its increases
 to estimate the distinct-height constant instead of looking
 for larger examples of the minimum period count.
+
+## 28. Improvements while still winning
+
+[Checkpoint 27](https://github.com/vkuncak/collatz/commit/3cbbd2edc44f3f72ea63024c8d0a8a3278dbc788)
+passed [Pages checks](https://github.com/vkuncak/collatz/actions/runs/49389992605).
+[The earlier ratio](../../research_report/ratio_law.md)
+is always at least two thirds at positive times, so any
+improvement brings in a rival close enough to use the
+aligned pair and the packing proof. Above threshold late
+changes have an exponential bound. The limiting law is
+discrete. The proofs through the limit of each bounded
+test are in Lean for the finite-word experiments.
+
+**Reassessment.** This controls all bounded functions of
+one new observable. First apply it to power sums on the
+discovery layer. The good error bound for approximating
+the constant still needs a separate uniformity theorem
+to identify it with the actual limit. No repeated
+refinement of a constant is in progress.

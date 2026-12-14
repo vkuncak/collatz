@@ -304,5 +304,9 @@
   {"ids":"N299","related":"last-row","lean":"Multiplier.universal_copy Multiplier.topRow_iff Multiplier.topRow_bound"},
   {"ids":"N300","related":"copy-gaps","lean":"Multiplier.gap_data Multiplier.covers_all Multiplier.plus_one_covers"},
   {"ids":"N301","related":"sharp-periods","lean":"Multiplier.covers_nineteen Multiplier.near_nineteen Multiplier.wins_nineteen Multiplier.sharp_nineteen"},
-  {"ids":"N302","related":"polynomial-copies","lean":"CollatzAnalysis.Survival.reverse_gap CollatzAnalysis.Survival.polynomial_covers CollatzAnalysis.Survival.polynomial_copies"}
+  {"ids":"N302","related":"polynomial-copies","lean":"CollatzAnalysis.Survival.reverse_gap CollatzAnalysis.Survival.polynomial_covers CollatzAnalysis.Survival.polynomial_copies"},
+  {"ids":"N303","related":"ratio-grows","lean":"Multiplier.earlier_append Multiplier.earlier_floor Multiplier.Improved.attained Multiplier.Pursues.meet Multiplier.changes_example CollatzAnalysis.Survival.barrier_le CollatzAnalysis.Survival.barrier_changed"},
+  {"ids":"N304","related":"ratio-freezes","lean":"Multiplier.Ballot.third Multiplier.Pursues.codes Multiplier.Pursues.cut CollatzAnalysis.Survival.short_save CollatzAnalysis.Survival.long_save CollatzAnalysis.Survival.change_bound CollatzAnalysis.Survival.frozen_error CollatzAnalysis.Survival.freeze_rate CollatzAnalysis.Survival.always_frozen"},
+  {"ids":"N305","related":"ratio-tests","lean":"CollatzAnalysis.Survival.stable_test CollatzAnalysis.Survival.test_converges CollatzAnalysis.Survival.uniform_error"},
+  {"ids":"N306","related":"ratio-atoms","lean":"CollatzAnalysis.Survival.ratio_pair CollatzAnalysis.Survival.RatioPair.unique CollatzAnalysis.Survival.candidate_count CollatzAnalysis.Survival.test_clip CollatzAnalysis.Survival.atoms_total CollatzAnalysis.Survival.atom_one CollatzAnalysis.Survival.live_atom"}
 ]

@@ -348,6 +348,13 @@ Here the power of three is larger. The [exact example at depth 19](results.html#
 and the [elementary general bound](results.html#r-copy-gaps)
 use only integer arithmetic.
 
+A [second use](results.html#r-ratio-freezes) of the aligned
+paths in [187](cite:weaver2026saved) concerns earlier arrivals
+whose multiplier is **smaller** than the winner's. The
+best ratio of their multipliers can improve while the path
+continues to win. Controlling the probability of any
+improvement gives a [discrete limiting law](results.html#r-ratio-atoms).
+
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)
 concern the ordinary clock. On the shortcut clock

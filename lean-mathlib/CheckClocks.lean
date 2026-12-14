@@ -206,6 +206,11 @@ import CollatzAnalysis.UnitPowers
 import CollatzAnalysis.ColumnPowers
 import CollatzAnalysis.PowerThreshold
 import CollatzAnalysis.PolynomialCopies
+import CollatzAnalysis.RivalCount
+import CollatzAnalysis.ChangeCost
+import CollatzAnalysis.FixedRatio
+import CollatzAnalysis.RatioTests
+import CollatzAnalysis.RatioAtoms
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1939,3 +1944,48 @@ import CollatzAnalysis.PolynomialCopies
 #print axioms CollatzAnalysis.Survival.reverse_gap
 #print axioms CollatzAnalysis.Survival.polynomial_covers
 #print axioms CollatzAnalysis.Survival.polynomial_copies
+#print axioms CollatzAnalysis.Survival.close_bridge
+#print axioms CollatzAnalysis.Survival.rival_address
+#print axioms CollatzAnalysis.Survival.short_save
+#print axioms CollatzAnalysis.Survival.rival_decode
+#print axioms CollatzAnalysis.Survival.rival_ticket
+#print axioms CollatzAnalysis.Survival.rival_paid
+#print axioms CollatzAnalysis.Survival.long_save
+#print axioms CollatzAnalysis.Survival.rival_rate
+#print axioms CollatzAnalysis.Survival.improved_bound
+#print axioms CollatzAnalysis.Survival.change_bound
+#print axioms CollatzAnalysis.Survival.barrier_mem
+#print axioms CollatzAnalysis.Survival.below_one
+#print axioms CollatzAnalysis.Survival.barrier_le
+#print axioms CollatzAnalysis.Survival.barrier_changed
+#print axioms CollatzAnalysis.Survival.frozen_short
+#print axioms CollatzAnalysis.Survival.frozen_closed
+#print axioms CollatzAnalysis.Survival.frozen_drop
+#print axioms CollatzAnalysis.Survival.frozen_step
+#print axioms CollatzAnalysis.Survival.frozen_error
+#print axioms CollatzAnalysis.Survival.frozen_later
+#print axioms CollatzAnalysis.Survival.freeze_rate
+#print axioms CollatzAnalysis.Survival.frozen_limit
+#print axioms CollatzAnalysis.Survival.prefix_mean
+#print axioms CollatzAnalysis.Survival.stable_test
+#print axioms CollatzAnalysis.Survival.test_cost
+#print axioms CollatzAnalysis.Survival.dead_frozen
+#print axioms CollatzAnalysis.Survival.frozen_winners
+#print axioms CollatzAnalysis.Survival.vanishing_wins
+#print axioms CollatzAnalysis.Survival.always_frozen
+#print axioms CollatzAnalysis.Survival.test_converges
+#print axioms CollatzAnalysis.Survival.uniform_error
+#print axioms CollatzAnalysis.Survival.ratio_pair
+#print axioms CollatzAnalysis.Survival.RatioPair.unique
+#print axioms CollatzAnalysis.Survival.candidate_count
+#print axioms CollatzAnalysis.Survival.barrier_candidate
+#print axioms CollatzAnalysis.Survival.point_test
+#print axioms CollatzAnalysis.Survival.atom_nonneg
+#print axioms CollatzAnalysis.Survival.atom_one
+#print axioms CollatzAnalysis.Survival.finite_atoms
+#print axioms CollatzAnalysis.Survival.test_clip
+#print axioms CollatzAnalysis.Survival.atoms_limit
+#print axioms CollatzAnalysis.Survival.atoms_total
+#print axioms CollatzAnalysis.Survival.live_atom
+#print axioms CollatzAnalysis.Survival.test_pos
+#print axioms CollatzAnalysis.Survival.test_dead

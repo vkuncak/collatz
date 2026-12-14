@@ -50,6 +50,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [When does a winner discover its height?](first_winners.md) Every first appearance at the last step in a table of complete periods has a winning row. Every winning word becomes first in the last copy of a large enough table. At depth 19 exactly 75 periods are needed. An explicit two-logarithm hypothesis gives a polynomial number of periods at every depth.
 
+[A discrete law for the earlier multiplier](ratio_law.md) Its ratio to the current multiplier on winning words eventually stops changing with probability one. Above $p=\log_3 2$, at most $m+1$ rational values carry all but exponentially small limiting mass.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

@@ -109,6 +109,8 @@ import Collatz.WaitingRows
 import Collatz.PowerRows
 import Collatz.FirstWinner
 import Collatz.CopyGap
+import Collatz.RisingFloor
+import Collatz.MarginCode
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1132,4 +1134,25 @@ import Collatz.CopyGap
 #print axioms Collatz.Multiplier.near_nineteen
 #print axioms Collatz.Multiplier.wins_nineteen
 #print axioms Collatz.Multiplier.sharp_nineteen
+#print axioms Collatz.Multiplier.earlier_eq
+#print axioms Collatz.Multiplier.earlier_lt
+#print axioms Collatz.Multiplier.earlier_bound
+#print axioms Collatz.Multiplier.earlier_attained
+#print axioms Collatz.Multiplier.earlier_append
+#print axioms Collatz.Multiplier.earlier_floor
+#print axioms Collatz.Multiplier.Improved.positive
+#print axioms Collatz.Multiplier.Improved.last
+#print axioms Collatz.Multiplier.Improved.attained
+#print axioms Collatz.Multiplier.Pursues.fewer
+#print axioms Collatz.Multiplier.Pursues.close
+#print axioms Collatz.Multiplier.Pursues.last
+#print axioms Collatz.Multiplier.Pursues.meet
+#print axioms Collatz.Multiplier.changes_example
+#print axioms Collatz.Multiplier.Ballot.third
+#print axioms Collatz.Multiplier.Pursues.power
+#print axioms Collatz.Multiplier.Pursues.rises
+#print axioms Collatz.Multiplier.Pursues.suffix
+#print axioms Collatz.Multiplier.Pursues.cap
+#print axioms Collatz.Multiplier.Pursues.codes
+#print axioms Collatz.Multiplier.Pursues.cut
 #print axioms Collatz.Modification.count_by_weight

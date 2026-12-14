@@ -174,6 +174,13 @@ import CollatzAnalysis.PairBarrier
 import CollatzAnalysis.PairLabel
 import CollatzAnalysis.PairMass
 import CollatzAnalysis.SquarePrice
+import CollatzAnalysis.LossByTime
+import CollatzAnalysis.AlignedCount
+import CollatzAnalysis.SavingSplit
+import CollatzAnalysis.GeometricTail
+import CollatzAnalysis.SquareTail
+import CollatzAnalysis.LossSeries
+import CollatzAnalysis.WinningBits
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1677,3 +1684,62 @@ import CollatzAnalysis.SquarePrice
 #print axioms CollatzAnalysis.Survival.square_slope
 #print axioms CollatzAnalysis.Survival.square_speed
 #print axioms CollatzAnalysis.Survival.square_meeting
+#print axioms CollatzAnalysis.Survival.fresh_flag
+#print axioms CollatzAnalysis.Survival.first_change
+#print axioms CollatzAnalysis.Survival.first_cover
+#print axioms CollatzAnalysis.Survival.first_upper
+#print axioms CollatzAnalysis.Survival.have_ticket
+#print axioms CollatzAnalysis.Survival.paid_tickets
+#print axioms CollatzAnalysis.Survival.large_saving
+#print axioms CollatzAnalysis.Survival.cover_sum
+#print axioms CollatzAnalysis.Survival.wt_cancel
+#print axioms CollatzAnalysis.Survival.bridge_pays
+#print axioms CollatzAnalysis.Survival.words_card
+#print axioms CollatzAnalysis.Survival.count_addresses
+#print axioms CollatzAnalysis.Survival.have_address
+#print axioms CollatzAnalysis.Survival.small_saving
+#print axioms CollatzAnalysis.Survival.small_factor
+#print axioms CollatzAnalysis.Survival.big_factor
+#print axioms CollatzAnalysis.Survival.saving_rate
+#print axioms CollatzAnalysis.Survival.SavingRate.positive
+#print axioms CollatzAnalysis.Survival.saving_bound
+#print axioms CollatzAnalysis.Survival.first_loss_bound
+#print axioms CollatzAnalysis.Survival.first_step_error
+#print axioms CollatzAnalysis.Survival.geom_point
+#print axioms CollatzAnalysis.Survival.absorb_poly
+#print axioms CollatzAnalysis.Survival.tail_sequence
+#print axioms CollatzAnalysis.Survival.survival_error
+#print axioms CollatzAnalysis.Survival.exponential_error
+#print axioms CollatzAnalysis.Survival.base_bounds
+#print axioms CollatzAnalysis.Survival.pay_addresses
+#print axioms CollatzAnalysis.Survival.pair_span
+#print axioms CollatzAnalysis.Survival.span_large
+#print axioms CollatzAnalysis.Survival.square_interval
+#print axioms CollatzAnalysis.Survival.square_error_zero
+#print axioms CollatzAnalysis.Survival.squared_share_interval
+#print axioms CollatzAnalysis.Survival.odds_pos
+#print axioms CollatzAnalysis.Survival.one_odds
+#print axioms CollatzAnalysis.Survival.odds_rise
+#print axioms CollatzAnalysis.Survival.wt_odds
+#print axioms CollatzAnalysis.Survival.loss_at_real
+#print axioms CollatzAnalysis.Survival.wins_zero
+#print axioms CollatzAnalysis.Survival.losses_sum
+#print axioms CollatzAnalysis.Survival.survived_real
+#print axioms CollatzAnalysis.Survival.loss_poly_entire
+#print axioms CollatzAnalysis.Survival.patch_open
+#print axioms CollatzAnalysis.Survival.patch_mem
+#print axioms CollatzAnalysis.Survival.patch_bound
+#print axioms CollatzAnalysis.Survival.patch_control
+#print axioms CollatzAnalysis.Survival.patch_summable
+#print axioms CollatzAnalysis.Survival.analytic_extension
+#print axioms CollatzAnalysis.Survival.survival_analytic
+#print axioms CollatzAnalysis.Survival.survival_exact
+#print axioms CollatzAnalysis.Survival.survival_zero
+#print axioms CollatzAnalysis.Survival.not_analytic_threshold
+#print axioms CollatzAnalysis.Survival.mass_fraction
+#print axioms CollatzAnalysis.Survival.block_formula
+#print axioms CollatzAnalysis.Survival.block_half
+#print axioms CollatzAnalysis.Survival.block_error
+#print axioms CollatzAnalysis.Survival.rounded_wins
+#print axioms CollatzAnalysis.Survival.winning_bits
+#print axioms CollatzAnalysis.Survival.limit_with_bits

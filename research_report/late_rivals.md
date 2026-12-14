@@ -13,9 +13,9 @@ precisely for $p>\alpha=\log_3 2$, within $0<p<1$.
 **How late can a word first lose?** Above the threshold
 the mass of such events is exponentially small. Hence
 $\sigma$ can be computed with an error guarantee and
-is real analytic on the positive side. The bound for
-pairs below is proved in Lean. We distinguish the written
-applications at the end. See also the
+is real analytic on the positive side. Lean proves the pair estimate, the
+transfer to first losses, an explicit integer approximation
+for the square fraction and the analyticity theorem. See also the
 [guide](../guide/late_rivals.md), [Chapter 19](../lean/book/Chapter19.html)
 and [Lean inventory](../lean-mathlib/README.md#first-meetings).
 
@@ -175,9 +175,9 @@ $l=12$. See [SquarePrice](../lean-mathlib/CollatzAnalysis/SquarePrice.lean).
 The explicit constant is a proof of effectivity. It gives
 a poor numerical estimate.
 
-## From first meetings to first losses [NoLean]
+## From first meetings to first losses
 
-**Theorem.** For $\alpha<p<1$ there are effective $C>0$ and
+**Theorem (Lean).** For $\alpha<p<1$ there are effective $C>0$ and
 $0<\tau<1$ with $0\le W_n(p)-\sigma(p)\le C\tau^n$.
 In particular the limiting share of squared heights at bias
 $9/10$ is computable. This last statement uses the exact
@@ -219,30 +219,75 @@ $s=n-d$. We can use either of two bounds.
     F_{n,d}\le4(n+1)^3\,6^d\rho^{n-d}.
    $$
 
-Choose an integer $J$ with $6\rho^J<1$. Set
-$u=\lfloor n/(J+1)\rfloor$ and $\gamma=\max(\lambda,\beta,6\rho^J)<1$.
-For $d\le u$ use the second bound with $n-d\ge Ju$.
-For $d>u$ use the first. Adding all choices gives
+Choose an integer $J$ with $6\rho^J<1$, then $0<b<1$
+with $\rho\le b$ and
+$b^{J+1}\ge\max(\lambda,\beta,6\rho^J)$.
+For $s\ge Jd$ use the second bound and write
+$6^d\rho^s=(6\rho^J)^d\rho^{s-Jd}\le b^n$.
+For $s\le Jd$ use the first and $b^{(J+1)d}\le b^n$.
+Adding all choices gives
 $$
- W_{n-1}-W_n\le5(n+1)^4\gamma^{\lfloor n/(J+1)\rfloor}.
+ W_{n-1}-W_n\le5(n+1)^4 b^n .
 $$
-For an explicit error put $b=\gamma^{1/(J+1)}$ and $\tau=\sqrt b$.
-The right side is bounded by
-$120\,\tau^n/(\gamma(1-\tau)^5)$ since
-$(n+1)^4\le24\binom{n+4}4$ and the generating sum of the
-binomials at $\tau$ is $(1-\tau)^{-5}$. Sum the resulting
-geometric series for times strictly greater than $n$.
-All choices with strict margins can be found by search given
-a computable $p$ in this interval. For $p=9/10$ one may take
-$\lambda=4/5,\ \beta=2/5,\ J=8\cdot20^{20}$ and $\gamma=4/5$
-by $(1-x)^{-J}\ge1+Jx$.
+The proofs are [LossByTime](../lean-mathlib/CollatzAnalysis/LossByTime.lean)
+(`first_change`, `first_upper`, `large_saving`),
+[AlignedCount](../lean-mathlib/CollatzAnalysis/AlignedCount.lean)
+(`bridge_pays`, `count_addresses`, `small_saving`) and
+[SavingSplit](../lean-mathlib/CollatzAnalysis/SavingSplit.lean)
+(`first_loss_bound`). For the held-fixed rival, `given_split`
+is in [WinnerWord](../lean/Collatz/WinnerWord.lean).
 
-## Dependence on the bias [NoLean]
+## A reusable error bound for sequences
 
-**Corollary.** The survival fraction $\sigma(p)$ is real
-analytic on $(\log_3 2,1)$, and its derivatives there can
-be computed at any computable bias. It cannot be real
-analytic through the threshold.
+**Lemma (Lean).** Suppose $u_n\to L$ with
+$u_{n-1}-u_n\le A(n+1)^k b^n$ for $n\ge1$,
+$A\ge0$, $k$ a natural number. For $0<a<1$ and $0<b\le a^{k+1}$,
+$$
+ u_n-L\le\frac{A}{(1-a)^{k+1}}a^{n+1}.
+$$
+Indeed $(n+1)a^n\le\sum_{j=0}^n a^j\le1/(1-a)$. Raise this
+to the $k$th power and keep a remaining $a^n$ for summation.
+The one-sided conclusion needs no monotonicity assumption.
+Apply this with $A=5$ and $k=4$ to obtain the stated error
+bound for $W_n$. See [GeometricTail](../lean-mathlib/CollatzAnalysis/GeometricTail.lean)
+(`tail_sequence`, `survival_error` and `exponential_error`).
+
+## Computing the limiting fraction to a given accuracy
+
+**Theorem (Lean).** With $\sigma=\sigma(9/10)$, the integer
+function `Multiplier.winningBits` satisfies
+$$
+ \left|\frac{\mathrm{winningBits}(k)}{2^k}-\sigma\right|
+ \le2^{-k}\qquad(k\ge0).
+$$
+This same $\sigma$ is the limit of the actual winning fraction
+of squared heights.
+
+Use $\lambda=4/5,\ \beta=2/5,\ \rho=1-20^{-20}$ and
+$J=8\cdot20^{20}$. Then $6\rho^J\le4/5$ by
+$\rho^{-J}\ge 1+J(1-\rho)$. Put $B=25(J+1)$,
+$b=1-5/B$ and $a=1-1/B$. Bernoulli's inequality gives
+$b^{J+1}\ge4/5$ and $a^5\ge b$. As $a^B\le1/2$ and
+$5B^5<2^{480}$, the lemma at $n=B(k+480)$ gives
+$0\le W_n(9/10)-\sigma\le2^{-k}$.
+
+Compute $W_n(9/10)$ as an integer tally of $9^h$ on winning
+rows divided by $10^n$. Round $2^k W_n(9/10)$ down. Both
+the rescaled result and $\sigma$ lie in the same interval
+of length $2^{-k}$ below $W_n$. This proves an error
+guarantee for a total program. Its size precludes even
+a one-bit run at the sufficient depth.
+[WinningMass](../lean/Collatz/WinningMass.lean) computes
+the tally at $n=4$ by kernel reduction.
+[SquareTail](../lean-mathlib/CollatzAnalysis/SquareTail.lean)
+and [WinningBits](../lean-mathlib/CollatzAnalysis/WinningBits.lean)
+prove `square_interval`, `square_error_zero` and `limit_with_bits`.
+
+## Dependence on the bias
+
+**Corollary (Lean).** The survival fraction $\sigma(p)$ is
+real analytic on $(\log_3 2,1)$. It cannot be real analytic
+through the threshold.
 
 For complex $z$ near $p$ the modulus of the first loss
 polynomial of degree at most $n$ is bounded by
@@ -256,10 +301,26 @@ disc of positive radius on which the extra factor raised
 to the first power times $\tau$ is strictly below one.
 Subtracting the uniformly convergent series of these
 polynomials from one gives a holomorphic extension.
-Cauchy's estimate gives effective derivative errors on
-smaller discs. Analyticity through the threshold is
+Analyticity through the threshold is
 impossible by vanishing on an open interval to the left
 and positivity to the right.
+
+[LossSeries](../lean-mathlib/CollatzAnalysis/LossSeries.lean)
+uses the open neighborhood
+$|z|<kp,\ |1-z|<k(1-p)$ for $k>1$ with $k\tau<1$.
+See `patch_summable`, `analytic_extension`, `survival_analytic`
+and `not_analytic_threshold`.
+
+## Computability at general biases [NoLean]
+
+For any computable
+$p$ strictly inside this interval we can search for the strict
+margins in the argument. Take rational choices, using an
+upper bound on $\rho$ strictly below one. The estimates
+then give an algorithm for any prescribed precision.
+Cauchy's estimate gives effective derivative errors on
+smaller discs. The effective program proved in Lean concerns
+the value at $9/10$.
 
 ## Checks and literature
 

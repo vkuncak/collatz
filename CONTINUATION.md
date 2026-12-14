@@ -235,10 +235,27 @@ See [the guide](guide/late_rivals.md) and [the finite checks](research_direction
 The core changes and six analysis modules passed replay.
 The clock receipts cover 985 core and 1,502 Mathlib queries.
 
-**Next questions.** Complete the Lean transfer to first losses
-and the exponential error for $W_n$. Then compare the singular
-behavior at the threshold with the ballot probability. Try
-using the same pair weight on neighboring heights. Keep
+[The first-meeting estimate](https://github.com/vkuncak/collatz/commit/f1178a9c9e57410dd2ddb1a48e202204ad682bd4)
+passed its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49375674099).
+The [transfer](research_report/late_rivals.md#from-first-meetings-to-first-losses)
+now has an unconditional Lean proof, including the analytic
+extension and failure of analyticity through the threshold.
+The [integer approximation](lean/Collatz/WinningMass.lean)
+and [accuracy theorem](lean-mathlib/CollatzAnalysis/WinningBits.lean)
+give a computable modulus at odds nine to one. Its size
+precludes running the full program. Only the four-step
+numerator is evaluated by the kernel. The core and analysis
+changes passed replay. The receipts cover 988 core and 1,561
+Mathlib queries.
+
+**Next questions.** At the threshold, is there a corner?
+Seek a bound on both sides of the positive branch by
+multiples of the drift. Weight ballot words by a function
+of their terminal score that vanishes at the boundary.
+Bound the expected number of low prefixes with a second,
+fixed exponential weight. This could keep the expense of
+the packing estimate bounded as the drift tends to zero.
+Try using the same pair weight on neighboring heights. Keep
 bias and actual integer sampling distinct.
 Can the high-arc correction bound
 force every new height to be reached in minimum time at

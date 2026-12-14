@@ -619,9 +619,9 @@ For parity words with independent rise probability $p>\log_3 2$,
 $0<p<1$, fix two rise counts and a signed offset. The sum of
 geometric means of the weights of pairs first meeting after
 $n$ steps is at most $2\rho^n$ with $\rho<1$ independent of
-the three data. The articles in the [report](../research_report/late_rivals.md)
-and [guide](../guide/late_rivals.md) distinguish the further
-written applications.
+the three data. See the [report](../research_report/late_rivals.md)
+and [guide](../guide/late_rivals.md) for the passage to
+first losses and the limiting winning probability.
 
 * `ExitMark`, `PairPrices` and `PairBarrier` construct a weight
   whose average contracts strictly for both possible parity
@@ -630,9 +630,20 @@ written applications.
   to first meetings. See `Survival.first_meet_exp` and
   `Survival.square_meeting` for the uniform and explicit bounds.
 
+* `LossByTime` pays for large savings, `AlignedCount` for small ones.
+  `SavingSplit` combines the bounds. `GeometricTail` proves
+  `tail_sequence` at any natural degree and `exponential_error`.
+* `SquareTail` and `WinningBits` give a computable integer
+  approximation for the limiting share of squared heights, with
+  error at most $2^{-k}$ after scaling down by $2^k$.
+* `LossSeries` uses `ComplexLimits` for the locally uniform sum
+  of the first loss polynomials. See `survival_analytic` and
+  `not_analytic_threshold`. The general algorithm for derivatives
+  in the report is written.
+
 ```sh
-lake build CollatzAnalysis.SquarePrice
-lake env leanchecker -v CollatzAnalysis.ExitMark CollatzAnalysis.PairPrices CollatzAnalysis.PairBarrier CollatzAnalysis.PairLabel CollatzAnalysis.PairMass CollatzAnalysis.SquarePrice
+lake build CollatzAnalysis.WinningBits CollatzAnalysis.LossSeries
+lake env leanchecker -v CollatzAnalysis.ExitMark CollatzAnalysis.PairPrices CollatzAnalysis.PairBarrier CollatzAnalysis.PairLabel CollatzAnalysis.PairMass CollatzAnalysis.SquarePrice CollatzAnalysis.LossByTime CollatzAnalysis.AlignedCount CollatzAnalysis.SavingSplit CollatzAnalysis.GeometricTail CollatzAnalysis.SquareTail CollatzAnalysis.LossSeries CollatzAnalysis.WinningBits
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

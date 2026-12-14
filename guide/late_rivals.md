@@ -61,7 +61,7 @@ of pairs that first meet after $s$ steps is at most
 $2\rho^s$, for a constant $\rho<1$ depending only on the
 bias above this threshold (`Survival.first_meet_exp`).
 
-## Two ways to count the same late loss [NoLean]
+## Two ways to count the same late loss
 
 If the rival saves **few** steps, only a limited number of
 triples need to be checked. Use the theorem on first meetings.
@@ -71,14 +71,23 @@ respective ranges. There is also the easy case of a word
 whose multiplier first drops below one. Its probability
 is exponentially small by positive average growth.
 
-The result is a computable error bound for the winning
-probability at every computable $p$ strictly between
-$\log_3 2$ and 1. The bound is large. Even at $9/10$ our
-explicit $\rho$ for pairs is $1-20^{-20}$. The argument
-establishes computability but gives little numerical precision
-at the depths used in our examples.
+**Theorem (Lean).** The error after $n$ tests decreases at
+least exponentially for each fixed bias strictly between
+$\log_3 2$ and 1 (`Survival.exponential_error`).
 
-**Further consequence [NoLean].** The limit is real analytic
+## How many steps would be enough for one bit?
+
+At $p=9/10$ there is now an explicit integer function
+(`Multiplier.winningBits`). Its value divided by $2^k$ is
+within $2^{-k}$ of the limit. Even one bit already asks for
+a calculation on all parity words of length
+$481\cdot25(8\cdot20^{20}+1)$ with the constants used in
+this proof. This is a sufficient length. It would be a
+mistake to read it as a lower bound on the work required.
+The [four-step example](../lean/Collatz/WinningMass.lean)
+illustrates the calculation at a feasible depth.
+
+**Further consequence (Lean).** The limit is real analytic
 throughout this open interval. It cannot be analytic across
 the threshold because it vanishes on one side and is positive
 on the other.

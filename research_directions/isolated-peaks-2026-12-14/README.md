@@ -440,3 +440,28 @@ Instead of improving that constant, formalize the passage to
 first losses and study what happens at the threshold. The
 pair estimate could also be relevant to products of neighboring
 heights and the enduring question about repeated tall values.
+
+## 23. A total approximation and an analytic function
+
+The [report](../../research_report/late_rivals.md) now links the
+formal proofs from first meetings through first losses to the
+limiting share. A [sequence lemma](../../lean-mathlib/CollatzAnalysis/GeometricTail.lean)
+sums any fixed polynomial times a geometric term. At odds
+nine to one the [integer approximation](../../lean/Collatz/WinningMass.lean)
+has a [proved absolute error](../../lean-mathlib/CollatzAnalysis/WinningBits.lean)
+after division by $2^k$. The independent finite procedure in
+[survival.py](survival.py) remains the appropriate check at
+small depths. Do not try to run `winningBits` for that purpose.
+
+The first loss at each time has a probability polynomial in
+the bias. The [complex extension](../../lean-mathlib/CollatzAnalysis/LossSeries.lean)
+uses local uniform convergence of their sum, with the
+exponential estimate from the real probability calculation.
+The analytic conclusion and obstruction at the threshold
+are proved in Lean.
+
+**Reassessment.** A rate need not be numerically useful
+to answer another question. The analytic extension uses
+only existence of an exponential bound. We leave its
+constants alone and turn to the order of vanishing as the
+bias decreases to the threshold.

@@ -278,6 +278,9 @@
   {"ids":"N273","related":"pair-offset","lean":"Multiplier.last_parity Multiplier.first_pair Multiplier.Encounter.affine Multiplier.Encounter.divides Multiplier.offset_even Multiplier.Outruns.codes"},
   {"ids":"N274","related":"pair-barrier","lean":"CollatzAnalysis.Survival.mark_uniform CollatzAnalysis.Survival.prices_exist CollatzAnalysis.Survival.pay_match CollatzAnalysis.Survival.pay_mismatch CollatzAnalysis.Survival.label_valid"},
   {"ids":"N275","related":"first-meet-exp","lean":"CollatzAnalysis.Survival.joint_decay CollatzAnalysis.Survival.first_meet_exp CollatzAnalysis.Survival.square_meeting"},
-  {"ids":"N276","related":"late-loss","partial":"CollatzAnalysis.Survival.first_meet_exp Multiplier.Outruns.codes","detail":"The aligned estimate and the offset count are proved in Lean. The sum over all rivals and deadlines is written."},
-  {"ids":"N277","related":"bias-series"}
+  {"ids":"N276","related":"late-loss","lean":"CollatzAnalysis.Survival.first_change CollatzAnalysis.Survival.large_saving CollatzAnalysis.Survival.small_saving CollatzAnalysis.Survival.first_loss_bound CollatzAnalysis.Survival.exponential_error"},
+  {"ids":"N277","related":"bias-series","lean":"CollatzAnalysis.Survival.losses_sum CollatzAnalysis.Survival.patch_summable CollatzAnalysis.Survival.analytic_extension CollatzAnalysis.Survival.survival_analytic CollatzAnalysis.Survival.not_analytic_threshold"},
+  {"ids":"N278","related":"tail-sequence","lean":"CollatzAnalysis.Survival.absorb_poly CollatzAnalysis.Survival.tail_sequence"},
+  {"ids":"N279","related":"winning-bits","lean":"Multiplier.mass_four Multiplier.block_size Multiplier.bits_bracket CollatzAnalysis.Survival.square_interval CollatzAnalysis.Survival.square_error_zero CollatzAnalysis.Survival.mass_fraction CollatzAnalysis.Survival.block_error CollatzAnalysis.Survival.winning_bits CollatzAnalysis.Survival.limit_with_bits"},
+  {"ids":"N280","related":"bias-series","partial":"CollatzAnalysis.Survival.patch_control CollatzAnalysis.Survival.winning_bits","detail":"The complex bound and a numerical approximation function for the value at odds nine to one are formal. The algorithm for derivatives is a written consequence."}
 ]

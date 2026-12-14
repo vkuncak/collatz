@@ -15,6 +15,178 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 14 December 2026 · Which columns matter?
+
+The user merged [#70](https://github.com/vkuncak/collatz/pull/70)
+at `b19c8409f41b87383ae81c9eac0959190d7f3d10`. The lead verified ancestry and tree
+equality with `21b63c8f35847be11d01bd8dd8670abf0c7c18ab`. That head passed
+[Pages](https://github.com/vkuncak/collatz/actions/runs/49294315791).
+All 22 files from the [deployment](https://github.com/vkuncak/collatz/actions/runs/49295498083)
+matched the reviewed sources, including the preceding PDF.
+The single active research branch `research/power-clocks-2026-12-14`
+starts from the merge of #70. No other heads were imported.
+The lead owns [the investigation](research_directions/power-clocks-2026-12-14/README.md),
+proofs, guide, report and book. [The discovery law](research_report/fall_clock.md#three-laws-for-the-same-discovery-time)
+now covers all nonnegative real powers of the entries. With
+$N\ge2^t$ and a time cut well inside the table, weighting below
+power one puts almost everything on the initial side, weighting
+above one puts almost everything on the final side and at one
+the limiting share is the time fraction. This uses first
+discoveries. A small set of extremes cannot account for the
+total in the large power regime, even if we are allowed to pick
+it after seeing the table. See [the worked example](lean/Collatz/PowerSample.lean),
+[the eight Mathlib modules](lean-mathlib/README.md#which-columns-matter)
+and [the checks on 275 cases](research_directions/power-clocks-2026-12-14/powers.txt).
+
+**Priority reassessment.** The geometric estimates give the
+scale of the power sums and their time distribution. Determine
+where in height those same contributions come from. Varying
+the power slightly should give an exponential estimate on both
+sides of a predicted log height. Compare the number of entries
+needed to carry a fixed share of each total with the sizes of
+the high lists already counted. Keep the existence of a limiting
+normalized square sum separate. No constant refinement sequence
+is active.
+
+[PR #71](https://github.com/vkuncak/collatz/pull/71) opened at
+`c89821070195b279b2f091763f8d5371263b56d9`. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49297816327)
+passed. The print fallback includes Chapter 14 and links to
+the sources at this revision.
+
+[The print update](https://github.com/vkuncak/collatz/commit/1638b13ca4ea540530e9d1cc3026c52a9caee4d3)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49299083674).
+The [new proof](research_report/power_limit.md) gives an actual positive
+limit for all fixed powers above one. At $N=2^t$ the sum
+of distinct squares divided by $10^t$ converges. Moving the
+deadline back by $d$ with the same starts leaves fraction
+$(4/5)^d$ in the limit. The joint law separates the time left
+from normal fluctuations in log height. [Priority and coverage](lean/Collatz/PrefixOrder.lean)
+and the [digit calculation](lean/Collatz/SourceDigits.lean)
+have Lean proofs. The full asymptotic results remain written.
+The core axiom report now covers 489 declarations.
+[The independent checks](research_directions/power-clocks-2026-12-14/records.txt)
+compare every priority decision with set membership.
+
+**Priority reassessment.** A word can be assigned to a value
+even when a different word saw it first. Recover the real clock
+by taking differences of entire tables. The biased-source
+lemma uses only the elementary period for powers of three,
+the parity bijection and a finite Fourier estimate. Prioritize
+a Lean proof of this reusable estimate. Then test what the
+new laws say about the number of entries needed to carry a
+given fraction of the weight. These are distinct questions.
+No sequence of constant refinements is active.
+
+The [power limit checkpoint](https://github.com/vkuncak/collatz/commit/cd9f15a3ee671f971d276bb275edc144f2cee92e)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49301280533).
+[The new interval proof](research_report/biased_sources.md)
+checks the two marginal uniform limits in Lean for **arbitrary**
+prescribed prefixes, plus a quantitative bound when the reader
+chooses the threshold after seeing all but the final block.
+[Eleven Mathlib modules](lean-mathlib/README.md#biased-parity-words)
+passed kernel replay. The cumulative Mathlib audit now has
+937 queries. The joint statement with the standardized rise
+count remains a written proof. [The hashing comparison](research_report/biased_sources.md#what-we-reuse)
+explains what transfers from the earlier count of successful
+lengths.
+
+**Priority reassessment.** The finite estimate gives relative
+precision on intervals shrinking as a small power of time.
+To transfer this to distinct powers at narrower widths,
+estimate the chance of a late competitor under the biased
+word law. A competitor with the same final bit should be
+testable one letter earlier. With different final bits,
+compare the two source paths as functions of the same random
+input. Every parity disagreement changes the relative
+likelihood under a bias. See whether this gives quantitative
+control of the new competitors. In parallel as a mathematical
+goal, use the uniform laws for the Lean proof of the distinct
+power limit. No constant refinement sequence is active.
+
+[The uniform laws](https://github.com/vkuncak/collatz/commit/9a4655076f572c194dfbcf0df75fe3e12bc20a36)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49305970999).
+
+### Neighboring heights
+
+[The product theorem](research_report/neighbor_heights.md) and
+[Chapter 15](lean/book/chapter15.json) use all starts below $2^t$
+and a **single** column at time $t$. For fixed $d\ge0$ the sum
+of products of heights at starts $x,x+d$ divided by the sum of
+squares tends to the probability $\rho(d)$ of a balanced
+meeting under independent rise choices with probability $9/10$.
+The second start can lie outside the interval. The ratio of
+adjacent squared differences to squares tends to $2(1-\rho(1))$.
+Almost all neighboring outputs agree by the earlier written
+density theorem. The rare disagreements matter greatly by
+height. The product and difference limits have Lean proofs,
+including $0.009\le\rho(1)\le0.128$. The [integer calculation](research_directions/power-clocks-2026-12-14/neighbors.txt)
+gives $0.099050\le\rho(1)\le0.099257$ [NoLean].
+The two refreshed audits cover 510 core and 1,011 Mathlib
+axiom queries. These results concern correlations across rows
+and give no new descent bound.
+
+**Priority reassessment.** Study the dependence on the gap.
+Can a single row meet many different neighbors under this bias?
+A bound on the sum over gaps would tell us whether large heights
+typically occur in groups. Also use the loss at disagreements
+to control competitors arriving late in the distinct power
+calculation. Keep the question about actual heights separate
+from one about slope factors. No constant refinement sequence
+is active.
+
+[The product and difference checkpoint](https://github.com/vkuncak/collatz/commit/2cfcd24a4d52e0d8445ba1fa8b723dd04adfafba)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49311976772).
+
+### One bound for a whole window
+
+[The sum over all positive gaps](research_report/neighbor_heights.md#how-much-can-all-the-gaps-contribute)
+is at most $296/625<1/2$. The weighted sum with weights
+$2d-1$ is at most $3/2$ and $d^2\rho(d)\le3/2$. The shifted
+correction from the coordinated climbs, divided by the slope
+numerator, bounds every matching gap to the right. The first
+two moments and rounding down give the strict saving.
+For a row sampled by the central square, the limits of the
+tests for equality and for exceeding a fixed fraction are
+the same. Thus eventually more than $1/20$ of the squared
+height comes from centers larger by **any fixed factor** than
+every other position in **any fixed finite window**. Also,
+every nonzero fixed linear combination of distinct shifts
+retains the $10^t$ order for the sum of squares.
+[The Mathlib proofs](lean-mathlib/README.md#sums-over-gaps-and-isolated-heights)
+and [Chapter 15 examples](lean/Collatz/HeightFilters.lean)
+passed kernel replay. The cumulative audits cover 518 core
+and 1,069 Mathlib queries.
+
+**Priority reassessment.** Does isolation still give many
+distinct heights? Try keeping centers whose scaled correction
+is bounded by the window radius. Then two witnesses to the
+same height with the same rise count cannot both survive.
+A lower cutoff on the endpoint fraction also limits the
+possible rise counts per height. Use the square-weighted
+rise distribution to locate those heights and count them.
+Return to the problem of late competitors for the power
+limit after this comparison. No constant refinement sequence
+is active.
+
+### Review boundary for [#71](https://github.com/vkuncak/collatz/pull/71)
+
+The user requested a mergeable edition and a separate PR
+for subsequent work. The last research revision
+[a047494](https://github.com/vkuncak/collatz/commit/a0474947aa936182228277c1874af9b17b2077c1)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49315582380).
+The 15-chapter HTML edition has 275 results by question,
+872 registered statements and 263 exact matches to Lean
+lesson sources. The 507-page PDF links to this revision.
+The contents and the list of register topics each fit on one
+page. The fallback passed its source fingerprint check with
+338 bookmarks, 2,677 internal links and 5,251 external links.
+Kernel replay of all 12 changed core modules and 36 changed
+Mathlib modules relative to #70 passed, with Mathlib checked
+in batches of six. Both axiom reports matched the committed
+files. Keep HTML and Lean authoritative. Record the merge and the next
+research baseline when verified. Keep the distinct-height
+argument on the next PR.
+
 ## 14 December 2026 · How many high values appear by a deadline?
 
 The user merged [#69](https://github.com/vkuncak/collatz/pull/69)
@@ -22,8 +194,8 @@ at `3ab35dea67da280c0ed7629c95f80444d49ea7bd`. The lead verified
 ancestry and tree equality with the published head
 `997bf6d5aafd8aca9e758e2e417e01659409fd33`.
 [Pages deployed the 13-chapter edition](https://github.com/vkuncak/collatz/actions/runs/49263522908).
-Only `research/height-front-2026-12-14` is active for research.
-It starts at this merge. No other heads were imported.
+The #70 research branch `research/height-front-2026-12-14`
+started at this merge and is now inactive. No other heads were imported.
 
 The [new investigation](research_directions/height-front-2026-12-14/README.md)
 asks whether the transition for the inverse search survives

@@ -3250,3 +3250,192 @@ the upper restriction altogether.
 cutoff grow in excess of every fixed multiple of $\sqrt t$
 while keeping the height to time ratio equal to the drift
 in the limit?
+
+## Three laws for the same discovery time
+
+Use all starts $0\le x<N$ and shortcut columns $0$ through $t$.
+As before $V_{N,t}$ is the set of **distinct** values in the
+table. Define
+
+$$
+ W_p(N,i)=\sum_{y\in V_{N,i}} y^p,\qquad
+ B_p(N)=N^{p+1},\qquad
+ \alpha_p=\frac{1+3^p}{2^{p+1}},\qquad
+ q_p=\frac{3^p}{1+3^p}.
+$$
+
+Count $0^0$ as one. We use fixed real powers $p\ge0$. A value
+receives all its weight at its first appearance anywhere among
+the $N$ rows.
+
+**Theorem.** Suppose $t\to\infty$, $N\ge2^t$, $0\le k\le t$,
+both $k$ and $t-k$ tend to infinity, and $k/t\to a$. Then
+
+$$
+ \frac{W_p(N,k)}{W_p(N,t)}\longrightarrow
+ \begin{cases}
+ 1&0\le p<1,\\
+ a&p=1,\\
+ 0&p>1 .
+ \end{cases}
+$$
+
+The starting interval is identical in the numerator and denominator.
+For $p=1$ this is [the earlier discovery law](#height-at-the-moment-of-discovery)
+under a stronger size condition on the interval. The two other
+answers have finite bounds. In fact for $N\ge\max(2,2^t)$ and
+all $0\le k\le t$, with constants depending only on $p$,
+
+* for $0\le p<1$, $W_p(N,t)\asymp_p B_p(N)$ and the missing
+  fraction after column $k$ is $O_p(\alpha_{(1+p)/2}^k)$,
+* for $p>1$, $W_p(N,t)\asymp_p B_p(N)\alpha_p^t$ and the
+  fraction seen through column $k$ is $\asymp_p\alpha_p^{k-t}$.
+
+At $p=1$ the total is asymptotic to $\gamma K t B_1(N)$.
+The three comparison functions thus differ by a linear factor
+at the boundary and an exponential factor above it.
+[ThreeClocks](../lean-mathlib/CollatzAnalysis/ThreeClocks.lean)
+proves the limit for real $p$. The sublinear total estimate also
+follows from the displayed missing-weight bound before normalizing,
+as detailed below.
+
+### Covering each new column
+
+Strict convexity of $x^p$ for $p>1$ applied at 1 and 3 gives
+$\alpha_p>1$. Strict concavity for $0<p<1$ gives $\alpha_p<1$.
+Both $\alpha_0$ and $\alpha_1$ equal one. See [PowerFactor](../lean-mathlib/CollatzAnalysis/PowerFactor.lean).
+
+For $N=d2^i$ a word in column $i$ with $h$ rises has $d$ slots
+$y_j$ with $3^h j\le y_j<3^h(j+1)$. This uses the exact affine
+progressions and keeps the additive ones. Charge all $d$ slots
+the same upper bound $(d3^h)^p$, allowing all coincidences.
+Their sum over the words is
+
+$$
+ B_p(d)(1+3^p)^i=B_p(N)\alpha_p^i.
+$$
+
+For $2^i\le N$ cover the column by that for
+$(\lfloor N/2^i\rfloor+1)2^i\le 2N$ starts. Only the bound
+on a column is taken in the larger table. A first appearance
+for $N$ might already have occurred in that larger table.
+[PowerTables](../lean-mathlib/CollatzAnalysis/PowerTables.lean) proves
+
+$$
+ W_p(N,t)-W_p(N,k)
+ \le B_p(2)B_p(N)\sum_{k<i\le t}\alpha_p^i.
+$$
+
+Use $p=1$ only as an upper bound here. That calculation
+alone gives no positive asymptotic fraction for the new values.
+
+### The initial end of the table
+
+At time zero, $\lfloor N/2\rfloor$ different values are at
+least $\lfloor N/2\rfloor\ge N/3$ for $N\ge2$. Hence
+$W_p(N,0)\ge B_p(N)/B_p(3)$. Every later new value is
+at least $N$. For $0\le p<1$ choose $r=(p+1)/2$. Since
+$y^p/B_p(N)\le y^r/B_r(N)$ when $y\ge N$,
+
+$$
+ \frac{W_p(N,t)-W_p(N,k)}{B_p(N)}
+ \le B_r(2)\frac{\alpha_r^{k+1}}{1-\alpha_r}.
+$$
+
+This also proves tightness of the first discovery time when
+simply **counting** the values. Applying the column estimate
+directly at zero would sum a string of ones.
+[PowerBounds](../lean-mathlib/CollatzAnalysis/PowerBounds.lean)
+gives the unnormalized estimate. Take $k=0$ and use
+$W_p(N,0)\le B_p(N)$ for the upper bound on the total.
+
+### A fixed share of words survives
+
+Assign weight $z^h$ to a word with $h$ rises. A rise earns a
+point and a fall costs two. Let $D(s,m)$ be the total weight
+of the words of length $m$ which never overdraw an initial
+credit $s$. For **every real $z\ge3$**,
+
+$$
+ D(s,m)\ge (1-(4/5)^{s+1})(1+z)^m .
+$$
+
+Indeed, set $b_s=1-(4/5)^{s+1}$ for $s\ge0$, and zero for
+negative $s$. Check $(1+z)b_s\le b_{s-2}+zb_{s+1}$ at $s=0,1$.
+For $s\ge2$ it reduces to $(5/4)^2+4z/5\le 1+z$.
+Induct on $m$ with $D(s,0)=1$ and the exact first-letter
+recursion $D(s,m+1)=D(s-2,m)+z D(s+1,m)$, interpreting negative
+credit as failure. In particular at least a fifth of the weight
+survives from zero. This elementary exponential estimate in
+[PowerWords](../lean-mathlib/CollatzAnalysis/PowerWords.lean)
+avoids an asymptotic argument about the ballot numbers.
+
+### Why the final columns matter for large powers
+
+First take $N=b2^t$, $t\ge1$. Use column $m=t-1$ and keep the
+$b$ slots $b\le j<2b$ of each surviving word. For each fixed $h$
+the [credit argument](../lean/Collatz/OnePeriod.lean) separates
+all these endpoints. For different $h$ they belong to disjoint
+intervals $[b3^h,2b3^h)$. Each slot contributes at least $(b3^h)^p$.
+For $p\ge1$ take $z=3^p$ and get
+
+$$
+ W_p(N,t)\ge W_p(N,t-1)
+ \ge \frac{B_p(b)(1+3^p)^{t-1}}5
+ =\frac{B_p(N)\alpha_p^t}{5(1+3^p)}.
+$$
+
+For a partial extra period, take $b=\lfloor N/2^t\rfloor$.
+Now $b2^t\ge N/2$ and discarding the extra rows costs at most
+$B_p(2)$ in this lower estimate. For $p>1$ the geometric
+upper bound on the full sum has the same order. Compare totals
+through $k$ and $t$ on the same interval to get both sides of
+the time estimate, using the initial column for $k=0$.
+[PowerSlots](../lean-mathlib/CollatzAnalysis/PowerSlots.lean)
+checks the separation. [PowerClocks](../lean-mathlib/CollatzAnalysis/PowerClocks.lean)
+does the final comparisons. This argument bounds the fraction
+seen through $k$. It does not give a lower bound for discoveries
+in any particular column.
+
+### Squares and the contribution of the maximum
+
+For $N=2^t$ and $t\ge1$ the preceding estimates, with no
+rounding, give
+$$
+ 10^t/50\le W_2(2^t,t)\le 5\cdot10^t.
+$$
+For the upper bound sum $(5/4)^i$ through $t$ and multiply
+by $8^t$. For the lower use $3^2=9$ in the slot argument.
+More generally, at any fixed $p\ge1$, every subset $S$ of
+the table has weight fraction at most
+
+$$
+  5(1+3^p)|S|\,q_p^t .
+$$
+
+Indeed all entries are less than $3^t$. In particular even
+one whole row contributes at most $50(t+1)(9/10)^t$ of the
+squares. The proof in [PowerPeak](../lean-mathlib/CollatzAnalysis/PowerPeak.lean)
+allows the set to be chosen after examining the entire table.
+See [exact checks and rounded shares](../research_directions/power-clocks-2026-12-14/powers.txt).
+
+The upper bound counts all occurrences and the lower one keeps
+only a special family of endpoints. The [subsequent argument](power_limit.md)
+proves that $W_2(2^t,t)/10^t$ converges, and that the exact
+limiting fraction from the last column is $1/5$. It also gives
+the height law. The full proof is written, with the word
+identities and the finite bounds checked in Lean.
+
+### Relation to the multiplier model
+
+The moment of one fair choice of slope $1/2$ or $3/2$ is
+$\alpha_p$. Its power $\alpha_p^i$ follows immediately by
+multiplication in the random product model. See the discussion
+of multiplicative walks in [Kontorovich and Lagarias](https://arxiv.org/abs/0910.1944),
+and the [related work](../lean/book/related-work.html). In a full
+binary period the same calculation counts the slopes of actual
+words with multiplicity. Neither calculation controls how often
+the **same value** occurs at different places. The separation
+above is what lets the exponential rate survive the removal of
+all repeated values. At power one we use the earlier inverse
+profile instead. This comparison makes no priority claim.

@@ -258,6 +258,30 @@ shortcut time and equal odd count. [Chapter 9](results.html#r-best)
 instead fixes the balance $2h-t$ for $h$ rises in $t$ steps.
 We compare time first and break ties by the start.
 
+[Gao's question](cite:gao1993) and the
+[formalized density theorem of Said Duran](cite:said2026gao)
+concern the ordinary clock. On the shortcut clock
+[Leen, Theorem A and Lemma 2.3](cite:leen2026synchronization)
+uses balanced meetings, meaning equal outputs and equal rise
+counts. The manuscript gives a sharp tail of order $1/\sqrt t$
+under fair binary digits. Our [earlier result for affine pairs](statements.html#guide-D10)
+includes all fixed gaps.
+
+[Chapter 15](results.html#r-neighbor-products) weights each
+starting class with $h$ rises by $9^h/10^t$. We get that
+weight by squaring the slope numerator. The probability
+of ever meeting in balance under this rule equals the
+limiting ratio of the sum of neighboring products to the
+sum of squares. [The limit for squared differences](results.html#r-neighbor-differences)
+shows why the exceptional pairs still matter even though
+their fraction by count tends to zero. Under the fair law the
+limiting probability of a balanced meeting is one at every
+fixed gap. Under the squared slope law even the [sum over all
+positive gaps](results.html#r-gap-series) is less than one
+half. This distinction gives [isolated heights](results.html#r-isolated-share)
+and a lower bound for [every fixed nonzero linear combination
+of shifts](results.html#r-shift-energy).
+
 For [first arrivals](results.html#r-new-states) from an interval we
 allow **all** times and odd counts. Count each endpoint once, even
 when several histories or a cycle revisit it. The elementary
@@ -352,6 +376,45 @@ errors in both sums](results.html#r-shared-occupation) on
 the scale of the transition. A distributional limit alone
 would leave the [mean time](results.html#r-mean-left)
 unaccounted for.
+
+For the fair multiplicative walk discussed by
+[Kontorovich and Lagarias](cite:arxiv0910.1944), averaging
+the $p$-th powers of the two slopes gives
+$(1+3^p)/2^{p+1}$. The same factor appears in a full
+binary period by the parity correspondence. Those
+calculations count words. To prove [three discovery laws](results.html#r-three-clocks)
+for **distinct values** we also need a lower bound after
+all repetitions are removed. A [weighted version of the
+credit test](results.html#r-power-words) supplies it for
+large powers. At power one the inverse profile gives
+the uniform law.
+
+The [full limit for powers above one](results.html#r-power-limit)
+requires a further fact about a **biased** choice of parity word.
+The least source, divided by the period, [fills the real interval](results.html#r-source-uniform)
+even though individual words retain different probabilities.
+Compare [Tao's work on almost all orbits](cite:tao2022), which
+uses Fourier estimates on powers of three. Here the modulus is
+a power of two. Multiplication by a random power of three from
+the first part of the word mixes the high bits of the source.
+The [proof](results.html#r-source-digits) of the digit formula
+is elementary. The distributional application concerns
+[weighted distinct values](results.html#r-power-location).
+
+The proof in Lean has a second connection. In multiply-shift
+hashing a random multiplication and addition send integers
+to buckets chosen by the high bits of the result.
+See [Dietzfelbinger](cite:dietzfelbinger1996) and
+[Thorup, §3.3, Theorem 3.5](cite:arxiv1504.06804). The latter
+uses independent uniform choices and enough extra bits to
+give independent outputs for distinct inputs. Here the
+[auxiliary pair count](results.html#r-source-pairs) allows
+exceptions sharing low bits. We control their weight.
+In the actual parity calculation a single prefix supplies
+both the shift and the multiplier. A bound valid for **every**
+shift lets us [choose a cutoff after seeing that prefix](results.html#r-predict-source).
+Our earlier [count of successful lengths](results.html#r-many-starts)
+used a common residue condition to remove a shift.
 
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and

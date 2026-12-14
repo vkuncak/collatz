@@ -1316,3 +1316,143 @@ And at the much higher cutoff $X=3^{t-1}$ with $N=2^t$,
 only the [three largest entries](#the-four-largest-entries)
 qualify for $t\ge2$. They have just three steps left between
 them. In that case the ratio tends to $19/9$.
+
+## Which columns matter?
+
+How many of the eventual entries have we seen halfway through
+a table? That depends on how we weight them. Start every row
+below $N=2^t$ and keep one copy of each value $y$, assigning
+it to the first column where it appeared. Take $t$ even.
+The [calculation](../research_directions/power-clocks-2026-12-14/powers.txt)
+gives the following percentages of the **whole** table's
+weight discovered by step $t/2$.
+
+| Columns through | By count | By sum | By sum of squares |
+| ---: | ---: | ---: | ---: |
+| 4 | 91.3% | 64.4% | 32.1% |
+| 12 | 94.4% | 68.7% | 16.7% |
+| 20 | 96.0% | 68.6% | 8.9% |
+| Limit | 100% | 50% | 0% |
+
+The middle column of percentages shows why numerical
+extrapolation can be misleading. In this range it hardly
+moves towards its limit.
+
+**Theorem.** Give each entry weight $y^p$ for some fixed
+real $p\ge0$, counting zero once at $p=0$. Stop at a fixed
+fraction $0<a<1$ of the deadline. The share of weight
+already seen tends to **one** for $p<1$, **$a$** for $p=1$,
+and **zero** for $p>1$. The [Lean theorem](../lean-mathlib/CollatzAnalysis/ThreeClocks.lean)
+allows any $N\ge2^t$ and even a moving time cut.
+
+In the first and last cases we know much more. For example,
+given $p>1$, some fixed number of last columns will suffice
+to see 99% of the weight **for the first time**. For $p<1$
+a fixed number of initial columns will do. See the [finite
+bounds](../research_report/fall_clock.md#three-laws-for-the-same-discovery-time).
+
+### Where ten comes from
+
+For $2^t$ starts, add the squares of all the distinct values
+seen by step $t$. The sum lies between $10^t/50$ and
+$5\cdot10^t$ for $t\ge1$. Why ten? With $h$ rises in a
+word, the squared multiplier has a factor $9^h$. Choose
+a fall or a rise at each step and the total factor for all
+words is $(1+9)^t$.
+
+To keep a lower bound, take the preceding column. Retain
+words which never spend more points than they have earned,
+earning one per rise and spending two per fall. At this
+weight at least **one fifth** of the words' total weight
+survives. Each retained word supplies a different integer
+between $3^h$ inclusive and $2\cdot3^h$ exclusive. This
+[separation](../research_report/fall_clock.md#why-the-final-columns-matter-for-large-powers)
+is the part an argument counting with repetitions would miss.
+
+Even the largest entry $3^t-1$ contributes less than
+$50(9/10)^t$ of the sum of squares. The concentration in the
+last columns needs many different large values.
+
+## One fifth in the last column
+
+Now we can say exactly how much of the square weight comes
+at the very end. For $2^t$ starts keep only the values first
+seen at step $t$. Their limiting share of the sum of squares
+is **one fifth**. The last two columns together have share
+$1-(4/5)^2=9/25$ in the limit. The last ten have about
+89 percent. A single row has vanishing share even if we
+choose it after looking at the whole table.
+
+The [written proof](../research_report/power_limit.md) first
+proves that for any fixed $c>0$ and $N\ge c2^t$,
+$$
+ W_2(N,t)\sim L_2 N^3(5/4)^t,\qquad L_2>0.
+$$
+Use this twice, at $t$ and $t-1$ with the **same** $N$.
+The ratio of the earlier total to the later tends to $4/5$.
+The constant cancels. In particular we must keep the starting
+interval fixed when we move the deadline back.
+
+### Why the least start matters
+
+We already knew how to average over all sources of a word
+when there were many. At $N=2^t$ there is just **one** in
+the last column. Give an odd letter weight nine and an
+even letter weight one. The resulting list of all words
+makes the odd probability $9/10$. It is very far from
+uniform by word. Yet its least sources, divided by $2^t$,
+become uniform across the real interval from zero to one.
+The [high-bit formula](../lean/Collatz/SourceDigits.lean)
+connects this observation to the powers of three used
+earlier to coordinate two climbs.
+
+**A stronger question.** Prescribe a prefix. Toss $n$ biased
+coins and show the result. Leave a further $\ell$ tosses
+hidden. The reader can now choose **any** cutoff $a$ between
+zero and one using the visible letters. For those letters,
+compute the conditional probability that the normalized start
+is below $a$. How far can that probability be from $a$?
+
+Take the absolute difference before averaging over the $n$
+visible tosses. For a long enough hidden block, followed by
+choosing $n$ sufficiently large for that block, this average
+error is arbitrarily small. The [finite estimate](../research_report/biased_sources.md#choosing-the-cutoff-after-seeing-the-first-letters)
+holds uniformly in the prescribed prefix. In particular the
+ordinary uniform law also holds for prefixes growing with
+the total length. For the endpoint use $Y/3^h$ in place of
+$X/2^i$. The expected difference is at most $(1-q/2)^n$
+after $n$ fresh letters, where $q$ is the rise probability.
+
+The proof revisits [shared prefixes](coordinated_climbs.md)
+and [multiply-shift hashing](https://arxiv.org/abs/1504.06804v9).
+An auxiliary translation lets us count pairs of hits. In
+this application sliding a short interval across the residues
+removes that translation, even if the visible letters choose
+the actual one. See [the comparison with Dietzfelbinger](../research_report/biased_sources.md#what-we-reuse).
+
+Another difficulty is counting each value once. Compare
+competing words by fewer rises first. If a preferred word's
+endpoint residue test works on one eligible value, it works
+on the whole class. [The comparison lasts](../lean/Collatz/PrefixOrder.lean)
+when both words are extended by the same suffix. The longer
+we read, the larger the list of such constraints can get.
+For a limiting argument we may still approximate the strongest
+constraint by reading a fixed long prefix. That leaves enough
+letters for the first argument about uniformity.
+
+### How high are the entries that matter?
+
+Among all distinct entries, choose one with probability
+proportional to its square. Its log height relative to the
+start bound $N$, divided by $t$, concentrates near
+$(9/10)\log 3-\log 2$. The [full law](../research_report/power_limit.md#the-clock-and-the-height-together)
+gives normal fluctuations on the square-root scale, independent
+in the limit of the number of columns left at discovery. It
+covers all fixed powers above one. At one itself the geometric
+argument stops working and the [earlier uniform law](#write-the-time-on-each-entry)
+applies instead.
+
+The distinct power limit and the joint normal law are
+**[NoLean]**. Lean checks the finite power estimates, the
+comparison of words, the shift bound and [both uniform laws
+with the prediction estimate](../lean-mathlib/README.md#biased-parity-words).

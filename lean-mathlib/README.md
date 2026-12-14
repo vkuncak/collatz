@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [787 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,069 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -311,6 +311,101 @@ the top three entries.
 ```sh
 lake build CollatzAnalysis.TopAges
 lake env leanchecker -v CollatzAnalysis.BlurWidth CollatzAnalysis.RealBand CollatzAnalysis.HeightGap CollatzAnalysis.UnusedSteps CollatzAnalysis.TailRatios CollatzAnalysis.MeanAge CollatzAnalysis.BeyondCenter CollatzAnalysis.TopAges
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Which columns matter?
+
+[PowerFactor](CollatzAnalysis/PowerFactor.lean) compares the
+moment of the slope with one. [PowerWords](CollatzAnalysis/PowerWords.lean)
+and [PowerSlots](CollatzAnalysis/PowerSlots.lean) keep a fixed
+weight of words with disjoint endpoints. [PowerTables](CollatzAnalysis/PowerTables.lean)
+and [PowerBounds](CollatzAnalysis/PowerBounds.lean) handle
+partial periods. [PowerClocks](CollatzAnalysis/PowerClocks.lean)
+bounds the two tails geometrically. [ThreeClocks](CollatzAnalysis/ThreeClocks.lean)
+proves `Powers.three_clocks` and the bounds for squares.
+[PowerPeak](CollatzAnalysis/PowerPeak.lean) shows that few
+entries have vanishing weight. These statements use all
+starts below $N$ and one copy of each value through step $t$.
+
+```sh
+lake exe cache get Mathlib.Analysis.Convex.SpecificFunctions.Pow
+lake build CollatzAnalysis.PowerPeak
+lake env leanchecker -v CollatzAnalysis.PowerFactor CollatzAnalysis.PowerWords CollatzAnalysis.PowerSlots CollatzAnalysis.PowerTables CollatzAnalysis.PowerBounds CollatzAnalysis.PowerClocks CollatzAnalysis.ThreeClocks CollatzAnalysis.PowerPeak
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Biased parity words
+
+[FiniteLaw](CollatzAnalysis/FiniteLaw.lean) defines independent
+draws with relative rise weight $z>0$. [RiseMixing](CollatzAnalysis/RiseMixing.lean)
+and [RiseRate](CollatzAnalysis/RiseRate.lean) give a uniform
+finite error for the distribution of the rise count modulo
+any period. [CircleAverages](CollatzAnalysis/CircleAverages.lean),
+[CircleSmooth](CollatzAnalysis/CircleSmooth.lean) and
+[CirclePairs](CollatzAnalysis/CirclePairs.lean) bound the
+discrepancy of an affine image for every translation.
+
+[OddMultiplier](CollatzAnalysis/OddMultiplier.lean) restricts
+the multipliers to powers of three. [SourceWindow](CollatzAnalysis/SourceWindow.lean)
+locates a real cutoff on the grid. [PredictSource](CollatzAnalysis/PredictSource.lean)
+gives the finite error with an adaptive cutoff.
+[SourceUniform](CollatzAnalysis/SourceUniform.lean) and
+[EndpointUniform](CollatzAnalysis/EndpointUniform.lean)
+prove `Mixing.source_uniform` and `Mixing.endpoint_uniform`.
+See [the statements, parameters and comparison with hashing](../research_report/biased_sources.md).
+
+```sh
+lake build CollatzAnalysis.EndpointUniform
+lake env leanchecker -v CollatzAnalysis.FiniteLaw CollatzAnalysis.RiseMixing CollatzAnalysis.RiseRate CollatzAnalysis.CircleAverages CollatzAnalysis.CircleSmooth CollatzAnalysis.CirclePairs CollatzAnalysis.OddMultiplier CollatzAnalysis.SourceWindow CollatzAnalysis.PredictSource CollatzAnalysis.SourceUniform CollatzAnalysis.EndpointUniform
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Products of neighboring heights
+
+[NeighborMass](CollatzAnalysis/NeighborMass.lean) defines three finite sums.
+[QuietCount](CollatzAnalysis/QuietCount.lean) bounds the number
+of unresolved pairs that keep choosing equal parities.
+[NeighborLimit](CollatzAnalysis/NeighborLimit.lean) proves a
+common limit and an interval for gap one.
+[UniformSquare](CollatzAnalysis/UniformSquare.lean) and
+[FrozenRows](CollatzAnalysis/FrozenRows.lean) prove convergence of
+the squared height contribution from balanced meetings up to
+a fixed time. [HeightProducts](CollatzAnalysis/HeightProducts.lean)
+uses this for the actual product limits (`Pairs.cross_limit` and
+`Pairs.neighbors`). [NeighborDifferences](CollatzAnalysis/NeighborDifferences.lean)
+computes the limit for squared differences and
+[NeighborExamples](CollatzAnalysis/NeighborExamples.lean) states
+both results for the executable functions in Chapter 15.
+See [the report](../research_report/neighbor_heights.md).
+
+```sh
+lake build CollatzAnalysis.NeighborExamples
+lake env leanchecker -v CollatzAnalysis.NeighborMass CollatzAnalysis.QuietCount CollatzAnalysis.NeighborLimit CollatzAnalysis.UniformSquare CollatzAnalysis.FrozenRows CollatzAnalysis.HeightProducts CollatzAnalysis.NeighborDifferences CollatzAnalysis.NeighborExamples
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Sums over gaps and isolated heights
+
+[RowMoments](CollatzAnalysis/RowMoments.lean) and [RoundedRoom](CollatzAnalysis/RoundedRoom.lean)
+bound the integer part of the shifted correction measured in starting units.
+[GapSeries](CollatzAnalysis/GapSeries.lean) proves summability, a strict
+bound below one half, a weighted sum and an inverse square bound.
+[ShiftMatrix](CollatzAnalysis/ShiftMatrix.lean) controls the limiting
+quadratic form independently of its dimension.
+[ShiftProducts](CollatzAnalysis/ShiftProducts.lean) handles both ends
+of a translated interval. [ShiftEnergy](CollatzAnalysis/ShiftEnergy.lean)
+applies the matrix bound to the actual heights (`Pairs.no_cancellation`).
+[EqualHeights](CollatzAnalysis/EqualHeights.lean) and
+[RelativeHeight](CollatzAnalysis/RelativeHeight.lean) give the same
+limiting probability for equality and for exceeding a fixed fraction
+when weighting by the central square. [IsolatedPeaks](CollatzAnalysis/IsolatedPeaks.lean)
+combines these tests to give a lower bound (`Pairs.isolated_lower`).
+See [the report](../research_report/neighbor_heights.md#how-much-can-all-the-gaps-contribute).
+
+```sh
+lake build CollatzAnalysis.ShiftEnergy CollatzAnalysis.IsolatedPeaks
+lake env leanchecker -v CollatzAnalysis.RowMoments CollatzAnalysis.RoundedRoom CollatzAnalysis.GapSeries CollatzAnalysis.ShiftMatrix CollatzAnalysis.ShiftProducts CollatzAnalysis.ShiftEnergy CollatzAnalysis.EqualHeights CollatzAnalysis.RelativeHeight CollatzAnalysis.IsolatedPeaks
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

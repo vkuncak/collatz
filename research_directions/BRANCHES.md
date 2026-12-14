@@ -1,5 +1,29 @@
 # Consolidated branch map
 
+## 14 December 2026 · Which columns matter?
+
+The user merged [#70](https://github.com/vkuncak/collatz/pull/70)
+at `b19c8409f41b87383ae81c9eac0959190d7f3d10`. The lead verified ancestry and tree
+equality with `21b63c8f35847be11d01bd8dd8670abf0c7c18ab`. That head passed
+[Pages](https://github.com/vkuncak/collatz/actions/runs/49294315791).
+All 22 files from the [deployment](https://github.com/vkuncak/collatz/actions/runs/49295498083)
+matched the reviewed sources, including the preceding PDF.
+The single active research branch `research/power-clocks-2026-12-14`
+starts from the merge of #70. No other heads were imported.
+The lead owns [the investigation](power-clocks-2026-12-14/README.md),
+proofs, guide, report and book. See [the continuation record](../CONTINUATION.md)
+for the question and the current checks.
+
+[PR #71](https://github.com/vkuncak/collatz/pull/71) opened at
+`c89821070195b279b2f091763f8d5371263b56d9`. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49297816327)
+passed. The first print checkpoint covered Chapter 14.
+The final research revision for this review is
+[a047494](https://github.com/vkuncak/collatz/commit/a0474947aa936182228277c1874af9b17b2077c1),
+including Chapter 15, [checked by Pages](https://github.com/vkuncak/collatz/actions/runs/49315582380).
+The user requested a separate PR for subsequent research.
+Keep the review branch fixed at the print and verification
+update that follows this research revision.
+
 ## 14 December 2026 · High values in a finite table
 
 The user merged [#69](https://github.com/vkuncak/collatz/pull/69)
@@ -7,8 +31,8 @@ at `3ab35dea67da280c0ed7629c95f80444d49ea7bd`. The lead verified
 ancestry and tree equality with the published head
 `997bf6d5aafd8aca9e758e2e417e01659409fd33`.
 [Pages deployed the 13-chapter edition](https://github.com/vkuncak/collatz/actions/runs/49263522908).
-Only `research/height-front-2026-12-14` is active for research.
-It starts at this merge. No other heads were imported.
+The #70 research branch `research/height-front-2026-12-14`
+started at this merge and is now inactive. No other heads were imported.
 
 [PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
 `46b4dee6b1a0abf49f2bfedbd5370f3dec7dce1c`.

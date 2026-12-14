@@ -1,0 +1,40 @@
+{
+  "chapter": 15,
+  "title": "How similar are neighboring trajectories?",
+  "subtitle": "When do neighbors meet? Compare counts and heights, find isolated peaks and take differences of any order.",
+  "modules": [
+    {
+      "path": "Collatz/BalancedRows.lean",
+      "title": "When do neighboring rows agree?"
+    },
+    {
+      "path": "Collatz/QuietRows.lean",
+      "title": "Long runs of matching parities"
+    },
+    {
+      "path": "Collatz/PairWeights.lean",
+      "title": "Why a disagreement costs two fifths"
+    },
+    {
+      "path": "Collatz/HeightNeighbors.lean",
+      "title": "A limit for products of neighboring heights"
+    },
+    {
+      "path": "Collatz/ReachRight.lean",
+      "title": "How far away could another matching row be?"
+    },
+    {
+      "path": "Collatz/IsolatedRows.lean",
+      "title": "When one height stands alone"
+    },
+    {
+      "path": "Collatz/HeightFilters.lean",
+      "title": "Can neighboring heights cancel?"
+    }
+  ],
+  "expected_exercises": [
+    "15.1",
+    "15.2",
+    "15.3"
+  ]
+}

@@ -50,10 +50,10 @@ th{font-weight:600;color:var(--green);background:var(--mist)}
 .toc a{display:flex;gap:4mm;font-size:11.2pt;padding:2.6mm 0;border-bottom:.5pt solid var(--line);align-items:baseline;break-inside:avoid}
 .toc .num{font:600 9pt var(--sans);width:7mm;color:var(--brown)}
 .toc .page{font:600 9.2pt var(--sans);margin-left:auto;min-width:10mm;text-align:right;font-variant-numeric:tabular-nums}
-#contents h2{font:650 9.5pt/1.3 var(--sans);color:var(--brown);margin:4mm 0 .9mm}
+#contents h2{font:650 9.5pt/1.3 var(--sans);color:var(--brown);margin:3mm 0 .8mm}
 #contents h1{margin-bottom:3mm}
-#contents .toc a{padding:1.8mm 0;font-size:10.8pt}
-#contents .web-only{margin-top:5mm;line-height:1.8}
+#contents .toc a{padding:1.1mm 0;font-size:10.8pt;line-height:1.42}
+#contents .web-only{margin-top:4mm;line-height:1.6}
 #contents .web-only a{font-size:9pt;text-decoration:underline;text-underline-offset:.17em}
 .front p{font:10pt/1.5 var(--sans)}
 .routes{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:7mm 0}
@@ -97,7 +97,7 @@ th{font-weight:600;color:var(--green);background:var(--mist)}
 .statements{font-size:9.95pt;line-height:1.45}
 .statements .context,.statements .key,.statements .scope,.statements .location,.statements .designation{font:600 8.6pt/1.4 var(--sans);color:var(--green)}
 .statements .key,.statements .scope{font-weight:400;color:var(--ink)}
-.statements .toc a{font-size:9.6pt;padding:.64mm 0}
+.statements .toc a{font-size:9.6pt;line-height:1.34;padding:.36mm 0}
 .statements section:first-of-type{break-before:page}
 .statements h2{border-top:1.4pt solid var(--green);padding-top:3mm;margin-top:7mm}
 .statements section>p{font-size:10.2pt;break-after:avoid}

@@ -166,7 +166,22 @@ theorem sufficient : (∀ j, j%128 = 83 → Reaches indexStep j 0) ↔ CollatzCo
     exact index_conjecture_iff.mp (fun k => through (fun j r _ => h j r) k (Nat.le_refl _))
   · exact fun h k _ => index_conjecture_iff.mpr h k
 
-/-! ## Renumbering the remaining inputs, keeping the terminal value zero -/
+/-!
+## Renumbering the remaining inputs, keeping the terminal value zero
+
+For example, label 2 means index $128+83=211$ (`SingleClass.decode`).
+The corresponding visit is $27\cdot211+20=5717$. The label, the
+index and the number on the shortcut trajectory are three
+coordinates for the same state.
+
+One step of $G$ decodes the label, applies $R$ and encodes the
+result. After any number of steps, decoding gives exactly the
+corresponding iterate of $R$ (`SingleClass.decode_orbit`). Zero
+is fixed. Thus all labels reach zero exactly when the Collatz
+conjecture holds (`SingleClass.G_conjecture`). The same change
+of coordinates preserves the existence of a positive cycle
+(`SingleClass.G_positive_cycle`).
+-/
 
 /-- Enumerate the retained indices in order, starting with $0,83,211,339,\ldots$. -/
 def decode : Nat → Nat

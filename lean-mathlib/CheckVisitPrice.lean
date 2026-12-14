@@ -1,0 +1,34 @@
+import CollatzAnalysis.RestartCost
+
+#print axioms CollatzAnalysis.Lap.list_to_visit
+#print axioms CollatzAnalysis.Lap.count_ratio
+#print axioms CollatzAnalysis.Lap.account
+#print axioms CollatzAnalysis.Lap.below_le
+#print axioms CollatzAnalysis.Lap.below_pos
+#print axioms CollatzAnalysis.Lap.step_price
+#print axioms CollatzAnalysis.Lap.trace_total
+#print axioms CollatzAnalysis.Lap.Account.total
+#print axioms CollatzAnalysis.Lap.least_entry
+#print axioms CollatzAnalysis.Lap.payment_bound
+#print axioms CollatzAnalysis.Lap.base_height
+#print axioms CollatzAnalysis.Lap.from_powers
+#print axioms CollatzAnalysis.Lap.basic_control
+#print axioms CollatzAnalysis.Lap.Account.growth
+#print axioms CollatzAnalysis.Lap.Account.small_value
+#print axioms CollatzAnalysis.Lap.Account.reduction
+#print axioms CollatzAnalysis.Lap.toll_bound
+#print axioms CollatzAnalysis.Lap.single_price
+#print axioms CollatzAnalysis.Lap.total_toll
+#print axioms CollatzAnalysis.Lap.Account.price_limit
+#print axioms CollatzAnalysis.Lap.Account.improve
+#print axioms CollatzAnalysis.Lap.Account.exchange
+#print axioms CollatzAnalysis.Lap.Account.impossible
+#print axioms CollatzAnalysis.Lap.visits
+#print axioms CollatzAnalysis.Lap.elementary
+#print axioms CollatzAnalysis.Lap.ninety
+#print axioms CollatzAnalysis.Lap.start_small
+#print axioms CollatzAnalysis.Lap.restart_rule
+#print axioms CollatzAnalysis.Lap.original_rule
+#print axioms CollatzAnalysis.Lap.ninety_six
+#print axioms CollatzAnalysis.Lap.periods90
+#print axioms CollatzAnalysis.Lap.periods96

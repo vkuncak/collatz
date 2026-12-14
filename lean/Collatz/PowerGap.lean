@@ -13,12 +13,18 @@ Thus $2^P-3^K=4^{d+1}-3^{d+1}$ with
 $P=b+2(d+1)$ and $K=a+d+1$. This positive difference
 is tiny for powers so large because $b\ge4\cdot3^d$.
 
-We need a lower bound on the distance between powers of two and three
-(`PowerGap.Separation`). This file treats it as a hypothesis. In the Mathlib
-project the explicit input is Rhin's bound for a linear form in two logarithms
-(`CollatzAnalysis.RhinTwo`). Assuming it, one of two consecutive jumps from
-the section must attain **strictly less** than two thirds of its bound in the
-rescaled coordinates (`CollatzAnalysis.consecutive`).
+This elementary file takes the power gap (`PowerGap.Separation`) as
+an argument. The [optional Mathlib proof](results.html#r-power-distance)
+now supplies it unconditionally (`CollatzAnalysis.power_gap`). Its
+proof uses two of the comparisons from Chapter 2, and the effective
+estimate of Lee Marshall at large exponents. The older route via
+Rhin’s estimate is still available separately.
+
+In particular, one of two consecutive jumps from the section must
+attain **strictly less** than two thirds of its bound in the rescaled
+coordinates (`CollatzAnalysis.NoRepeat.consecutive`). This compares
+the two jumps with their own upper bounds. The second landing can
+still be much bigger than the first start.
 -/
 
 namespace Collatz.PowerGap

@@ -1,0 +1,3 @@
+'CollatzAnalysis.Lap.longRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.ninety_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Lap.periods98' depends on axioms: [propext, Classical.choice, Quot.sound]

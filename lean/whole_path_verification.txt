@@ -1,0 +1,16 @@
+'Collatz.LastSource.suffix_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LastSource.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LastSource.suffix_precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LastSource.no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LastSource.trimming' does not depend on any axioms
+'Collatz.LastSource.trimming_three' does not depend on any axioms
+'Collatz.WholePath.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.WholePath.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.WholePath.mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.WholePath.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.WholePath.mersenne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.WholePath.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.IntegralWord.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.IntegralWord.counts' depends on axioms: [propext, Quot.sound]
+'Collatz.IntegralWord.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.IntegralWord.integral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

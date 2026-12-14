@@ -8,6 +8,103 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## Counting small cycle values
+
+[StepCounts](Collatz/StepCounts.lean) translates exact lengths
+between ordinary and shortcut paths. It includes a rotation to
+an odd input for cycles starting halfway through a shortcut.
+
+[GridCut](Collatz/GridCut.lean) proves the upper-bound direction
+of the Halbeisen–Hungerbühler comparison for integer cycles.
+[LiftCut](Collatz/LiftCut.lean) shifts the cut to count small
+odd inputs and gives their residue restrictions. See the
+[guide](../guide/short_values.md) and the [companion estimates](../lean-mathlib/README.md#counting-small-cycle-values).
+
+```sh
+lake build Collatz.StepCounts Collatz.GridCut Collatz.LiftCut
+lake env lean CheckStepCounts.lean | diff -u step_counts_verification.txt -
+lake env leanchecker -v Collatz.StepCounts
+lake env lean CheckGridCut.lean | diff -u grid_cut_verification.txt -
+lake env lean CheckLiftCut.lean | diff -u lift_cut_verification.txt -
+lake env leanchecker -v Collatz.GridCut Collatz.LiftCut
+```
+
+## Local window checks
+
+[WindowRule](Collatz/WindowRule.lean) proves a common rule for
+one row of any table. [WindowPlan](Collatz/WindowPlan.lean)
+stops before a specified future climb. [SmallPlan](Collatz/SmallPlan.lean)
+instantiates the fourteen rows used with the local interval proof.
+Only [SmallTrees](Collatz/SmallTrees.lean) uses native evaluation
+in this sequence. It checks 385 roots.
+[LongPlan](Collatz/LongPlan.lean) checks the budgets and 64 sample
+roots for sixteen rows. Two [external calculations](../research_directions/landing-period-2026-12-13/ACCOUNT.md#reproducing-the-check-for-98-nolean)
+cover all 1,239 trees. The 1,175 roots outside the kernel remain
+a separate premise.
+
+```sh
+lake build Collatz.SmallPlan
+lake env lean CheckPlans.lean | diff -u plans_verification.txt -
+lake env leanchecker -v Collatz.WindowRule Collatz.WindowPlan Collatz.SmallPlan
+lake build Collatz.SmallTrees
+lake build Collatz.LongPlan
+lake env lean CheckLongPlan.lean | diff -u long_plan_verification.txt -
+lake env leanchecker -v Collatz.LongPlan
+```
+
+See [the two resulting period bounds](../guide/short_periods.md)
+and [the Mathlib replay](../lean-mathlib/README.md#bounds-without-an-external-interval).
+
+## Bounds for the evaluators
+
+[RunLimit](Collatz/RunLimit.lean) charges a later climb by the
+number of intervening visits. [ReturnTrace](Collatz/ReturnTrace.lean)
+keeps the same ordered cuts for both inequalities.
+[PeriodTransfer](Collatz/PeriodTransfer.lean) turns any bound at
+a minimum with verified coverage below it into a period bound for
+the three evaluators, including the index map. Compare the
+[proofs of 90, 96 and 98](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
+with the [separate Mathlib checks](../lean-mathlib/README.md#how-many-visits).
+
+```sh
+lake build Collatz.PeriodTransfer
+lake env lean CheckTrace.lean | diff -u trace_verification.txt -
+lake env leanchecker -v Collatz.RunLimit Collatz.ReturnTrace Collatz.PeriodTransfer
+```
+
+## A sharp bound on the error of the multiplier
+
+[Anchor](Collatz/Anchor.lean) bounds the effect of the added ones
+between landings, and [AnchorSharp](Collatz/AnchorSharp.lean) constructs
+returns approaching equality at arbitrarily large minima. Build with
+`lake build Collatz.AnchorSharp` and compare `lake env lean CheckAnchor.lean`
+with [the axiom log](anchor_verification.txt). See the
+[guide](../guide/return_charge.md) and the
+[logarithmic form](../lean-mathlib/CollatzAnalysis/LogCut.lean).
+
+## Binary windows and restarts
+
+[WindowBits](Collatz/WindowBits.lean) proves the low-bit tree
+sound. [WindowBound](Collatz/WindowBound.lean) replaces the
+logarithmic potential by comparisons of powers.
+[WindowSchedule](Collatz/WindowSchedule.lean) derives the restart
+rule from 810 explicit tests after checking 48 small trees in the
+kernel. Build with `lake build Collatz.WindowSchedule` and compare
+`lake env lean CheckWindows.lean` with [the axiom log](windows_verification.txt).
+The [proof of 96](../research_directions/landing-period-2026-12-13/PERIOD.md)
+uses additional arguments and external computation.
+
+## Whole words and suffixes
+
+[LastSource](Collatz/LastSource.lean) isolates when some suffix can
+certify a smaller start. [WholePath](Collatz/WholePath.lean) retains
+a prescribed path. [IntegralWord](Collatz/IntegralWord.lean) proves
+that an integer inverse of a positive target is positive and realizes
+all its bits. Run `lake build Collatz.IntegralWord` and
+`lake env lean CheckWholePath.lean` to reproduce the [checks](whole_path_verification.txt).
+The [optional analysis](../lean-mathlib/README.md#inverse-words-and-short-cycle-counts)
+supplies the power comparisons and the three pairs of counts.
+
 ## Read the Lean book
 
 [Collatz in Lean](book/README.md) starts from the two maps, derives the
@@ -180,8 +277,10 @@ consecutive verified interval. Run `lake build Collatz.MinimumStarts`
 and `lake env lean CheckMinimumStarts.lean`. See the
 [12 checks](minimum_starts_verification.txt) and
 [exact hypotheses](../research_directions/unequal-returns-2026-12-13/MINIMUM.md).
-The separate [96-landing proof](../research_directions/landing-period-2026-12-13/PERIOD.md)
-uses two external inputs and finite calculations outside Lean.
+The separate [98-landing proof](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
+uses the verified interval and finite calculations outside Lean.
+The [logarithm estimate](../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
+is checked in the optional Mathlib project.
 
 ## Growth at fixed time
 

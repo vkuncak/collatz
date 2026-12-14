@@ -1,10 +1,14 @@
 # A nontrivial cycle would visit 20 modulo 27 at least 96 times
 
+The [sixteen-row calculation](ACCOUNT.md#reproducing-the-check-for-98-nolean)
+now gives **98** with the same interval and a larger external
+computation. This note retains the shorter proof and its test data.
+
 **Theorem.** Let $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$.
 In one traversal of any nontrivial positive integer cycle let $P$ be its
 least period, $O$ the number of odd inputs and $J$ the number of inputs
-in $S=20+27\mathbb N$. Count the starting point once. Under the two
-inputs below,
+in $S=20+27\mathbb N$. Count the starting point once. Assuming the published
+verification below $2^{71}$,
 
 $$
                                J\ge96 .
@@ -22,8 +26,10 @@ This is a computer-assisted mathematical proof. The [arithmetic
 checker](check_period.py) and [window checker](check_windows.cpp) have
 different roles. The arithmetic checker computes rational bounds on
 the whole cycle. The window checker proves a statement about finite
-parity words that applies to cycles of arbitrary size. The bound of 96
-is **not a Lean theorem**. See the replay instructions below.
+parity words that applies to cycles of arbitrary size. The [new Lean proof](ACCOUNT.md) derives 96 at a given minimum
+from the 810 remaining tree checks, and 90 without tree checks.
+The original proof with its earlier constants is retained here
+for replay. The coverage and full tree computation remain external.
 
 ## Inputs and prior work
 
@@ -31,8 +37,8 @@ is **not a Lean theorem**. See the replay instructions below.
    below $M=2^{71}$, together with halving $M$ to 1. In particular every
    value in the cycle exceeds $M$.
 2. Only for $P\ge 2\cdot10^{100}$, $P/2<O\le P$, we need
-   $|P\ln2-O\ln3|\ge 2^{-P/2^{79}}$. There are two routes to this
-   input. The estimate $P^{-13.3}$ attributed to Rhin by
+   $|P\ln2-O\ln3|\ge 2^{-P/2^{79}}$. The estimate is now proved
+   locally, with two ways to justify the step. The estimate $P^{-13.3}$ attributed to Rhin by
    [Siefken, Proposition 31](https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf)
    suffices, even weakened to $P^{-14}$. Indeed
    $14\log_2 P<P/2^{79}$ at the lower endpoint and thereafter by
@@ -40,10 +46,11 @@ is **not a Lean theorem**. See the replay instructions below.
    and [explicit Lean hypothesis](../../lean-mathlib/CollatzAnalysis/Rhin.lean).
    Alternatively, [Lee Marshall's `effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63)
    gives a lower bound $\exp(-O/2^{80})$ because $O\ge10^{100}$.
-   This suffices by $\ln 2>1/2$. We read the statement in the
-   [archived project](https://doi.org/10.5281/zenodo.24425005).
-   We have not rebuilt that project or independently verified the
-   large interval.
+   This suffices by $\ln 2>1/2$. The [local port](../../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
+   of this part of the [archived project](https://doi.org/10.5281/zenodo.24425005)
+   and the [application](../../lean-mathlib/CollatzAnalysis/LandingLog.lean)
+   have passed Lean and kernel replay. Thus the logarithm estimate
+   requires no external hypothesis. The large interval remains an input.
 
 [Hercher](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html)
 and the [corrigendum](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf)
@@ -86,6 +93,11 @@ run, add at most 1 to the truncated bound. Division by 3 and
 $\ln(1+u)<u$ give the stated constant. The arithmetic checker replays
 that certificate. The choice of cut before any loop step ensures
 the next cut never takes a run away from the section that contains it.
+
+**Improvement.** The [sharp estimate](SHARP.md) proves the second
+bound in (1) with $2/(m_i-1)$ in place of $(7/2)/m_i$. The
+witness lies at or before the first loop step, so the same cuts
+work. Sections 2–5 retain the original constants for reproduction.
 
 ## 2. A potential that can be read between landings
 
@@ -191,6 +203,40 @@ Neither happens. The [receipt](windows.txt) records the largest
 depth, 120, and the largest visit count, six. No probabilistic
 assumption or upper bound on a cycle value is involved.
 
+### What Lean checks for the finite windows
+
+[WindowBits](../../lean/Collatz/WindowBits.lean) defines the residue,
+height, integer charge, tree nodes and Boolean check. A node covers
+$x$ with $128-t$ bits left when $x\bmod27=v$ and
+$x\equiv n+A m\pmod{2^{128-t}}$ for a free parameter $m$ below
+the remaining power of two. The theorem `Windows.cover_next` picks
+a legal child with the correct charge and visit count. An induction
+on remaining precision gives `check_sound` for every covered integer.
+The C++ version can skip updating $A$ when no free bits remain.
+In that case $m=0$.
+
+[WindowBound](../../lean/Collatz/WindowBound.lean) uses
+$(x+1)^{1000}2^{585h(x\bmod27)}\le 27^{1000}2^B$ for a bound $B$.
+Signed exponents are handled by clearing powers of two. All
+one-step comparisons hold already at $x\ge2048$.
+`Windows.root_width` justifies the exact bit range.
+
+[WindowSchedule](../../lean/Collatz/WindowSchedule.lean) includes
+the initial credits, the trivial cases and the reduction to
+**858** required pairs $(i,r)$ with width at most 72. Kernel
+reduction checks the four largest $r$ in each row. In
+`Windows.small_restart` the explicit hypothesis `Windows.Remaining`
+is success at the remaining **810** roots. On a closed path with
+all values at least 2048, from $x<19\cdot2^{71+s_\ell}$ the
+theorem obtains a later position at row $12\le I\le19$ satisfying
+the new bound $B_I$, with exactly $I-\ell$ visits, and checks
+$B_I+2000<4700 k^I$. [Axiom checks](../../lean/windows_verification.txt)
+and kernel replay cover all three modules. This proves soundness
+of the Lean checker and the restart implication. It does not
+identify the C++ binaries with the Lean function or execute the
+810 larger trees in Lean. The 48 checked roots account for only
+a tiny share of the work.
+
 ### An inverse calculation of the same rows
 
 There is a way to check the identical tree without computing any
@@ -267,9 +313,16 @@ $B_*=\log_2(m_*+1)$. The crude estimate (3) with one cut and
 $$
  P< \frac{190+(B_*+2)k^{95}/a}{\delta} <2^{68}(B_*+2).
 $$
-Here $G(m_*)<B_*$. If $P\ge2\cdot10^{100}$, the external logarithm
-input and (1) give $B_*<10+P/2^{79}$. Substitution contradicts
+Here $G(m_*)<B_*$. If $P\ge2\cdot10^{100}$, the logarithm
+estimate and (1) give $B_*<10+P/2^{79}$. Substitution contradicts
 $P<2^{68}(B_*+2)$.
+
+[`LandingLog.period_lt`](../../lean-mathlib/CollatzAnalysis/LandingLog.lean)
+checks this last implication in Lean with $333$ in the numerator
+of the reciprocal bound, since $(7/2)95<333$. Its hypotheses are
+the two inequalities, positivity of $m_*$ and $P/2<O\le P$.
+It includes the proof of the logarithm estimate. The [ordered-cut proof](ACCOUNT.md) now establishes both
+hypotheses directly for $J\le97$.
 
 For smaller $P$ the checker supplies rational bounds on $\Lambda$
 directly. For positive integers $p,q,r,s$ with
@@ -279,6 +332,14 @@ $u=Ps-Or\ge1$. For $P<p+r$ we have $v\le0$, so
 $\Lambda\ge p\ln2-q\ln3$. The checker uses the first 400 terms
 of the atanh series for each logarithm. Its tail bound is
 $2z^{801}/(801(1-z^2))$ with $z=(x-1)/(x+1)$ for $\ln x$.
+
+[The Lean proof](../../lean-mathlib/CollatzAnalysis/Farey.lean)
+checks all seven of these comparisons independently. It uses the
+[series of Alick and Marshall](../../lean-mathlib/CollatzAnalysis/Gelfond/README.md#alick-and-marshalls-rational-bounds)
+with a 215-digit enclosure of $\log_2 3$. All seven exact rational
+checks use kernel reduction. In particular the two largest ranges
+also [rule out consecutive perfect jumps](../word-growth-2026-12-13/PAIR.md).
+
 
 * A pair with $p+r>2\cdot10^{100}$ gives $M\Lambda>2^{-270}$.
   By (1) this gives $B_*<350$, whence $P<2^{77}$.

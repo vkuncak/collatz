@@ -1,6 +1,14 @@
 # Collatz reduction certificates and rational coverage
 
-[What does a common return say about cycles and least counterexamples?](cycle_bound.md) This supplement separates the bound of 96 landings from the restricted convergence results beyond $2^{71}$.
+[How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.
+
+[When is the multiplier enough to find a smaller source?](inverse_word.md) The longer inverse word test and the test on a suffix give a formal list of possible step and odd counts for short cycles with large minima.
+
+[How many jumps before a return to the start?](local_periods.md) Lean proves 17 with the standard axioms and 23 with one native calculation. Both use the local interval proof.
+
+[How much do the added ones matter?](return_charge.md) A sharp local estimate yields a tradeoff between shortcut steps and visits to $20\bmod27$.
+
+[What does a common return say about cycles and least counterexamples?](cycle_bound.md) This supplement separates the bound of 98 landings under two external inputs from the restricted convergence results beyond $2^{71}$.
 
 [Halving in base 3/2](rational_digits.md) supplements §64. It gives an optimal three-state rule for right-to-left immediate output and the exact number of matching digits after a parity word. See [the other Lean projects and underlying literature](../research_directions/related-work-notes-2026-12-12/10-formalizations.md).
 

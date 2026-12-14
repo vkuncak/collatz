@@ -9,6 +9,12 @@ word that attains it. Their proof explains an inference missing on
 p. 12 of v1. The distinction that matters for a cycle search is between
 maximizing a rational minimum and making that minimum an integer.
 
+**Follow-up in this project.** The [core formalization](../../lean/Collatz/GridCut.lean)
+now proves the upper-bound direction on integer orbits. The proof
+uses the paper's argument directly. We also [vary the place of the cut](../landing-period-2026-12-13/FREQUENCY.md)
+according to a height attached to each value. This gives a bound
+on the number of different odd values below a chosen threshold.
+
 ## The direct reference
 
 Lorenz Halbeisen and Norbert Hungerbühler,

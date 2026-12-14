@@ -334,6 +334,17 @@ and the reduction. [Rhin.lean](../lean-mathlib/CollatzAnalysis/Rhin.lean)
 checks the implications from the weakened universal estimate of Rhin,
 stated explicitly as `RhinTwo`, to `separation` and `fraction_bound`.
 
+The [unconditional route](../lean-mathlib/CollatzAnalysis/PowerSeparation.lean)
+uses a weaker target. Failure implies $K<P\le2K$ and
+$0<P\ln2-K\ln3\le2^{-K}$. For $128\le K<341$ use the second
+[Farey comparison](../lean-mathlib/CollatzAnalysis/Farey.lean)
+in the [period argument](cycle_bound.md). From 341 to $10^{100}-1$
+use the first. Above this, Marshall’s estimate suffices.
+Consequently [`NoRepeat.fraction_bound`](../lean-mathlib/CollatzAnalysis/NoRepeat.lean)
+requires no logarithm hypothesis, cycle or interval verification.
+The [17 checks](../lean-mathlib/no_repeat_verification.txt) include
+the rational enclosure, the seven comparisons and the product theorem.
+
 ## Positive expansions and bounded visits
 
 Fix $J,m$. For $x=\sum_{i=1}^m 2^{a_i}3^{b_i}c_i$ with all terms

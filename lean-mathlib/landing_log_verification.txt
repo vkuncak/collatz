@@ -1,0 +1,14 @@
+def CollatzAnalysis.Gelfond.EffMeasure100 : Prop :=
+∀ (p K : ℕ), 10 ^ 100 ≤ K → Real.exp (-(↑K / 2 ^ 80)) < |↑p * Real.log 2 - ↑K * Real.log 3|
+'CollatzAnalysis.Gelfond.sep_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Gelfond.siegel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Gelfond.hermite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Gelfond.schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Gelfond.ext_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Gelfond.final_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Gelfond.gelfond_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Gelfond.setup_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Gelfond.effMeasure100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.LandingLog.large_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.LandingLog.minimum_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.LandingLog.period_lt' depends on axioms: [propext, Classical.choice, Quot.sound]

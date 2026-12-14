@@ -242,7 +242,24 @@ theorem landing_merger_iff {x y : Nat} (hx : 0 < x) (hy : 0 < y) :
     exact ⟨landing z,(landing_reaches_iff hx stop).mpr (fx.trans step),
       (landing_reaches_iff hy stop).mpr (fy.trans step)⟩
 
-/-! ## Exact images and explicit preimages -/
+/-!
+## Exact images and explicit preimages
+
+Can every stop occur as the next landing, even when the start
+must also be in $S$? For the target 1, take 20. For a target
+$y\in S$, the obvious predecessor $2y$ lies outside $S$. Keep
+doubling until the residue returns to 20. The first positive
+power of two congruent to 1 modulo 27 is $2^{18}$. Thus
+$2^{18}y$ is in $S$ and the eighteen halvings back to $y$ have
+no intermediate stop (`landing_gap18`, `landing_section`).
+
+For example, $5242880=2^{18}\cdot20$ lands at 20 and then at
+1. This takes two jumps and 24 shortcut steps. Repeating the
+construction gives a start needing exactly $k+1$ jumps and
+$18k+6$ shortcut steps (`landing_stopping_times`). This proves
+that arbitrarily long landing histories occur even for starts
+that reach one.
+-/
 
 private theorem stop_pos {y : Nat} (h : Stop y) : 0 < y := by
   rcases h with e | e

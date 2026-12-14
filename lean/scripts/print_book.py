@@ -190,7 +190,7 @@ class Edition:
         pieces.append("</div>")
         return "".join(pieces)
 
-    def literature(self):
+    def literature(self, sources):
         root = page("related-work.html")
         self.destinations["related-work.html"] = "related-work"
         self.bookmarks.append((1, "Related work", "related-work"))
@@ -199,6 +199,24 @@ class Edition:
         for item in root.xpath("//section[@class='topic']"):
             self.bookmarks.append((2, one(item, "./h2").text_content(), item.get("id")))
             pieces.append(markup(item))
+        # The interactive source index is omitted from print. Keep the
+        # attribution cited by the review and link the two verbatim texts
+        # to the same revision as the Lean files they accompany.
+        credit = one(sources, "//details[@id='gelfond-credit']")
+        credit.tag = "section"
+        heading = one(credit, "./summary")
+        heading.tag = "h2"
+        self.bookmarks.append((2, heading.text_content(), credit.get("id")))
+        port = "lean-mathlib/CollatzAnalysis/Gelfond/"
+        for block, name in zip(credit.xpath("./pre"), ("NOTICE", "LICENSE"), strict=True):
+            if block.text_content() != (ROOT.parent / port / name).read_text(encoding="utf-8"):
+                raise ValueError(f"Stale text for {port}{name}")
+            block.drop_tree()
+        links = " · ".join(f'<a href="{self.repo}{port}{name}">{label}</a>'
+                           for name, label in (("NOTICE", "Upstream notice"),
+                                               ("LICENSE", "Apache License 2.0")))
+        credit.append(html.fragment_fromstring(f"<p>{links}</p>"))
+        pieces.append(markup(credit))
         self.bookmarks.append((1, "Bibliography", "bibliography"))
         citations = one(root, "//section[@id='bibliography']")
         one(citations, ".//div[@class='filter']").drop_tree()
@@ -235,7 +253,8 @@ class Edition:
                           (1, "Reading paths", "paths")]
         for path in sorted(BOOK.glob("Chapter??.html")):
             self.read_chapter(path)
-        references = self.literature()
+        sources = page("sources.html")
+        references = self.literature(sources)
         results = self.questions()
         register = self.statements()
         raw = self.front() + "".join(c[3] for c in self.chapters) + references + results + register
@@ -247,7 +266,7 @@ class Edition:
                 raise ValueError("Duplicate print anchor " + key)
             ids.add(key)
         # A chapter may cite the standalone analysis project directly in prose.
-        for item in page("sources.html").xpath("//details[starts-with(@id,'lookup-CollatzAnalysis.')]"):
+        for item in sources.xpath("//details[starts-with(@id,'lookup-CollatzAnalysis.')]"):
             link = one(item, "./p[@class='locator']/a[contains(@href,'/lean-mathlib/')]")
             loc = link.get("href").split("/blob/main/", 1)[1]
             self.lean[item.get("id")] = self.repo + loc

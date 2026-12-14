@@ -1,0 +1,9 @@
+'Collatz.Windows.Long.ready' does not depend on any axioms
+'Collatz.Windows.Long.priced' does not depend on any axioms
+'Collatz.Windows.Long.begin_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.Long.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.Long.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.Long.total' does not depend on any axioms
+'Collatz.Windows.Long.examples' does not depend on any axioms
+'Collatz.Windows.Long.outstanding' does not depend on any axioms
+'Collatz.Windows.Long.tested' depends on axioms: [propext, Classical.choice, Quot.sound]

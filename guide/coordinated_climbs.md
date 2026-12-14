@@ -363,9 +363,16 @@ from the older Mersenne work helps.
 Each pair loses a factor strictly better than $2/3$ against the
 product of the two bounds. A small fraction can still mean a very
 large landing because the bound itself grows as a power.
-The [Mathlib proof](../lean-mathlib/CollatzAnalysis/Rhin.lean)
-shows the published logarithm estimate as an argument, including
-in the theorem about arbitrarily many successive pairs.
+The original [Mathlib proof](../lean-mathlib/CollatzAnalysis/Rhin.lean)
+made an estimate of Rhin explicit. The [new proof](../lean-mathlib/CollatzAnalysis/NoRepeat.lean)
+needs no such assumption. The key is how small a counterexample
+would make the difference of logarithms, at most $2^{-K}$. The
+estimate needed to [limit the length of a cycle](cycle_bound.md)
+already rules this out for huge $K$. Two interval comparisons from
+that calculation and the original check of the first 126 exponents
+cover everything else. This consequence for successive jumps holds
+independently of the cycle hypothesis and the computational
+verification of an initial interval.
 
 ## Why a plus sign changes the exponent
 

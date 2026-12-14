@@ -40,6 +40,23 @@ definitions and theorems. The conjecture is open.
 | [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 | [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
 
+### Reading path for cycle bounds
+
+Start with [ordinary and shortcut steps](results.html#r-step-counts).
+If a shortcut lap has $P$ steps and $O$ odd inputs, the same lap
+takes $P+O$ ordinary steps. Write $J$ for the number of visits to
+$20\bmod27$ during that lap. The [first-return map](results.html#r-landing)
+takes just $J$ steps.
+
+| Question | Where to look |
+| --- | --- |
+| Why must $J$ be positive? | [Forced visits](results.html#r-first-hit) and [return loops](results.html#r-jump-loop) |
+| How large must $J$ be using only local checks? | [17 in the kernel, 23 with native evaluation](results.html#r-local-periods) |
+| What changes with a larger verified interval? | [90, 96 and 98](results.html#r-lap-length) and [the external calculations](statements.html#note-N96) |
+| How can large $P$ and small $J$ conflict? | [The correction per visit](results.html#r-sharp-correction), [the ordered sum](results.html#r-cut-sum) and [the logarithm estimate](results.html#r-period-log) |
+| What would a short cycle look like? | [Many visits](results.html#r-short-lap), [few possible count pairs](results.html#r-cycle-pairs) and [many small odd values](results.html#r-short-values) |
+| What does the argument tell us about the first failure of convergence? | [Bounds for particular progressions](results.html#r-minimum-starts) and [the distinction between the two minima](../../guide/cycle_bound.md) |
+
 ### Reading path for growth and competing starts
 
 Start at [§1.3](Chapter01.html#module-collatz-fixedtime-878a848667)
@@ -93,7 +110,7 @@ The same shortcuts appear at the top and bottom of the contents page.
 
 | If you know… | Start here |
 | --- | --- |
-| A mathematical question | [Results by question](results.html) starts with ten highlights and groups stronger and weaker versions. |
+| A mathematical question | [Results by question](results.html) starts with highlights and groups stronger and weaker versions. |
 | A numbered statement or a result from the notes | The [statement register](statements.html) gives its wording, status and source, including results without a Lean proof. |
 | A Lean name such as `landing` | [Search Lean](lemma-index.html) covers public definitions, theorems and lemmas in the chapters and the optional Mathlib development. Filter by section or kind. The old lemma links still work. |
 | A file, a private helper or a historical declaration | The [source index](sources.html) locates the file or declaration. Use **Used by** to follow a name into later arguments. |
@@ -107,8 +124,8 @@ numerical experiments. See the [mathematical conventions](../../complex-explorer
 
 The [index of non-subsumed results](results.html) is a reading guide.
 The [contents](index.html) suggest two paths, one through examples
-and one through the main questions. The result list opens with ten
-highlights. Choose **All questions** to browse farther, or search across
+and one through the main questions. The result list opens with a
+selection of highlights. Choose **All questions** to browse farther, or search across
 the entire list by topic or Lean name and filter by chapter or proof type.
 The title carries **[NoLean]** when a written argument is still
 needed for the full statement. A mixed entry also lists the formal
@@ -330,6 +347,9 @@ numbers, a linked table of contents and bookmarks. Select a linked Lean
 name to visit the source at the corresponding line on GitHub. The HTML
 edition lets you open the proofs offline. Make content changes in the
 Lean comments, manifests or result entries, then rebuild the HTML first.
+The print edition puts the [Alick and Marshall credit](sources.html#gelfond-credit)
+at the end of Related work. It links to the notice and license at the
+same revision as the sources. The HTML source index embeds both texts.
 
 Only printing requires extra packages. From `lean/`, use Python 3.12
 in a virtual environment with [these dependencies](../scripts/requirements-print.txt).

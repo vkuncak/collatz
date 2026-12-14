@@ -7,6 +7,128 @@ built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
 The [manifest](lake-manifest.json) pins the corresponding Mathlib
 release candidate.
 
+## Counting small cycle values
+
+[GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced
+word by a geometric sum. [LiftEstimate](CollatzAnalysis/LiftEstimate.lean)
+changes the starting point to allow a different shift at each
+value. [GridScale](CollatzAnalysis/GridScale.lean) handles common
+factors in the counts. [GridValues](CollatzAnalysis/GridValues.lean)
+counts different values. See [GridCase](CollatzAnalysis/GridCase.lean)
+and [GridHits](CollatzAnalysis/GridHits.lean) for the first ratio,
+[ShortValues](CollatzAnalysis/ShortValues.lean) for the three
+possible pairs, and the [proof map](../research_directions/landing-period-2026-12-13/FREQUENCY.md).
+These estimates use no native check. `Grid.sparse75` explicitly
+assumes further interval coverage. [GridWeight](CollatzAnalysis/GridWeight.lean)
+gives a stronger criterion for gaps in several bands. [LocalLength](CollatzAnalysis/LocalLength.lean)
+proves the unconditional bounds of 14,187 shortcut and 23,138 ordinary
+steps using the existing kernel proof through $2^{22}$. The first
+build of that interval proof can take longer than the estimates.
+
+```sh
+lake build CollatzAnalysis.GridWeight
+lake build CollatzAnalysis.LocalLength
+lake env lean CheckGrid.lean | diff -u grid_verification.txt -
+lake env lean CheckWeight.lean | diff -u weight_verification.txt -
+lake env lean CheckLocalLength.lean | diff -u local_length_verification.txt -
+lake env leanchecker -v CollatzAnalysis.GridSum CollatzAnalysis.GridCase CollatzAnalysis.LiftEstimate CollatzAnalysis.GridHits
+lake env leanchecker -v CollatzAnalysis.GridScale CollatzAnalysis.GridValues CollatzAnalysis.ShortValues
+lake env leanchecker -v CollatzAnalysis.GridWeight CollatzAnalysis.LocalLength
+```
+
+## Bounds without an external interval
+
+Use [Periods17](CollatzAnalysis/Periods17.lean) for the theorem
+with just the standard axioms and [Periods23](CollatzAnalysis/Periods23.lean)
+for the stronger bound with one native check. Both reuse the
+existing kernel proof through $2^{22}$. Its initial build is
+longer than the new individual modules. The [small table](../lean/Collatz/SmallPlan.lean)
+is separate from the [computation](../lean/Collatz/SmallTrees.lean).
+
+```sh
+lake build CollatzAnalysis.Periods17
+lake build CollatzAnalysis.Periods23
+lake env lean CheckLocalPeriods.lean | diff -u local_periods_verification.txt -
+lake env leanchecker -v CollatzAnalysis.PlanPrice CollatzAnalysis.SmallGap
+lake env leanchecker -v CollatzAnalysis.Periods17 CollatzAnalysis.Periods23
+```
+
+[Proof map and independent checks](../research_directions/landing-period-2026-12-13/LOCAL.md).
+Kernel replay can recheck a proof using a native axiom but
+does not remove the trust in that axiom.
+
+## How many visits?
+
+[VisitPrice](CollatzAnalysis/VisitPrice.lean) proves
+`Lap.ninety` at minimum $2^{71}$ without any tree check.
+[RestartCost](CollatzAnalysis/RestartCost.lean) proves `Lap.ninety_six`
+at the same minimum given `Windows.Remaining`. The versions for all
+nontrivial landing periods are `Lap.periods90` and `Lap.periods96`.
+[LongPeriods](CollatzAnalysis/LongPeriods.lean) gives `Lap.ninety_eight`
+and `Lap.periods98` with the separate `Windows.Long.Remaining`.
+The three transfers take `LapPeriod.Below (2^71)` as the interval hypothesis.
+See the [argument and proof map](../research_directions/landing-period-2026-12-13/ACCOUNT.md)
+and [two external checks](../research_directions/landing-period-2026-12-13/ACCOUNT.md#reproducing-the-check-for-98-nolean).
+The axiom logs concern the implications. They leave the interval
+and the specified tree checks explicit.
+
+```sh
+lake build CollatzAnalysis.RestartCost
+lake env lean CheckVisitPrice.lean | diff -u visit_price_verification.txt -
+lake env leanchecker -v CollatzAnalysis.LapList CollatzAnalysis.CountCuts CollatzAnalysis.BasicAccount
+lake env leanchecker -v CollatzAnalysis.CutPrices CollatzAnalysis.VisitPrice CollatzAnalysis.RestartCost
+lake build CollatzAnalysis.LongPeriods
+lake env lean CheckLongPeriods.lean | diff -u long_periods_verification.txt -
+lake env leanchecker -v CollatzAnalysis.LongPeriods
+```
+
+## A sharp logarithmic correction between landings
+
+[LogCut](CollatzAnalysis/LogCut.lean) proves the logarithmic form
+and its optimality. [ShortLap](CollatzAnalysis/ShortLap.lean) sums
+the estimate on a cycle to obtain [two lower bounds on visits for
+short periods](../research_report/return_charge.md).
+
+```sh
+lake build CollatzAnalysis.ShortLap
+lake env lean CheckLogCut.lean | diff -u log_cut_verification.txt -
+lake env leanchecker -v CollatzAnalysis.LogCut CollatzAnalysis.ShortLap
+```
+
+## A separate target for the logarithm estimate
+
+[Marshall’s Gelfond proof](CollatzAnalysis/Gelfond/README.md)
+supplies the large-period estimate used in the
+[cycle bound](../research_report/cycle_bound.md). Our
+[application](CollatzAnalysis/LandingLog.lean) proves `large_gap`
+and `period_lt` without `RhinTwo`. The latter takes two coarse
+inequalities about cycle minima as hypotheses. Use
+`lake build CollatzAnalysis.LandingLog` and
+`lake env lean CheckLandingLog.lean`. The [replay instructions](CollatzAnalysis/Gelfond/README.md#reproduction)
+include the full list of modules and [the axiom queries](landing_log_verification.txt).
+[NoRepeat.lean](CollatzAnalysis/NoRepeat.lean) also eliminates the
+logarithm hypothesis from the power gap and the product theorem for
+pairs of landings. Run `lake build CollatzAnalysis.NoRepeat` then
+`lake env lean CheckNoRepeat.lean` for [the second set of checks](no_repeat_verification.txt).
+The default build stays independent of these optional targets.
+
+## Inverse words and short cycle counts
+
+[Suffix](CollatzAnalysis/Suffix.lean) compares the whole multiplier
+with the effects of discarding a prefix. [Cofactor](CollatzAnalysis/Cofactor.lean)
+proves the two tests for a prescribed word, including the congruence.
+[CyclePair](CollatzAnalysis/CyclePair.lean) uses only the assumption
+on the minimum to isolate three possible pairs of step and odd counts
+before a threshold. The odd-count premise in `transfer` is explicit.
+See the [guide](../guide/inverse_word.md) and [report](../research_report/inverse_word.md).
+
+```sh
+lake build CollatzAnalysis.Cofactor CollatzAnalysis.CyclePair
+lake env lean CheckCofactor.lean | diff -u cofactor_verification.txt -
+lake env lean CheckCyclePair.lean | diff -u cycle_pair_verification.txt -
+lake env leanchecker -v CollatzAnalysis.Suffix CollatzAnalysis.Cofactor CollatzAnalysis.CyclePair
+```
+
 ## What is checked
 
 [Forms.lean](CollatzAnalysis/Forms.lean) isolates one external input,

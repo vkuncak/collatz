@@ -197,6 +197,16 @@ this result. The [second maximum](note:02-second) and the
 [separation of integer cycles](note:02-cycle-words) address
 what happens away from the extremal arrangement.
 
+We prove the [upper bound on the integer cycle](results.html#r-balanced-min)
+directly from the 1997 argument. By [shifting the cut](results.html#r-lifted-distribution)
+according to the size of each input we can count how often the
+cycle must pass below a threshold. This gives a [lower bound
+on different small values](results.html#r-short-values) even
+for the pair with 137,528,045,312 odd inputs that survives
+[Hercher’s Corollary 29](cite:hercher2023). It gives a
+condition on any additional verification. The coverage
+needed for the stronger period bound remains open.
+
 [Knight](cite:knight2026) excludes nontrivial integer cycles for
 a balanced class of words. In [the compressed period experiment](statements.html#note-N10),
 the eighteen balanced examples check the calculation. Three
@@ -213,7 +223,7 @@ Two Lean projects use the dependence between **successive** runs
 of odd inputs. [Alick](cite:alick101) bounds two consecutive rises.
 [Marshall](cite:marshall111) extends this approach to longer windows.
 Their bounds concern local minima. An idea carries over to our
-[bound of 96 landings](results.html#r-lap-length). At the end of a
+[bound of 98 landings](results.html#r-lap-length). At the end of a
 long climb we already know some of the arithmetic of the start of
 the next one. To exploit it we track a residue and a height between
 visits and allow the length of the window to vary.
@@ -222,8 +232,23 @@ For very large periods the proof also needs a lower bound on a
 linear form in two logarithms. One route uses [Rhin](cite:rhin1987)
 as quoted by [Siefken, Proposition 31](cite:siefken2015).
 Another uses [Marshall’s theorem `effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63).
-We use the stated input explicitly. The numerical result for landings
-has a written proof and separate computer checks [NoLean].
+We adapted [the five relevant modules](https://github.com/vkuncak/collatz/tree/main/lean-mathlib/CollatzAnalysis/Gelfond)
+from Marshall’s project under the [Apache 2.0 license](sources.html#gelfond-credit).
+The [logarithm bound and its application](results.html#r-period-log)
+have been checked in the local Mathlib project. This removes a
+separate logarithm assumption from the period proofs.
+
+Using our own [interval verification](results.html#r-local-periods)
+through $2^{22}$, Lean proves 17 visits using the standard axioms
+and 23 with one `native_decide` check. At minimum $2^{71}$ we
+obtain 90, or 96 with 810 specified tree checks. A different
+[table for 98](statements.html#note-N87) uses a smaller coefficient
+for climbs many visits apart. **External inputs [NoLean].**
+Two C++ programs checked both tables. They agree on
+[all sixteen rows](statements.html#note-N96) for the larger bound,
+which has 1,175 trees outside the kernel. Applying these three
+bounds to every nontrivial cycle also uses
+[Bařina’s published interval](cite:barina2025).
 
 ## When does the multiplier predict a drop? {#crossing}
 
@@ -242,8 +267,13 @@ logarithmic inputs in our [return calculation](note:05-returns), the
 first multiplier crossing observed at a return and the first return
 below the starting value coincide through the first 32 returns, if
 either occurs. This does not guarantee a drop within that many returns.
-The separate [power inequality](results.html#r-power-distance) makes
-its hypothesis from [Rhin](cite:rhin1987) explicit in Lean.
+For the separate [power inequality](results.html#r-power-distance)
+the earlier proof uses an explicit estimate of [Rhin](cite:rhin1987).
+Two interval comparisons and Marshall’s theorem now give
+[an unconditional proof](results.html#r-no-repeat). We ported the
+logarithm series used by [Alick](cite:alick101) and the 215-digit
+enclosure of [Marshall](cite:marshall111). The much stronger
+polynomial bound quoted from Rhin is unnecessary for this conclusion.
 
 ## What would a successful rank have to do? {#ranking}
 

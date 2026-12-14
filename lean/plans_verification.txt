@@ -1,0 +1,15 @@
+'Collatz.Windows.RowChecks' does not depend on any axioms
+'Collatz.Windows.loop_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.arriving_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.row_checks' does not depend on any axioms
+'Collatz.Windows.Plan.verify_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.Plan.positive_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.Plan.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.Plan.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.Plan.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.Plan.priced_of_table' does not depend on any axioms
+'Collatz.Windows.Small.ready' does not depend on any axioms
+'Collatz.Windows.Small.priced' does not depend on any axioms
+'Collatz.Windows.Small.begin_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Windows.Small.trees' does not depend on any axioms

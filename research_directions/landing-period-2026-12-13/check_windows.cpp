@@ -1,9 +1,9 @@
-// Exact check of the first 12 entries of the height schedule in PERIOD.md.
+// Exact check of a height schedule. The original schedule is the default.
 // No floating point, cycle search or assumptions on the distribution of parity words.
 // Compile with g++ -O3 -std=c++17 -fopenmp check_windows.cpp -o check_windows
 // OpenMP is optional. Omitting -fopenmp gives the same rows in one thread.
 #include <algorithm>
-#include <array>
+#include "window_tables.hpp"
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
@@ -11,11 +11,7 @@
 using Bits = unsigned __int128;
 using Count = std::uint64_t;
 
-constexpr int K = 12;
-constexpr int max_skips = 8;
 constexpr int f[27] = {0,2,1,0,0,1,0,2,0,0,2,1,0,0,2,0,2,0,0,2,1,0,0,1,0,2,-1};
-constexpr int budget[K + 1] =
-  {72250,76250,81000,87435,97635,113802,139427,180042,244417,346451,508175,764508,1170796};
 
 struct Edge { int residue, gain; };
 Edge edges[27][2];

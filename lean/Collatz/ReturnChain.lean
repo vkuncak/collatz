@@ -6,7 +6,7 @@ import Collatz.ReturnFactor
 Our example uses two jumps. What if we decide in advance that the
 meeting must occur at jump $j$, for some large $j$? The word
 $(110)^j1$ has the right number of visits. To see how to realize it,
-look at a single block $110$.
+look at a single block $110$ (`Spread.triple_block`).
 
 The input $x$ must be 3 modulo 8, and its output $z$ satisfies
 $$
@@ -23,7 +23,8 @@ for two returns was $x\equiv-5$.
 To count visits, start the first block at 20 modulo 27. The residues
 after the steps are $17,26,13$. Every later block starts at 13 or
 22, and goes through $20,17,22$. The final rise also gives 20. Thus
-the $j-1$ later blocks and the final rise make $j$ visits in all.
+the $j-1$ later blocks and the final rise make $j$ visits in all
+(`Spread.repeat_block`).
 -/
 
 namespace Collatz.Spread
@@ -141,8 +142,10 @@ theorem reference_chain {x j : Nat} (many : 2≤j) (sec : InS x) (bits : 2^(3*j+
 We do not have to solve a new problem at every return. In the
 factor equation $32x+35=3^rw$, the quantity $32(x+5)$ equals
 $3^rw+125$. Keep the same $b=125$ as before. Only the number of
-bits changes, from 12 to $3j+6$. This gives genuine integer inputs
-to both walks, with their entire histories of visits accounted for.
+bits changes, from 12 to $3j+6$ (`Spread.solve_chain`). The result
+(`Spread.chained`) gives two integer paths for each $j\ge2$ and
+$r\ge3$. They meet at their $j$th return. One path uses $r$
+more rises and five more falls.
 -/
 
 theorem solve_chain {r t w : Nat} (hr : 3≤r) (ht : 3≤t)

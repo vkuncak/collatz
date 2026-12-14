@@ -29,6 +29,154 @@ history, including the archived branch heads for the consolidation.
 All three passed at those revisions. Later Lean edits and report
 editions change the recorded hashes. Preserve the original manifests.
 
+## 13 December 2026 · Checking the landing-period argument
+
+The user merged [#67](https://github.com/vkuncak/collatz/pull/67) through
+`8217b31b4b9b532fe2eade1b7fb41abb1b2d54e3`. The lead verified ancestry and
+tree equality with `84cfd6f30df27ed0b1b55514ad706bba867c501c`.
+The [deployment](https://github.com/vkuncak/collatz/actions/runs/49175413621)
+succeeded. All 20 live files matched, including the PDF. The
+previous branch is inactive. The lead owns
+`research/landing-window-lean-2026-12-13` from that merge, including
+the Lean code, research notes, reader, report and guide. No other
+branch heads were imported.
+
+For [the period proof](research_directions/landing-period-2026-12-13/PERIOD.md) see
+[the port notes and license](lean-mathlib/CollatzAnalysis/Gelfond/README.md)
+and [the application](lean-mathlib/CollatzAnalysis/LandingLog.lean).
+The five modules from Lee Marshall’s commit
+`4c5dfafd793e408578ef41d1608aee876587e40d` and the local
+application passed Lean 4.37.0-rc1 and kernel replay.
+[The twelve axiom queries](lean-mathlib/landing_log_verification.txt)
+show only standard Lean axioms. A separate logarithm hypothesis is
+no longer needed for $J\ge96$. The full proof uses Bařina’s
+verification and computations outside Lean. See the
+[guide](guide/cycle_bound.md) and [report](research_report/cycle_bound.md).
+
+[PR #68](https://github.com/vkuncak/collatz/pull/68) opened at
+`62d3395bea58ab34b9b61bfa06127dec72612beb` and passed
+[Pages validation](https://github.com/vkuncak/collatz/actions/runs/49176236216).
+The [seven comparisons](lean-mathlib/CollatzAnalysis/Farey.lean)
+use a [215-digit enclosure](lean-mathlib/CollatzAnalysis/Gelfond/Enclosure.lean)
+adapted from Alick and Marshall. The two largest ranges also
+[remove the power-gap hypothesis](research_directions/word-growth-2026-12-13/PAIR.md)
+from [the loss over consecutive jumps](lean-mathlib/CollatzAnalysis/NoRepeat.lean).
+See the [17 axiom checks](lean-mathlib/no_repeat_verification.txt).
+The previous conditional statements still pass their original checks.
+
+The unconditional power gap at
+[af08a45](https://github.com/vkuncak/collatz/commit/af08a45679dad80d909a2acc7c6bbba80706cbe8)
+passed [Pages validation](https://github.com/vkuncak/collatz/actions/runs/49177436967).
+The [inverse tests](research_directions/word-growth-2026-12-13/INVERSE.md)
+now cover a prescribed word through $t\le L+h$ or
+$37t+1000\le100(L+h)$. When trimming is allowed, use the bound
+of 114,208,327,603 steps for $A\ge2^{71}$. The [three possible
+pairs](research_directions/landing-period-2026-12-13/COUNTS.md) count steps and
+odd inputs. Keep the minimum hypothesis separate from Bařina’s
+verification. See [the six modules](research_report/inverse_word.md#formal-scope)
+and [the guide](guide/inverse_word.md).
+
+[7e1d911](https://github.com/vkuncak/collatz/commit/7e1d9115a5e6d336a9fe53e089233db5b29444cc)
+passed [Pages validation](https://github.com/vkuncak/collatz/actions/runs/49180554737).
+The [binary windows](research_directions/landing-period-2026-12-13/PERIOD.md#what-lean-checks-for-the-finite-windows)
+now have a Lean soundness proof through the restart. Of 858 roots,
+48 use kernel reduction and 810 remain explicit in `Windows.Remaining`.
+See [the 22 checks](lean/windows_verification.txt). Keep the large
+run external. This is checkpoint [7fc45fb](https://github.com/vkuncak/collatz/commit/7fc45fbea48fc7f67d165dc0ac89453ade2cb3f4)
+with [Pages build](https://github.com/vkuncak/collatz/actions/runs/49181747418).
+
+[The sharp local correction](research_directions/landing-period-2026-12-13/SHARP.md)
+bounds the relative error due to the added ones by $2/(m+1)$
+and the log correction by $2/(m-1)$ before the next landing.
+Both coefficients are optimal even at arbitrarily large minima.
+For minimum at least $2^{71}$ and shortcut period below
+539,722,056,247 this forces at least 1,060,710,159 landings.
+See [guide](guide/return_charge.md), [report](research_report/return_charge.md),
+`CheckAnchor` and `CheckLogCut`. All four modules passed kernel
+replay. This is [4b14c91](https://github.com/vkuncak/collatz/commit/4b14c91189b35f840bd2dc3286362fa7d0819230)
+with [Pages build](https://github.com/vkuncak/collatz/actions/runs/49184155340).
+
+[Ordered cuts](research_directions/landing-period-2026-12-13/ACCOUNT.md) now give
+`Lap.ninety` with a lower bound on the cycle minimum alone. The
+proof of `Lap.ninety_six` adds only `Windows.Remaining`. All
+periods are covered by the log reduction and three exchanges.
+The transfer to `jumps`, `landing` and `indexStep` in
+`Lap.periods90` and `Lap.periods96` adds `LapPeriod.Below (2^71)`.
+See [core replay](lean/README.md#bounds-for-the-evaluators),
+[Mathlib replay](lean-mathlib/README.md#how-many-visits),
+[guide](guide/cycle_bound.md), [report](research_report/cycle_bound.md).
+See [22b1d4d](https://github.com/vkuncak/collatz/commit/22b1d4d4a8cfa0129fdccca68538e9f2434c17ba) and
+[Pages](https://github.com/vkuncak/collatz/actions/runs/49186791029).
+
+[Local periods](research_directions/landing-period-2026-12-13/LOCAL.md) need
+no external interval. `Lap.periods17` uses the standard Lean
+axioms. `Lap.periods23` adds one native check on 385 roots.
+[Guide](guide/short_periods.md), [report](research_report/local_periods.md)
+and [axioms](lean-mathlib/local_periods_verification.txt)
+distinguish the two. The common one-row rule and `Plan.finish`
+let us bound the remaining distance instead of charging for
+all the early rows. Independently, two C++ programs agree on
+2,164,894 nodes. See [1901d69](https://github.com/vkuncak/collatz/commit/1901d69b5ebb0c6c531bca73de48537fcd5161bd)
+and [Pages](https://github.com/vkuncak/collatz/actions/runs/49188647607).
+
+[Sixteen rows](research_directions/landing-period-2026-12-13/ACCOUNT.md#pricing-a-sixteen-row-calculation)
+give the conditional theorem `Lap.periods98`. The budget, 64
+sample roots and the transfer replay in Lean. Both programs
+[finished all 1,239 trees](research_directions/landing-period-2026-12-13/ACCOUNT.md#reproducing-the-check-for-98-nolean).
+They agree on 1,398,234,645,602 nodes, depth at most 127 and
+at most seven visits per window. The 1,175 remaining checks
+and the interval below $2^{71}$ are external inputs to the
+bound of 98. Use `python3 check_tables.py` in that directory
+for the quick comparison, which does not rerun the search.
+The [implication](https://github.com/vkuncak/collatz/commit/24868636302ba4f6200d0b703d9478966942897a)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49189855599).
+The [completed calculation](https://github.com/vkuncak/collatz/commit/ecdc702c3b2435f3c255f5abc9240d46feb1f091)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49194585015).
+
+[Counting small values](research_directions/landing-period-2026-12-13/FREQUENCY.md)
+uses a shift at each position in the Halbeisen–Hungerbühler
+argument. See the [guide](guide/short_values.md), [report](research_report/short_values.md),
+and [axioms](lean-mathlib/grid_verification.txt). The [core](lean/README.md#counting-small-cycle-values)
+and [Mathlib](lean-mathlib/README.md#counting-small-cycle-values)
+modules passed kernel replay. At minimum at least $2^{71}$ a
+period below 332,185,122,221 forces 176,343,254 different odd
+inputs below $2^{75}$. This covers all three possible count
+pairs. `Grid.sparse75` would turn additional coverage into a
+larger period lower bound. It does not supply that coverage.
+The next question is whether using the position of each extra
+term can restrict the pair with 137,528,045,312 odd inputs.
+See [f8137ce](https://github.com/vkuncak/collatz/commit/f8137cecfa89e89d186a2cab018e105a9ba7146f)
+and [Pages](https://github.com/vkuncak/collatz/actions/runs/49192513702).
+
+[Local lengths](research_directions/landing-period-2026-12-13/LENGTH.md)
+give $P\ge14187$, $O\ge8951$ and at least 23,138 ordinary
+steps using the existing kernel verification through $2^{22}$.
+[Different weights by band](research_directions/landing-period-2026-12-13/FREQUENCY.md#a-separate-weight-for-each-band)
+give a stronger transfer at the still open larger interval.
+The [lengths](lean-mathlib/local_length_verification.txt) and
+[weights](lean-mathlib/weight_verification.txt) use standard
+axioms. Do not report the much larger period bound from
+`Grid.weighted` as unconditional. See
+[d0ebe22](https://github.com/vkuncak/collatz/commit/d0ebe2253f096246c79d61d2768c2f4d351d78dc)
+and [Pages](https://github.com/vkuncak/collatz/actions/runs/49193936969).
+
+The [cycle reading path](lean/book/README.md#reading-path-for-cycle-bounds)
+connects the three counts in Chapters 1, 2, 11 and 12.
+The [cross-references](https://github.com/vkuncak/collatz/commit/4569c981473934a3a3c7a480d18c9810529fcfcb)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49195280686).
+[The print source](https://github.com/vkuncak/collatz/commit/70be7c6fc25887cdcec2bbc6a97b342d02e8bc73)
+adds examples in the two lessons where removing the code left
+an empty heading. Every lesson now has a link from its prose
+to a Lean declaration. The [PDF](lean/book/Collatz-in-Lean.pdf)
+uses the same attribution as the HTML and pins the upstream
+notice and license alongside the code. The 389 pages and 260
+bookmarks passed the print checks. Pages staging matched the
+PDF and verified 194 embedded sources. All 307 axiom queries in
+the twenty new checks matched their logs. Keep the native axiom
+for 23 separate from the conditional hypotheses for 98.
+
+**Open question** Can trimming preserve the starting section?
+
 ## 13 December 2026 · Unequal balances and prescribed returns
 
 The user merged [#66](https://github.com/vkuncak/collatz/pull/66)

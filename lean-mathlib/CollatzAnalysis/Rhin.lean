@@ -7,6 +7,8 @@ import Collatz.PowerGap
 The imported estimate is stated only for the forms used here,
 with exponent weakened from 13.3 to 14 and without the integer
 translation term. See Siefken, Prop. 31, citing Rhin (1987).
+The last four implications only need the weaker `PowerGap.Separation`.
+The optional `NoRepeat` module supplies that fact unconditionally.
 -/
 
 namespace CollatzAnalysis
@@ -50,21 +52,21 @@ theorem separation (rh : RhinTwo) : Separation := by
   have upper := Nat.mul_lt_mul_of_pos_right lt (Nat.sub_pos_of_lt s)
   exact (Nat.not_le_of_gt upper) (Nat.le_trans fail (log_gap rh h bounds.1.le s))
 
-theorem after_power (rh : RhinTwo) {y a : ℕ} (mem : InS y) (low : 2 ≤ a)
+theorem after_power_of_gap (gap : Separation) {y a : ℕ} (mem : InS y) (low : 2 ≤ a)
     (hit : 4*y+1=3^(a+2)) :
     value (landing y) < 2/3*capacity y := by
   rcases (landing_gap mem).2 with ⟨eq,_⟩|lt
   · have p := section_count mem
-    exact (incompatible (d:=count y-1) (separation rh) low hit
+    exact (incompatible (d:=count y-1) gap low hit
       ((equality_iff mem).mp ⟨by omega,eq⟩)).elim
   exact lt
 
-theorem consecutive (rh : RhinTwo) {x : ℕ} (mem : InS x)
+theorem consecutive_of_gap (gap : Separation) {x : ℕ} (mem : InS x)
     (next : InS (landing x)) :
     value (landing x) < 2/3*capacity x ∨
     value (landing (landing x)) < 2/3*capacity (landing x) := by
   rcases (landing_gap mem).2 with ⟨_,a,low,hit⟩|lt
-  · exact .inr (after_power rh next low hit)
+  · exact .inr (after_power_of_gap gap next low hit)
   exact .inl lt
 
 /-!
@@ -96,11 +98,11 @@ theorem low_efficiency {x : ℕ} (h : value (landing x) < 2/3*capacity x) :
     exact max_lt (by norm_num) ((div_lt_iff₀ (capacity_pos mem)).mpr h)
   norm_num
 
-theorem efficient_pair (rh : RhinTwo) (x : ℕ) :
+theorem efficient_pair_of_gap (gap : Separation) (x : ℕ) :
     efficiency x * efficiency (landing x) < 2/3 := by
   by_cases mem : x%27 = 20
   · by_cases next : landing x%27 = 20
-    · rcases consecutive rh mem next with h|h
+    · rcases consecutive_of_gap gap mem next with h|h
       · exact (mul_le_of_le_one_right (efficiency_bounds x).1
           (efficiency_bounds (landing x)).2).trans_lt (low_efficiency h)
       exact (mul_le_of_le_one_left (efficiency_bounds (landing x)).1
@@ -116,19 +118,40 @@ theorem fraction_succ (n x : ℕ) : fraction (n+1) x = efficiency x * fraction n
   rw [fraction,Finset.prod_range_succ',mul_comm]
   rfl
 
-theorem fraction_bound (rh : RhinTwo) (n x : ℕ) :
+theorem fraction_bound_of_gap (gap : Separation) (n x : ℕ) :
     fraction n x ≤ (2/3:ℝ)^(n/2) ∧ (2 ≤ n → fraction n x < (2/3:ℝ)^(n/2)) := by
   match n with
   | 0 => simp [fraction]
   | 1 => simpa [fraction,orbit] using (efficiency_bounds x).2
   | k+2 =>
-    have h := (fraction_bound rh k (landing (landing x))).1
-    have pair := efficient_pair rh x
+    have h := (fraction_bound_of_gap gap k (landing (landing x))).1
+    have pair := efficient_pair_of_gap gap x
     have pos := mul_nonneg (efficiency_bounds x).1 (efficiency_bounds (landing x)).1
     have inc := mul_lt_mul_of_pos_right pair (show (0:ℝ) < (2/3:ℝ)^(k/2) by positivity)
     have s := (mul_le_mul_of_nonneg_left h pos).trans_lt inc
     rw [fraction_succ,fraction_succ,← mul_assoc,show (k+2)/2=k/2+1 by omega,pow_succ']
     exact ⟨s.le,fun _ => s⟩
 termination_by n
+
+/-! ## The earlier route using the explicit hypothesis -/
+
+theorem after_power (rh : RhinTwo) {y a : ℕ} (mem : InS y) (low : 2 ≤ a)
+    (hit : 4*y+1=3^(a+2)) :
+    value (landing y) < 2/3*capacity y :=
+  after_power_of_gap (separation rh) mem low hit
+
+theorem consecutive (rh : RhinTwo) {x : ℕ} (mem : InS x)
+    (next : InS (landing x)) :
+    value (landing x) < 2/3*capacity x ∨
+    value (landing (landing x)) < 2/3*capacity (landing x) :=
+  consecutive_of_gap (separation rh) mem next
+
+theorem efficient_pair (rh : RhinTwo) (x : ℕ) :
+    efficiency x * efficiency (landing x) < 2/3 :=
+  efficient_pair_of_gap (separation rh) x
+
+theorem fraction_bound (rh : RhinTwo) (n x : ℕ) :
+    fraction n x ≤ (2/3:ℝ)^(n/2) ∧ (2 ≤ n → fraction n x < (2/3:ℝ)^(n/2)) :=
+  fraction_bound_of_gap (separation rh) n x
 
 end CollatzAnalysis

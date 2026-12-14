@@ -1,7 +1,7 @@
 {
   "chapter": 2,
   "title": "A return map modulo 27",
-  "subtitle": "Why every positive start reaches 1 or the class of 20, and what a cycle would have to do there.",
+  "subtitle": "Why every positive start reaches 1 or the class of 20, and why a nontrivial cycle must visit that class at least 17 times.",
   "modules": [
     {
       "path": "Collatz/Rank.lean",
@@ -46,6 +46,58 @@
     {
       "path": "Collatz/RationalDigits.lean",
       "title": "Reading a return in base three halves"
+    },
+    {
+      "path": "Collatz/WindowBits.lean",
+      "title": "Checking many possible paths with low bits"
+    },
+    {
+      "path": "Collatz/WindowBound.lean",
+      "title": "Integer bounds in place of rounded logarithms"
+    },
+    {
+      "path": "Collatz/WindowRule.lean",
+      "title": "The common proof for one row of a window calculation"
+    },
+    {
+      "path": "Collatz/WindowSchedule.lean",
+      "title": "When to stop a search and where to restart it"
+    },
+    {
+      "path": "Collatz/Anchor.lean",
+      "title": "An exact bound for the correction between visits"
+    },
+    {
+      "path": "Collatz/AnchorSharp.lean",
+      "title": "First returns that approach the bound"
+    },
+    {
+      "path": "Collatz/RunLimit.lean",
+      "title": "Bounding a climb by the number of preceding visits"
+    },
+    {
+      "path": "Collatz/ReturnTrace.lean",
+      "title": "Recording cuts in their cyclic order"
+    },
+    {
+      "path": "Collatz/PeriodTransfer.lean",
+      "title": "From a minimum to periods of the three evaluators"
+    },
+    {
+      "path": "Collatz/WindowPlan.lean",
+      "title": "Stopping a window before a specified climb"
+    },
+    {
+      "path": "Collatz/SmallPlan.lean",
+      "title": "A short table for the verified initial interval"
+    },
+    {
+      "path": "Collatz/SmallTrees.lean",
+      "title": "What native evaluation is asked to check"
+    },
+    {
+      "path": "Collatz/LongPlan.lean",
+      "title": "Reducing the coefficient for distant climbs"
     }
   ],
   "expected_exercises": [

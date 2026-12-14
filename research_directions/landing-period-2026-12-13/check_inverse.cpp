@@ -1,16 +1,18 @@
 // Independent replay. Divide the congruence for the unknown odd factor
 // by powers of three and follow parity words instead of lifting values.
 // g++ -O3 -std=c++17 -fopenmp check_inverse.cpp -o check_inverse
-// The output must agree with windows.txt, including every node count.
+// The output must agree with the direct program, including every node count.
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include "window_tables.hpp"
 
 using U = unsigned __int128;
 using N = std::uint64_t;
-U reciprocal[1024];
-int H[21] = {72250,76250,81000};
+constexpr int powers = 4096;
+U reciprocal[powers];
+int H[K+max_skips+1];
 
 int potential(int v) {
     switch (v) {
@@ -36,7 +38,7 @@ struct Tree {
     void test(U c, int v, int h, int t, int visits) {
         for (;;) {
             ++count;
-            if (visits > 8) std::abort();
+            if (visits > max_skips) std::abort();
             if (visits && H[idx] + 585*(r+h+weight[v]) - 999*(t-h) <= H[idx+visits]) {
                 last = std::max(last, visits);
                 depth = std::max(depth, t);
@@ -66,7 +68,7 @@ int main() {
     for (int k=0; k<7; ++k) inverse *= 2-3*inverse;
     if (3*inverse != 1) std::abort();
     reciprocal[0] = 1;
-    for (int i=1; i<1024; ++i) reciprocal[i] = inverse*reciprocal[i-1];
+    for (int i=1; i<powers; ++i) reciprocal[i] = inverse*reciprocal[i-1];
     for (int v=0; v<27; ++v) {
         weight[v] = potential(v);
         for (int b=0; b<2; ++b) {
@@ -74,15 +76,14 @@ int main() {
             residue[v][b] = ((t+(t%2)*27)/2)%27;
         }
     }
-    for (int i=3; i<=20; ++i) {
-        const int offset = i<=12 ? 70000 : -2000;
-        H[i] = offset+int((317LL*(H[i-1]-offset)+199)/200);
-    }
+    for (int i=0; i<=K; ++i) H[i] = budget[i];
+    for (int i=K+1; i<=K+max_skips; ++i)
+        H[i] = int((317LL*(H[i-1]+2000)+199)/200)-2000;
     std::cout << "i budget next min_r max_r nodes max_visits max_depth\n";
-    for (int i=0; i<12; ++i) {
+    for (int i=0; i<K; ++i) {
         int lo=0;
         while (H[i]+585*lo+1170 <= H[i+1]) ++lo;
-        if (lo==0 || H[i]/1000+3+128 >= 1024) std::abort();
+        if (lo==0 || H[i]/1000+3+128 >= powers) std::abort();
         int last=0, depth=0;
         N count=0;
         #pragma omp parallel for schedule(dynamic) reduction(+:count) reduction(max:last,depth)

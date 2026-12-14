@@ -121,6 +121,14 @@ import CollatzAnalysis.ShiftEnergy
 import CollatzAnalysis.EqualHeights
 import CollatzAnalysis.RelativeHeight
 import CollatzAnalysis.IsolatedPeaks
+import CollatzAnalysis.RiseWindow
+import CollatzAnalysis.PeakInterior
+import CollatzAnalysis.PeakWords
+import CollatzAnalysis.PeakTags
+import CollatzAnalysis.PeakBand
+import CollatzAnalysis.DistinctPeaks
+import CollatzAnalysis.PeakRate
+import CollatzAnalysis.PeakTest
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1191,3 +1199,58 @@ import CollatzAnalysis.IsolatedPeaks
 #print axioms CollatzAnalysis.Pairs.excluded_limit
 #print axioms CollatzAnalysis.Pairs.excluded_bound
 #print axioms CollatzAnalysis.Pairs.isolated_lower
+#print axioms CollatzAnalysis.Pairs.centered_fall
+#print axioms CollatzAnalysis.Pairs.centered_rise
+#print axioms CollatzAnalysis.Pairs.centered_second
+#print axioms CollatzAnalysis.Pairs.loss_mean
+#print axioms CollatzAnalysis.Pairs.loss_nonneg
+#print axioms CollatzAnalysis.Pairs.loss_covers
+#print axioms CollatzAnalysis.Pairs.inject_sum
+#print axioms CollatzAnalysis.Pairs.boundary_small
+#print axioms CollatzAnalysis.Pairs.one_square
+#print axioms CollatzAnalysis.Pairs.boundary_count
+#print axioms CollatzAnalysis.Pairs.move_center
+#print axioms CollatzAnalysis.Pairs.inside_lower
+#print axioms CollatzAnalysis.Pairs.paid_nonneg
+#print axioms CollatzAnalysis.Pairs.paid_row
+#print axioms CollatzAnalysis.Pairs.center_split
+#print axioms CollatzAnalysis.Pairs.retained_mass
+#print axioms CollatzAnalysis.Pairs.retained_data
+#print axioms CollatzAnalysis.Pairs.retained_band
+#print axioms CollatzAnalysis.Pairs.short_rise_gap
+#print axioms CollatzAnalysis.Pairs.same_rises
+#print axioms CollatzAnalysis.Pairs.inside_alone
+#print axioms CollatzAnalysis.Pairs.tag_order
+#print axioms CollatzAnalysis.Pairs.tag_injective
+#print axioms CollatzAnalysis.Pairs.pay_tags
+#print axioms CollatzAnalysis.Pairs.distinct_lower
+#print axioms CollatzAnalysis.Pairs.distinct_upper
+#print axioms CollatzAnalysis.Pairs.rise_interval
+#print axioms CollatzAnalysis.Pairs.window_from_word
+#print axioms CollatzAnalysis.Pairs.destination_window
+#print axioms CollatzAnalysis.Pairs.square_rpow
+#print axioms CollatzAnalysis.Pairs.paid_interval
+#print axioms CollatzAnalysis.Pairs.count_by_mass
+#print axioms CollatzAnalysis.Pairs.peak_iff
+#print axioms CollatzAnalysis.Pairs.inside_restrict
+#print axioms CollatzAnalysis.Pairs.included
+#print axioms CollatzAnalysis.Pairs.peak_mass
+#print axioms CollatzAnalysis.Pairs.peak_upper
+#print axioms CollatzAnalysis.Pairs.peak_count
+#print axioms CollatzAnalysis.Pairs.log_bounds
+#print axioms CollatzAnalysis.Pairs.root_rate
+#print axioms CollatzAnalysis.Pairs.rate_from_counts
+#print axioms CollatzAnalysis.Pairs.peak_rate
+#print axioms CollatzAnalysis.Pairs.exponent_positive
+#print axioms CollatzAnalysis.Pairs.count_grows
+#print axioms CollatzAnalysis.Pairs.fraction_mem
+#print axioms CollatzAnalysis.Pairs.central_iff
+#print axioms CollatzAnalysis.Pairs.window_test
+#print axioms CollatzAnalysis.Pairs.found_iff
+#print axioms CollatzAnalysis.Pairs.kept_in_test
+#print axioms CollatzAnalysis.Pairs.test_in_band
+#print axioms CollatzAnalysis.Pairs.found_mass
+#print axioms CollatzAnalysis.Pairs.found_card
+#print axioms CollatzAnalysis.Pairs.list_bounds
+#print axioms CollatzAnalysis.Pairs.list_rate
+#print axioms CollatzAnalysis.Pairs.list_squares

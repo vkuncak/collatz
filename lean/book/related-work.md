@@ -440,6 +440,18 @@ $0.9613731257\ldots$. Counting first records of the balance gives a
 different problem in [D23](statements.html#guide-D23). These comparisons use the stated results of
 the cited manuscripts.
 
+There is a further local condition in [Chapter 15](results.html#r-peak-rate).
+The word count from [the parity bijection](cite:terras1976)
+has the binary entropy rate at any fixed rise frequency. At
+frequency $9/10$, the fixed-count result using [Leen](cite:leen2026tilted)
+gives that rate for distinct endpoint residues. Now require a
+witness whose height exceeds any fixed multiple of **every** height
+in a fixed neighborhood of starts. In a band of width $O(\sqrt t)$
+on the logarithmic scale around $3^{9t/10}$, the rate for distinct
+heights still equals $\log 10-(9/10)\log 9$. The proof uses
+[squares](results.html#r-peak-mass) and a [bound on multiplicity](results.html#r-peak-tags)
+on a retained set of words. It does not assume the entropy theorem.
+
 ## What can a cycle word tell us? {#cycles}
 
 [Böhm and Sontacchi, Propositions 4–5](cite:bohm1978) write down the

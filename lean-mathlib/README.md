@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [1,069 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,124 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -406,6 +406,27 @@ See [the report](../research_report/neighbor_heights.md#how-much-can-all-the-gap
 ```sh
 lake build CollatzAnalysis.ShiftEnergy CollatzAnalysis.IsolatedPeaks
 lake env leanchecker -v CollatzAnalysis.RowMoments CollatzAnalysis.RoundedRoom CollatzAnalysis.GapSeries CollatzAnalysis.ShiftMatrix CollatzAnalysis.ShiftProducts CollatzAnalysis.ShiftEnergy CollatzAnalysis.EqualHeights CollatzAnalysis.RelativeHeight CollatzAnalysis.IsolatedPeaks
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Distinct isolated heights
+
+On a full period of starts at a single shortcut time,
+[PeakInterior](CollatzAnalysis/PeakInterior.lean) keeps complete windows.
+[RiseWindow](CollatzAnalysis/RiseWindow.lean) controls the loss from
+three filters and [PeakWords](CollatzAnalysis/PeakWords.lean) bounds the
+remaining sum of squares. [PeakTags](CollatzAnalysis/PeakTags.lean) makes
+the multiplicity bound precise. [PeakBand](CollatzAnalysis/PeakBand.lean)
+converts this sum to counts in a height band.
+[DistinctPeaks](CollatzAnalysis/DistinctPeaks.lean) and
+[PeakRate](CollatzAnalysis/PeakRate.lean) prove the bounds and exact
+logarithmic rate for fixed radius and comparison factor.
+[PeakTest](CollatzAnalysis/PeakTest.lean) transfers them to the actual
+[list](../lean/Collatz/PeakValues.lean). See [the proof](../research_report/isolated_peaks.md).
+
+```sh
+lake build CollatzAnalysis.PeakTest
+lake env leanchecker -v CollatzAnalysis.RiseWindow CollatzAnalysis.PeakInterior CollatzAnalysis.PeakWords CollatzAnalysis.PeakTags CollatzAnalysis.PeakBand CollatzAnalysis.DistinctPeaks CollatzAnalysis.PeakRate CollatzAnalysis.PeakTest
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

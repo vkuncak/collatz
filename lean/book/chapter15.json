@@ -1,7 +1,7 @@
 {
   "chapter": 15,
   "title": "How similar are neighboring trajectories?",
-  "subtitle": "When do neighbors meet? Compare counts and heights, find isolated peaks and take differences of any order.",
+  "subtitle": "When do neighbors meet? Compare heights and differences, then count the distinct peaks that tower over their neighbors.",
   "modules": [
     {
       "path": "Collatz/BalancedRows.lean",
@@ -30,6 +30,10 @@
     {
       "path": "Collatz/HeightFilters.lean",
       "title": "Can neighboring heights cancel?"
+    },
+    {
+      "path": "Collatz/PeakValues.lean",
+      "title": "How many different isolated heights are there?"
     }
   ],
   "expected_exercises": [

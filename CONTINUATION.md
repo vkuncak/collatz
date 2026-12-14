@@ -15,6 +15,35 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 14 December 2026 · Distinct isolated heights
+
+[PR #71](https://github.com/vkuncak/collatz/pull/71) was prepared for merge
+at `0562c27bc64c3421b70453d2f747b35c8e4b817f`. Its [Pages check](https://github.com/vkuncak/collatz/actions/runs/49317618713)
+passed. At the user's request that head is frozen for review.
+The single active research branch `research/isolated-peaks-2026-12-14`
+starts at that head. No other branches were imported.
+
+The [next investigation](research_directions/isolated-peaks-2026-12-14/README.md)
+uses $0\le x<2^t$ at exactly $t$ shortcut steps.
+[Distinct isolated heights](research_report/isolated_peaks.md)
+carry a positive share of $10^t$ even after removing repetitions.
+Both the general height band and the [integer test](lean/Collatz/PeakValues.lean)
+have the entropy rate at rise frequency $9/10$. See the
+[guide](guide/isolated_peaks.md), [Chapter 15](lean/book/Chapter15.html)
+and [Mathlib proofs](lean-mathlib/README.md#distinct-isolated-heights).
+The new test and eight analysis modules passed kernel replay.
+The cumulative clock receipts cover 522 core and 1,124 Mathlib queries.
+
+**Next question.** Keep the same clock and interval. Can we place
+a peak within a fixed factor of $M(t,t)=3^t-1$ inside a growing
+window where it dominates every other start? Try a word with
+one fall between two long climbs. A nearby path with few falls
+would have to follow two incompatible congruences. This is a
+different height scale from the entropy theorem. Keep the question
+of many isolated heights in growing windows separate. The earlier
+question about late competitors in the distinct sum is still open.
+No successive refinement of one constant is in progress.
+
 ## 14 December 2026 · Which columns matter?
 
 The user merged [#70](https://github.com/vkuncak/collatz/pull/70)

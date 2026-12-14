@@ -195,5 +195,10 @@
   {"ids":"N190","related":"neighbor-test","lean":"CollatzAnalysis.Pairs.entry_limit CollatzAnalysis.Pairs.equality_limit"},
   {"ids":"N191","related":"neighbor-test","lean":"CollatzAnalysis.Pairs.share_limit CollatzAnalysis.Pairs.equal_share CollatzAnalysis.Pairs.above_share"},
   {"ids":"N192","related":"isolated-share","lean":"CollatzAnalysis.Pairs.isolated_lower"},
-  {"ids":"N193","related":"shift-energy","lean":"CollatzAnalysis.Pairs.relative_limit CollatzAnalysis.Pairs.quadratic_bounds CollatzAnalysis.Pairs.no_cancellation"}
+  {"ids":"N193","related":"shift-energy","lean":"CollatzAnalysis.Pairs.relative_limit CollatzAnalysis.Pairs.quadratic_bounds CollatzAnalysis.Pairs.no_cancellation"},
+  {"ids":"N194","related":"peak-rate","lean":"CollatzAnalysis.Pairs.peak_rate CollatzAnalysis.Pairs.list_rate"},
+  {"ids":"N195","related":"peak-weights","lean":"CollatzAnalysis.Pairs.inside_lower"},
+  {"ids":"N196","related":"peak-weights","lean":"CollatzAnalysis.Pairs.centered_second CollatzAnalysis.Pairs.loss_mean CollatzAnalysis.Pairs.retained_mass"},
+  {"ids":"N197","related":"peak-tags","lean":"CollatzAnalysis.Pairs.tag_injective CollatzAnalysis.Pairs.peak_mass CollatzAnalysis.Pairs.list_squares"},
+  {"ids":"N198","related":"peak-count","lean":"CollatzAnalysis.Pairs.peak_count CollatzAnalysis.Pairs.list_bounds"}
 ]

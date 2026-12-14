@@ -14,6 +14,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [Neighboring heights](neighbor_heights.md) compares all $2^t$ rows at time $t$. Almost all adjacent pairs have equal outputs by the earlier density result. The sum of their products is nevertheless only about a tenth of the sum of squares. Lean proves both limits and the three-step bounds. The tighter enclosure uses a separate integer calculation. The [isolation theorem](neighbor_heights.md#one-row-and-a-crowd-of-neighbors) gives a positive share of the squares to heights exceeding every neighbor in a fixed window by any prescribed factor.
 
+[Distinct isolated heights](isolated_peaks.md) counts each output once. With any fixed comparison radius and factor, the isolated heights near $3^{9t/10}$ have exponential growth rate $\log10-(9/10)\log9$. The Lean proof also applies to an executable list.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

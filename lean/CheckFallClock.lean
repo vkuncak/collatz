@@ -63,6 +63,7 @@ import Collatz.HeightNeighbors
 import Collatz.ReachRight
 import Collatz.IsolatedRows
 import Collatz.HeightFilters
+import Collatz.PeakValues
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -581,4 +582,8 @@ import Collatz.HeightFilters
 #print axioms Collatz.Neighbors.standsOut_iff
 #print axioms Collatz.Neighbors.two_peaks
 #print axioms Collatz.Neighbors.second_example
+#print axioms Collatz.Neighbors.peakValues_iff
+#print axioms Collatz.Neighbors.first_occurrences
+#print axioms Collatz.Neighbors.peakValues_nodup
+#print axioms Collatz.Neighbors.peak_sample
 #print axioms Collatz.Modification.count_by_weight

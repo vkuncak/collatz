@@ -515,4 +515,8 @@
 'Collatz.Neighbors.standsOut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Neighbors.two_peaks' does not depend on any axioms
 'Collatz.Neighbors.second_example' does not depend on any axioms
+'Collatz.Neighbors.peakValues_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.first_occurrences' depends on axioms: [propext, Quot.sound]
+'Collatz.Neighbors.peakValues_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Neighbors.peak_sample' does not depend on any axioms
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -144,7 +144,20 @@ $$
  \mathcal F(27,n,M,j)\iff n\le58\ \text{and}\ 8M\le9j .
 $$
 
-**Proof.** At depth 58 the endpoint is 46 with 37 rises.
+**Proof.** First, the lower bound on $j$ has a concrete witness.
+The two [five-bit maxima](../lean/Collatz/FixedTime.lean) satisfy
+$T^5(31)=T^8(27)=242$. Displace the starts by $2^5(9m)$ and
+$2^8m$ respectively. Both endpoints increase by $3^7m$.
+With $m=2^{n-8}j$, take $n-8$ more steps on each path. Thus
+$$
+ T^{n-3}(31+9j2^{n-3})=T^n(27+j2^n).
+$$
+The earlier start is in range precisely for $9j<8M$.
+See `earlier31`. This gives the necessity of the cutoff
+for every $n\ge8$. To prove sufficiency up to step 58,
+we must also exclude other competitors.
+
+At depth 58 the endpoint is 46 with 37 rises.
 The earlier arrival from 31 has 35 rises in 55 steps, giving
 $P=8\cdot3^{35}$ in units of $2^{-58}$. A rival with at least
 this multiplier must have $Pv\le2^{58}\cdot46$ by dropping

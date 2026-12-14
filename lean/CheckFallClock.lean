@@ -1261,6 +1261,7 @@ import Collatz.ScreenRivals
 #print axioms Collatz.Multiplier.copy_example
 #print axioms Collatz.Multiplier.rival_cap
 #print axioms Collatz.Multiplier.Screen.bounds
+#print axioms Collatz.Multiplier.earlier31
 #print axioms Collatz.Multiplier.arrivals_at_46
 #print axioms Collatz.Multiplier.screen27
 #print axioms Collatz.Multiplier.last_win27

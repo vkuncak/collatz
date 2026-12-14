@@ -280,7 +280,8 @@ earlier ratio eventually stops changing on an escaping path.
 for all periods at once. [CopyPrefix](Collatz/CopyPrefix.lean)
 reduces boundedness to one failure per pair.
 [ScreenRivals](Collatz/ScreenRivals.lean) bounds the required
-sources and checks the 51-depth plateau for 27.
+sources, lifts the meeting of 31 and 27 in `earlier31`
+and checks the 51-depth plateau for 27.
 See [the argument](../research_report/fixed_copies.md).
 
 The [polynomial formula](../lean-mathlib/README.md#fixed-fall-counts)

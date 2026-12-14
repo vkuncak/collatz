@@ -181,6 +181,8 @@ below one. For a **single** maximum, see how the same approximation
 requires a statement for every fixed positive start.
 In [Chapter 23](Chapter23.html), see [a plateau lasting 51 depths](results.html#r-copies-27)
 and [the cutoff for all copies](results.html#r-fixed-cutoff).
+Exercise 23.2 returns to [the two five-bit maxima](results.html#r-fixed-time)
+from the opening chapter and identifies the earlier rival explicitly.
 
 ### Returning to competing starts
 

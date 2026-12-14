@@ -1135,6 +1135,7 @@
 'Collatz.Multiplier.copy_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Multiplier.rival_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Multiplier.Screen.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.earlier31' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Multiplier.arrivals_at_46' does not depend on any axioms
 'Collatz.Multiplier.screen27' does not depend on any axioms
 'Collatz.Multiplier.last_win27' depends on axioms: [propext, Classical.choice, Quot.sound]

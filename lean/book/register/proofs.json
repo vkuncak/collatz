@@ -334,6 +334,6 @@
   {"ids":"N329","related":"fixed-ratio","lean":"Multiplier.best_before Multiplier.high_after Multiplier.finite_earlier_sources Multiplier.earlier_ready Multiplier.carry_previous Multiplier.stable_previous Multiplier.stable_ratio Multiplier.bounded_correction Multiplier.tiny_endpoint"},
   {"ids":"N330","related":"fixed-lead","lean":"Multiplier.Ahead.later Multiplier.finite_arrivals Multiplier.equal_dates Multiplier.fixed_offset"},
   {"ids":"N331","related":"copy-prefix","lean":"Multiplier.suffix_ceiling Multiplier.FirstCopy.prefix Multiplier.lost_copy"},
-  {"ids":"N332","related":"copies-27","lean":"Multiplier.win_example Multiplier.copy_example Multiplier.arrivals_at_46 Multiplier.screen27 Multiplier.last_win27 Multiplier.copies_at_8 Multiplier.copies_at_58 Multiplier.copies27"},
+  {"ids":"N332","related":"copies-27","lean":"Multiplier.win_example Multiplier.copy_example Multiplier.earlier31 Multiplier.arrivals_at_46 Multiplier.screen27 Multiplier.last_win27 Multiplier.copies_at_8 Multiplier.copies_at_58 Multiplier.copies27"},
   {"ids":"N333","related":"screen-rivals","lean":"Multiplier.rival_cap Multiplier.Screen.bounds"}
 ]

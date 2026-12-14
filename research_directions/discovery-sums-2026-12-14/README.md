@@ -110,3 +110,37 @@ that question, seek an effective pool of competitors valid for
 every deadline, without an escape hypothesis. The high arc
 estimate and a shortest arrival from an interval suggest a
 route. Keep the problem of ruling out nontrivial cycles separate.
+
+## 5. Closing review
+
+[Checkpoint 4](https://github.com/vkuncak/collatz/commit/ef320ec8e4fc6001ef0a4b37a35e0885783bedda)
+passed [the Pages check](https://github.com/vkuncak/collatz/actions/runs/49410485103).
+The closing example returns to the five-bit maximum in
+[Chapter 1](../../lean/Collatz/FixedTime.lean). Copy $9j$ of
+31 reaches the same endpoint as copy $j$ of 27 three steps
+sooner, and fits in the table exactly when $9j<8M$.
+See `earlier31` and Exercise 23.2 in
+[ScreenRivals](../../lean/Collatz/ScreenRivals.lean).
+This explains one direction of the test without having to
+know the profile.
+
+Run `python3 review.py` here to reproduce the [short checks](review.txt).
+The [script](review.py) computes the inverse maxima recursively.
+It checks the finite identity with exact fractions for powers
+1, 2 and 3 from depth 0 through 7. A separate forward iteration
+checks the two discovery tables, 426 copy comparisons and
+the list of visits to 46. These examples complement the Lean
+proofs for all the stated parameters. Builds and kernel
+replay covered all nine changed core modules and all eleven
+new analysis modules with Lean 4.37.0-rc1. The two clock
+receipts have 1,145 and 1,922 entries respectively.
+
+**Reassessment.** Adding the columns and shifting the starts
+answer different questions. Height, first arrival and
+maximal multiplier can select different paths to the same
+value. [The continuing goals](../../CONTINUATION.md#keep-the-three-questions-together)
+give an example of each distinction and separate the
+analytic question at the lower threshold from the
+investigation of individual trajectories. Next seek a
+bound on competing starts that is independent of the
+deadline, including on paths that repeat.

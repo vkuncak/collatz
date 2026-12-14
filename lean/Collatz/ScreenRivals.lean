@@ -69,6 +69,78 @@ theorem Screen.bounds (c : Screen x n P K) (p : 0<n)
   exact Nat.not_lt_of_ge d.2 b
 
 /-!
+## The two five-bit winners meet again
+
+In [the first table of maxima](results.html#r-fixed-time),
+31 and 27 both attain 242. They do so at times 5 and 8
+respectively. Here $M$ counts periods, while $M(k,t)$
+(`WordGrowth.M`) asks for the greatest height at step $t$
+among the $k$-bit starts.
+
+Can we see which row prevents a first appearance? Take
+$n=8+d$. The first eight steps from 27 contain seven
+rises, the first five from 31 contain five. Shifting a
+start by a multiple of its binary period multiplies the
+displacement in period units by three for every rise
+(`walk_lift`). Compensate for the two extra rises by
+multiplying the other index by nine. We get
+$$
+ \begin{aligned}
+ T^8(27+2^8 m)&=242+3^7m,\\
+ T^5(31+2^5\cdot9m)&=242+3^5\cdot9m .
+ \end{aligned}
+$$
+Set $m=2^d j$ and take $d$ more steps from the common
+height. The rival still arrives three steps earlier.
+It starts at $31+2^{n-3}\cdot9j$, inside the table
+precisely when $9j<8M$. At equality it lies **31 beyond**
+the first excluded start. Showing that no other earlier
+row is available then needs the full comparison.
+
+## Exercise 23.2
+
+**Statement.** Take $n=8$. Where is this rival for the
+last copy in eight periods? What changes in nine periods?
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+For $M=8$ and $j=7$ the rival is $31+32\cdot63=2047$,
+the very last of the 2048 starts. It reaches 15551 at
+step 5. The copy $1819$ arrives at step 8.
+For $M=9$ and $j=8$ the rival is $2335$, outside the
+2304 starts. This time the copy $2075$ is first at 17738.
+
+</details>
+-/
+
+theorem earlier31 (d j M : Nat) :
+    walk (5+d) (31+2^(5+d)*(9*j))=walk (8+d) (27+2^(8+d)*j) ∧
+    (31+2^(5+d)*(9*j)<M*2^(8+d) ↔ 9*j<8*M) := by
+  constructor
+  · rw [show 2^(5+d)*(9*j)=2^5*(2^d*(9*j)) by rw [Nat.pow_add,Nat.mul_assoc],
+      show 2^(8+d)*j=2^8*(2^d*j) by rw [Nat.pow_add,Nat.mul_assoc]]
+    change orbit T (5+d) _=orbit T (8+d) _
+    rw [orbit_add,orbit_add]
+    apply congrArg (orbit T d)
+    change walk 5 _=walk 8 _
+    rw [(walk_lift ..).1,(walk_lift ..).1,Nat.mul_left_comm (2^d) 9,← Nat.mul_assoc]
+    rw [show walk 5 31=walk 8 27 by decide +kernel,
+      show 3^oddCount 5 31*9=3^oddCount 8 27 by decide +kernel]
+  · rw [show M*2^(8+d)=2^(5+d)*(8*M) by
+      rw [show 8+d=5+d+3 by omega,Nat.pow_add]
+      change M*(2^(5+d)*8)=_
+      ac_rfl]
+    have h : 32≤2^(5+d) := Nat.pow_le_pow_right (by decide : 0<2) (by omega : 5≤5+d)
+    constructor
+    · intro e
+      exact Nat.lt_of_mul_lt_mul_left (Nat.lt_of_le_of_lt (Nat.le_add_left ..) e)
+    · intro e
+      have p := Nat.mul_le_mul_left (2^(5+d)) e
+      rw [Nat.mul_succ] at p
+      omega
+
+/-!
 ## All copies of 27 from depth eight onwards
 
 At $n=58$ the height is $46$, with $H_n=3^{37}$. The path
@@ -143,5 +215,31 @@ theorem copies27 {M j : Nat} (l : j<M) (t : 8≤n) :
   have b : 27<2^n := Nat.lt_of_lt_of_le (by decide : 27<2^8)
     (Nat.pow_le_pow_right (by decide) t)
   exact ((copies_at_58 l).mpr a).prefix (by omega) u b l
+
+/-!
+## What did we learn about the original orbit?
+
+There are now three different statements about 27.
+
+* At time 8, [242 is the five-bit maximum](results.html#r-fixed-time),
+  although 31 saw it sooner.
+* In the interval from 0 through 27 the [unique peak](results.html#r-lost-peak)
+  is 4616 at step 45. The inverse prediction misses it at
+  every deadline. This is the actual trajectory of 27.
+* In nine full periods, at every depth from 8 through 58,
+  the row $27+8\cdot2^n$ is first to reach its endpoint.
+  Each extra step changes the starting number.
+
+A [sum over discoveries](results.html#r-power-limit)
+can therefore be very accurate while telling us little
+about a particular maximum. To study boundedness, the
+[one-failure test](results.html#r-one-failure) keeps the
+same low bits and the same period count at every depth.
+
+**Open question** Can we bound the set of rival starts needed
+at **all** depths using only the original $x$? A bound on
+the number of rivals would still leave the time of their
+first meetings to be understood.
+-/
 
 end Collatz.Multiplier

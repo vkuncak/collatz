@@ -1,5 +1,37 @@
 # Research continuation checkpoint
 
+## Standing priorities for every continuation
+
+Understanding the maps, their iterates and their bounds is a research
+goal in its own right. In particular, study how the maximum value
+reached depends on iteration depth, and how much time a high value
+requires. Continue investigating universal convergence as a separate
+goal. Keep the starting set, the clock and the witnesses explicit.
+
+**Two-hour pause.** When successive improvements to the same constant
+reach two hours, pause before going further. The sequence spans
+commits, PRs and sessions. Read the [report and supplements](research_report/README.md)
+across all findings, reassess the research priorities, and record the
+comparison and decision here. If a handoff interrupts such a sequence,
+pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
+
+## 14 December 2026 · Height and iteration depth
+
+The user merged [#68](https://github.com/vkuncak/collatz/pull/68)
+at `38305f52dd247fde3037661d952021aad1d84ec5`. Its tree agrees
+with `6fb13e12739584831f10ee6bf1440966ddc25221`.
+The [Pages deployment](https://github.com/vkuncak/collatz/actions/runs/49219655829)
+succeeded. New work starts from that merge on
+`research/fall-clock-2026-12-14`. The previous branch is inactive.
+
+Compare $M(k,t)$ with the height and elapsed time at a fixed
+number of falls. Use exact samples of the shortcut path. The two
+extrema can occur at different starts. The immediate research
+question is which lengths admit many coordinated climbs and how
+the attainable time for a given fall budget controls record heights.
+This is a change of question from successive period estimates.
+No sequence of constant refinements is in progress.
+
 ## Reading, resuming and publishing
 
 Start with [Collatz in Lean](https://vkuncak.github.io/collatz/).

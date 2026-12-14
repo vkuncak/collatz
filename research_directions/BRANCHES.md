@@ -1,5 +1,16 @@
 # Consolidated branch map
 
+## 14 December 2026 · Height and iteration depth
+
+`research/fall-clock-2026-12-14` starts from the verified merge of
+[#68](https://github.com/vkuncak/collatz/pull/68) at
+`38305f52dd247fde3037661d952021aad1d84ec5`. It covers the
+fall clock, the two maxima and their relation to the original
+shortcut and landing clocks. The lead maintains the Lean modules,
+notes, book and checks. See the [standing priorities](../AGENTS.md#research-goals-and-the-two-hour-rule)
+and the [current checkpoint](../CONTINUATION.md). No other branch
+heads were imported.
+
 ## 13 December 2026 · Checking the landing-period argument
 
 The user merged [#67](https://github.com/vkuncak/collatz/pull/67) through

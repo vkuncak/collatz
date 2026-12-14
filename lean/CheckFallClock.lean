@@ -111,6 +111,9 @@ import Collatz.FirstWinner
 import Collatz.CopyGap
 import Collatz.RisingFloor
 import Collatz.MarginCode
+import Collatz.PartialPeriod
+import Collatz.OnlyVisit
+import Collatz.CornerRule
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1155,4 +1158,46 @@ import Collatz.MarginCode
 #print axioms Collatz.Multiplier.Pursues.cap
 #print axioms Collatz.Multiplier.Pursues.codes
 #print axioms Collatz.Multiplier.Pursues.cut
+#print axioms Collatz.Multiplier.cost_step
+#print axioms Collatz.Multiplier.profile_cost
+#print axioms Collatz.Multiplier.predicted_of_cost
+#print axioms Collatz.Multiplier.predicted_later
+#print axioms Collatz.Multiplier.prediction_iff
+#print axioms Collatz.Multiplier.predicted_sound
+#print axioms Collatz.Multiplier.predicted_prefix
+#print axioms Collatz.Multiplier.missed_sources
+#print axioms Collatz.Multiplier.partial_example
+#print axioms Collatz.Multiplier.due_step
+#print axioms Collatz.Multiplier.due_first
+#print axioms Collatz.Multiplier.missed_edge
+#print axioms Collatz.Multiplier.due_disagrees
+#print axioms Collatz.Multiplier.Sole.prefix
+#print axioms Collatz.Multiplier.Sole.first
+#print axioms Collatz.Multiplier.closed_forever
+#print axioms Collatz.Multiplier.sole_before_entry
+#print axioms Collatz.Multiplier.Over.later
+#print axioms Collatz.Multiplier.Sole.missed
+#print axioms Collatz.Multiplier.trap27_closed
+#print axioms Collatz.Multiplier.last_alone
+#print axioms Collatz.Multiplier.permanent_misses
+#print axioms Collatz.Multiplier.missed_peak
+#print axioms Collatz.Multiplier.trap27_bound
+#print axioms Collatz.Multiplier.peak28
+#print axioms Collatz.Multiplier.beneath_rise
+#print axioms Collatz.Multiplier.beneath_fall
+#print axioms Collatz.Multiplier.beyond
+#print axioms Collatz.Multiplier.after_two
+#print axioms Collatz.Multiplier.simple_iff
+#print axioms Collatz.Multiplier.simple_edge
+#print axioms Collatz.Multiplier.first_prediction
+#print axioms Collatz.Multiplier.corner_rule
+#print axioms Collatz.Multiplier.no_ones
+#print axioms Collatz.Multiplier.simple_peak
+#print axioms Collatz.Multiplier.corner_peak
+#print axioms Collatz.Multiplier.least_peak
+#print axioms Collatz.Multiplier.one_period
+#print axioms Collatz.Multiplier.peak_prediction
+#print axioms Collatz.Multiplier.record_prediction
+#print axioms Collatz.Multiplier.HighRecord.predicted
+#print axioms Collatz.Multiplier.HighRecord.cap
 #print axioms Collatz.Modification.count_by_weight

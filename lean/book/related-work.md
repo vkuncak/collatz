@@ -45,6 +45,15 @@ fixed and let the start vary over $k$-bit integers (`WordGrowth.M`).
 At $k=5$, $31$ wins at time five, but $27$ beats it at time eight.
 [Chapter 1](results.html#r-fixed-time) explains the exact connection.
 
+We also ask how well the inverse multiplier profile detects
+records when the last starting row is the record holder.
+With starts through 27 it [misses 4616 forever](results.html#r-lost-peak).
+In fact the only possible [predicted record](results.html#r-pure-record)
+is the end of a pure climb from the top of a binary band.
+Our [coordinated climbs](results.html#r-rare-records) rule out even
+that possibility for a density-one set of bit lengths. This concerns
+detection of records, leaving their frequency open.
+
 Starting from $2^k-1$, all $k$ inputs are odd. The last output
 $3^k-1$ is even. This accounts for the extra step relative to
 the pure odd-to-odd convention in [Helmdach, §3](cite:zen20006877).

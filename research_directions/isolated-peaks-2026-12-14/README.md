@@ -564,3 +564,21 @@ discovery layer. The good error bound for approximating
 the constant still needs a separate uniformity theorem
 to identify it with the actual limit. No repeated
 refinement of a constant is in progress.
+
+## 29. A negligible strip can contain the record
+
+[Checkpoint 28](https://github.com/vkuncak/collatz/commit/df156efaba0095716e601ec25fa371b202f866c7)
+passed [Pages checks](https://github.com/vkuncak/collatz/actions/runs/49392739962).
+[The last-row comparison](../../research_report/corner_records.md)
+bounds each mistake on the cumulative and dated sets, yet
+classifies a predicted all-time record in its least table as
+a pure climb. The coordinated climb theorem excludes even this
+possibility for almost every bit length. The core and Mathlib
+proofs passed their axiom checks and kernel replay.
+
+**Reassessment.** One approximation has opposite consequences
+for two questions. Use it for the distinct sums at arbitrary
+cutoffs. Retain exact rows near a record. A stronger theorem
+excluding the pure climb for every sufficiently large length
+would require a step beyond the current density argument.
+No constant-refinement sequence is in progress.

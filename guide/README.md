@@ -52,6 +52,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [A discrete law for the earlier multiplier](ratio_law.md) Its ratio to the current multiplier on winning words eventually stops changing with probability one. Above $p=\log_3 2$, at most $m+1$ rational values carry all but exponentially small limiting mass.
 
+[A small error that can hide the record](corner_records.md) Correcting the last $\lfloor n/3\rfloor$ rows makes the prediction exact. Left alone it misses the unique peak from 27 forever and, for almost every bit length, any all-time record in its smallest table.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

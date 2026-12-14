@@ -211,6 +211,9 @@ import CollatzAnalysis.ChangeCost
 import CollatzAnalysis.FixedRatio
 import CollatzAnalysis.RatioTests
 import CollatzAnalysis.RatioAtoms
+import CollatzAnalysis.HiddenRecords
+import CollatzAnalysis.CutError
+import CollatzAnalysis.CutScale
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1989,3 +1992,26 @@ import CollatzAnalysis.RatioAtoms
 #print axioms CollatzAnalysis.Survival.live_atom
 #print axioms CollatzAnalysis.Survival.test_pos
 #print axioms CollatzAnalysis.Survival.test_dead
+#print axioms CollatzAnalysis.Survival.climb_exclusion
+#print axioms CollatzAnalysis.Survival.coordinated_exclusion
+#print axioms CollatzAnalysis.Survival.hidden_records
+#print axioms CollatzAnalysis.Survival.mem_predicted
+#print axioms CollatzAnalysis.Survival.mem_due
+#print axioms CollatzAnalysis.Survival.mem_actual
+#print axioms CollatzAnalysis.Survival.mem_edge
+#print axioms CollatzAnalysis.Survival.edge_count
+#print axioms CollatzAnalysis.Survival.cumulative_outside
+#print axioms CollatzAnalysis.Survival.date_outside
+#print axioms CollatzAnalysis.Survival.edge_below
+#print axioms CollatzAnalysis.Survival.AgreeOff.bound
+#print axioms CollatzAnalysis.Survival.prediction_count
+#print axioms CollatzAnalysis.Survival.AgreeOff.mass
+#print axioms CollatzAnalysis.Survival.edge_power
+#print axioms CollatzAnalysis.Survival.prediction_error
+#print axioms CollatzAnalysis.Survival.restore
+#print axioms CollatzAnalysis.Survival.periods_pos
+#print axioms CollatzAnalysis.Survival.periods_factor
+#print axioms CollatzAnalysis.Survival.layerScale_pos
+#print axioms CollatzAnalysis.Survival.layerScale_eq
+#print axioms CollatzAnalysis.Survival.relative_error
+#print axioms CollatzAnalysis.Survival.scaled_strip

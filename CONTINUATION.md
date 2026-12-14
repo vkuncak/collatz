@@ -297,7 +297,18 @@ small limiting mass. See [the guide](guide/ratio_law.md)
 and [Mathlib proofs](lean-mathlib/README.md#when-the-earlier-ratio-stops-changing).
 The receipts now cover 1,044 core and 1,777 Mathlib queries.
 
-**Next questions.** Use `stable_test` to freeze $b$ before
+[The last rows](research_report/corner_records.md) suffice to
+correct either the cumulative prediction or its first date.
+Their error vanishes on the normalized power scale for
+$N\ge c2^n$, $c>0$. For records the approximation is dangerous.
+[The guide](guide/corner_records.md) illustrates 54 permanent
+errors from 27. [The analysis](lean-mathlib/README.md#partial-periods-and-hidden-records)
+excludes a predicted record in its smallest table for almost
+every bit length. The receipts now cover 1,086 core and 1,800
+Mathlib queries.
+
+**Next questions.** Parameterize `Due` exactly over winning
+words and copies at arbitrary $R=N/2^n$. Use `stable_test` to freeze $b$ before
 taking the mean of the truncated power $x^s$ for $x\ge b$,
 where $x=(Y/3^h+j)/M$ in copy $j$. Obtain the constant from
 $\nu_p(1-b^{s+1})/(s+1)$ with odds $3^s$. Recover the limit

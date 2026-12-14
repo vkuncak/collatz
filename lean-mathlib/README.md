@@ -764,6 +764,24 @@ lake build CollatzAnalysis.RatioAtoms
 lake env leanchecker -v CollatzAnalysis.RivalCount CollatzAnalysis.ChangeCost CollatzAnalysis.FixedRatio CollatzAnalysis.RatioTests CollatzAnalysis.RatioAtoms
 ```
 
+## Partial periods and hidden records
+
+[The report](../research_report/corner_records.md) and
+[guide](../guide/corner_records.md) separate sums from extremes.
+[CutError](CollatzAnalysis/CutError.lean) proves `restore`,
+`prediction_count` and `prediction_error`.
+[CutScale](CollatzAnalysis/CutScale.lean) proves `scaled_strip`
+for arbitrary sequences with a positive lower bound on the number
+of periods. [HiddenRecords](CollatzAnalysis/HiddenRecords.lean)
+applies the coordinated climb theorem to exclude a predicted
+all-time record in its smallest table outside an exceptional set
+of $O(X^{287/320})$ bit lengths below $X$.
+
+```sh
+lake build CollatzAnalysis.HiddenRecords CollatzAnalysis.CutScale
+lake env leanchecker -v CollatzAnalysis.HiddenRecords CollatzAnalysis.CutError CollatzAnalysis.CutScale
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

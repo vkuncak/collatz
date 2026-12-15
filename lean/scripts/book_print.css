@@ -86,6 +86,11 @@ th{font-weight:600;color:var(--green);background:var(--mist)}
 .literature sup{font:600 7pt/0 var(--sans);margin-left:1pt}
 .literature sup a,.citations .number{color:var(--brown)}
 .literature h2{font-size:15pt;border-top:.7pt solid var(--line);padding-top:3.5mm}
+/* Keep the upstream notice with the attribution, including at a page break. */
+#gelfond-credit{break-inside:avoid;font-size:9.6pt}
+#gelfond-credit h2{font-size:12pt;margin:4mm 0 2mm;padding-top:2mm}
+#gelfond-credit p{display:inline}
+#gelfond-credit p+p{margin-left:1mm;white-space:nowrap}
 .citations h2{margin-top:0;font-size:23pt}
 #refs{list-style:none;margin:2mm 0;padding:0}
 #refs li{display:grid;grid-template-columns:10mm 1fr;gap:1mm;padding:2.8mm 0;border-top:.55pt solid var(--line);break-inside:avoid}

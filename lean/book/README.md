@@ -2,8 +2,8 @@
 
 **The HTML book and Lean sources are authoritative.** The
 [PDF](Collatz-in-Lean.pdf) is a conventional fallback for reading and
-printing. The current print snapshot covers Chapters 1–23.
-Use the HTML for Chapters 24–26. Both editions use the same source. See
+printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/514440ced497f80f1dfc0f4258d76a52ae157369)
+covers Chapters 1–26. Both editions use the same source. See
 [Print edition](#print-edition) below.
 
 [Read the book online](https://vkuncak.github.io/collatz/) or open

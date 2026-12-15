@@ -523,6 +523,15 @@ the kernel prefix through $2^{20}$. Together they give
 [a prescribed window length](results.html#r-exact-window)
 for a convergence criterion covering both escape and cycles.
 
+[Chapter 37](Chapter37.html) uses the finite comparison
+on each fixed input. In [207](cite:weaver2026deadline) the
+component representative meets rivals without a time limit.
+Here we follow [all maximizers by the moving deadline](results.html#r-ready-winners).
+This gives [eventual periodicity](results.html#r-periodic-errors)
+for the error at every start. Allowing a different input at
+each date in [the lower bound](Chapter31.html) [NoLean]
+changes the conclusion.
+
 The [discovery limit](results.html#r-discovery-mean) links
 the multiplier comparison to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

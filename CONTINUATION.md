@@ -15,6 +15,30 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Fixed starts and changing targets
+
+[Chapter 37](lean/book/Chapter37.html) proves [eventual
+periodicity of the inverse error](guide/repeating_error.md)
+for **every** start. On a hypothetical escape the whole
+set of maximizing visits eventually just appends a common
+suffix. The error becomes constant even though the target
+height escapes to infinity. The [stable list of triples](research_report/repeating_error.md#a-stable-list-for-each-finite-table)
+at a fixed cutoff records one error and one shifted error
+per escaping component. A newly discovered height can have
+zero error only during a short initial interval.
+
+**Reassessment.** A positive error on a first arrival
+may leave the answer inside the table. A miss at that
+deadline can also be repaired later. Make the distinction
+precise. For a fixed cutoff, a row stops supplying
+predictions forever as soon as its normalized cost reaches
+the cutoff (`Multiplier.Over.later`). For a permanent
+first source, compare every late discovery with the
+surviving rows in its component. Determine what happens
+to the number of distinct heights still missed by each
+date. Keep [height, time, convergence](#where-this-leaves-the-three-questions)
+separate. No constant refinement is in progress.
+
 ## 15 December 2026 · When a correct estimate detects convergence
 
 [Chapter 36](lean/book/Chapter36.html) joins the

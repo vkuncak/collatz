@@ -335,3 +335,25 @@ It leaves open whether a record is missed by the table.
 For a fixed trajectory, study stability of the error itself
 before returning to that question. No constant refinement
 is in progress.
+
+## 11. The error eventually repeats on every fixed path
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/2790ccb18abdeef183f804761a81eaee025cae2d) ·
+[Chapter 37](../../lean/book/Chapter37.html) ·
+[Guide](../../guide/repeating_error.md) · [Proof](../../research_report/repeating_error.md)
+
+The finite set of eligible winners eventually extends together
+on an escape. The moving estimate then increases weakly to
+a fixed integer. Together with the cases of repeated targets
+this proves eventual periodicity, with one period even for
+every ternary shift. At any fixed table size the ordered
+list of errors on **new heights** is eventually constant.
+The four core files passed kernel replay. The cumulative
+receipts cover 1,788 core and 2,132 Mathlib queries.
+
+**Reassessment.** These are the errors at discovery, with
+no added time. Test whether every escaping component has
+one eventual delay to first prediction or misses all late
+discoveries permanently. A rate for the cumulative count of
+distinct missed heights would distinguish these cases.
+No constant refinement is in progress.

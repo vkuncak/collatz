@@ -21,7 +21,9 @@
   unchanged. Track the [least start of each successive
   height](exact_inverse.md) and compare it with the
   rounded estimate. A run of $5x+1$ correct answers
-  forces a visit to one within the run.
+  forces a visit to one within the run. The
+  [errors eventually repeat](repeating_error.md)
+  even on a hypothetical escape.
 
 [When the clocks agree](clock_agreement.md) relates the
 second and third comparisons. At **any** positive start through
@@ -148,6 +150,11 @@ deadlines breaking the ternary period at one target.
 parity patterns suffice to test this on the least row.
 The last height allowing an exact estimate from below
 $2^k$ is exactly $3^k-1$, over **all** deadlines.
+
+[The error on a fixed path](repeating_error.md)
+is eventually periodic. Even the list of errors at
+**newly discovered heights** becomes constant when
+the table stays fixed.
 
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

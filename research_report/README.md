@@ -12,6 +12,9 @@ $$
              D-a=(D-b)+(b-a),\qquad a\le b\le D.
 $$
 
+* [Eventual periodicity](repeating_error.md) holds for
+  the entire triple $(a,b,D)$ along every path from a
+  fixed start. Escape would give constants $a\le b<D$.
 * [A finite run of correct estimates](exact_inverse.md)
   detects convergence. At the moving target $T^n(x)$
   with deadline $n$, any $L$ consecutive dates avoiding
@@ -157,6 +160,10 @@ deadlines breaking the ternary period at one target.
 [The largest height with zero error](exact_inverse.md#the-largest-height-with-zero-error)
 for a table of starts below $2^k$ is $3^k-1$ at deadline $k$.
 This remains the limit even if we allow the deadline to vary.
+
+[The list of errors on new heights](repeating_error.md#a-stable-list-for-each-finite-table)
+is eventually constant for each table. Every late discovery
+has positive error at its first date.
 
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

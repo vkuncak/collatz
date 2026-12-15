@@ -53,6 +53,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 34](Chapter34.html) follows one hypothetical escaping component through every sufficiently large range of starts.
 [Chapter 35](Chapter35.html) asks how many pairs of rows could disagree and how much earlier one would have to arrive.
 [Chapter 36](Chapter36.html) compares the zeroes of the inverse error with convergence, using both height and cycle estimates.
+[Chapter 37](Chapter37.html) tracks the moving target from one start and proves eventual periodicity of the errors.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -92,6 +93,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [34](Chapter34.html) | One escaping component in every large band | [VisitWindow](../Collatz/VisitWindow.lean), [WindowTest](../Collatz/WindowTest.lean), [WindowHeights](../Collatz/WindowHeights.lean), [WindowPair](../Collatz/WindowPair.lean), [WindowCount](../Collatz/WindowCount.lean) |
 | [35](Chapter35.html) | Agreement or many reversals | [CloseLead](../Collatz/CloseLead.lean), [PairedRows](../Collatz/PairedRows.lean), [SlidingEdge](../Collatz/SlidingEdge.lean), [SharedDates](../Collatz/SharedDates.lean) |
 | [36](Chapter36.html) | Can an exact inverse detect convergence? | [RoundingRoom](../Collatz/RoundingRoom.lean), [ExactHeights](../Collatz/ExactHeights.lean), [ExactTail](../Collatz/ExactTail.lean), [ExactBlocks](../Collatz/ExactBlocks.lean), [RowBudget](../Collatz/RowBudget.lean), [MovingRow](../Collatz/MovingRow.lean) |
+| [37](Chapter37.html) | Must the inverse error eventually repeat? | [ReadyRows](../Collatz/ReadyRows.lean), [SteadyEstimate](../Collatz/SteadyEstimate.lean), [FixedTarget](../Collatz/FixedTarget.lean), [DiscoveryErrors](../Collatz/DiscoveryErrors.lean) |
 
 ### Reading path for cycle bounds
 
@@ -350,6 +352,13 @@ and a [binary digit identity](results.html#r-exact-cost)
 give [a count on any interval](results.html#r-exact-count).
 A single run of known length detects convergence.
 [Proof and scope](../../research_report/exact_inverse.md)
+
+[Chapter 37](Chapter37.html) compares [the two positive
+error constants on escape](results.html#r-escape-constants)
+with [eventual periodicity for all starts](results.html#r-periodic-errors).
+[An entire list of discovery errors](results.html#r-discovery-errors)
+settles at each fixed table size.
+[Proof and scope](../../research_report/repeating_error.md)
 
 ### Returning to competing starts
 

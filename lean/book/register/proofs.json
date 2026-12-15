@@ -448,5 +448,15 @@
   {"ids":"N443","related":"exact-cost","lean":"Multiplier.final_iff Multiplier.digit_balance Multiplier.ExactVisit.row_cost Multiplier.budget_sum Multiplier.budget_bound"},
   {"ids":"N444","related":"exact-count","lean":"Multiplier.constant_piece Multiplier.LongLaps.moving_bound CollatzAnalysis.Survival.window_bound CollatzAnalysis.Survival.linear_window"},
   {"ids":"N445","related":"exact-convergence","lean":"Multiplier.reached_exact Multiplier.LongLaps.sparse CollatzAnalysis.Survival.convergence_iff_runs CollatzAnalysis.Survival.convergence_iff_exact CollatzAnalysis.Survival.nonconvergence_iff_sparse CollatzAnalysis.Survival.runs_collatz CollatzAnalysis.Survival.inverse_collatz"},
-  {"ids":"N446","related":"exact-window","lean":"Multiplier.LongLaps.known_window CollatzAnalysis.Survival.known_window CollatzAnalysis.Survival.convergence_iff_window CollatzAnalysis.Survival.window_collatz"}
+  {"ids":"N446","related":"exact-window","lean":"Multiplier.LongLaps.known_window CollatzAnalysis.Survival.known_window CollatzAnalysis.Survival.convergence_iff_window CollatzAnalysis.Survival.window_collatz"},
+  {"ids":"N447","related":"ready-rows","lean":"Multiplier.ByDate.later Multiplier.ready_exists Multiplier.Ready.row"},
+  {"ids":"N448","related":"ready-winners","lean":"Multiplier.Ready.score Multiplier.Ready.carry Multiplier.Ready.winners Multiplier.Ready.permanent Multiplier.fixed_winner"},
+  {"ids":"N449","related":"estimate-steady","lean":"Multiplier.Ready.estimate Multiplier.up_settles Multiplier.stable_estimate"},
+  {"ids":"N450","related":"escape-constants","lean":"Multiplier.Answer.errors Multiplier.steady_escape Multiplier.Steady.strict Multiplier.escape_constants"},
+  {"ids":"N451","related":"stable-target","lean":"Multiplier.complete_late Multiplier.CompleteAt.row Multiplier.CompleteAt.first Multiplier.CompleteAt.winner"},
+  {"ids":"N452","related":"periodic-errors","lean":"Multiplier.Steady.alike Multiplier.repeated_answers Multiplier.periodic_answers Multiplier.periodic_errors"},
+  {"ids":"N453","related":"steady-one","lean":"Multiplier.steady_one"},
+  {"ids":"N454","related":"discovery-limit","lean":"Multiplier.first_answer Multiplier.first_exact_length Multiplier.first_late_error"},
+  {"ids":"N455","related":"discovery-errors","lean":"Multiplier.stable_list Multiplier.empty_list_iff Multiplier.discovery_size FirstRows.Permanent.unique FirstRows.representative"},
+  {"ids":"N456","related":"discovery-cutoffs","lean":"Multiplier.reading_miss Multiplier.reading_winner"}
 ]

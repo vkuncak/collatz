@@ -185,6 +185,10 @@ import Collatz.ExactTail
 import Collatz.ExactBlocks
 import Collatz.RowBudget
 import Collatz.MovingRow
+import Collatz.ReadyRows
+import Collatz.SteadyEstimate
+import Collatz.FixedTarget
+import Collatz.DiscoveryErrors
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1928,4 +1932,49 @@ import Collatz.MovingRow
 #print axioms Collatz.Multiplier.LongLaps.visit_of_count
 #print axioms Collatz.Multiplier.LongLaps.known_window
 #print axioms Collatz.Multiplier.LongLaps.one_window
+#print axioms Collatz.Multiplier.extend_visit
+#print axioms Collatz.Multiplier.ByDate.later
+#print axioms Collatz.Multiplier.Ready.later
+#print axioms Collatz.Multiplier.ready_exists
+#print axioms Collatz.Multiplier.Ready.row
+#print axioms Collatz.Multiplier.Ready.pull
+#print axioms Collatz.Multiplier.profile_suffix
+#print axioms Collatz.Multiplier.Ready.score
+#print axioms Collatz.Multiplier.Ready.carry
+#print axioms Collatz.Multiplier.Ready.winners
+#print axioms Collatz.Multiplier.Ready.preferred
+#print axioms Collatz.Multiplier.Ready.permanent
+#print axioms Collatz.Multiplier.fixed_winner
+#print axioms Collatz.Multiplier.Ready.estimate
+#print axioms Collatz.Multiplier.down_settles
+#print axioms Collatz.Multiplier.up_settles
+#print axioms Collatz.Multiplier.stable_estimate
+#print axioms Collatz.Multiplier.Answer.order
+#print axioms Collatz.Multiplier.Answer.errors
+#print axioms Collatz.Multiplier.AtProfile.if_exact
+#print axioms Collatz.Multiplier.steady_escape
+#print axioms Collatz.Multiplier.Steady.strict
+#print axioms Collatz.Multiplier.escape_constants
+#print axioms Collatz.Multiplier.complete_late
+#print axioms Collatz.Multiplier.CompleteAt.row
+#print axioms Collatz.Multiplier.CompleteAt.first
+#print axioms Collatz.Multiplier.CompleteAt.winner
+#print axioms Collatz.Multiplier.CompleteAt.alike
+#print axioms Collatz.Multiplier.Steady.alike
+#print axioms Collatz.Multiplier.Alike.errors
+#print axioms Collatz.Multiplier.repeated_answers
+#print axioms Collatz.Multiplier.periodic_answers
+#print axioms Collatz.Multiplier.periodic_errors
+#print axioms Collatz.Multiplier.steady_one
+#print axioms Collatz.Multiplier.first_answer
+#print axioms Collatz.Multiplier.first_exact_length
+#print axioms Collatz.Multiplier.first_late_error
+#print axioms Collatz.Multiplier.discovery_size
+#print axioms Collatz.Multiplier.discovery_mem
+#print axioms Collatz.Multiplier.late_reading
+#print axioms Collatz.Multiplier.stable_reading
+#print axioms Collatz.Multiplier.stable_list
+#print axioms Collatz.Multiplier.empty_list_iff
+#print axioms Collatz.Multiplier.reading_miss
+#print axioms Collatz.Multiplier.reading_winner
 #print axioms Collatz.Modification.count_by_weight

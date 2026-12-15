@@ -177,3 +177,36 @@ compare first arrivals across cutoffs in one hypothetical
 escaping component. Keep time and height on the original
 trajectory separate from replacement witnesses.
 No constant refinement is in progress.
+
+## Closing review
+
+[Checkpoint 5](https://github.com/vkuncak/collatz/commit/f0d0d7ab5661dc3969cc907688c23cd029e5c330)
+passed the [Pages check](https://github.com/vkuncak/collatz/actions/runs/49426394699).
+The core and Mathlib proofs of this revision stop at
+[the last odd-cylinder test](../../lean/Collatz/OddCylinder.lean)
+and [the bound on the exceptional mass](../../lean-mathlib/CollatzAnalysis/OddMass.lean).
+The cumulative receipts contain 1,352 and 1,964 axiom queries.
+The reader contains 444 result cards and 1,045 register entries.
+These are checks of different objects. A register entry may
+describe a written result or an experiment.
+
+| Question | Witness or check | What remains |
+| --- | --- | --- |
+| Can omitting additions lose a record? | [27](../../guide/target_shifts.md) is the least start to 71 by step five, yet the estimate gives 28. The same row supplies [the missed peak](../../lean/book/results.html#r-lost-peak). | Count the extra rows needed for a given time or fall budget. |
+| Can the chosen path be wrong? | [Shifts](shift.py) check three periods through depth ten. [Minima](minima.py) tests possible disagreements for minima through $2^{22}$ at all deadlines. | The theorem after one ternary period leaves the first period open. |
+| Does one moving row decide the word? | [79 and 39](../../guide/one_binary.md) meet at 101. The smaller visitor arrives a step earlier. | Existence of a defeat for every fixed positive $x$ remains open. |
+| Does eventual success force strict success? | [7 and 29](../../guide/odd_visitors.md) test two classes. 29 already fails the eventual condition. | No example is known here that passes the eventual test and fails the strict test. |
+
+The Python checks are outside Lean [NoLean]. The power gaps used in
+the [one-copy proof](../../lean-mathlib/CollatzAnalysis/BinaryMinimum.lean)
+and the [odd-visitor bound](../../lean-mathlib/CollatzAnalysis/ExceptionMass.lean)
+are proved in the project. The smaller polynomial threshold in
+the former module has an explicit additional assumption. The
+boundedness criterion itself is due to [207](https://rstation.ai/problems/collatz/papers/207/v1).
+The odd comparison uses [152](https://rstation.ai/problems/collatz/papers/152/v1)
+and improves the exceptional mass bound in [167](https://rstation.ai/problems/collatz/papers/167/v1).
+
+**Next.** See the [research plan](../../CONTINUATION.md#what-changes-in-the-research-plan).
+Start with the interaction between time, falls and errors
+in rows. Return to the possibility of permanent winners in
+one component. No constant refinement is in progress.

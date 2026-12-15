@@ -2,7 +2,8 @@
 
 **The HTML book and Lean sources are authoritative.** The
 [PDF](Collatz-in-Lean.pdf) is a conventional fallback for reading and
-printing. It comes from the same generated pages. See
+printing. The current print snapshot covers Chapters 1–23.
+Use the HTML for Chapters 24–26. Both editions use the same source. See
 [Print edition](#print-edition) below.
 
 [Read the book online](https://vkuncak.github.io/collatz/) or open
@@ -167,6 +168,33 @@ uses a [comparison of competing words](results.html#r-preferred-word)
 and [the distribution of their sources](results.html#r-biased-source).
 [Chapter 22](Chapter22.html) gives the formal route from
 [discoveries](results.html#r-discovery-mean) to [the exact profile identity](results.html#r-profile-series).
+
+### One example, three questions
+
+Read the path $27,41,62,31,47,71$ from left to right,
+then try to recover the start from the other end.
+
+1. **Who wins the column?** At time five the largest
+   value on the five-bit band is 242 from 31. At time
+   eight 27 reaches the same maximum. See [the two
+   columns](results.html#r-fixed-time) (`WordGrowth.five_bits`).
+2. **Who reaches 71 by time five?** The least start
+   is 27. Replacing the path by its multiplier gives 28
+   (`Multiplier.error71`). [This one-row error](results.html#r-worst-five)
+   matters at a cutoff of 28. [A correction list](results.html#r-recovery-list)
+   recovers every first date for a dyadic cutoff.
+3. **How long can 27 keep winning?** At each depth $n$,
+   run $27+2^n$ for $n$ steps. The [first smaller visitor](results.html#r-one-binary)
+   occurs at depth 59. A visitor need only arrive by the
+   deadline. [Boundedness](results.html#r-canonical-test)
+   requires one such defeat for **every** fixed positive
+   start. It still allows nontrivial cycles.
+
+For another clock [count only odd inputs](results.html#r-odd-strict).
+See the [guide](../../guide/README.md#which-comparison-do-we-need)
+for the example of 7 and 29, the [report](../../research_report/README.md#what-the-inverse-test-can-decide)
+for the general argument and the [research plan](../../CONTINUATION.md#what-changes-in-the-research-plan)
+for the remaining questions.
 
 ### Reading path from records to discoveries
 

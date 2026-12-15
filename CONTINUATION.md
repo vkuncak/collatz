@@ -15,6 +15,53 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Closing review of PR #74
+
+[Chapters 24–26](lean/book/README.md#one-example-three-questions)
+compare the smallest starting number, the best multiplier
+and the first time a height occurs. The [research log](research_directions/rival-ranges-2026-12-14/README.md#closing-review)
+records checks and assumptions. Use the [guide](guide/README.md#which-comparison-do-we-need)
+for examples and the [report](research_report/README.md#what-the-inverse-test-can-decide)
+for proofs.
+
+### What changes in the research plan
+
+1. **Keep the row and the clock.** [The inverse test](guide/recovery_rows.md)
+   can miss even a unique record. The uniform relative error
+   and the [last four rows](lean/book/results.html#r-last-four)
+   are compatible. The latter example concerns a first date,
+   with no claim of a record. Next, quantify the error in
+   **rows** using the number of falls. Can the same fall budget
+   that controls [peak times](guide/fall_clock.md) also bound
+   the work needed to correct the running maximum?
+2. **Separate two sources of error.** The least start can in
+   principle differ from the least maximizer. Even with the
+   right path, dropping the additions can change a prediction.
+   [Shifting the target](guide/target_shifts.md) isolates the
+   second effect. Look for words whose successive multipliers
+   stay low enough to accumulate large additions and still
+   beat all rivals. A different starting number at each depth
+   is appropriate for a worst-case error bound.
+3. **Return to a single orbit.** For boundedness, keep the
+   same positive $x$ at all depths of [the shifted test](guide/one_binary.md).
+   A uniform list of rivals leaves the time of their meeting
+   uncontrolled. Apply that list to successive first exits
+   from growing intervals within one hypothetical escaping
+   component. Which ranges of starting values must contain
+   a permanent winner? A [small exceptional mass](guide/odd_visitors.md)
+   cannot exclude one. Treat the [cycle problem](guide/README.md#where-to-start)
+   separately.
+
+Keep the [earlier statistical question](#keep-the-three-questions-together)
+open as well. The moments of all discoveries and the single
+largest height ask different things of the same table. A
+useful comparison would make the contribution of the rows
+missed by the inverse test explicit in each. For odd jumps,
+try bounding the source of an exceptional visitor by the cost
+of the additions along its own path, with any logarithm
+estimate stated separately. No series of constant refinements
+is in progress.
+
 ## 14 December 2026 · A finite list at all depths
 
 [PR #74](https://github.com/vkuncak/collatz/pull/74) on
@@ -78,7 +125,7 @@ Lean proves the equivalence with the odd map, the power
 gap, the finite weighted count and its limit. Receipts
 cover 1,352 core and 1,964 Mathlib queries.
 
-**Next.** Can we localize the source further by charging
+**Question at checkpoint 5.** Can we localize the source further by charging
 the correction to the actual winning multiplier? This
 could replace the exponential factor of Proposition 5 by
 a polynomial. Keep explicit any external logarithm bound.

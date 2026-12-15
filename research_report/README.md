@@ -1,5 +1,40 @@
 # Collatz reduction certificates and rational coverage
 
+## What the inverse test can decide
+
+For $T^s(v)=y$ at some $s\le n$, write $h$ for the
+number of odd inputs. Let $p$ be the largest $3^h/2^s$
+among these visits, $b$ the least start attaining it,
+and $a$ the least start of any visit by $n$. With
+$D=\lfloor y/p\rfloor$ the two effects separate exactly.
+
+$$
+             D-a=(D-b)+(b-a),\qquad a\le b\le D.
+$$
+
+* [A first arrival](rival_ranges.md) bounds the starts
+  to consider, independently of the deadline for fixed
+  initial row. [A fixed correction list](recovery_rows.md)
+  recovers the set seen by every deadline in one dyadic
+  table. The resulting maximum is a running maximum.
+* [Adding a ternary period](target_shifts.md) to the
+  **target** removes the second term while preserving
+  the first. Even $b=a$ permits false negatives.
+* [Adding a binary period](one_binary.md) to the
+  **start** tests the winning property of a prescribed
+  word. The pointwise criterion in manuscript 207 needs
+  a failure for every fixed positive start. A density-one
+  result could still leave infinitely many exceptions.
+* [Changing the clock](odd_visitors.md) permits visitors
+  of arbitrary duration with an odd-step budget. The
+  improvement over manuscript 167 concerns the weighted
+  mass of possible exceptions. Their existence remains open.
+
+See the [next questions](../CONTINUATION.md#what-changes-in-the-research-plan)
+and [formal scope](../lean/book/README.md#one-example-three-questions).
+
+## Research overview
+
 Understanding the behavior of the iterates and their bounds is a research goal in its own right, alongside the convergence question. [How high, and after how many steps?](fall_clock.md) compares shortcut time, the number of falls and landing depth. It gives an exact rule for the last two possible peak times and a theorem on reaching a height as early as possible with the fewest falls. The same time table estimates the running maximum at every deadline within a factor of $9/4$ for large starting bands. [The order of a word](fall_clock.md#the-cost-of-the-order-of-a-word) also bounds the peak between given endpoints. [A signed counter](fall_clock.md#when-the-word-orders-every-pair) selects one candidate per row in very long blocks for the running maximum.
 
 [First arrivals](fall_clock.md#first-arrivals-above-a-band) and the [inverse-tree limit law](fall_clock.md#a-limit-law-for-the-union-of-growing-columns) give two different ways to let time grow. At a fixed cutoff new states per step eventually count escaping tails. With $N,h\to\infty$ and $h^{20}/N\to0$, distinct states per start have a common computable limit. [The positive tail coefficient](fall_clock.md#why-the-common-coefficient-is-positive) determines two power laws. For the corresponding finite-depth profiles, [explicit error bounds](fall_clock.md#the-time-needed-to-see-a-high-state) locate the transition in time and [a written argument](fall_clock.md#the-normal-transition-between-the-two-regimes-nolean) gives its Gaussian shape. [The conditional transfer](fall_clock.md#what-lean-needs-from-the-binomial-law) is proved in Lean with the binomial limit as an explicit premise.

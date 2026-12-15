@@ -41,6 +41,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 23](Chapter23.html) returns to one fixed start and gives an equivalent test for boundedness.
 [Chapter 24](Chapter24.html) bounds the starting values of rivals at every deadline.
 [Chapter 25](Chapter25.html) asks when the best multiplier gives the smallest possible start.
+[Chapter 26](Chapter26.html) lets a smaller visitor take as much time as it wants, with a cap on odd steps.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -69,6 +70,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [23](Chapter23.html) | Can a fixed copy keep making first appearances? | [FixedRivals](../Collatz/FixedRivals.lean), [CopyCutoff](../Collatz/CopyCutoff.lean), [CopyPrefix](../Collatz/CopyPrefix.lean), [ScreenRivals](../Collatz/ScreenRivals.lean) |
 | [24](Chapter24.html) | How many rival starts must we check? | [RivalRange](../Collatz/RivalRange.lean), [SmallRivals](../Collatz/SmallRivals.lean), [TestCopies](../Collatz/TestCopies.lean), [RelativeCost](../Collatz/RelativeCost.lean), [RecoveryRows](../Collatz/RecoveryRows.lean), [ProfileCheck](../Collatz/ProfileCheck.lean) |
 | [25](Chapter25.html) | When does the best multiplier find the least start? | [StrideGap](../Collatz/StrideGap.lean), [LeastShift](../Collatz/LeastShift.lean), [MissIntervals](../Collatz/MissIntervals.lean), [RowWinner](../Collatz/RowWinner.lean), [GapContest](../Collatz/GapContest.lean), [OneBinary](../Collatz/OneBinary.lean), [LaterScore](../Collatz/LaterScore.lean) |
+| [26](Chapter26.html) | Can the first member of a winning class be exceptional? | [OddVisitors](../Collatz/OddVisitors.lean), [FallVisitor](../Collatz/FallVisitor.lean), [ExceptionSize](../Collatz/ExceptionSize.lean), [SyracuseMinimum](../Collatz/SyracuseMinimum.lean), [OddCylinder](../Collatz/OddCylinder.lean) |
 
 ### Reading path for cycle bounds
 
@@ -199,6 +201,14 @@ to choose while [the error persists](results.html#r-repeat-five).
 Then [move the starting value](results.html#r-one-binary)
 and watch a [smaller visitor](results.html#r-canonical-test)
 appear before the first drop of 79.
+
+In [Chapter 26](Chapter26.html), give the visitor unlimited
+time and [count only odd steps](results.html#r-syracuse-min).
+The same two paths from 7 and 29 as in Chapter 18 now
+give different answers for [two infinite classes](results.html#r-odd-strict).
+The [fall cutoff](results.html#r-fall-visitor) and the
+[active list](results.html#r-record-tree) together bound
+[how often eventual success can differ from strict success](results.html#r-odd-mass).
 
 ### Returning to competing starts
 

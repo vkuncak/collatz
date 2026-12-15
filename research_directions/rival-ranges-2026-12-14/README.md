@@ -145,3 +145,35 @@ exceptional set. This could change an exponential
 threshold into a polynomial one. Keep the existence of
 a permanent winner in one component in view.
 No constant refinement is in progress.
+
+## 5. Only the first start can be exceptional
+
+[Checkpoint 4](https://github.com/vkuncak/collatz/commit/686a0d77283ccba8d1f03974a5a8e22a28c19870)
+passed the [Pages check](https://github.com/vkuncak/collatz/actions/runs/49422069883).
+The [next comparison](../../guide/odd_visitors.md)
+leaves the visitor's duration unrestricted. A single
+odd target is equivalent to testing all shortcut
+prefixes. At depth $h$ with $e$ falls, the winning word
+settles every positive lift and every start at least
+$4\cdot2^e$. The second inequality uses the [power gap](../../lean-mathlib/CollatzAnalysis/GapBelow.lean).
+
+[The count](../../research_report/odd_visitors.md#the-mass-of-exceptional-cylinders)
+combines the active tree, the clock bound and the new
+cutoff. Lean checks $E_h\le160/2^h$ for $h\ge2$ and
+$2^h E_h\to0$ for the difference between the two families
+in [167](https://rstation.ai/problems/collatz/papers/167/v1).
+The calculation uses exact odd residue weights. It includes
+the [last-valuation test](../../lean/Collatz/SyracuseMinimum.lean)
+of [152](https://rstation.ai/problems/collatz/papers/152/v1).
+Receipts cover 1,352 core and 1,964 Mathlib queries.
+
+**Reassessment.** The first representative could still fail.
+The sum tells us why such failures would be rare. For a
+different question, track the inverse contribution of
+each odd step on the visitor and bound every suffix
+multiplier using the winning path. That may give a
+polynomial bound on the starting value. After this
+compare first arrivals across cutoffs in one hypothetical
+escaping component. Keep time and height on the original
+trajectory separate from replacement witnesses.
+No constant refinement is in progress.

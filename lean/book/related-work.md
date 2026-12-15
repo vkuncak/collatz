@@ -296,9 +296,22 @@ asymptotic test. Group each rise with the ensuing
 falls and choose an odd terminal value. Winning means
 having the least inverse slope, with ties broken by
 the least intercept. Their strict test of the actual
-starting values on **every** positive lift is stronger.
+starting values on **every** positive lift asks for more.
 The second manuscript obtains a common exponential rate
 for the two families.
+
+[Chapter 26](Chapter26.html) proves that only the
+[least member](results.html#r-odd-strict) of the cylinder
+can still fail. This uses the actual odd map and includes
+the [last-valuation test](results.html#r-syracuse-min) of
+[152](cite:mahler2026ballot). For a word with $e$ falls,
+the threshold $4\cdot 2^e$ suffices. It uses the
+[power gap](results.html#r-power-below) proved using
+[Marshall's formal estimate](sources.html#gelfond-credit).
+At odd depth $h$ the [exceptional mass](results.html#r-odd-mass)
+is $o(2^{-h})$. This improves the upper bound
+$C(h+2)^K(3/4)^h$ of [167, Proposition 6](cite:weaver2026ballot).
+Both bounds concern the difference of the two families.
 
 **Fair bits [NoLean].** [178, Theorem 1](cite:weaver2026meeting)
 gives a sharp order for the density avoiding every smaller

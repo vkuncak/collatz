@@ -865,6 +865,25 @@ lake env leanchecker -v CollatzAnalysis.BinaryMinimum
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 
+## Exceptional cylinders
+
+[GapBelow](CollatzAnalysis/GapBelow.lean) proves
+`CollatzAnalysis.Survival.power_below` using Marshall's
+effective bound, a verified rational approximation and
+a kernel check at small exponents. This discharges
+`Collatz.Multiplier.GapBelow`. [ExceptionMass](CollatzAnalysis/ExceptionMass.lean)
+proves the source cutoff and the mass bound for shortcut
+words. [OddMass](CollatzAnalysis/OddMass.lean) proves
+`odd_once`, `odd_mass_bound`, `odd_mass_decay` and
+`odd_mass_little` with the normalized weight on odd
+starts. See [the report](../research_report/odd_visitors.md)
+for the comparison with manuscripts 152 and 167.
+
+```sh
+lake build CollatzAnalysis.GapBelow CollatzAnalysis.ExceptionMass CollatzAnalysis.OddMass
+lake env leanchecker -v CollatzAnalysis.GapBelow CollatzAnalysis.ExceptionMass CollatzAnalysis.OddMass
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

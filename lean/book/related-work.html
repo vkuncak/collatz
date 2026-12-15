@@ -312,15 +312,15 @@ and <a href="statements.html#note-N12">the cost per block in Bařina's tables</a
 <section class="topic" id="lit-inverse"><h2><a href="#lit-inverse">How do we compare two paths to the same value?</a></h2><p><a href="https://arxiv.org/abs/2512.13760v2">Liu</a><sup><a href="#ref-liu2025counting" title="Counting the Collatz numbers">95</a></sup> encodes predecessors by choices of divisions.
 Our <a href="https://github.com/vkuncak/collatz/blob/main/research_directions/related-work-notes-2026-12-12/08-liu.md">check of the encoding</a> finds a failure of uniqueness
 already at level one. <a href="https://arxiv.org/abs/math/0205002">Krasikov and Lagarias</a><sup><a href="#ref-krasikovlagarias2003" title="Bounds for the 3x+1 problem using difference inequalities">78</a></sup>
-give the stronger classical lower bound of order at least <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex0end-c8cf64633c" data-tex="X^{0.84}">X^{0.84}</span>
-for the number of predecessors up to <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex1end-dd334ac80f" data-tex="X">X</span> of a fixed positive target
+give the stronger classical lower bound of order at least <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x0end-74ef9354b7" data-tex="X^{0.84}">X^{0.84}</span>
+for the number of predecessors up to <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x1end-dc6c136a4c" data-tex="X">X</span> of a fixed positive target
 prime to three. A large number of predecessors gives no immediate
 bound on the <strong>least</strong> one satisfying a first-return test.</p>
 <p><a href="https://doi.org/10.5281/zenodo.25063798">Frosio Roncalli</a><sup><a href="#ref-frosioroncalli2026inverse" title="Inverse minima, budgets, and coalescence certificates in the accelerated Collatz dynamics">57</a></sup> allows arbitrary
 meeting times in a descent criterion for the odd map.
 <a href="https://doi.org/10.5281/zenodo.23268751">Leen</a><sup><a href="#ref-leen2026synchronization" title="Exact rates in Collatz synchronization">91</a></sup> compares histories at equal
 shortcut time and equal odd count. <a href="results.html#r-best">Chapter 9</a>
-instead fixes the balance <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex2end-694f5da3a8" data-tex="2h-t">2h-t</span> for <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex3end-c544a47557" data-tex="h">h</span> rises in <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex4end-b5923d164a" data-tex="t">t</span> steps.
+instead fixes the balance <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x2end-a66c856271" data-tex="2h-t">2h-t</span> for <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x3end-38ea1c073f" data-tex="h">h</span> rises in <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x4end-ae39cba6b5" data-tex="t">t</span> steps.
 We compare time first and break ties by the start.</p>
 <p><a href="https://doi.org/10.5281/zenodo.25063798">Frosio Roncalli, Theorem 6.1 and Corollary 6.4</a><sup><a href="#ref-frosioroncalli2026inverse" title="Inverse minima, budgets, and coalescence certificates in the accelerated Collatz dynamics">57</a></sup>
 compares the cost actually paid with the minimum at the
@@ -340,9 +340,21 @@ asymptotic test. Group each rise with the ensuing
 falls and choose an odd terminal value. Winning means
 having the least inverse slope, with ties broken by
 the least intercept. Their strict test of the actual
-starting values on <strong>every</strong> positive lift is stronger.
+starting values on <strong>every</strong> positive lift asks for more.
 The second manuscript obtains a common exponential rate
 for the two families.</p>
+<p><a href="Chapter26.html">Chapter 26</a> proves that only the
+<a href="results.html#r-odd-strict">least member</a> of the cylinder
+can still fail. This uses the actual odd map and includes
+the <a href="results.html#r-syracuse-min">last-valuation test</a> of
+<a href="https://rstation.ai/problems/collatz/papers/152/v1">152</a><sup><a href="#ref-mahler2026ballot" title="Slope–Ballot Duality, Exact Binary Escape Thresholds, and Parity-Trap Shifts Exceeding the 3/4 Collatz Survival Barrier">27</a></sup>. For a word with <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x5end-54815b957f" data-tex="e">e</span> falls,
+the threshold <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x6end-8821632a67" data-tex="4\cdot 2^e">4\cdot 2^e</span> suffices. It uses the
+<a href="results.html#r-power-below">power gap</a> proved using
+<a href="sources.html#gelfond-credit">Marshall's formal estimate</a>.
+At odd depth <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x7end-f778da4d6d" data-tex="h">h</span> the <a href="results.html#r-odd-mass">exceptional mass</a>
+is <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x8end-e23de7e142" data-tex="o(2^{-h})">o(2^{-h})</span>. This improves the upper bound
+<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x9end-2fb0b71ebb" data-tex="C(h+2)^K(3/4)^h">C(h+2)^K(3/4)^h</span> of <a href="https://rstation.ai/problems/collatz/papers/167/v1">167, Proposition 6</a><sup><a href="#ref-weaver2026ballot" title="The full ballot rate for Collatz inverse survival">112</a></sup>.
+Both bounds concern the difference of the two families.</p>
 <p><strong>Fair bits [NoLean].</strong> <a href="https://rstation.ai/problems/collatz/papers/178/v1">178, Theorem 1</a><sup><a href="#ref-weaver2026meeting" title="The first meeting with a smaller Collatz orbit">110</a></sup>
 gives a sharp order for the density avoiding every smaller
 visitor through a given time. This is a lower bound for
@@ -350,13 +362,13 @@ visitor through a given time. This is a lower bound for
 bits. A losing word has a rival whose start is smaller on
 all sufficiently large lifts of the binary class. The ballot
 upper bound used in 178 gives the same order, including the
-factor <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex5end-2961626271" data-tex="(n+1)^{-3/2}">(n+1)^{-3/2}</span> after the exponential term.</p>
+factor <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x10end-f07ea6c104" data-tex="(n+1)^{-3/2}">(n+1)^{-3/2}</span> after the exponential term.</p>
 <p><a href="https://rstation.ai/problems/collatz/papers/187/v1">187, §6 and Appendix A</a><sup><a href="#ref-weaver2026saved" title="Saved steps during a long Collatz excursion">107</a></sup> aligns two
 paths to study the time saved by a smaller visitor during
 a long excursion without strict descent. <a href="Chapter19.html">Chapter 19</a>
 varies the probability of a rise instead. The threshold proof
 uses <a href="results.html#r-word-packing">a count by winning paths</a>.
-At probability <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex6end-20bf3aaa8d" data-tex="9/10">9/10</span> this answers a question about
+At probability <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x11end-db6cbbac44" data-tex="9/10">9/10</span> this answers a question about
 <a href="results.html#r-winning-squares">the sum of squares</a> over an
 entire column.</p>
 <p>The <a href="results.html#r-first-meet-exp">first-meeting estimate</a>
@@ -368,7 +380,7 @@ single <a href="results.html#r-pair-barrier">decreasing weight</a>.
 The resulting exponential estimate is uniform in those three
 integers. <a href="https://doi.org/10.5281/zenodo.23268751">Leen</a><sup><a href="#ref-leen2026synchronization" title="Exact rates in Collatz synchronization">91</a></sup> studies
 synchronization at equal counts.</p>
-<p>At <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex7end-ae1d574e33" data-tex="p=\log_3 2">p=\log_3 2</span> the score is a centered random walk.
+<p>At <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x12end-c9df9c1bdc" data-tex="p=\log_3 2">p=\log_3 2</span> the score is a centered random walk.
 For classical questions about walks conditioned to stay positive
 and first passage across a boundary, see <a href="https://doi.org/10.1214/aop/1176996607">Iglehart</a><sup><a href="#ref-iglehart1974positive" title="Functional Central Limit Theorems for Random Walks Conditioned to Stay Positive">44</a></sup>
 and <a href="https://doi.org/10.1214/17-AOP1248">Denisov, Sakhanenko and Wachtel</a><sup><a href="#ref-denisov2018passage" title="First-passage times for random walks with nonidentically distributed increments">39</a></sup>.
@@ -436,12 +448,12 @@ attain the best multiplier at all sufficiently large targets.
 Even there, discarding additions can produce <a href="results.html#r-repeat-five">a persistent
 error</a>.</p>
 <p><a href="https://rstation.ai/problems/collatz/papers/207/v1">207, §1 and corollary</a><sup><a href="#ref-weaver2026deadline" title="Smaller Collatz visitors at the original deadline">108</a></sup> asks
-whether some smaller start reaches the step-<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex8end-4799352930" data-tex="n">n</span> value
-from <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex9end-0c78ac1438" data-tex="x+2^n">x+2^n</span> by the same deadline. Its criterion for
+whether some smaller start reaches the step-<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x13end-b7254a5159" data-tex="n">n</span> value
+from <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x14end-b0c8ceffe8" data-tex="x+2^n">x+2^n</span> by the same deadline. Its criterion for
 boundedness is <a href="results.html#r-canonical-test">formalized here</a>.
 Our <a href="results.html#r-one-binary">pointwise comparison</a>
 identifies this event exactly with rejection of the
-low <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex10end-82ce728986" data-tex="n">n</span> bits. A first rejection persists, even though
+low <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x15end-0a9101b176" data-tex="n">n</span> bits. A first rejection persists, even though
 <a href="results.html#r-visitors-fall">the number of smaller visitors can fall</a>.
 The <a href="results.html#r-inverse-gap">proof of the converse</a>
 uses the earlier Farey certificates and Marshall's
@@ -451,12 +463,12 @@ takes <a href="https://doi.org/10.1007/978-1-4757-4267-1_11">Rhin&#x27;s estimat
 hypothesis. The growing counts and allowance laws of
 207 remain outside this formalization.</p>
 <p>The <a href="results.html#r-discovery-mean">discovery limit</a> links
-this law to new heights. Weighting by the power <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex11end-c201c7e62c" data-tex="s">s</span> induces
-rise odds <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex12end-586bf7bbb5" data-tex="3^s">3^s</span> exactly. Compare the multiplier models of
+this law to new heights. Weighting by the power <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x16end-879538b918" data-tex="s">s</span> induces
+rise odds <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x17end-562ff6d459" data-tex="3^s">3^s</span> exactly. Compare the multiplier models of
 <a href="https://arxiv.org/abs/0910.1944">Kontorovich and Lagarias</a><sup><a href="#ref-arxiv0910.1944" title="Stochastic Models for the 3x+1 and 5x+1 Problems">75</a></sup> and the use
 of mixing by <a href="https://arxiv.org/abs/1909.03562v7">Tao</a><sup><a href="#ref-tao2022" title="Almost all orbits of the Collatz map attain almost bounded values">156</a></sup>. Our finite average weights
 each height once at its first date across a table. The positive
-limit for that layer starts above <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex13end-fc7c79ead6" data-tex="s_*\approx0.4881">s_*\approx0.4881</span>, while
+limit for that layer starts above <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x18end-90b3f57023" data-tex="s_*\approx0.4881">s_*\approx0.4881</span>, while
 the scale itself starts growing above one. The
 <a href="results.html#r-profile-series">finite identity</a> counts the
 same total by inverse residues or by first appearances.
@@ -474,11 +486,11 @@ depends on controlling repeated visits in the table.</p>
 concern the ordinary clock. On the shortcut clock
 <a href="https://doi.org/10.5281/zenodo.23268751">Leen, Theorem A and Lemma 2.3</a><sup><a href="#ref-leen2026synchronization" title="Exact rates in Collatz synchronization">91</a></sup>
 uses balanced meetings, meaning equal outputs and equal rise
-counts. The manuscript gives a sharp tail of order <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex14end-6b50964624" data-tex="1/\sqrt t">1/\sqrt t</span>
+counts. The manuscript gives a sharp tail of order <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x19end-7a94630d81" data-tex="1/\sqrt t">1/\sqrt t</span>
 under fair binary digits. Our <a href="statements.html#guide-D10">earlier result for affine pairs</a>
 includes all fixed gaps.</p>
 <p><a href="results.html#r-neighbor-products">Chapter 15</a> weights each
-starting class with <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex15end-eff92c62e0" data-tex="h">h</span> rises by <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex16end-4975f31e5b" data-tex="9^h/10^t">9^h/10^t</span>. We get that
+starting class with <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x20end-127455c715" data-tex="h">h</span> rises by <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x21end-27988f858c" data-tex="9^h/10^t">9^h/10^t</span>. We get that
 weight by squaring the slope numerator. The probability
 of ever meeting in balance under this rule equals the
 limiting ratio of the sum of neighboring products to the
@@ -517,7 +529,7 @@ windows at a <strong>fixed</strong> multiple of the initial cutoff. We
 then send that multiple to infinity. A maximum excursion
 record could depend on one start in the whole interval.
 The <a href="results.html#r-positive-tail">positivity proof</a> uses
-weights <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex17end-ed15fcf6b7" data-tex="3/4,1/4">3/4,1/4</span> as a counting device. It controls actual
+weights <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x22end-545c881dad" data-tex="3/4,1/4">3/4,1/4</span> as a counting device. It controls actual
 overlaps of classes at different depths by splitting a word
 after a prescribed number of odd steps.</p>
 <p><a href="https://arxiv.org/abs/0910.1944">Theorems 3.2 and 5.4 of the same survey</a><sup><a href="#ref-arxiv0910.1944" title="Stochastic Models for the 3x+1 and 5x+1 Problems">75</a></sup>
@@ -527,8 +539,8 @@ curve</a> concerns the time needed to
 see high <strong>distinct destinations</strong> or large multipliers at
 inverse roots. Its normal law comes from iterating an inequality
 that compares two deadlines on the same roots. <a href="results.html#r-table-error">A separate counting argument</a>
-transfers the profile to all the actual rows below <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex18end-bc28bb133b" data-tex="2^t">2^t</span> run
-through column <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex19end-0d519b3866" data-tex="t">t</span>. It uses the known parity parametrization
+transfers the profile to all the actual rows below <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x23end-45830a5c7f" data-tex="2^t">2^t</span> run
+through column <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x24end-54e2c8ce54" data-tex="t">t</span>. It uses the known parity parametrization
 and takes special care to count each destination once.</p>
 <p>Giving each distinct destination a weight equal to its value
 changes the sampling again. <a href="results.html#r-height-share">Log height divided by time</a>
@@ -580,8 +592,8 @@ would leave the <a href="results.html#r-mean-left">mean time</a>
 unaccounted for.</p>
 <p>For the fair multiplicative walk discussed by
 <a href="https://arxiv.org/abs/0910.1944">Kontorovich and Lagarias</a><sup><a href="#ref-arxiv0910.1944" title="Stochastic Models for the 3x+1 and 5x+1 Problems">75</a></sup>, averaging
-the <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex20end-ac47d95e3f" data-tex="p">p</span>-th powers of the two slopes gives
-<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex21end-5620a6774c" data-tex="(1+3^p)/2^{p+1}">(1+3^p)/2^{p+1}</span>. The same factor appears in a full
+the <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x25end-12ce68e761" data-tex="p">p</span>-th powers of the two slopes gives
+<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x26end-9e8f3933f7" data-tex="(1+3^p)/2^{p+1}">(1+3^p)/2^{p+1}</span>. The same factor appears in a full
 binary period by the parity correspondence. Those
 calculations count words. To prove <a href="results.html#r-three-clocks">three discovery laws</a>
 for <strong>distinct values</strong> we also need a lower bound after
@@ -614,16 +626,16 @@ both the shift and the multiplier. A bound valid for <strong>every</strong>
 shift lets us <a href="results.html#r-predict-source">choose a cutoff after seeing that prefix</a>.
 Our earlier <a href="results.html#r-many-starts">count of successful lengths</a>
 used a common residue condition to remove a shift.</p>
-<p><a href="https://doi.org/10.5281/zenodo.24912676">Lee, Theorem 7.1</a><sup><a href="#ref-zen24912676" title="Arithmetic Competition, Protected Inverse Trees, and Chronological Flux for the Collatz Map">89</a></sup> compares prefixes of <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex22end-b83fe85423" data-tex="110110\ldots">110110\ldots</span>
-with paths using at most as many rises. We can mix blocks <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex23end-533f837ee8" data-tex="110">110</span> and
-<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex24end-dfe8b48036" data-tex="1">1</span> in any order. We obtain the <a href="results.html#r-spaced-dominance">first two sources at fixed time</a>
+<p><a href="https://doi.org/10.5281/zenodo.24912676">Lee, Theorem 7.1</a><sup><a href="#ref-zen24912676" title="Arithmetic Competition, Protected Inverse Trees, and Chronological Flux for the Collatz Map">89</a></sup> compares prefixes of <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x27end-cba93e6905" data-tex="110110\ldots">110110\ldots</span>
+with paths using at most as many rises. We can mix blocks <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x28end-277a239456" data-tex="110">110</span> and
+<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x29end-8f067f13d5" data-tex="1">1</span> in any order. We obtain the <a href="results.html#r-spaced-dominance">first two sources at fixed time</a>
 and the <a href="results.html#r-odd-front">first two with a bound on rises</a>.
 Changing the clock changes the second source.</p>
 <p>In <a href="results.html#r-landing-ratio">Chapter 12</a> we prescribe the number
-of visits to <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex25end-b3a62e98f3" data-tex="20\bmod27">20\bmod27</span> instead. The two paths may use different
+of visits to <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x30end-aeece24962" data-tex="20\bmod27">20\bmod27</span> instead. The two paths may use different
 numbers of steps and rises. For every return after the first, the
-same strict bound <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex26end-e246451985" data-tex="(3/2)^d/243">(3/2)^d/243</span> on the ratio of shifted starts is
-sharp when the smaller start takes <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex27end-8d8b7a32bf" data-tex="d">d</span> extra steps and the larger
+same strict bound <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x31end-f5b200d747" data-tex="(3/2)^d/243">(3/2)^d/243</span> on the ratio of shifted starts is
+sharp when the smaller start takes <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x32end-e4c536773b" data-tex="d">d</span> extra steps and the larger
 one has two rises before each fall. The witness uses Lee's repeated
 block followed by a final rise. The bounds in the other direction
 apply to all words with the stated spacing.</p>
@@ -632,24 +644,24 @@ steps, <a href="https://doi.org/10.5281/zenodo.24998185">Alhawarat and Schimmelp
 give an interval for the exponential rate of the density of distinct
 images. <a href="statements.html#guide-D22">Guide D22</a> combines their estimate with the entropy theorem of
 <a href="https://doi.org/10.5281/zenodo.23268832">Leen</a><sup><a href="#ref-leen2026tilted" title="Tilted 3-adic Syracuse laws: Absolute continuity, dimension and the limits of L2">93</a></sup> to attain the upper endpoint
-<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex28end-338643b9b4" data-tex="0.9613731257\ldots">0.9613731257\ldots</span>. Counting first records of the balance gives a
+<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x33end-af3226f6c8" data-tex="0.9613731257\ldots">0.9613731257\ldots</span>. Counting first records of the balance gives a
 different problem in <a href="statements.html#guide-D23">D23</a>. These comparisons use the stated results of
 the cited manuscripts.</p>
 <h4 data-toc="true" id="heading-lit-inverse-which-costs-after-the-minimum-can-occur-6f6e6245e8">Which costs after the minimum can occur?</h4>
 <p><a href="https://doi.org/10.5281/zenodo.24998185">Alhawarat and Schimmelpfennig, §3, Theorem 3.1 and equation (6)</a><sup><a href="#ref-alhawaratSchimmelpfennig2026costs" title="Minimum inverse costs and adaptive arithmetic renewal in Collatz dynamics. Exponential rates, transfer operators and the geometry of exceptional configurations">2</a></sup>
-use odd sources prime to three. Their minimum <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex29end-2b7f8f4ed0" data-tex="E_h">E_h</span> is a
-function of the target modulo <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex30end-c1044121fb" data-tex="3^{h+1}">3^{h+1}</span>. Their proof of
-<a href="results.html#r-inverse-min">existence within <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex31end-6a70026463" data-tex="4h">4h</span> steps</a>
-changes an inverse exponent <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex32end-d59c13bdd7" data-tex="a">a</span> to <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex33end-a043953cd9" data-tex="a+2">a+2</span> when necessary,
-replacing the source <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex34end-5f10a04d7b" data-tex="x">x</span> by <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex35end-fc157f6e78" data-tex="4x+1">4x+1</span>. We use the same argument.</p>
+use odd sources prime to three. Their minimum <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x34end-2e786e1b03" data-tex="E_h">E_h</span> is a
+function of the target modulo <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x35end-f602417842" data-tex="3^{h+1}">3^{h+1}</span>. Their proof of
+<a href="results.html#r-inverse-min">existence within <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x36end-f953fdfb7f" data-tex="4h">4h</span> steps</a>
+changes an inverse exponent <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x37end-fc3a9edb59" data-tex="a">a</span> to <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x38end-c8294843ec" data-tex="a+2">a+2</span> when necessary,
+replacing the source <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x39end-34cbbd063c" data-tex="x">x</span> by <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x40end-336608a616" data-tex="4x+1">4x+1</span>. We use the same argument.</p>
 <p>With that restriction on the ancestor we also study the
-costs <strong>above</strong> <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex36end-f70c425f2e" data-tex="E_h">E_h</span>. For <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex37end-060b0f3ee7" data-tex="h\ge3">h\ge3</span> the <a href="results.html#r-unit-window">six-step theorem</a>
-guarantees every cost from <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex38end-e2a9fe6310" data-tex="E_h+6">E_h+6</span> onwards and even from
+costs <strong>above</strong> <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x41end-176a593eb6" data-tex="E_h">E_h</span>. For <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x42end-25e4d1fb0a" data-tex="h\ge3">h\ge3</span> the <a href="results.html#r-unit-window">six-step theorem</a>
+guarantees every cost from <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x43end-2a384aa02b" data-tex="E_h+6">E_h+6</span> onwards and even from
 six past the unrestricted minimum. The <a href="results.html#r-last-gap">last gap</a>
-at <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex39end-d81091b161" data-tex="E_h+5">E_h+5</span> occurs in exactly two classes modulo <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex40end-4ac50fd0ba" data-tex="3^{h+1}">3^{h+1}</span>.</p>
+at <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x44end-bfd52f6c6d" data-tex="E_h+5">E_h+5</span> occurs in exactly two classes modulo <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x45end-b93ec63e5a" data-tex="3^{h+1}">3^{h+1}</span>.</p>
 <p><a href="Chapter18.html">Chapter 18</a> also considers <strong>all odd
 sources</strong>, allowing multiples of three. For this version
-the target modulo <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex41end-9bd9862346" data-tex="3^h">3^h</span> suffices. The <a href="results.html#r-odd-times">two-gap theorem</a>
+the target modulo <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x46end-b90786d19d" data-tex="3^h">3^h</span> suffices. The <a href="results.html#r-odd-times">two-gap theorem</a>
 decides which exact costs can occur after the minimum.
 <a href="results.html#r-cost-clock">Grouping the steps</a> proves
 the correspondence with total divisions in the Syracuse
@@ -669,19 +681,19 @@ keep the original high bits of a start while delaying its arrival.</p>
 <p>There is a further local condition in <a href="results.html#r-peak-rate">Chapter 15</a>.
 The word count from <a href="https://doi.org/10.4064/aa-30-3-241-252">the parity bijection</a><sup><a href="#ref-terras1976" title="A stopping time problem on the positive integers">157</a></sup>
 has the binary entropy rate at any fixed rise frequency. At
-frequency <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex42end-b1d7f40f13" data-tex="9/10">9/10</span>, the fixed-count result using <a href="https://doi.org/10.5281/zenodo.23268832">Leen</a><sup><a href="#ref-leen2026tilted" title="Tilted 3-adic Syracuse laws: Absolute continuity, dimension and the limits of L2">93</a></sup>
+frequency <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x47end-a7c0232073" data-tex="9/10">9/10</span>, the fixed-count result using <a href="https://doi.org/10.5281/zenodo.23268832">Leen</a><sup><a href="#ref-leen2026tilted" title="Tilted 3-adic Syracuse laws: Absolute continuity, dimension and the limits of L2">93</a></sup>
 gives that rate for distinct endpoint residues. Now require a
 witness whose height exceeds any fixed multiple of <strong>every</strong> height
-in a fixed neighborhood of starts. In a band of width <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex43end-71a8894826" data-tex="O(\sqrt t)">O(\sqrt t)</span>
-on the logarithmic scale around <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex44end-a964695d51" data-tex="3^{9t/10}">3^{9t/10}</span>, the rate for distinct
-heights still equals <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex45end-41f36d70ec" data-tex="\log 10-(9/10)\log 9">\log 10-(9/10)\log 9</span>. The proof uses
+in a fixed neighborhood of starts. In a band of width <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x48end-4897a04635" data-tex="O(\sqrt t)">O(\sqrt t)</span>
+on the logarithmic scale around <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x49end-4b3d08ac93" data-tex="3^{9t/10}">3^{9t/10}</span>, the rate for distinct
+heights still equals <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x50end-1023ca3735" data-tex="\log 10-(9/10)\log 9">\log 10-(9/10)\log 9</span>. The proof uses
 <a href="results.html#r-peak-mass">squares</a> and a <a href="results.html#r-peak-tags">bound on multiplicity</a>
 on a retained set of words. It does not assume the entropy theorem.</p>
 <p>The <a href="results.html#r-many-wide">high band at a single deadline</a>
 uses a different consequence of the parity count
 (<a href="https://doi.org/10.4064/aa-30-3-241-252">Terras</a><sup><a href="#ref-terras1976" title="A stopping time problem on the positive integers">157</a></sup>, <a href="https://doi.org/10.1016/0001-8708(77)90087-1">Everett</a><sup><a href="#ref-everett1977" title="Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2">51</a></sup>).
-Above <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex46end-b2134b8e54" data-tex="3^{t-d}">3^{t-d}</span> at time <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex47end-89ba4d63db" data-tex="t">t</span> in the <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex48end-eae6886dab" data-tex="(t+1)">(t+1)</span>-bit band, at most
-<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex49end-f435a1755c" data-tex="d">d</span> inputs were even. Reserving room for two long climbs
+Above <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x51end-17c854ae2d" data-tex="3^{t-d}">3^{t-d}</span> at time <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x52end-448adf7066" data-tex="t">t</span> in the <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x53end-a08156a225" data-tex="(t+1)">(t+1)</span>-bit band, at most
+<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x54end-317c2a2eba" data-tex="d">d</span> inputs were even. Reserving room for two long climbs
 then gives a <a href="results.html#r-growing-share">proportion approaching one</a>
 with unique, isolated heights for certain growing parameters.
 This regime has far fewer falls than the entropy example above.</p>
@@ -728,8 +740,8 @@ the resulting integer heights in a single column. A limit for
 each fixed fall count alone gives no uniformity for a changing
 threshold.</p>
 <h4 data-toc="true" id="heading-lit-inverse-which-heights-have-an-odd-witness-3c2e79ff1b">Which heights have an odd witness?</h4>
-<p>At <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex50end-a67b27d040" data-tex="t\ge1">t\ge1</span>, <a href="https://doi.org/10.1016/0001-8708(77)90087-1">the parity bijection</a><sup><a href="#ref-everett1977" title="Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2">51</a></sup> leaves
-<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex51end-d8bd727606" data-tex="2^{t-1}">2^{t-1}</span> words when the first letter must be a rise. How
+<p>At <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x55end-1819816a6d" data-tex="t\ge1">t\ge1</span>, <a href="https://doi.org/10.1016/0001-8708(77)90087-1">the parity bijection</a><sup><a href="#ref-everett1977" title="Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2">51</a></sup> leaves
+<span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x56end-0893bb06de" data-tex="2^{t-1}">2^{t-1}</span> words when the first letter must be a rise. How
 many <strong>different heights</strong> are lost? <a href="results.html#r-six-exceptions">Six at most</a>,
 with an exact formula in every noninitial aligned block.
 <a href="results.html#r-odd-copy">Replacing the starting number</a>
@@ -738,7 +750,7 @@ Compare <a href="https://arxiv.org/abs/1204.3904v2">Monks et al.</a><sup><a href
 orbits must visit particular sets. Our partners need not
 be smaller and a visit to either one by the other trajectory
 is unnecessary.</p>
-<p>Below <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath389aa7f07d19c68ex52end-b2ddbdfc2b" data-tex="2^t">2^t</span>, <a href="results.html#r-three-exceptions">only three positive heights</a>
+<p>Below <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmathf77ada8054b36dd1x57end-c542e7528f" data-tex="2^t">2^t</span>, <a href="results.html#r-three-exceptions">only three positive heights</a>
 disappear from step five on. A <a href="results.html#r-force-four">test on the last four steps</a>
 decides which missing heights with one rise count can be
 supplied by paths with more rises. This is one reason for

@@ -65,11 +65,26 @@ concerns possible smaller initial representatives and
 is outside Lean. Receipts cover 1,292 core and 1,937
 analysis queries.
 
-**Next.** Compare the result with odd valuation words
-in [167, Propositions 5–6](https://rstation.ai/problems/collatz/papers/167/v1).
-Keep the visiting arm's odd count bounded and allow its
-duration to vary freely. Then return to a whole escaping
-component. Follow the [three questions](#keep-the-three-questions-together)
+## 15 December 2026 · One odd cylinder at a time
+
+In [Chapter 26](lean/book/Chapter26.html), let a visitor
+use as much time as it wants with no more odd inputs.
+[Only the first member](guide/odd_visitors.md) of an
+eventual winning class needs a separate check. The
+[exceptional mass](research_report/odd_visitors.md#the-mass-of-exceptional-cylinders)
+is $o(2^{-h})$ at odd depth $h$. This improves the
+estimate in [167, Proposition 6](https://rstation.ai/problems/collatz/papers/167/v1).
+Lean proves the equivalence with the odd map, the power
+gap, the finite weighted count and its limit. Receipts
+cover 1,352 core and 1,964 Mathlib queries.
+
+**Next.** Can we localize the source further by charging
+the correction to the actual winning multiplier? This
+could replace the exponential factor of Proposition 5 by
+a polynomial. Keep explicit any external logarithm bound.
+Then return to a whole escaping component. Which bit
+bands would have to contain a permanent winner? Follow
+the [three questions](#keep-the-three-questions-together)
 separately. No repeated refinement of one constant is in progress.
 
 ## 14 December 2026 · Closing review of PR #73

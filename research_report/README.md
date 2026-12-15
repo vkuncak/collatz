@@ -47,6 +47,12 @@ $4/3$ and $10/9$ at floors $2^{32}$, $2^{63}$ and
 $2^{96}$ respectively. At all budgets the two running
 maxima agree for $k\ge64$ at the corresponding deadlines.
 
+[The whole bound](global_residue.md) reaches all
+distinct inputs greater than 1. The error factor is
+below $e$, including at the first visit to 1 if there
+is one. With this refinement the OR identity below
+covers **every** binary column.
+
 ## A separate question about overflow
 
 In the [unsigned loop](machine_words.md) a remainder replaces

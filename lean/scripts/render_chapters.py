@@ -182,7 +182,7 @@ def render(dest: Path) -> None:
     modules = [module for _, group in loaded for module in group]
     expected = Counter(p.relative_to(ROOT).as_posix() for p in (ROOT / "Collatz").rglob("*.lean"))
     # Standalone precompiled libraries in lakefile.toml.
-    expected.update(["PrefixScan.lean", "WrapScan.lean", "DigitScan.lean"])
+    expected.update(["PrefixScan.lean", "WrapScan.lean", "DigitScan.lean", "ResidueScan.lean"])
     actual = Counter(m.path for m in modules)
     if not chapters or expected != actual:
         raise reader.RenderError(f"Module coverage mismatch. Missing {expected-actual}, excess {actual-expected}")

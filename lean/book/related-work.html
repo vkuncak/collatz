@@ -128,9 +128,9 @@ bits of its trajectory. Applying <span class="math-inline" data-math-id="math-li
 happens when we instead <strong>iterate the inverse coding permutation</strong>
 modulo <span class="math-inline" data-math-id="math-lit-parity-jechprotectedmathc706faa28cad6301x13end-d6ab402002" data-tex="2^n">2^n</span>. Their theorem about cycles doubling in length concerns
 that permutation. Its doubling conclusion cannot be applied directly to a cycle of <span class="math-inline" data-math-id="math-lit-parity-jechprotectedmathc706faa28cad6301x14end-a4090ec3d6" data-tex="T">T</span>.</p></section>
-<section class="topic" id="lit-machine"><h2><a href="#lit-machine">What happens if the numerator overflows?</a></h2><p><a href="Chapter01A.html">Chapter 1A</a> studies unsigned <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x0end-0a63509b8d" data-tex="w">w</span>-bit
+<section class="topic" id="lit-machine"><h2><a href="#lit-machine">What happens if the numerator overflows?</a></h2><p><a href="Chapter01A.html">Chapter 1A</a> studies unsigned <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx0end-950c07c314" data-tex="w">w</span>-bit
 arithmetic (<code><a href="Chapter01A.html#decl-Collatz.Wrap.step" data-lemma="Collatz.Wrap.step">Wrap.step</a></code>). Its first division puts the state
-below <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x1end-5c73a05e67" data-tex="L=2^{w-1}">L=2^{w-1}</span>, where the rule is <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x2end-30ea967d0b" data-tex="x\mapsto T(x)\bmod L">x\mapsto T(x)\bmod L</span>
+below <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx1end-1c924d6cf9" data-tex="L=2^{w-1}">L=2^{w-1}</span>, where the rule is <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx2end-1e5a8a728b" data-tex="x\mapsto T(x)\bmod L">x\mapsto T(x)\bmod L</span>
 using the least <strong>nonnegative</strong> remainder.</p>
 <ul>
 <li><a href="https://math.stackexchange.com/q/3203317">Bannis</a><sup><a href="#ref-bannis2019bits" title="Cycles in bit-limited verson of Collatz map">2</a></sup> asked this question in 2019
@@ -148,16 +148,16 @@ using the least <strong>nonnegative</strong> remainder.</p>
   odd number can leave the search before a repeat is detected.
   The Lean proof checks a <strong>strict</strong> drop (<code><a href="Chapter01A.html#decl-Collatz.Wrap.descent32" data-lemma="Collatz.Wrap.descent32">Wrap.descent32</a></code>).</li>
 <li><a href="https://ijmaa.in/index.php/ijmaa/article/view/971">Kannan and Ganesa Moorthy</a><sup><a href="#ref-kannan2016modulo" title="Collatz Conjecture for Modulo an Integer">168</a></sup> use
-  <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x3end-7fb954a401" data-tex="1,\ldots,m">1,\ldots,m</span> and study short parity patterns giving returns
-  (Theorems 2.15 and 3.9). For <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x4end-d35b9bc968" data-tex="m=L">m=L</span> their transitions agree
+  <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx3end-eae8fc7763" data-tex="1,\ldots,m">1,\ldots,m</span> and study short parity patterns giving returns
+  (Theorems 2.15 and 3.9). For <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx4end-fa27df15d1" data-tex="m=L">m=L</span> their transitions agree
   with ours up to the first zero remainder, which they represent
-  by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x5end-48183c3ea7" data-tex="m">m</span>. This distinction matters for exits.</li>
+  by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx5end-cbee9f3a82" data-tex="m">m</span>. This distinction matters for exits.</li>
 <li><a href="https://arxiv.org/abs/1209.3495">Laarhoven and de Weger, Theorem 2.1</a><sup><a href="#ref-laarhovendew2013" title="The Collatz conjecture and De Bruijn graphs">86</a></sup>
-  identify the graph on residues modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x6end-695d7962a5" data-tex="2^w">2^w</span> with a binary
+  identify the graph on residues modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx6end-d74af7a847" data-tex="2^w">2^w</span> with a binary
   de Bruijn graph. <a href="https://arxiv.org/abs/2601.15463">Karras and de Weger, Definition 2</a><sup><a href="#ref-karras2026graphs" title="Determinants of modular Collatz graphs and variants">1</a></sup>
   use the same convention for general moduli. A transition
   is allowed if <strong>some</strong> representative takes it. At a power
-  of two the two successors differ by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x7end-34702a2711" data-tex="L">L</span>. Keeping just the
+  of two the two successors differ by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx7end-2e2c2f962a" data-tex="L">L</span>. Keeping just the
   lower-half vertices selects the unsigned loop after its first
   step. This also connects the problem to the graph criteria
   of <a href="https://arxiv.org/abs/1204.3904v2">Monks et al., §6</a><sup><a href="#ref-Monks2012" title="Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph">125</a></sup>.</li>
@@ -178,8 +178,8 @@ Each final carry is checked to be zero. Keeping that
 carry as an extra observable is useful when testing an
 implementation against exact arithmetic.</p>
 <h4 data-toc="true" id="heading-lit-machine-from-a-machine-back-to-an-exact-orbit-71b08f75ba">From a machine back to an exact orbit</h4>
-<p>If we remove every vertex with bit <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x8end-dc4975d548" data-tex="b">b</span> set from the exact
-graph modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x9end-1b2ca9ca31" data-tex="2^{b+1}">2^{b+1}</span>, each remaining vertex has just one
+<p>If we remove every vertex with bit <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx8end-22b038a204" data-tex="b">b</span> set from the exact
+graph modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx9end-d31b93f054" data-tex="2^{b+1}">2^{b+1}</span>, each remaining vertex has just one
 permitted successor. <a href="https://arxiv.org/abs/1204.3904v2">Monks et al., Proposition 6.5</a><sup><a href="#ref-Monks2012" title="Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph">125</a></sup>
 use the fraction of odd steps on simple cycles to prove
 qualitative visit criteria. <a href="https://doi.org/10.5281/zenodo.23081448">Nashida, Lemma 2.4 and Theorem 4.1</a><sup><a href="#ref-nashida2026finite" title="Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps">72</a></sup>
@@ -209,27 +209,31 @@ prescribe arbitrary readings of a single bit, generalizing
 ordinary <a href="https://doi.org/10.4153/CJM-1996-060-x">parity coding</a><sup><a href="#ref-bernstein1996" title="The 3x+1 conjugacy map">21</a></sup>. Applying
 the sign test also gives <a href="results.html#r-digit-63">a deadline</a>
 for <strong>exact</strong> starts above the 63rd place value, including
-the endpoint <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x10end-60a15afbba" data-tex="2^{63}">2^{63}</span>. This application uses no unproved
+the endpoint <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx10end-c1280bbe26" data-tex="2^{63}">2^{63}</span>. This application uses no unproved
 bound on the length of a cycle.</p>
 <p>The <a href="results.html#r-overflow-count">estimate per overflow</a>
 uses the <a href="results.html#r-score-arc">score estimate</a> once
 between consecutive wraps. It implies a
 <a href="results.html#r-wide-solid">bitwise OR constraint</a> on
 exact trajectories. No classification of the possible
-machine periods enters either result.</p>
+machine periods enters either result.
+<a href="Chapter55.html">Chapter 55</a> now proves the
+<a href="results.html#r-all-widths">sign condition at every width</a>.
+Consequently the OR identity covers <a href="results.html#r-allbits">all columns</a>,
+including on a single lap of any positive exact cycle.</p>
 <p><a href="https://doi.org/10.31219/osf.io/94ncm_v1">Kiemes, §§3 and 7</a><sup><a href="#ref-kiemes2025" title="Bit-Position Dynamics and a Lower Bound for Collatz Cycle Length">77</a></sup> follows the moving
 leading and trailing positions on an odd-step encoding.
 Here we ask about a <strong>fixed</strong> digit on the shortcut clock.
 We do not use the period estimate in that preprint.
 In its equations (26)–(28) the approximation of a power
-of two by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmathaf3797399fae1163x11end-f040b13588" data-tex="3^i">3^i</span> would need a one-sided bound to justify
+of two by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath155dc8615f93852dx11end-c50a3f75f8" data-tex="3^i">3^i</span> would need a one-sided bound to justify
 the next inequality.</p></section>
 <section class="topic" id="lit-growth"><h2><a href="#lit-growth">Which maximum are we trying to improve?</a></h2><p><a href="https://doi.org/10.1090/S0025-5718-99-01031-5">Oliveira e Silva</a><sup><a href="#ref-oliveira1999" title="Maximum excursion and stopping time record-holders for the 3x+1 problem: Computational results">132</a></sup> studies record holders.
 <a href="https://arxiv.org/abs/0910.1944">Kontorovich and Lagarias, Definitions 2.6–2.7</a><sup><a href="#ref-arxiv0910.1944" title="Stochastic Models for the 3x+1 and 5x+1 Problems">81</a></sup>
 let the time vary for one input. Write that maximum excursion as
-<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x0end-5bb37cba3c" data-tex="H(x)=\sup_{t\ge0}T^t(x)">H(x)=\sup_{t\ge0}T^t(x)</span>, allowing infinity. We also hold time
-fixed and let the start vary over <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x1end-c00c8627ed" data-tex="k">k</span>-bit integers (<code><a href="Chapter01.html#decl-Collatz.WordGrowth.M" data-lemma="Collatz.WordGrowth.M">WordGrowth.M</a></code>).
-At <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x2end-85ce92501a" data-tex="k=5">k=5</span>, <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x3end-c9b7de6716" data-tex="31">31</span> wins at time five, but <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x4end-bdf8e8047e" data-tex="27">27</span> beats it at time eight.
+<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x0end-0e686d777e" data-tex="H(x)=\sup_{t\ge0}T^t(x)">H(x)=\sup_{t\ge0}T^t(x)</span>, allowing infinity. We also hold time
+fixed and let the start vary over <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x1end-33c2c8db1b" data-tex="k">k</span>-bit integers (<code><a href="Chapter01.html#decl-Collatz.WordGrowth.M" data-lemma="Collatz.WordGrowth.M">WordGrowth.M</a></code>).
+At <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x2end-48f4e5d6d6" data-tex="k=5">k=5</span>, <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x3end-3dc74102ca" data-tex="31">31</span> wins at time five, but <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x4end-9dbf7aff45" data-tex="27">27</span> beats it at time eight.
 <a href="results.html#r-fixed-time">Chapter 1</a> explains the exact connection.</p>
 <p>We also ask how well the inverse multiplier profile detects
 records when the last starting row is the record holder.
@@ -239,15 +243,15 @@ is the end of a pure climb from the top of a binary band.
 Our <a href="results.html#r-rare-records">coordinated climbs</a> rule out even
 that possibility for a density-one set of bit lengths. This concerns
 detection of records, leaving their frequency open.</p>
-<p>Starting from <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x5end-cc1b8770bf" data-tex="2^k-1">2^k-1</span>, all <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x6end-01853fad73" data-tex="k">k</span> inputs are odd. The last output
-<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x7end-e0f6e30edb" data-tex="3^k-1">3^k-1</span> is even. This accounts for the extra step relative to
+<p>Starting from <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x5end-7ef1cfb210" data-tex="2^k-1">2^k-1</span>, all <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x6end-3273a453a1" data-tex="k">k</span> inputs are odd. The last output
+<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x7end-5f2860d36f" data-tex="3^k-1">3^k-1</span> is even. This accounts for the extra step relative to
 the pure odd-to-odd convention in <a href="https://doi.org/10.5281/zenodo.20006877">Helmdach, §3</a><sup><a href="#ref-zen20006877" title="Mersenne numbers generate maximal pure growth chains in the Collatz process">66</a></sup>.
 The shift by one gives the <a href="results.html#r-sharp">sharp bound in time</a>.
 The additional project result is a <a href="results.html#r-cut">test for later times</a>
 in terms of the number of even inputs. <a href="results.html#r-coverage">Coordinating the climbs</a>
-then gives an increasing gain over <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x8end-448bb89cba" data-tex="x^{\log_2 3}">x^{\log_2 3}</span> at almost all bit lengths.</p>
+then gives an increasing gain over <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x8end-3609849bab" data-tex="x^{\log_2 3}">x^{\log_2 3}</span> at almost all bit lengths.</p>
 <p><a href="https://doi.org/10.1007/s11227-025-07337-0">Bařina</a><sup><a href="#ref-barina2025" title="Improved verification limit for the convergence of the Collatz conjecture">17</a></sup> batches a run of odd steps using the factors
-of two in <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x9end-b8eee5c791" data-tex="x+1">x+1</span>, then batches the following halvings. See the
+of two in <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x9end-660183c075" data-tex="x+1">x+1</span>, then batches the following halvings. See the
 <a href="statements.html#note-N12">algorithm comparison</a>. Our <a href="results.html#r-fall-clock">fall clock</a>
 counts just <strong>one</strong> halving after such a run so that every tick has
 the same cost in falls. The arithmetic for the run is familiar.
@@ -311,8 +315,8 @@ Pairing its start with a negative trajectory (compare
 active prefixes necessary, even without assuming agreement of
 all coefficient and actual stopping times. A <a href="results.html#r-record-filter">second test</a>
 uses the time remaining to beat a known height.</p>
-<p>At length <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x10end-dc570ec6b5" data-tex="d">d</span> this selects a subset of the starts from <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x11end-6e9945d64a" data-tex="2^d">2^d</span>
-through <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x12end-86a2ada705" data-tex="2^{d+1}-1">2^{d+1}-1</span>. For late deadlines we prove that the list
+<p>At length <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x10end-eab781edd8" data-tex="d">d</span> this selects a subset of the starts from <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x11end-e557372253" data-tex="2^d">2^d</span>
+through <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x12end-e8eede4cca" data-tex="2^{d+1}-1">2^{d+1}-1</span>. For late deadlines we prove that the list
 is exactly the set where <a href="results.html#r-record-tree">the modified map</a>
 changes its rule. One <a href="results.html#r-maximum-64">native verification</a>
 finds the largest value through step 73 for 64-bit starts.
@@ -327,13 +331,13 @@ controls the highest state <strong>in between</strong>. The equality case uses t
 classical order of two modulo powers of three. Counting mistakes at
 the best cut distinguishes near equality from a large loss.</p>
 <p><a href="https://www.ericr.nl/wondrous/#part3">Roosendaal</a><sup><a href="#ref-roosendaalResidue" title="On the 3x + 1 Problem. Delay and Residue">149</a></sup> calls the product of the extra
-odd factors <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x13end-c83d597503" data-tex="1+1/(3x)">1+1/(3x)</span> before the first visit to 1 the <strong>residue</strong>.
+odd factors <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x13end-3ea33ece8d" data-tex="1+1/(3x)">1+1/(3x)</span> before the first visit to 1 the <strong>residue</strong>.
 The ratio of the upper and lower <a href="results.html#r-weighted-peak">weighted predictions</a>
 for the peak is just this residue. Our estimates also apply at earlier
 endpoints with the product stopped there.
 His ordinary delay equals our shortcut time plus the number of rises.
 His <a href="https://www.ericr.nl/wondrous/delrecs.html">delay records</a><sup><a href="#ref-roosendaalDelay" title="3x+1 Delay Records">146</a></sup> are used by <a href="https://arxiv.org/abs/2502.00948v5">Rozier and Terracol, proof of Theorem 5.3</a><sup><a href="#ref-rozierterracol2026" title="Paradoxical behavior in Collatz sequences">150</a></sup>.
-The ordinary delay of 2456 at a confirmed record above <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x14end-d29587d870" data-tex="2^{64}">2^{64}</span>
+The ordinary delay of 2456 at a confirmed record above <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x14end-490750c120" data-tex="2^{64}">2^{64}</span>
 implies a bound for every smaller start. Replaying that start
 alone could never verify its status as a record.</p>
 <p><a href="https://doi.org/10.5281/zenodo.24989605">Nadir, §6 and Corollary 7.1</a><sup><a href="#ref-nadir2026" title="A 2-Adic Shadow Reformulation of the Collatz Map and an Unconditional Resolution of the Weak Residue Conjecture">130</a></sup> bounds the high part
@@ -346,29 +350,39 @@ it gives <a href="statements.html#note-N101">a residue below four thirds</a>.
 This threshold also occurs in his Theorem 4.3.
 His Theorem 6.5 and Table 1 give separate estimates on
 distinct odd Syracuse inputs above six floors from
-<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x15end-c8c961ebb2" data-tex="2^{60}">2^{60}</span> through <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x16end-e20ac31a6b" data-tex="2^{71}">2^{71}</span>. In particular his table
-gives a factor at most <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x17end-337aaf452b" data-tex="1.05693302">1.05693302</span> above <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x18end-d179b7e3e8" data-tex="2^{64}">2^{64}</span>.
+<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x15end-afd46d8570" data-tex="2^{60}">2^{60}</span> through <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x16end-fa4b329f0f" data-tex="2^{71}">2^{71}</span>. In particular his table
+gives a factor at most <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x17end-f6dfed809c" data-tex="1.05693302">1.05693302</span> above <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x18end-bb3502e4a4" data-tex="2^{64}">2^{64}</span>.
 We do not use the numerical table in the Lean proof. The stronger
 claim that the largest residue occurs at 993 remains open here.</p>
 <p><a href="Chapter54.html">Chapter 54</a> uses the same idea of paying
 for blocks from an inverse potential. The exceptional words
-are now counted by the score <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x19end-75f5f72df8" data-tex="5h-3t">5h-3t</span> on their prefixes.
+are now counted by the score <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x19end-ada828afe7" data-tex="5h-3t">5h-3t</span> on their prefixes.
 A <a href="results.html#r-score-tree">single recursion</a> bounds the
 cost at all later depths. On exact paths of distinct inputs
 the <a href="results.html#r-score-arc">resulting estimates</a> start
-at <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x20end-c38bea5037" data-tex="2^{32}">2^{32}</span>. The factor <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x21end-8a0b467911" data-tex="4/3">4/3</span> in this calculation applies
-above <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x22end-bcd1e7da9c" data-tex="2^{63}">2^{63}</span> and makes no assertion about the remaining
+at <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x20end-425f9fd002" data-tex="2^{32}">2^{32}</span>. The factor <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x21end-20355cacea" data-tex="4/3">4/3</span> in this calculation applies
+above <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x22end-12a6c65397" data-tex="2^{63}">2^{63}</span> and makes no assertion about the remaining
 path below that floor. It gives a
 <a href="results.html#r-score-clocks">comparison of records and fall counts</a>
 for the entire band of 64-bit starts at every time.</p>
+<p><a href="results.html#r-global-correction">The whole-path bound</a>
+in Chapter 55 revisits the finite part in Corollary 7.1
+of <a href="https://doi.org/10.5281/zenodo.24989605">Nadir</a><sup><a href="#ref-nadir2026" title="A 2-Adic Shadow Reformulation of the Collatz Map and an Unconditional Resolution of the Weak Residue Conjecture">130</a></sup>. For a simple path before 1
+it gives <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x23end-0441955d43" data-tex="R_t&lt;e">R_t&lt;e</span>. The proof combines a restriction modulo
+three on the high path, a first-drop deadline through
+<span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x24end-688f3b242f" data-tex="2^{32}">2^{32}</span> and a rounded reciprocal sum through <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x25end-49f5d237a7" data-tex="2^{20}">2^{20}</span>.
+The last two are compiled Lean checks on exact arithmetic.
+<a href="results.html#r-residue-payment">The rounded maximum</a>
+at 993 is a finite check of a different quantity from
+the exact product in Roosendaal's conjecture.</p>
 <p>Our <a href="results.html#r-terminal-order">ordering theorem</a> takes the
 four-thirds bound as a premise. It recovers the longest stopping
 time from the latest time two entries before the first compressed
 column of ones. The <a href="results.html#r-two-entries">common winner test</a>
 and <a href="results.html#r-clock-examples">counterexample in a shifted interval</a>
 use neither the reported record nor a residue hypothesis.</p>
-<p class="open-question"><strong>Open question</strong> Do some unbounded starts reach <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x23end-d577257858" data-tex="x^{1.585+\epsilon}">x^{1.585+\epsilon}</span>
-for a fixed <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathd5758cf81bafea24x24end-6a82fb3730" data-tex="\epsilon&gt;0">\epsilon&gt;0</span>? Exponent 2 in the repeated random walk model
+<p class="open-question"><strong>Open question</strong> Do some unbounded starts reach <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x26end-a2b9ff0e9d" data-tex="x^{1.585+\epsilon}">x^{1.585+\epsilon}</span>
+for a fixed <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmathe7db3b6d71f4a5b6x27end-11f7528537" data-tex="\epsilon&gt;0">\epsilon&gt;0</span>? Exponent 2 in the repeated random walk model
 of Kontorovich and Lagarias is a theorem for that model. Their
 corresponding statement for the integers is Conjecture 4.2.</p></section>
 <section class="topic" id="lit-visits"><h2><a href="#lit-visits">How can a sparse set meet every possible exception?</a></h2><p><a href="https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf">Monks</a><sup><a href="#ref-monks2006" title="The sufficiency of arithmetic progressions for the 3x+1 conjecture">124</a></sup> studies sets on which convergence suffices.

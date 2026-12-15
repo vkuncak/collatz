@@ -201,3 +201,7 @@ The prefix score already appeared in this project. The
 new use is to control the entire correction, including
 a computable bound on the total weight of the exceptional
 inputs with no maximum imposed on their bit lengths.
+
+See [the full bound before one](global_residue.md) for an
+application of the score with a restriction modulo three.
+It handles low inputs with two further compiled calculations.

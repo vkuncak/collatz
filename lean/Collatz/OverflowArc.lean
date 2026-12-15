@@ -30,6 +30,10 @@ $2^{32}$ is below $2^{62}$. Any visit to that initial
 interval would prevent the crossing. Thus the piece has
 [correction below $e$](results.html#r-score-arc), which
 suffices since $e<30/11$ (`Overflow.calibrated`).
+For other widths, [Chapter 55](Chapter55.html) proves
+the same hypothesis using an additional computation
+through $2^{20}$. Thus the following estimates hold for
+**every** width.
 -/
 
 namespace Collatz.Overflow

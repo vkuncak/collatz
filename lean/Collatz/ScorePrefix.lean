@@ -27,7 +27,8 @@ Between successive wraps its steps are exact. A bound on
 **any one such piece**, independent of the maximum, lets
 us compare its entire accumulated error with the effect
 of just one wrap. In this chapter the map is always
-the exact shortcut (`T`).
+the exact shortcut (`T`). [Chapter 55](Chapter55.html)
+will show how to remove the size threshold.
 
 The score calculation below belongs to the core Lean
 development. The proof using sums and logarithms is in

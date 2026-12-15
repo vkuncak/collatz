@@ -1,0 +1,30 @@
+{
+  "chapter": 55,
+  "title": "From the error before one to every binary digit",
+  "subtitle": "A bound on the whole correction for paths of distinct inputs above one. It gives a test at any word width and an identity for the bitwise OR of an exact orbit.",
+  "modules": [
+    {
+      "path": "Collatz/ResidueDrop.lean",
+      "title": "A quantitative first drop"
+    },
+    {
+      "path": "ResidueScan.lean",
+      "title": "Rounding a sum upward"
+    },
+    {
+      "path": "Collatz/ResidueBase.lean",
+      "title": "What the calculation certifies"
+    },
+    {
+      "path": "Collatz/ResidueNative.lean",
+      "title": "Finishing the low part"
+    },
+    {
+      "path": "Collatz/ResidueConsequences.lean",
+      "title": "From a missing class to a full row of ones"
+    }
+  ],
+  "expected_exercises": [
+    "55.1"
+  ]
+}

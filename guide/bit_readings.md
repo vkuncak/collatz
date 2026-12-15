@@ -64,3 +64,7 @@ For a lower column, if $x>2^{b+1}$ use $k=x-2^{b+1}$
 in the deadline. This gives a visit by step $x$.
 The [formal proof](../lean/Collatz/OverflowBits.lean)
 also handles equality and the bit already set at time zero.
+
+[The next step](global_residue.md) establishes the sign
+test at **every** width. The OR therefore has no gaps at
+all. A single lap suffices on a cycle.

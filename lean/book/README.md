@@ -79,6 +79,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 52](Chapter52.html) counts the times bit 31 must be set on a hypothetical counterexample and gives a bounded first-hit search.
 [Chapter 53](Chapter53.html) constructs exact lifts of finite traces, detects repetitions from one column and proves a deadline for bit 63.
 [Chapter 54](Chapter54.html) charges the correction to a score on binary words and applies it to records from 64-bit starts.
+[Chapter 55](Chapter55.html) removes the size threshold from the correction estimate on distinct inputs above one. The application detects every binary digit.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -137,6 +138,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [52](Chapter52.html) | How often must a particular bit be set? | [DigitLedger](../Collatz/DigitLedger.lean), [DigitCharge](../Collatz/DigitCharge.lean), [DigitGain](../Collatz/DigitGain.lean), [DigitDensity](../Collatz/DigitDensity.lean), [DigitGate](../Collatz/DigitGate.lean), [DigitScan](../DigitScan.lean), [DigitTests](../Collatz/DigitTests.lean), [DigitCap](../Collatz/DigitCap.lean), [DigitNative](../Collatz/DigitNative.lean) |
 | [53](Chapter53.html) | What can one binary digit reveal? | [DigitReading](../Collatz/DigitReading.lean), [DigitShadow](../Collatz/DigitShadow.lean), [DigitStream](../Collatz/DigitStream.lean), [DigitCycle](../Collatz/DigitCycle.lean), [DigitSpan](../Collatz/DigitSpan.lean), [DigitTrace](../Collatz/DigitTrace.lean), [DigitExamples](../Collatz/DigitExamples.lean), [OverflowSign](../Collatz/OverflowSign.lean), [OverflowBits](../Collatz/OverflowBits.lean) |
 | [54](Chapter54.html) | How much can the added ones change a path? | [ScorePrefix](../Collatz/ScorePrefix.lean), [ScoreTree](../Collatz/ScoreTree.lean), [ScoreClocks](../Collatz/ScoreClocks.lean), [ScoreSource](../Collatz/ScoreSource.lean) |
+| [55](Chapter55.html) | From the error before one to every binary digit | [ResidueDrop](../Collatz/ResidueDrop.lean), [ResidueScan](../ResidueScan.lean), [ResidueBase](../Collatz/ResidueBase.lean), [ResidueNative](../Collatz/ResidueNative.lean), [ResidueConsequences](../Collatz/ResidueConsequences.lean) |
 
 ### Reading path for cycle bounds
 

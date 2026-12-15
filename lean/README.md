@@ -1448,3 +1448,21 @@ only `Overflow.calibrated` uses the compiled exact height check.
 lake build Collatz.OverflowBits
 lake env lean CheckOverflow.lean | diff -u overflow_verification.txt -
 ```
+
+## All binary positions
+
+[ResidueDrop](Collatz/ResidueDrop.lean) extracts a quantitative
+drop from the compiled check through $2^{32}$.
+[ResidueScan](ResidueScan.lean) computes a rounded budget,
+[ResidueBase](Collatz/ResidueBase.lean) proves its correctness
+and [ResidueNative](Collatz/ResidueNative.lean) includes the
+compiled check through $2^{20}$.
+[ResidueConsequences](Collatz/ResidueConsequences.lean)
+takes the resulting error bound as a premise. Its discharge
+is in [AllWidths](../lean-mathlib/CollatzAnalysis/AllWidths.lean).
+See the [14 core queries](residue_verification.txt).
+
+```sh
+lake build Collatz.ResidueDrop Collatz.ResidueNative Collatz.ResidueConsequences
+lake env lean CheckResidue.lean | diff -u residue_verification.txt -
+```

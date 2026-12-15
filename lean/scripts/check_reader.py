@@ -246,7 +246,7 @@ def main():
             raise ValueError(f"{row['id']}: missing links {expected-actual}, extra {actual-expected}")
     expected = Counter(p.relative_to(ROOT).as_posix() for p in (ROOT / "Collatz").rglob("*.lean"))
     # Standalone precompiled libraries in lakefile.toml.
-    expected.update(["PrefixScan.lean", "WrapScan.lean", "DigitScan.lean"])
+    expected.update(["PrefixScan.lean", "WrapScan.lean", "DigitScan.lean", "ResidueScan.lean"])
     seen = Counter(name for page in pages.values() for name in page.files)
     if expected != seen:
         raise ValueError(f"Missing {expected-seen}, extra {seen-expected}")

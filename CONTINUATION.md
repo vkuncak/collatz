@@ -15,6 +15,23 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Every column
+
+[Chapter 55](lean/book/Chapter55.html) and the
+[proof](research_report/global_residue.md) cover
+arbitrary simple paths before 1. The ratio to the parity
+prediction stays below $e$. Now every column up to the
+leading bit of the maximum is set by at least one exact
+value through step $n\ge x>0$. See [checkpoint 33](research_directions/inverse-error-2026-12-15/README.md#33-every-column).
+The width restriction on the sign test is gone. The
+64-bit termination question remains open here.
+
+Return to inverse competition for the exact interval
+algorithm. Compare cost including initialization as
+well as the survivor count. For the machine look for
+a constraint on long wrapping cycles. Numerical tuning
+of the high-path floors remains paused.
+
 ## 15 December 2026 · One loss per overflow
 
 [The count theorem](research_report/overflow_count.md)

@@ -96,3 +96,8 @@ has factor below $1/3$ relative to the odd multiplier.
 Their product is below $10/11$. See the
 [proof](../research_report/overflow_count.md) and
 [what it says about exact bits](bit_readings.md#combining-the-columns).
+
+With [a second calculation](global_residue.md) the estimate
+per overflow holds for every width. The upper bound for
+the correction then works even if the exact piece visits
+the checked interval.

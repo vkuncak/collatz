@@ -324,5 +324,10 @@
     "id":"score-path","chapter":54,"title":"How much can the added ones change a path?",
     "report":"","guide":"",
     "intro":"The exact trajectory follows a parity word. We bound the error of keeping only its multiplier, then apply the bound to records and to rival starts."
+  },
+  {
+    "id":"all-bits","chapter":55,"title":"From the error before one to every binary digit",
+    "report":"","guide":"",
+    "intro":"The ratio of the true endpoint to its prediction from the odd count is below $e$ on every segment of distinct inputs greater than 1. Use this before each overflow at every width. On the exact map the OR of the values through time $n\\ge x$ is a row of ones through the leading bit of the maximum."
   }
 ]

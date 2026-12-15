@@ -75,3 +75,7 @@ below $30z/11$. This extra [application](../lean-mathlib/CollatzAnalysis/ScoreEs
 uses our compiled exact check through $2^{32}$ to guarantee
 the first floor. A finite range for rivals does not yet
 supply a stopping time for the search.
+
+The [full-path estimate](global_residue.md) now proves the
+first bound down to the first 1, using the same score
+and two finite computations.

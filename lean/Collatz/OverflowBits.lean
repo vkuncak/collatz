@@ -28,7 +28,9 @@ $$
                   2^{1+\lfloor\log_2 H\rfloor}-1
 $$
 (`Overflow.solid`). For $p=62$ the proof uses the
-compiled height check through $2^{32}$.
+compiled height check through $2^{32}$. With a second
+short computation [Chapter 55](Chapter55.html) reaches
+$p=0$. The formula then describes every bit of the OR.
 -/
 
 namespace Collatz.Overflow

@@ -141,6 +141,10 @@ between consecutive wraps. It implies a
 [bitwise OR constraint](results.html#r-wide-solid) on
 exact trajectories. No classification of the possible
 machine periods enters either result.
+[Chapter 55](Chapter55.html) now proves the
+[sign condition at every width](results.html#r-all-widths).
+Consequently the OR identity covers [all columns](results.html#r-allbits),
+including on a single lap of any positive exact cycle.
 
 [Kiemes, §§3 and 7](cite:kiemes2025) follows the moving
 leading and trailing positions on an odd-step encoding.
@@ -306,6 +310,17 @@ above $2^{63}$ and makes no assertion about the remaining
 path below that floor. It gives a
 [comparison of records and fall counts](results.html#r-score-clocks)
 for the entire band of 64-bit starts at every time.
+
+[The whole-path bound](results.html#r-global-correction)
+in Chapter 55 revisits the finite part in Corollary 7.1
+of [Nadir](cite:nadir2026). For a simple path before 1
+it gives $R_t<e$. The proof combines a restriction modulo
+three on the high path, a first-drop deadline through
+$2^{32}$ and a rounded reciprocal sum through $2^{20}$.
+The last two are compiled Lean checks on exact arithmetic.
+[The rounded maximum](results.html#r-residue-payment)
+at 993 is a finite check of a different quantity from
+the exact product in Roosendaal's conjecture.
 
 Our [ordering theorem](results.html#r-terminal-order) takes the
 four-thirds bound as a premise. It recovers the longest stopping

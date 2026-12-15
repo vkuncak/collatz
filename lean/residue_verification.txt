@@ -1,0 +1,23 @@
+'Collatz.ResidueBound.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueBound.shrinking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueBound.first32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.ResidueBound.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueBound.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueBound.test_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueBound.last_unit' does not depend on any axioms
+'Collatz.ResidueBound.checked20' depends on axioms: [Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'Collatz.ResidueBound.cost20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'Collatz.ResidueBound.delay20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'Collatz.ResidueBound.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueBound.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueBound.lap_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueBound.lap' depends on axioms: [propext, Classical.choice, Quot.sound]

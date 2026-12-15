@@ -19,7 +19,9 @@ but has to wait 27 halvings for this digit. The issue is
 whether an orbit could stay high and keep skipping the digit
 forever. The [sign theorem](Chapter01A.html) for the 64-bit
 machine rules that out. The proof of this last step uses
-the optional Mathlib development.
+the optional Mathlib development. We first do this
+for bit 63. The [general proof](Chapter55.html)
+works for every column.
 
 Read this chapter independently of the visit frequency in
 [Chapter 52](Chapter52.html). Here we study the information

@@ -16,6 +16,12 @@ be bounded independently of time on any high path without
 repeated inputs. This gives minimum fall count at every
 record from $k=64$ and bounds on possible rival starts.
 
+[An exact path and its binary columns](global_residue.md)
+combines these ideas. Up to time $n\ge x>0$ the bitwise
+OR of all values has a one in every position through
+the top bit of the largest value. On a cycle one lap
+suffices.
+
 ## Which comparison do we need?
 
 * **An absolute interval and its all-time peak.** The

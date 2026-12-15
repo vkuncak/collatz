@@ -1033,3 +1033,46 @@ power gap, leaving a small finite table. This would also
 give a bound for the residue on a whole terminating path.
 The size thresholds in the previous checkpoint are
 unchanged.
+
+## 33. Every column
+
+[Report](../../research_report/global_residue.md) ·
+[Guide](../../guide/global_residue.md) ·
+[Chapter 55](../../lean/book/Chapter55.html)
+
+For a simple segment with every input above 1, the
+correction from the omitted ones stays below $e$.
+We use [Nadir's potential](https://doi.org/10.5281/zenodo.24989605)
+with the preceding score count, saving a residue class
+modulo three. Below $2^{32}$ we need a quantitative first
+drop and a separate small calculation through $2^{20}$.
+No published delay record enters the theorem.
+
+This removes the width condition of checkpoint 32.
+For exact $T$ and $n\ge x>0$, the OR of all rows through
+step $n$ has no gaps. On a cycle, one lap suffices.
+
+```sh
+cd lean
+lake build Collatz.ResidueDrop Collatz.ResidueNative Collatz.ResidueConsequences
+lake env lean CheckResidue.lean | diff -u residue_verification.txt -
+cd ../lean-mathlib
+lake build CollatzAnalysis.AllWidths
+lake env lean CheckWhole.lean | diff -u whole_verification.txt -
+lake env leanchecker -v CollatzAnalysis.UnitBand CollatzAnalysis.UnitPack CollatzAnalysis.UnitArc CollatzAnalysis.UnitCost CollatzAnalysis.SmallCost CollatzAnalysis.MiddleCost CollatzAnalysis.WholeCost CollatzAnalysis.AllWidths
+```
+
+There are 14 core and 35 Mathlib queries. All eight
+Mathlib modules replayed. The only compiled assertions
+in the final theorems are `DropScan.checked32` and
+`ResidueBound.checked20`.
+
+**Assessment.** This answers the question about the
+whole path and all widths. The next question for the
+machine is what a **long** wrapping cycle would need
+to do, since the new theorem tests the sign and does
+not give a period bound. For exact arithmetic, revisit
+the prefix computation with several inverse competitors
+at once. Distinguish candidates that survive a sieve
+from actual runtime including table construction.
+Keep numerical tuning of the score estimates paused.

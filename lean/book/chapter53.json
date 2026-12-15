@@ -1,7 +1,7 @@
 {
   "chapter": 53,
   "title": "What can one binary digit reveal?",
-  "subtitle": "Prescribe any finite string. Detect eventual periodicity from one column. See bit 63 on every exact trajectory starting at or above its place value.",
+  "subtitle": "Prescribe any finite string. Detect eventual periodicity from one column. Follow bit 63 first, then extend the test to every position.",
   "modules": [
     {
       "path": "Collatz/DigitReading.lean",

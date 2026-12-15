@@ -115,3 +115,8 @@ which complements inputs congruent to 3 modulo 4, and
 [Oishi's finite circuit, §6](https://doi.org/10.5281/zenodo.24939237),
 which requires the observed carry out to be zero. Neither
 investigates termination with this overflow rule.
+
+[The extension to all widths](global_residue.md) removes
+the restriction on the width by including the calculation
+through $2^{20}$. The present proof for large widths
+needs only the single compiled height result.

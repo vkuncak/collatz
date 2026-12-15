@@ -1379,3 +1379,20 @@ lake build CollatzAnalysis.WideSign
 lake env lean CheckWideSign.lean | diff -u wide_sign_verification.txt -
 lake env leanchecker -v CollatzAnalysis.WideSign
 ```
+
+## The whole path before one
+
+[UnitCost](CollatzAnalysis/UnitCost.lean) controls the
+odd reciprocal sum on the high part with standard axioms.
+[MiddleCost](CollatzAnalysis/MiddleCost.lean) uses the
+two compiled calculations on exact arithmetic.
+[WholeCost](CollatzAnalysis/WholeCost.lean) bounds the
+error and [AllWidths](CollatzAnalysis/AllWidths.lean)
+deduces the per-wrap and exact column results for every
+width. See the [35 queries](whole_verification.txt).
+
+```sh
+lake build CollatzAnalysis.AllWidths
+lake env lean CheckWhole.lean | diff -u whole_verification.txt -
+lake env leanchecker -v CollatzAnalysis.UnitBand CollatzAnalysis.UnitPack CollatzAnalysis.UnitArc CollatzAnalysis.UnitCost CollatzAnalysis.SmallCost CollatzAnalysis.MiddleCost CollatzAnalysis.WholeCost CollatzAnalysis.AllWidths
+```

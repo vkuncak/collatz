@@ -598,5 +598,10 @@
   {"ids":"N593","related":"band-machine","lean":"Band.checked Band.unique_drop Band.unique_exit Band.sharp87 Band.sharp95 Band.sharp96 Band.recurrent Band.reduction"},
   {"ids":"N594","related":"band-possible","lean":"Band.least_low Band.least_shape Band.four Band.need Band.candidate_reduction"},
   {"ids":"N595","related":"band-class","lean":"Band.tag_iff Band.path Band.seed_eq Band.longest Band.gap Band.sharp"},
-  {"ids":"N596","related":"band-exact","lean":"Band.exact_complete Band.exact_example Band.exact_record Band.checkedExact Band.exact_unique Band.exact_deadline"}
+  {"ids":"N596","related":"band-exact","lean":"Band.exact_complete Band.exact_example Band.exact_record Band.checkedExact Band.exact_unique Band.exact_deadline"},
+  {"ids":"N597","related":"charge-transfer","lean":"Digit.copy_all Digit.Missing.cap Digit.transfer_iff Digit.missing_iff"},
+  {"ids":"N598","related":"charge-end","lean":"Digit.Ends.balanced Digit.Ends.score Digit.finite_iff Digit.balanced_iff Digit.missing_test Digit.horizon Digit.horizon64"},
+  {"ids":"N599","related":"charge-gap","lean":"Digit.FirstBad.seven Digit.FirstBad.excess Digit.FirstBad.progression Digit.unbounded"},
+  {"ids":"N600","related":"charge-exact","lean":"Digit.charge_witness Digit.best_charge Digit.best_missing Digit.alternative32"},
+  {"ids":"N601","related":"charge-64","lean":"Digit.FirstBad.dense Digit.failure64 Digit.thin_iff"}
 ]

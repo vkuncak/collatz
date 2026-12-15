@@ -81,6 +81,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 54](Chapter54.html) charges the correction to a score on binary words and applies it to records from 64-bit starts.
 [Chapter 55](Chapter55.html) removes the size threshold from the correction estimate on distinct inputs above one. The application detects every binary digit.
 [Chapter 56](Chapter56.html) compares many shorter inverse paths by one lookup, with a proof for convergence and a separate application to unsigned arithmetic.
+[Chapter 57](Chapter57.html) turns the termination question into a uniform inequality on two columns of exact orbits.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -141,6 +142,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [54](Chapter54.html) | How much can the added ones change a path? | [ScorePrefix](../Collatz/ScorePrefix.lean), [ScoreTree](../Collatz/ScoreTree.lean), [ScoreClocks](../Collatz/ScoreClocks.lean), [ScoreSource](../Collatz/ScoreSource.lean) |
 | [55](Chapter55.html) | From the error before one to every binary digit | [ResidueDrop](../Collatz/ResidueDrop.lean), [ResidueScan](../ResidueScan.lean), [ResidueBase](../Collatz/ResidueBase.lean), [ResidueNative](../Collatz/ResidueNative.lean), [ResidueConsequences](../Collatz/ResidueConsequences.lean) |
 | [56](Chapter56.html) | Testing many paths to the same destination | [InverseTable](../Collatz/InverseTable.lean), [InverseReal](../Collatz/InverseReal.lean), [InversePass](../Collatz/InversePass.lean), [InverseMask](../Collatz/InverseMask.lean), [InverseCertificate](../Collatz/InverseCertificate.lean), [InverseExample](../Collatz/InverseExample.lean) |
+| [57](Chapter57.html) | Can two bits decide unsigned termination? | [ExactCharges](../Collatz/ExactCharges.lean), [StoppedScore](../Collatz/StoppedScore.lean), [LeastScore](../Collatz/LeastScore.lean), [ScoreBridge](../Collatz/ScoreBridge.lean), [ExactCharges32](../Collatz/ExactCharges32.lean), [ExactCharges64](../Collatz/ExactCharges64.lean) |
 
 ### Reading path for cycle bounds
 

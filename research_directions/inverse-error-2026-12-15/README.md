@@ -1217,3 +1217,36 @@ refinements in progress. Keep the earlier high-path
 numerical tuning paused. Look instead for a width-independent
 explanation of high runs, and for which statements about
 the finite graph transfer both ways to exact trajectories.
+
+## 36. Two bit counts
+
+[Report and literature](../../research_report/machine_criterion.md) ·
+[Guide](../../guide/machine_criterion.md) ·
+[Chapter 57](../../lean/book/Chapter57.html)
+
+All-input termination at word width $b+1$ is equivalent to
+a uniform upper bound on $5h-3t$ on **exact** segments
+missing bit $b$. This uses both the transfer from checkpoint
+28 and lifting from checkpoint 30. The least failure, if
+there is one, forces excess at least $\lceil i/53\rceil$
+at every prefix $i$. At bit 31 we prove optimality of 104
+even on the exact problem. At bit 63 a single length with
+$401h<253t$ on all such segments would suffice.
+
+From `lean/` the [36 queries](../../lean/charge_verification.txt)
+include the basic equivalence at 64 bits with no native
+assumption and two distinct applications of old checks.
+
+```sh
+lake build Collatz.ExactCharges32 Collatz.ExactCharges64
+lake env lean CheckCharge.lean | diff -u charge_verification.txt -
+```
+
+**Assessment.** The transfer loses nothing on the constant.
+Improving that constant at a smaller width cannot by itself
+resolve the next width. The main new question concerns
+**height**. If we allow arbitrary exact starts while a
+fixed bit stays clear, is unbounded relative gain equivalent
+to a machine cycle that actually wraps? Compare the sign
+theorem and look at the arithmetic of the explicit seven-step
+family. The numerical refinements remain paused.

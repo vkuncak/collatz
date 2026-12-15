@@ -15,6 +15,21 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Two columns of an exact trajectory
+
+The [exact criterion](research_report/machine_criterion.md)
+and [Chapter 57](lean/book/Chapter57.html) prove equality
+of the best score bounds on both sides. All unsigned words
+terminate at width $b+1$ iff $5h-3t$ is uniformly bounded
+on exact paths missing bit $b$. The [proof record](research_directions/inverse-error-2026-12-15/README.md#36-two-bit-counts)
+separates the general statement from the two compiled
+applications. This leaves the 64-bit question open.
+
+Next compare actual gains, using the all-width sign result.
+Aim to distinguish a genuinely wrapping cycle from an
+exact cycle in the lower half. Test the generalization on
+the explicit seven-step family. Keep constant tuning paused.
+
 ## 15 December 2026 · An exact record from an unsigned search
 
 [Checkpoint 35](research_directions/inverse-error-2026-12-15/README.md#35-the-upper-interval)

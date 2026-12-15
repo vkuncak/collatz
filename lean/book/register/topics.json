@@ -334,5 +334,10 @@
     "id":"many-preimages","chapter":56,"title":"Testing many paths to the same destination",
     "report":"","guide":"",
     "intro":"One can still prove convergence for a start that has yet to drop if a smaller start can reach the same point. The best additive score for up to $j$ odd steps on the other path only needs the final residue modulo $3^j$. On the machine its trajectory must fit as well."
+  },
+  {
+    "id":"machine-criterion","chapter":57,"title":"Can two bits decide unsigned termination?",
+    "report":"","guide":"",
+    "intro":"Finite path lifting gives the converse to the odd-count estimate, including the sharp constant. A least failure would violate it on exact paths of every prescribed length."
   }
 ]

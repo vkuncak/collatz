@@ -1,0 +1,34 @@
+{
+  "chapter": 57,
+  "title": "Can two bits decide unsigned termination?",
+  "subtitle": "Count odd inputs and the ones in a higher binary position on the exact orbit. A bound on their difference settles the machine question at that width.",
+  "modules": [
+    {
+      "path": "Collatz/ExactCharges.lean",
+      "title": "A machine bound and two exact inequalities"
+    },
+    {
+      "path": "Collatz/StoppedScore.lean",
+      "title": "The part after an exit"
+    },
+    {
+      "path": "Collatz/LeastScore.lean",
+      "title": "Why the least failure needs so many odd inputs"
+    },
+    {
+      "path": "Collatz/ScoreBridge.lean",
+      "title": "An equivalence for every width"
+    },
+    {
+      "path": "Collatz/ExactCharges32.lean",
+      "title": "The sharp answer for bit 31"
+    },
+    {
+      "path": "Collatz/ExactCharges64.lean",
+      "title": "A sufficient length for bit 63"
+    }
+  ],
+  "expected_exercises": [
+    "57.1"
+  ]
+}

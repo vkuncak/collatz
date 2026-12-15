@@ -58,3 +58,11 @@ and [his modulo-eight alternatives](https://doi.org/10.5281/zenodo.23081492).
 The [literature page](../lean/book/related-work.html#lit-machine)
 distinguishes the lifting and ranking results from this
 specific finite score estimate.
+
+## The reverse implication
+
+[Counting two columns](machine_criterion.md) gives an
+equivalent formulation of unsigned termination at width
+$b+1$. Ask whether the odd-count excess $5h-3t$ stays
+bounded on exact walks with bit $b$ clear. The optimal
+bound at bit 31 is 104. At bit 63 even finiteness is open.

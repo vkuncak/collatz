@@ -1510,3 +1510,22 @@ The exact maximum is 82 values. See the
 lake build Collatz.BandLeast Collatz.BandClass Collatz.BandExact
 lake env lean CheckBand.lean | diff -u band_verification.txt -
 ```
+
+## Counting two columns and unsigned termination
+
+[ExactCharges](Collatz/ExactCharges.lean) proves that
+the best constants in the finite and unbounded domains
+coincide. [ScoreBridge](Collatz/ScoreBridge.lean) gives
+the all-width termination criterion without a native
+assumption. [ExactCharges32](Collatz/ExactCharges32.lean)
+uses `Digit.checked` for the upper bound of 104 and
+kernel reduction for the 184-bit exact witness.
+[ExactCharges64](Collatz/ExactCharges64.lean) separately
+uses `DropScan.checked32` for the stronger fraction on
+all prefixes at bit 63. See the
+[36 queries](charge_verification.txt).
+
+```sh
+lake build Collatz.ExactCharges32 Collatz.ExactCharges64
+lake env lean CheckCharge.lean | diff -u charge_verification.txt -
+```

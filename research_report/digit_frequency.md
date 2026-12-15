@@ -163,3 +163,11 @@ cycle with $5h>3t$ rules out this score test at its own
 width by repetition. Even then the machine cycle might
 have no positive periodic lift. These two obstructions
 need to be kept separate.
+
+## The reverse implication
+
+[Counting two columns](machine_criterion.md) gives an
+equivalent formulation of unsigned termination at width
+$b+1$. Ask whether the odd-count excess $5h-3t$ stays
+bounded on exact walks with bit $b$ clear. The optimal
+bound at bit 31 is 104. At bit 63 even finiteness is open.

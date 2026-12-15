@@ -40,6 +40,12 @@ periodicity from a single bit. It also proves that **every**
 exact start at least $2^{63}$ must eventually show bit 63.
 The argument works even if the trajectory never comes back down.
 
+[Counting two columns](machine_criterion.md) gives an
+equivalent formulation of unsigned termination at width
+$b+1$. Ask whether the odd-count excess $5h-3t$ stays
+bounded on exact walks with bit $b$ clear. The optimal
+bound at bit 31 is 104. At bit 63 even finiteness is open.
+
 [The score proof](score_paths.md) controls the full
 effect of the added ones on any high path of distinct
 inputs. The multiplier is accurate within factors $e$,

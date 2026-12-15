@@ -14,6 +14,12 @@ how often bit 31 must be set on a counterexample.
 explains how to reconstruct a start, detect eventual
 periodicity, and force a visit to bit 63.
 
+[Counting two columns](machine_criterion.md) gives an
+equivalent formulation of unsigned termination at width
+$b+1$. Ask whether the odd-count excess $5h-3t$ stays
+bounded on exact walks with bit $b$ clear. The optimal
+bound at bit 31 is 104. At bit 63 even finiteness is open.
+
 [The error in a parity prediction](score_paths.md) can
 be bounded independently of time on any high path without
 repeated inputs. This gives minimum fall count at every

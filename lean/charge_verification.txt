@@ -1,0 +1,54 @@
+'Collatz.Digit.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.ZeroRun.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.ZeroRun.shorter' does not depend on any axioms
+'Collatz.Digit.copy_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.Cap.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.ChargeBound.missing' does not depend on any axioms
+'Collatz.Digit.Missing.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.transfer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.missing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.short_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.tail_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.machine_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.Ends.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.Ends.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.least_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.FirstBad.low' depends on axioms: [propext]
+'Collatz.Digit.FirstBad.word' depends on axioms: [propext]
+'Collatz.Digit.FirstBad.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.unit_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.FirstBad.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.FirstBad.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.missing_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.balanced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.Missing.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.horizon64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.charge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.best_charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Digit.best_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Digit.alternative32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Digit.FirstBad.dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Digit.failure64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Digit.thin_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]

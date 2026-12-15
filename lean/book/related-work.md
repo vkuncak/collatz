@@ -151,6 +151,18 @@ We found no earlier computation of these specific
 records. The finite path lifting principle itself
 is prior work.
 
+The direction of the comparison also matters.
+[Chapter 57](Chapter57.html) uses the same lifting
+principle to show that the best additive allowance
+for odd counts [agrees exactly](results.html#r-charge-transfer)
+on the lower-half graph and the exact orbits missing
+a specified bit. With a weight of 2 on odd steps and
+$-3$ on even steps, bounded score on those **exact**
+segments is [equivalent](results.html#r-charge-end)
+to all-input termination of the unsigned loop.
+At bit 31 a [184-bit exact start](results.html#r-charge-exact)
+attains the optimal allowance of 104.
+
 The [estimate per overflow](results.html#r-overflow-count)
 uses the [score estimate](results.html#r-score-arc) once
 between consecutive wraps. It implies a

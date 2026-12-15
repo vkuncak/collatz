@@ -1,5 +1,32 @@
 # Consolidated branch map
 
+## 15 December 2026 · Inverse errors
+
+The user merged [#72](https://github.com/vkuncak/collatz/pull/72)
+at `70b0fea669c1c290710e58a88d4f04fab0a43301` and
+[#73](https://github.com/vkuncak/collatz/pull/73)
+at `c4842e06163e91462bc01ef8a8d407953594d9ff`.
+[The discovery sums](discovery-sums-2026-12-14/README.md)
+on `research/discovery-sums-2026-12-14` began at the
+first merge. The second merge preserved its final tree
+at `c69a04a5efff6ffa0749476e6cf7246d8b73cce3`.
+
+[PR #74](https://github.com/vkuncak/collatz/pull/74),
+`research/rival-ranges-2026-12-14`, started at that reviewed
+head. Its [closing review](rival-ranges-2026-12-14/README.md#closing-review)
+and print edition are ready for the user to merge into main.
+The reviewed head is `6a43562db18058f755ddbf1967f30b4426d0d2d8`.
+
+At the user's request the single active research branch
+is now `research/inverse-error-2026-12-15`, based on that
+exact head. [PR #75](https://github.com/vkuncak/collatz/pull/75)
+opened at `738d38e44441e2dad582db5406947f8a49574b00`
+against the frozen review branch. The lead owns the
+[log](inverse-error-2026-12-15/README.md), Lean proofs,
+experiments, report, guide and book. No other work was
+imported. After #74 merges check the merged tree and
+the base of #75. See the [handoff](../CONTINUATION.md).
+
 ## 14 December 2026 · Distinct isolated heights
 
 [PR #71](https://github.com/vkuncak/collatz/pull/71) was prepared for merge

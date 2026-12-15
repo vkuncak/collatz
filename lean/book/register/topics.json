@@ -188,5 +188,10 @@
     "id":"chargefall","chapter":27,"title":"How wrong can the inverse estimate be?",
     "report":"","guide":"",
     "intro":"Two counts bound the [number of rows](results.html#r-quarter-error) by which the inverse estimate can miss the least start. The [fall clock](results.html#r-final-rows) gives one small correction for the running maximum. [Winning words](results.html#r-error-witness) turn the effect of additions into actual errors at arbitrarily large targets."
+  },
+  {
+    "id":"short-rival","chapter":28,"title":"Testing the worst order",
+    "report":"","guide":"",
+    "intro":"Do the words with the largest additions actually win? Compare a shortest challenger with the end of a path and keep just the difference of two aligned inputs."
   }
 ]

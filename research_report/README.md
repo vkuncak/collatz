@@ -109,6 +109,8 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [How many rows can the inverse test miss?](fall_charges.md) Every row of error needs three rises and a fall. Through the latest time with $b$ falls, adding the last $b$ rows to the inverse test recovers the running maximum of a binary table. [Chapter 27](../lean/book/Chapter27.html) proves that eight is the exact worst error over all heights at deadline 51.
 
+[The exact worst error](error_sweep.md) is now known for every deadline through 8,192. A shortest rival can be followed using two integers. [Chapter 28](../lean/book/Chapter28.html) includes a kernel example at 19 and native checks for the full range. At 8,192 the estimate can be 1,243 rows too high.
+
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).

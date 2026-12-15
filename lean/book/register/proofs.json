@@ -377,5 +377,11 @@
   {"ids":"N372","related":"last-rise","lean":"Multiplier.move_fall Multiplier.best_order Multiplier.errorWord_spec Multiplier.max_cost Multiplier.max_tag"},
   {"ids":"N373","related":"sharp-word","lean":"Multiplier.visit_tag Multiplier.large_error_bound Multiplier.first_minimum Multiplier.own_ballot Multiplier.error_bound_of_return Multiplier.exact_large Multiplier.exact_all"},
   {"ids":"N374","related":"worst-51","lean":"Multiplier.word51 Multiplier.cap51 Multiplier.least51 Multiplier.live51 Multiplier.eight_rows Multiplier.finite_return Multiplier.limit51 Multiplier.return51 Multiplier.maximum51"},
-  {"ids":"N375","related":"error-range","lean":"Multiplier.error_bound_of_return CollatzAnalysis.Survival.return_search CollatzAnalysis.Survival.return_range CollatzAnalysis.Survival.error_range"}
+  {"ids":"N375","related":"error-range","lean":"Multiplier.error_bound_of_return CollatzAnalysis.Survival.return_search CollatzAnalysis.Survival.return_range CollatzAnalysis.Survival.error_range"},
+  {"ids":"N376","related":"short-window","lean":"Multiplier.short_rival Multiplier.ShortRival.suffix Multiplier.ShortRival.window"},
+  {"ids":"N377","related":"one-more-rise","lean":"Multiplier.low_strip Multiplier.last_low Multiplier.final_falls Multiplier.low_live Multiplier.first_low_loss Multiplier.cost_no_tie Multiplier.short_cut Multiplier.ShortRival.interior Multiplier.short_tails Multiplier.first_steps"},
+  {"ids":"N378","related":"cut-label","lean":"Multiplier.AboveOne.cost Multiplier.Ballot.rise_cost Multiplier.after_bound Multiplier.input_diff Multiplier.initial_label Multiplier.first_gap Multiplier.run_hits"},
+  {"ids":"N379","related":"clear-cuts","lean":"Multiplier.room_bit Multiplier.room_step Multiplier.carry_back Multiplier.run_hits Multiplier.cuts_safe Multiplier.clear_wins Multiplier.checked_order Multiplier.order51"},
+  {"ids":"N380","related":"checked-max","lean":"Multiplier.one_bracket Multiplier.bracket_limit Multiplier.pair_spec Multiplier.boundAt_eq Multiplier.checked_max Multiplier.two_or_three"},
+  {"ids":"N381","related":"worst-range","lean":"Multiplier.wins8192 Multiplier.bracket8192 Multiplier.returns8192 Multiplier.maximum_range Multiplier.error8192 Multiplier.maximum8192"}
 ]

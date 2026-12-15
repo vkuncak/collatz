@@ -15,6 +15,41 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Exact inverse errors through step 8,192
+
+[PR #75](https://github.com/vkuncak/collatz/pull/75) is the
+active draft. [PR #74](https://github.com/vkuncak/collatz/pull/74)
+is ready for review at `6a43562db18058f755ddbf1967f30b4426d0d2d8`.
+The draft targets that reviewed branch while it awaits merge.
+The [registry](research_directions/BRANCHES.md) records both bases.
+
+**What changed.** [Chapter 28](lean/book/Chapter28.html)
+gives the [exact formula](guide/error_sweep.md) for the
+maximum error over targets through 8,192 steps. A
+[shortest rival](research_report/error_sweep.md) has
+just one extra rise when aligned. It loses that extra rise
+immediately. Two integers then suffice for the comparison.
+The [general proof](lean/Collatz/BracketTime.lean) uses no
+native evaluation. The [finite interval](lean/Collatz/OrderNative.lean)
+uses three native checks plus a fourth for the final
+value 1,243. The [independent program](research_directions/inverse-error-2026-12-15/verify.mjs)
+allows more initial differences and uses another return
+cutoff. The particular results at 19 and 51 use kernel
+reduction alone.
+
+**Next.** The aim is a growth law across deadlines.
+Set aside larger finite checks. For an unconditional
+upper bound compare the multiplier of a least visit
+to the best multiplier, keeping the ratio in front
+of every addition. For lower bounds ask how a winning
+word can keep its prefixes close to the multiplier
+threshold. Try the [count by rivals](research_report/surviving_words.md)
+and [first meetings](research_report/late_rivals.md)
+on segments with small net growth. The target can
+vary for this question. Keep the [single-orbit question](#what-changes-in-the-research-plan)
+and the first time of a running record distinct.
+No constant refinement is in progress.
+
 ## 15 December 2026 · From fall budgets to an exact worst case
 
 [The new log](research_directions/inverse-error-2026-12-15/README.md)

@@ -44,6 +44,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 25](Chapter25.html) asks when the best multiplier gives the smallest possible start.
 [Chapter 26](Chapter26.html) lets a smaller visitor take as much time as it wants, with a cap on odd steps.
 [Chapter 27](Chapter27.html) returns to records and the error in estimating the least starting value.
+[Chapter 28](Chapter28.html) explains how to test thousands of deadlines by comparing a shortest rival with a suffix.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -74,6 +75,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [25](Chapter25.html) | When does the best multiplier find the least start? | [StrideGap](../Collatz/StrideGap.lean), [LeastShift](../Collatz/LeastShift.lean), [MissIntervals](../Collatz/MissIntervals.lean), [RowWinner](../Collatz/RowWinner.lean), [GapContest](../Collatz/GapContest.lean), [OneBinary](../Collatz/OneBinary.lean), [LaterScore](../Collatz/LaterScore.lean) |
 | [26](Chapter26.html) | Can the first member of a winning class be exceptional? | [OddVisitors](../Collatz/OddVisitors.lean), [FallVisitor](../Collatz/FallVisitor.lean), [ExceptionSize](../Collatz/ExceptionSize.lean), [SyracuseMinimum](../Collatz/SyracuseMinimum.lean), [OddCylinder](../Collatz/OddCylinder.lean) |
 | [27](Chapter27.html) | How wrong can the inverse estimate be? | [FallCharge](../Collatz/FallCharge.lean), [ClockError](../Collatz/ClockError.lean), [ErrorWitness](../Collatz/ErrorWitness.lean), [LastRise](../Collatz/LastRise.lean), [ErrorMaximum](../Collatz/ErrorMaximum.lean), [RowReturn](../Collatz/RowReturn.lean) |
+| [28](Chapter28.html) | Testing the worst order | [ShortRival](../Collatz/ShortRival.lean), [LowStrip](../Collatz/LowStrip.lean), [CutLabels](../Collatz/CutLabels.lean), [GapStep](../Collatz/GapStep.lean), [AllCuts](../Collatz/AllCuts.lean), [BracketTime](../Collatz/BracketTime.lean), [OrderNative](../Collatz/OrderNative.lean) |
 
 ### Reading path for cycle bounds
 
@@ -251,6 +253,13 @@ At [deadline 51](results.html#r-worst-51) this gives an
 eight-row error, the worst possible at that deadline.
 The [first-drop hypothesis](results.html#r-error-range)
 is used only for the separate long-range statement.
+
+[Chapter 28](Chapter28.html) tests the proposed order
+by following [a shortest rival](results.html#r-short-window)
+with [two integers](results.html#r-clear-cuts). Try time 19.
+The last rise makes a two-row error into three. The
+[exact formula through 8,192](results.html#r-worst-range)
+uses three native checks and has a separate axiom list.
 
 ### Returning to competing starts
 

@@ -43,3 +43,48 @@ structure of that comparison. A family of words can have
 large errors without coming from one ordinary integer.
 Keep the problem of a permanent winning row in a single
 component separate. No constant refinement is in progress.
+
+## 2. How short can a winning rival be?
+
+[First checkpoint](https://github.com/vkuncak/collatz/commit/738d38e44441e2dad582db5406947f8a49574b00) ·
+[Chapter 28](../../lean/book/Chapter28.html) ·
+[Guide](../../guide/error_sweep.md) · [Full proof](../../research_report/error_sweep.md)
+
+The restriction to a shortest rival gives a strict window
+of width $3/2$ in the ratio of multipliers. A greedy prefix
+stays between one and three. Together these force the extra
+rise and then force it to disappear. This gives a short
+kernel proof of the example at 19, where the last rise
+improves the tag from two to three.
+
+The [order check](../../lean/Collatz/AllCuts.lean)
+and [return check](../../lean/Collatz/BracketTime.lean)
+prove the reduction. The cumulative core receipt has 1,475
+queries without native axioms. The Mathlib count stays at
+1,967. In the [separate native receipt](../../lean/order_verification.txt)
+three checks establish the formula at every deadline
+$0\le n\le8192$. A fourth computes $F_{8192}=1243$.
+On the existing build the native module took under
+ten seconds. See [the commands](../../lean/README.md).
+
+An independent [Node.js program](verify.mjs) with no
+dependencies uses signed gaps, no interior count restriction
+except the ballot test, and a different cutoff for returns.
+Reproduce [its output](verify.txt) with Node.js 24 from here.
+
+```sh
+node verify.mjs | diff -u verify.txt -
+```
+
+The program also checks the transition on ordinary input
+pairs and enumerates all targets in the first period through
+step 11. The final rise improves the integer answer 403
+times through step 8,192.
+
+**Reassessment.** Further finite checks would tell us
+little about unbounded growth. Try distributing the cost
+of the rises by their positions in a rotation. For a lower
+bound, consider many near-minimal orders, allowing some
+extra rises to keep other visitors away. Keep the question
+of the winning prefixes of an ordinary integer separate.
+No series of constant refinements is in progress.

@@ -1,0 +1,80 @@
+{
+  "through": 8192,
+  "coordinateChecks": 53248,
+  "directThrough64": {
+    "cases": 87,
+    "trials": 234108
+  },
+  "exhaustiveTargetsThrough11": 265720,
+  "smallStarts": {
+    "index": 7863,
+    "cutoff": 2306635,
+    "visits": 8038434,
+    "longest": 224,
+    "holder": "1126015",
+    "nonStrict": 1
+  },
+  "rivalCheck": {
+    "cuts": 3023,
+    "labels": 8255247,
+    "steps": 36426029,
+    "maxGap": 8
+  },
+  "finalRiseImprovesTag": 403,
+  "columns": [
+    "time",
+    "rises",
+    "worst error",
+    "low word tag"
+  ],
+  "samples": [
+    [
+      5,
+      4,
+      1,
+      1
+    ],
+    [
+      51,
+      33,
+      8,
+      8
+    ],
+    [
+      100,
+      64,
+      15,
+      15
+    ],
+    [
+      500,
+      316,
+      76,
+      76
+    ],
+    [
+      1000,
+      632,
+      151,
+      151
+    ],
+    [
+      2048,
+      1293,
+      311,
+      311
+    ],
+    [
+      4096,
+      2585,
+      621,
+      621
+    ],
+    [
+      8192,
+      5169,
+      1243,
+      1243
+    ]
+  ]
+}

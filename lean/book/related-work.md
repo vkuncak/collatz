@@ -341,6 +341,16 @@ The resulting exponential estimate is uniform in those three
 integers. [Leen](cite:leen2026synchronization) studies
 synchronization at equal counts.
 
+[Chapter 28](Chapter28.html) uses the same alignment idea
+from [187](cite:weaver2026saved) for a prescribed word.
+A shortest rival has [less than a factor of $3/2$](results.html#r-short-window)
+to spare. For the rule maximizing the additions this
+leaves [only one extra rise](results.html#r-one-more-rise)
+at the alignment point. A [two-integer test](results.html#r-clear-cuts)
+checks [all deadlines through 8,192](results.html#r-worst-range)
+using native evaluation. This application needs an
+actual winner at each length.
+
 At $p=\log_3 2$ the score is a centered random walk.
 For classical questions about walks conditioned to stay positive
 and first passage across a boundary, see [Iglehart](cite:iglehart1974positive)

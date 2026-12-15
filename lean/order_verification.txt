@@ -1,0 +1,18 @@
+'Collatz.Multiplier.checked_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.wins8192' depends on axioms: [wins8192._native.native_decide.ax_1_1]
+'Collatz.Multiplier.bracket8192' depends on axioms: [bracket8192._native.native_decide.ax_1_1]
+'Collatz.Multiplier.returns8192' depends on axioms: [returns8192._native.native_decide.ax_1_1]
+'Collatz.Multiplier.maximum_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bracket8192._native.native_decide.ax_1_1,
+ returns8192._native.native_decide.ax_1_1,
+ wins8192._native.native_decide.ax_1_1]
+'Collatz.Multiplier.error8192' depends on axioms: [error8192._native.native_decide.ax_1_1]
+'Collatz.Multiplier.maximum8192' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bracket8192._native.native_decide.ax_1_1,
+ error8192._native.native_decide.ax_1_1,
+ returns8192._native.native_decide.ax_1_1,
+ wins8192._native.native_decide.ax_1_1]

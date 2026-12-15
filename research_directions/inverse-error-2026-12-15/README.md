@@ -885,3 +885,39 @@ the arbitrary length of a finite path with a given digit from
 the existence of a single infinite trajectory. Compare
 [Nashida, Lemma 2.4](https://doi.org/10.5281/zenodo.23081448)
 on lifting finite paths. No constant refinement is active.
+
+## 29. A test for every period
+
+[Proof and sources](../../research_report/wrap_multiplier.md) ·
+[Guide](../../guide/machine_words.md#what-the-parities-can-tell-us) ·
+[Book](../../lean/book/Chapter01A.html)
+
+For a putative 64-bit cycle above 1 with any wrap, one
+least-period lap has $3^h/2^t>11/10$. The lookup at 32
+steps needs just a binomial count. A sum of reciprocals
+over the distinct odd inputs is below 3. The arithmetic
+uses the band $2^{32}<x<2^{63}$.
+
+```sh
+cd ../../lean
+lake build Collatz.WrapFamily Collatz.WrapZero Collatz.WrapNative Collatz.WrapBudget Collatz.WrapSign
+lake env lean CheckWrap.lean | diff -u wrap_verification.txt -
+cd ../lean-mathlib
+lake build CollatzAnalysis.WrapSeparation
+lake env lean CheckMachine.lean | diff -u machine_verification.txt -
+lake env leanchecker -v CollatzAnalysis.WrapResidues CollatzAnalysis.WrapHarmonic CollatzAnalysis.WrapPacking CollatzAnalysis.WrapRotation CollatzAnalysis.WrapWeights CollatzAnalysis.WrapLog CollatzAnalysis.WrapSeparation
+```
+
+There are now 55 core queries for the machine and 31
+for this Mathlib proof. All seven Mathlib modules replayed.
+The sign argument depends only on the ordinary
+`DropScan.checked32` computation among the native scans.
+
+**Assessment.** This changes the high-level question.
+A wrapping lap would be a negative rational periodic
+point in the 2-adic description. Investigate whether
+this forces a large exact trajectory to meet bit 63
+within a finite time. The issue is the difference between
+lifting every finite path and lifting the infinite path
+from a fixed positive integer. No constant refinement is
+active.

@@ -52,3 +52,26 @@ trajectory. On a run of zero digits in position 31, the
 31 low bits follow the 32-bit machine. Counting interruptions
 gives a restriction on hypothetical exact cycles as well as
 a separate gap bound for the 64-bit program.
+
+## What the parities can tell us
+
+Suppose a 64-bit cycle takes $t$ steps and contains $h$
+odd inputs. For a least-period lap avoiding the exits,
+the exact parity multiplier has only two possibilities.
+
+* $3^h/2^t<1$. The program has followed the exact shortcut
+  the whole way.
+* $3^h/2^t>11/10$. The program has overflowed. This same
+  word cannot close an exact positive cycle.
+
+The [proof](../research_report/wrap_multiplier.md)
+charges $1/x$ at an odd input $x$. Compare the sums before
+and after shifting the whole lap by one step, then by
+32 steps. The total charge is less than 3. Consequently
+the small additions in $3x+1$ cannot compensate even
+one wrap when the multiplier is below 1.
+
+This test holds at every period. It classifies a
+**given** cycle. Existence at 64 bits remains open here.
+[The Lean proof](../lean-mathlib/CollatzAnalysis/WrapSeparation.lean)
+uses Mathlib and the earlier exact height check.

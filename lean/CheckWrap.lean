@@ -3,6 +3,7 @@ import Collatz.WrapZero
 import Collatz.WrapNative
 import Collatz.WrapBudget
 import Collatz.WrapCut
+import Collatz.WrapSign
 
 #print axioms Collatz.Wrap.lower
 #print axioms Collatz.Wrap.numerator
@@ -49,3 +50,13 @@ import Collatz.WrapCut
 #print axioms Collatz.Wrap.join
 #print axioms Collatz.Wrap.extra_bits
 #print axioms Collatz.Wrap.lift_at_cut
+#print axioms Collatz.Wrap.early
+#print axioms Collatz.Wrap.light
+#print axioms Collatz.Wrap.no_wrap
+#print axioms Collatz.Wrap.true_path
+#print axioms Collatz.Wrap.contracting
+#print axioms Collatz.Wrap.expanding
+#print axioms Collatz.Wrap.repeat_odd
+#print axioms Collatz.Wrap.sign_transfer
+#print axioms Collatz.Wrap.repeats_clear
+#print axioms Collatz.Wrap.no_exit

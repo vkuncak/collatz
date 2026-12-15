@@ -44,6 +44,14 @@
       "title": "Searching by period in two pieces"
     },
     {
+      "path": "Collatz/WrapShare.lean",
+      "title": "A 32-step estimate on the 64-bit machine"
+    },
+    {
+      "path": "Collatz/WrapSign.lean",
+      "title": "A test for overflow on cycles of any length"
+    },
+    {
       "path": "Collatz/WrapDigit.lean",
       "title": "A restriction on bit 31 in any 64-bit loop"
     }

@@ -16,12 +16,14 @@ loop, the zero basins, an infinite family of cycles and the
 64-bit restrictions with
 
 ```sh
-lake build Collatz.WrapFamily Collatz.WrapZero Collatz.WrapNative Collatz.WrapBudget Collatz.WrapCut
+lake build Collatz.WrapFamily Collatz.WrapZero Collatz.WrapNative Collatz.WrapBudget Collatz.WrapCut Collatz.WrapSign
 lake env lean CheckWrap.lean
 ```
 
 [Dependencies](wrap_verification.txt) separate the native
 `Wrap.checked32` from the exact-orbit check `DropScan.checked32`.
+[The estimate for all periods](../lean-mathlib/README.md#detecting-a-wrap-on-a-cycle-of-any-length)
+uses Mathlib and the earlier exact height check.
 The C++ period scan has a [separate scope](../research_report/machine_words.md).
 
 ## An individual bit of the exact shortcut

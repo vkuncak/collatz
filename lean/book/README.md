@@ -81,7 +81,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
 | [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean), [FixedTime](../Collatz/FixedTime.lean) |
-| [1A](Chapter01A.html) | What if the machine overflows? | [Wrapped](../Collatz/Wrapped.lean), [WrapZero](../Collatz/WrapZero.lean), [WrapCut](../Collatz/WrapCut.lean) |
+| [1A](Chapter01A.html) | What if the machine overflows? | [Wrapped](../Collatz/Wrapped.lean), [WrapZero](../Collatz/WrapZero.lean), [WrapCut](../Collatz/WrapCut.lean), [WrapSign](../Collatz/WrapSign.lean) |
 | [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean), [RationalDigits](../Collatz/RationalDigits.lean) |
 | [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean), [Realize](../Collatz/Realize.lean), [WordGrowth](../Collatz/WordGrowth.lean), [OneFall](../Collatz/OneFall.lean) |
 | [4](Chapter04.html) | Can we certify a maximum over $2^{63}$ starts? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean), [BinaryRoot](../Collatz/BinaryRoot.lean), [SixtyFour](../Collatz/SixtyFour.lean) |

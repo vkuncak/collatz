@@ -106,6 +106,22 @@ for an exact trajectory and a separate
 The 32-bit termination result alone would give no numerical
 value for the excess.
 
+At width 64, [the sign of the parity multiplier](results.html#r-wrap-sign)
+distinguishes a wrapped cycle from an exact cycle at **every**
+period. The estimate uses [reciprocal weights](results.html#r-wrap-reciprocal)
+as in work on orbit sparsity by
+[Garcia and Tal](cite:garciatal1999) and
+[Said Duran](cite:said2026injective). We compare the same
+finite lap with rotations by one and 32 steps.
+
+[Kiemes, §§3 and 7](cite:kiemes2025) follows the moving
+leading and trailing positions on an odd-step encoding.
+Here we ask about a **fixed** digit on the shortcut clock.
+We do not use the period estimate in that preprint.
+In its equations (26)–(28) the approximation of a power
+of two by $3^i$ would need a one-sided bound to justify
+the next inequality.
+
 ## Which maximum are we trying to improve? {#growth}
 
 [Oliveira e Silva](cite:oliveira1999) studies record holders.

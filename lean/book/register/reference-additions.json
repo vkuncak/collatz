@@ -664,6 +664,14 @@
       "year": 2026,
       "venue": "Zenodo preprint, revision 3",
       "doi": "10.5281/zenodo.23081492"
+    },
+    {
+      "id": "kiemes2025",
+      "authors": "Jochen Kiemes",
+      "year": 2025,
+      "title": "Bit-Position Dynamics and a Lower Bound for Collatz Cycle Length",
+      "venue": "OSF preprint, version 1",
+      "doi": "10.31219/osf.io/94ncm_v1"
     }
   ]
 }

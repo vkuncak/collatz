@@ -15,6 +15,17 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Sign of the 64-bit parity multiplier
+
+[The sign proof](research_report/wrap_multiplier.md)
+applies to a cycle of any period at width 64. A wrapped
+lap must have multiplier above one. The proof uses a
+packing argument and two rotations, with the one earlier
+exact height check. Apply this to bit 63 on a fixed
+exact trajectory next. [The separate agenda](#15-december-2026--finding-the-survivors)
+for initial intervals remains in place. No constant
+refinement is active.
+
 ## 15 December 2026 · Bit 31 on exact trajectories
 
 [Chapter 52](lean/book/Chapter52.html) and its

@@ -70,3 +70,16 @@
 'Collatz.Wrap.join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Wrap.extra_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Wrap.lift_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.light' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.no_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.true_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.contracting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.repeat_odd' depends on axioms: [propext]
+'Collatz.Wrap.sign_transfer' depends on axioms: [propext]
+'Collatz.Wrap.repeats_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.no_exit' depends on axioms: [propext, Classical.choice, Quot.sound]

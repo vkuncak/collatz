@@ -561,5 +561,9 @@
   {"ids":"N556","related":"digit-time","lean":"Digit.gain Digit.allowance Digit.dates Digit.exact_match Digit.machine_match Digit.cap31"},
   {"ids":"N557","related":"digit-cycle","lean":"Digit.on_cycle Digit.odds31 Digit.cycle31 Digit.infinite31"},
   {"ids":"N558","related":"digit-first","lean":"Digit.within Digit.first31 Digit.descent31 Digit.enough31"},
-  {"ids":"N559","related":"wrap-digit","lean":"Wrap.tally64 Wrap.gap64 Wrap.digit64"}
+  {"ids":"N559","related":"wrap-digit","lean":"Wrap.tally64 Wrap.gap64 Wrap.digit64"},
+  {"ids":"N560","related":"wrap-sign","lean":"Wrap.no_wrap Wrap.true_path Wrap.contracting Wrap.expanding Wrap.sign_transfer CollatzAnalysis.Machine.dichotomy CollatzAnalysis.Machine.separated"},
+  {"ids":"N561","related":"wrap-light","lean":"Wrap.early Wrap.light CollatzAnalysis.Machine.tally_next CollatzAnalysis.Machine.count32 CollatzAnalysis.Machine.tag_mod"},
+  {"ids":"N562","related":"wrap-reciprocal","lean":"Wrap.light CollatzAnalysis.Machine.harmonic CollatzAnalysis.Machine.pack CollatzAnalysis.Machine.all_weight CollatzAnalysis.Machine.light_weight CollatzAnalysis.Machine.reciprocal"},
+  {"ids":"N563","related":"wrap-factor","lean":"Wrap.up_le CollatzAnalysis.Machine.corrected CollatzAnalysis.Machine.factor"}
 ]

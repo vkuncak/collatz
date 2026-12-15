@@ -1312,3 +1312,21 @@ For the fast development alone use `cd ../lean` and its usual commands.
 The HTML reader includes direct disclosures for selected Mathlib
 statements and proofs. Its generator reads the source files directly
 and does not run either compiler.
+
+## Detecting a wrap on a cycle of any length
+
+[Chapter 1A](../lean/book/Chapter01A.html) concerns unsigned
+arithmetic. [WrapSeparation](CollatzAnalysis/WrapSeparation.lean)
+proves that an overflowing 64-bit cycle has parity multiplier
+above one. The [proof](../research_report/wrap_multiplier.md)
+uses a small parity count, an injective assignment to pairs
+of 32-bit parts and two rotations of a lap. Its
+[31 queries](machine_verification.txt) distinguish the
+arithmetic from uses of the earlier exact height certificate
+`DropScan.checked32`. No other native check is used.
+
+```sh
+lake build CollatzAnalysis.WrapSeparation
+lake env lean CheckMachine.lean | diff -u machine_verification.txt -
+lake env leanchecker -v CollatzAnalysis.WrapResidues CollatzAnalysis.WrapHarmonic CollatzAnalysis.WrapPacking CollatzAnalysis.WrapRotation CollatzAnalysis.WrapWeights CollatzAnalysis.WrapLog CollatzAnalysis.WrapSeparation
+```

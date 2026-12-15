@@ -260,3 +260,11 @@ the exact shortcut using a second 32-bit computation.
 It also gives a necessary condition on a nonterminating
 64-bit loop. Every block of 1306 states after its first
 step has to include one with bit 31 set.
+
+## A restriction at arbitrary period
+
+[The sign theorem](wrap_multiplier.md) proves that any
+wrapped 64-bit cycle has expanding parity word. On the
+least-period lap its multiplier exceeds $11/10$. This
+uses a reciprocal sum over the states instead of an
+error bound that grows with the period.

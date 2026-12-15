@@ -43,6 +43,9 @@ the full numerator before division. We prove termination for
 widths, count both zero basins at 32 and 64 bits and search
 for short cycles at 64 bits. This finite recurrence has its
 own [chapter](../lean/book/Chapter01A.html).
+[An all-period sign test](wrap_multiplier.md) separates
+cycles with a wrap from exact cycles by the ratio
+$3^h/2^t$, using two rotations of a reciprocal sum.
 
 ## What a single date tells us about a large interval
 

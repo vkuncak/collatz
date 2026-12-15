@@ -56,6 +56,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 37](Chapter37.html) tracks the moving target from one start and proves eventual periodicity of the errors.
 [Chapter 38](Chapter38.html) follows each new discovery past its first date and gives the eventual rate of missed heights.
 [Chapter 39](Chapter39.html) locates every cutoff where an escaping component would add a permanent miss per step.
+[Chapter 40](Chapter40.html) compares the cost of predicting the running records with that of covering every discovery.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -98,6 +99,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [37](Chapter37.html) | Must the inverse error eventually repeat? | [ReadyRows](../Collatz/ReadyRows.lean), [SteadyEstimate](../Collatz/SteadyEstimate.lean), [FixedTarget](../Collatz/FixedTarget.lean), [DiscoveryErrors](../Collatz/DiscoveryErrors.lean) |
 | [38](Chapter38.html) | A fixed delay or a permanent miss? | [DatedPrediction](../Collatz/DatedPrediction.lean), [MissSchedule](../Collatz/MissSchedule.lean), [ThreeLater](../Collatz/ThreeLater.lean), [MissGrowth](../Collatz/MissGrowth.lean), [TwoTables](../Collatz/TwoTables.lean) |
 | [39](Chapter39.html) | Two thresholds for each escaping component | [ComponentCost](../Collatz/ComponentCost.lean), [EntryCutoffs](../Collatz/EntryCutoffs.lean), [GlobalCutoff](../Collatz/GlobalCutoff.lean), [RecordMisses](../Collatz/RecordMisses.lean), [LargerTables](../Collatz/LargerTables.lean), [PeakCertificate](../Collatz/PeakCertificate.lean) |
+| [40](Chapter40.html) | Can all the records be right while many heights are missed? | [CompleteClimbs](../Collatz/CompleteClimbs.lean), [ExtraRows](../Collatz/ExtraRows.lean), [CutoffPeriod](../Collatz/CutoffPeriod.lean), [LeastCostPeriod](../Collatz/LeastCostPeriod.lean), [CostLevels](../Collatz/CostLevels.lean), [CostNative](../Collatz/CostNative.lean) |
 
 ### Reading path for cycle bounds
 
@@ -384,6 +386,12 @@ give a [boundedness criterion from record heights](results.html#r-bounded-record
 [One low predicted peak](results.html#r-peak-certificate)
 in a larger table bounds every future height in the original one.
 [Proof and scope](../../research_report/component_thresholds.md)
+
+[Chapter 40](Chapter40.html) computes the early maximum
+between powers of two. The least extra allowance to predict
+all discoveries by their original dates can require an
+entire binary period even with the records all correct.
+[Guide](../../guide/extra_rows.md) · [Proofs](../../research_report/extra_rows.md)
 
 ### Returning to competing starts
 

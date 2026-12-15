@@ -200,6 +200,11 @@ import Collatz.GlobalCutoff
 import Collatz.RecordMisses
 import Collatz.LargerTables
 import Collatz.PeakCertificate
+import Collatz.CompleteClimbs
+import Collatz.ExtraRows
+import Collatz.CutoffPeriod
+import Collatz.LeastCostPeriod
+import Collatz.CostLevels
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2101,4 +2106,73 @@ import Collatz.PeakCertificate
 #print axioms Collatz.Multiplier.all_predictions
 #print axioms Collatz.Multiplier.peak_ceiling
 #print axioms Collatz.Multiplier.bounded_by_peaks
+#print axioms Collatz.Multiplier.complete_block
+#print axioms Collatz.Multiplier.complete_height
+#print axioms Collatz.Multiplier.incomplete_lower
+#print axioms Collatz.Multiplier.column_winner
+#print axioms Collatz.Multiplier.peak_step
+#print axioms Collatz.Multiplier.climb_mono
+#print axioms Collatz.Multiplier.complete_peak
+#print axioms Collatz.Multiplier.peak_inverse
+#print axioms Collatz.Multiplier.predict_peak
+#print axioms Collatz.Multiplier.records_right
+#print axioms Collatz.Multiplier.first_incomplete
+#print axioms Collatz.Multiplier.max_zero
+#print axioms Collatz.Multiplier.extra_cells
+#print axioms Collatz.Multiplier.extra_spec
+#print axioms Collatz.Multiplier.extra_fits
+#print axioms Collatz.Multiplier.extra_le
+#print axioms Collatz.Multiplier.extra_time
+#print axioms Collatz.Multiplier.extra_quarter
+#print axioms Collatz.Multiplier.extra_full
+#print axioms Collatz.Multiplier.cutoff_mono
+#print axioms Collatz.Multiplier.extra_cap
+#print axioms Collatz.Multiplier.extra_eventual
+#print axioms Collatz.Multiplier.early_examples
+#print axioms Collatz.Multiplier.covered_winners
+#print axioms Collatz.Multiplier.winners_base
+#print axioms Collatz.Multiplier.winners_enough
+#print axioms Collatz.Multiplier.loss_block
+#print axioms Collatz.Multiplier.estimate_lifts
+#print axioms Collatz.Multiplier.estimate_block
+#print axioms Collatz.Multiplier.winners_shift
+#print axioms Collatz.Multiplier.second_cutoff
+#print axioms Collatz.Multiplier.late_period
+#print axioms Collatz.Multiplier.cost_drops
+#print axioms Collatz.Multiplier.cost_period
+#print axioms Collatz.Multiplier.cost_blocks
+#print axioms Collatz.Multiplier.five_family
+#print axioms Collatz.Multiplier.period_from_start
+#print axioms Collatz.Multiplier.predicted_half
+#print axioms Collatz.Multiplier.cost_boundary
+#print axioms Collatz.Multiplier.OftenOver.transition
+#print axioms Collatz.Multiplier.odd_multiple
+#print axioms Collatz.Multiplier.flip_final_input
+#print axioms Collatz.Multiplier.LevelPeriod.multiple
+#print axioms Collatz.Multiplier.FirstExcess.rigid
+#print axioms Collatz.Multiplier.level_period
+#print axioms Collatz.Multiplier.FirstExcess.least
+#print axioms Collatz.Multiplier.predicted_next
+#print axioms Collatz.Multiplier.extra_step
+#print axioms Collatz.Multiplier.OftenOver.prev
+#print axioms Collatz.Multiplier.FirstExcess.smaller
+#print axioms Collatz.Multiplier.live_cost
+#print axioms Collatz.Multiplier.often_iff
+#print axioms Collatz.Multiplier.first_iff
+#print axioms Collatz.Multiplier.OftenOver.first
+#print axioms Collatz.Multiplier.FirstExcess.four
+#print axioms Collatz.Multiplier.FirstExcess.costs
+#print axioms Collatz.Multiplier.first_from_order
+#print axioms Collatz.Multiplier.first_eight
+#print axioms Collatz.Multiplier.period_eight
+#print axioms Collatz.Multiplier.through_return
+#print axioms Collatz.Multiplier.eight_upper
+#print axioms Collatz.Multiplier.eight_family
+#print axioms Collatz.Multiplier.early_records
+#print axioms Collatz.Multiplier.eight_no_records_lost
+#print axioms Collatz.Multiplier.capped_first
+#print axioms Collatz.Multiplier.capped_separation
+#print axioms Collatz.Multiplier.many_periods
+#print axioms Collatz.Multiplier.cap_many_periods
+#print axioms Collatz.Multiplier.eight_periods
 #print axioms Collatz.Modification.count_by_weight

@@ -1,0 +1,35 @@
+{
+  "chapter": 40,
+  "title": "Can all the records be right while many heights are missed?",
+  "subtitle": "An exact maximum for partial blocks and the extra rows needed for every discovery",
+  "modules": [
+    {
+      "path": "Collatz/CompleteClimbs.lean",
+      "title": "The exact maximum between powers of two"
+    },
+    {
+      "path": "Collatz/ExtraRows.lean",
+      "title": "The cost of covering every first date"
+    },
+    {
+      "path": "Collatz/CutoffPeriod.lean",
+      "title": "An exact period in the number of rows"
+    },
+    {
+      "path": "Collatz/LeastCostPeriod.lean",
+      "title": "When the full binary period is necessary"
+    },
+    {
+      "path": "Collatz/CostLevels.lean",
+      "title": "Winning words determine the first failure of each allowance"
+    },
+    {
+      "path": "Collatz/CostNative.lean",
+      "title": "More than a thousand distinct horizons, with native checks"
+    }
+  ],
+  "expected_exercises": [
+    "40.1",
+    "40.2"
+  ]
+}

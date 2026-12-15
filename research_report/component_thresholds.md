@@ -216,3 +216,8 @@ to cover all visits with that needed just for new running
 records. A large error on a height inside a table need
 not cost a single extra row. Enlarging a table can also
 produce spurious candidates for the original maximum.
+
+**Partial answer.** [The exact early maximum](extra_rows.md)
+shows a separation. Through time 51 some arbitrarily
+large tables need eight extra rows for all heights
+and zero for records.

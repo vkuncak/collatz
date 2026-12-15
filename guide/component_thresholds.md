@@ -100,3 +100,8 @@ we only want to recover each new running record by
 its original date? The added rows can also introduce
 new, larger heights. Recovering a particular height and
 computing the exact old maximum are different tasks.
+
+**Partial answer.** [The exact early maximum](extra_rows.md)
+shows a separation. Through time 51 some arbitrarily
+large tables need eight extra rows for all heights
+and zero for records.

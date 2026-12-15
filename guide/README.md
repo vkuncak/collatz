@@ -32,6 +32,9 @@
   deadline [one more bit](component_thresholds.md)
   covers every original visit when $k\ge500$. A single
   observation can then bound every future height.
+  We can also [price each extra row](extra_rows.md).
+  Some tables need eight through step 51 even with
+  all the records right.
 
 [When the clocks agree](clock_agreement.md) relates the
 second and third comparisons. At **any** positive start through
@@ -172,6 +175,8 @@ the predicted heights and the outstanding misses.
 Every escaping component would have two thresholds.
 A table ending with the least escaping start would
 lose every sufficiently high record.
+
+[Exact maxima between powers of two](extra_rows.md) explains why all the records can be right while the prediction misses other heights.
 
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

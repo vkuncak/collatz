@@ -1010,6 +1010,18 @@ lake build CollatzAnalysis.CycleSpacing
 lake env leanchecker -v CollatzAnalysis.CycleSpacing
 ```
 
+[CutoffWidth](CollatzAnalysis/CutoffWidth.lean) applies
+`above_period` from [FiniteMargin](CollatzAnalysis/FiniteMargin.lean)
+to the extra rows needed for a table. The cost can only decrease
+on the first binary shift, then repeats. The second block alone
+decides whether an allowance fails arbitrarily far out.
+[Chapter 40](../lean/book/Chapter40.html) · [Report](../research_report/extra_rows.md)
+
+```sh
+lake build CollatzAnalysis.CutoffWidth
+lake env leanchecker -v CollatzAnalysis.CutoffWidth
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

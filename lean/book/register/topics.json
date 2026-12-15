@@ -248,5 +248,10 @@
     "id":"component-thresholds","chapter":39,"title":"Two thresholds for each escaping component",
     "report":"","guide":"",
     "intro":"Let the table size vary. An escaping component would enter the actual table before it could supply arbitrarily large predictions. We locate the entire interval between the two thresholds."
+  },
+  {
+    "id":"partial-blocks","chapter":40,"title":"Can all the records be right while many heights are missed?",
+    "report":"","guide":"",
+    "intro":"Use all starts below an arbitrary cutoff. Compare the largest height with the other arrivals, keeping the same deadline."
   }
 ]

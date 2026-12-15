@@ -16,3 +16,19 @@
  error8192._native.native_decide.ax_1_1,
  returns8192._native.native_decide.ax_1_1,
  wins8192._native.native_decide.ax_1_1]
+'Collatz.Multiplier.periods8192' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ error8192._native.native_decide.ax_1_1,
+ wins8192._native.native_decide.ax_1_1]
+'Collatz.Multiplier.last_pair' depends on axioms: [last_pair._native.native_decide.ax_1_1]
+'Collatz.Multiplier.first1243' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ last_pair._native.native_decide.ax_1_1,
+ wins8192._native.native_decide.ax_1_1]
+'Collatz.Multiplier.period8190' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ last_pair._native.native_decide.ax_1_1,
+ wins8192._native.native_decide.ax_1_1]

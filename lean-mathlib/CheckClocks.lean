@@ -254,6 +254,7 @@ import CollatzAnalysis.VisitorSize
 import CollatzAnalysis.VisitorSeries
 import CollatzAnalysis.LongLeads
 import CollatzAnalysis.CycleSpacing
+import CollatzAnalysis.CutoffWidth
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2387,3 +2388,12 @@ import CollatzAnalysis.CycleSpacing
 #print axioms CollatzAnalysis.Survival.known_window
 #print axioms CollatzAnalysis.Survival.convergence_iff_window
 #print axioms CollatzAnalysis.Survival.window_collatz
+#print axioms CollatzAnalysis.Survival.cover_winners
+#print axioms CollatzAnalysis.Survival.after_first_shift
+#print axioms CollatzAnalysis.Survival.cutoff_decreases
+#print axioms CollatzAnalysis.Survival.cutoff_period
+#print axioms CollatzAnalysis.Survival.any_large_cutoff
+#print axioms CollatzAnalysis.Survival.first_block_cost
+#print axioms CollatzAnalysis.Survival.second_block
+#print axioms CollatzAnalysis.Survival.finite_level
+#print axioms CollatzAnalysis.Survival.zero_shift

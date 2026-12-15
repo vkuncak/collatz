@@ -12,6 +12,10 @@ $$
              D-a=(D-b)+(b-a),\qquad a\le b\le D.
 $$
 
+* [An exact maximum and the cost in extra rows](extra_rows.md)
+  evaluate every early column, including partial blocks.
+  A fixed horizon $n$ gives a period $2^n$ in table size
+  for the cost of covering all first dates.
 * [Two cutoffs for each escaping component](component_thresholds.md)
   give a boundedness criterion using only new running
   records. At the same deadline [one extra bit](component_thresholds.md#a-certificate-for-every-future-height)
@@ -182,6 +186,8 @@ and rate zero.
 contributes to that growth on just one finite interval
 of cutoffs. [One observation at each large bit length](component_thresholds.md#a-certificate-for-every-future-height)
 would be equivalent to boundedness of every trajectory.
+
+[The least period at the first failure](extra_rows.md#the-first-failure-of-an-allowance) uses the change of parity on the last step. The test for seven extra rows first fails arbitrarily far out at time 51.
 
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

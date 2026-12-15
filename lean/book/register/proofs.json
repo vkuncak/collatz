@@ -476,5 +476,16 @@
   {"ids":"N471","related":"larger-tables","lean":"Multiplier.covers_fraction Multiplier.covers_double Multiplier.next_bit"},
   {"ids":"N472","related":"one-bit-rate","lean":"Multiplier.CoversTable.count Multiplier.compare_increments Multiplier.CoversTable.rates Multiplier.ComponentCost.one_bit Multiplier.rates_at_bits"},
   {"ids":"N473","related":"peak-certificate","lean":"Multiplier.peak_sandwich Multiplier.last_discovery Multiplier.all_predictions Multiplier.peak_ceiling"},
-  {"ids":"N474","related":"bounded-peaks","lean":"Multiplier.bounded_by_peaks"}
+  {"ids":"N474","related":"bounded-peaks","lean":"Multiplier.bounded_by_peaks"},
+  {"ids":"N475","related":"partial-peak","lean":"Multiplier.column_winner Multiplier.complete_peak Multiplier.peak_inverse"},
+  {"ids":"N476","related":"partial-plateau","lean":"Multiplier.peak_step Multiplier.first_incomplete"},
+  {"ids":"N477","related":"extra-rows","lean":"Multiplier.extra_spec Multiplier.extra_cells Multiplier.extra_quarter"},
+  {"ids":"N478","related":"extra-stable","lean":"Multiplier.extra_time Multiplier.extra_step Multiplier.extra_eventual Multiplier.cutoff_mono"},
+  {"ids":"N479","related":"cutoff-period","lean":"Multiplier.late_period Multiplier.winners_shift CollatzAnalysis.Survival.cover_winners CollatzAnalysis.Survival.after_first_shift CollatzAnalysis.Survival.cutoff_decreases CollatzAnalysis.Survival.cutoff_period CollatzAnalysis.Survival.any_large_cutoff"},
+  {"ids":"N480","related":"second-block","lean":"Multiplier.often_iff CollatzAnalysis.Survival.finite_level CollatzAnalysis.Survival.first_block_cost"},
+  {"ids":"N481","related":"allowance-period","lean":"Multiplier.FirstExcess.least Multiplier.FirstExcess.costs Multiplier.FirstExcess.smaller Multiplier.first_iff"},
+  {"ids":"N482","related":"eight-cost","lean":"Multiplier.eight_no_records_lost Multiplier.eight_upper Multiplier.period_eight"},
+  {"ids":"N483","related":"cap-cost","lean":"Multiplier.capped_separation Multiplier.capped_first Multiplier.cap_many_periods"},
+  {"ids":"N484","related":"cost-count","lean":"Multiplier.many_periods Multiplier.eight_periods"},
+  {"ids":"N485","related":"cost-8190","lean":"Multiplier.periods8192 Multiplier.last_pair Multiplier.first1243 Multiplier.period8190"}
 ]

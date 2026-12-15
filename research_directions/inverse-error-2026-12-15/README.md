@@ -402,3 +402,25 @@ receipts cover 1,901 core and 2,132 Mathlib queries.
 exceed the cost for new records. Study the difference
 at actual table boundaries. The relative bound on the
 cost does not settle it. No constant refinement is active.
+
+## 14. How many rows buy the missing heights?
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/5372de9bda3b007510392f773f348294d6af9bbc) ·
+[Chapter 40](../../lean/book/Chapter40.html) ·
+[Guide](../../guide/extra_rows.md) · [Proof](../../research_report/extra_rows.md)
+
+Every early maximum is known even when the table ends
+partway through a block. Covering all visits can still
+take eight extra rows through step 51. The cost has a
+period in the cutoff. At the first sustained failure
+of any allowance the least period is the full binary
+block size. The binary starting threshold uses Mathlib.
+The [native checks](../../lean/order_verification.txt)
+locate the first such failure for 1,242 at 8,190.
+Core and Mathlib receipts now cover 1,970 and 2,141 queries.
+
+**Reassessment.** The performance on ordinary heights can
+be much worse than on records. Look for consecutive
+missed records and for a structural reason a period must
+be large even after the first failure. No constant
+refinement is active.

@@ -553,6 +553,18 @@ would be unbounded. Enlarging the table instead of
 waiting longer gives a [finite test for future heights](results.html#r-peak-certificate)
 via the [earlier volume bound](results.html#r-volume-height).
 
+For a [partial block of rows](results.html#r-partial-peak)
+we can compute the maximum and its exact inverse.
+In contrast, covering **every** discovery by its first
+date requires [an allowance in rows](results.html#r-extra-rows).
+The parity blocks of [Terras](cite:terras1976) help explain
+why $2^n$ is a [period of this cost](results.html#r-cutoff-period).
+The competition in [207](cite:weaver2026deadline) concerns
+a single target. Here the boundary moves. At the first
+horizon where arbitrarily large tables exceed a given
+allowance, even its [yes or no test](results.html#r-allowance-period)
+requires the whole binary period.
+
 The [discovery limit](results.html#r-discovery-mean) links
 the multiplier comparison to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

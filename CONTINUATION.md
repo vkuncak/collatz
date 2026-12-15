@@ -15,6 +15,27 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · All discoveries versus running records
+
+At time $t$ with $2^t\le N$ the column and running
+maxima agree. They equal $3^t\lfloor N/2^t\rfloor-1$
+and the inverse gets the least start exactly. The next
+column after this regime cannot make a new record.
+For every horizon $n$, [Chapter 40](lean/book/Chapter40.html)
+counts [the extra rows](guide/extra_rows.md) needed for
+**all** discoveries. That cost is periodic in $N$ from
+$2^n$ on. The first failure of each allowance on arbitrarily
+large tables forces the full period. See the
+[proof and status](research_report/extra_rows.md).
+
+**Reassessment.** We have a separation even on arbitrarily
+large tables. Some need eight rows through step 51 while
+their records need none. The next test is at the first
+date a record can fail. Does the family starting at 27
+explain more than the example at cutoff 28? Keep the
+records, the fixed-time maxima and the first dates of
+ordinary heights distinct. No constant refinement is active.
+
 ## 15 December 2026 · A finite observation about all future heights
 
 [Chapter 39](lean/book/Chapter39.html) locates the

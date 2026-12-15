@@ -962,6 +962,23 @@ lake build CollatzAnalysis.PredictableFlips
 lake env leanchecker -v CollatzAnalysis.PredictableFlips
 ```
 
+## Summing over odd depths
+
+[VisitorSize](CollatzAnalysis/VisitorSize.lean) proves
+a cutoff in the number of falls for a winning word to
+be strict, with no external hypothesis. The separate
+polynomial cutoff assumes `RhinTwo`.
+[VisitorSeries](CollatzAnalysis/VisitorSeries.lean)
+proves the general array lemma `column_deadlines`
+and the unconditional series and limit for odd
+classes in `odd_series_total`. [Argument](../research_report/visitor_sum.md)
+
+```sh
+lake build CollatzAnalysis.VisitorSize CollatzAnalysis.VisitorSeries
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+lake env leanchecker -v CollatzAnalysis.VisitorSize CollatzAnalysis.VisitorSeries
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

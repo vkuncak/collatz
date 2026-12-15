@@ -208,5 +208,10 @@
     "id":"boundedwords","chapter":31,"title":"Can large errors persist?",
     "report":"","guide":"",
     "intro":"The upper rate concerns the hardest targets. For a lower bound seek one infinite sequence of parity choices with all prefix multipliers bounded and all prefixes winning. Separate the resulting residue system from an ordinary starting number."
+  },
+  {
+    "id":"odd-sum","chapter":32,"title":"Adding the possible exceptions",
+    "report":"","guide":"",
+    "intro":"How far can a winning word be from giving the least start? Combine a test that counts falls with a bound on how long a climb can go without many of them."
   }
 ]

@@ -163,6 +163,8 @@ import Collatz.AgreedBlock
 import Collatz.RunOffsets
 import Collatz.ManyMisses
 import Collatz.ClosedWinner
+import Collatz.VisitorGap
+import Collatz.FallDuration
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1709,4 +1711,13 @@ import Collatz.ClosedWinner
 #print axioms Collatz.Multiplier.closed_fall
 #print axioms Collatz.Multiplier.closed_rise
 #print axioms Collatz.Multiplier.closed_branch
+#print axioms Collatz.Multiplier.visitor_strict
+#print axioms Collatz.Multiplier.fall_room
+#print axioms Collatz.Multiplier.rise_surplus
+#print axioms Collatz.Multiplier.fall_cover
+#print axioms Collatz.Multiplier.strict_visitors
+#print axioms Collatz.Multiplier.LiftException.cutoff
+#print axioms Collatz.Multiplier.bits_after_chunk
+#print axioms Collatz.Multiplier.fall_duration
+#print axioms Collatz.Multiplier.LiftException.short
 #print axioms Collatz.Modification.count_by_weight

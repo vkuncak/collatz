@@ -48,6 +48,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 29](Chapter29.html) gives an unconditional asymptotic upper bound and describes paths close to it.
 [Chapter 30](Chapter30.html) bounds inverse errors for tables whose starting values grow polynomially in the deadline.
 [Chapter 31](Chapter31.html) uses comparisons in both directions to ask for a positive error per step.
+[Chapter 32](Chapter32.html) sums the possible failures at the first start across all odd depths, with exponential weights.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -82,6 +83,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [29](Chapter29.html) | How fast can the error grow? | [QuarterStep](../Collatz/QuarterStep.lean), [WorstRow](../Collatz/WorstRow.lean), [TightWord](../Collatz/TightWord.lean) |
 | [30](Chapter30.html) | How large must the start be? | [DistinctBlocks](../Collatz/DistinctBlocks.lean), [RowMargin](../Collatz/RowMargin.lean) |
 | [31](Chapter31.html) | Can large errors persist? | [BoundedCredit](../Collatz/BoundedCredit.lean), [AgreedBlock](../Collatz/AgreedBlock.lean), [RunOffsets](../Collatz/RunOffsets.lean), [ManyMisses](../Collatz/ManyMisses.lean), [ClosedWinner](../Collatz/ClosedWinner.lean) |
+| [32](Chapter32.html) | Adding the possible exceptions | [VisitorGap](../Collatz/VisitorGap.lean), [FallDuration](../Collatz/FallDuration.lean) |
 
 ### Reading path for cycle bounds
 
@@ -289,6 +291,14 @@ winning words at each length. A [seventeen-step example](results.html#r-no-child
 explains why extending one arbitrary winner is insufficient.
 Compare [the same row at many times](results.html#r-missed-row)
 with the exclusion of a fixed starting number for all time.
+
+[Chapter 32](Chapter32.html) returns to the odd clock.
+The [time limit for a fall budget](results.html#r-fall-duration)
+bounds the number of possible depths for each fall count.
+The [bound on a second visitor](results.html#r-visitor-range)
+limits the number of starts at each depth.
+The [sum of the rescaled exceptions](results.html#r-odd-total)
+converges. [Proof and scope](../../research_report/visitor_sum.md)
 
 ### Returning to competing starts
 

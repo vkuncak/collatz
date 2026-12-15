@@ -1,0 +1,18 @@
+{
+  "chapter": 32,
+  "title": "Adding the possible exceptions",
+  "subtitle": "How a visitor's cost and a deadline for falls give a convergent series",
+  "modules": [
+    {
+      "path": "Collatz/VisitorGap.lean",
+      "title": "How much could a smaller visitor gain?"
+    },
+    {
+      "path": "Collatz/FallDuration.lean",
+      "title": "A faster clock for the next compulsory fall"
+    }
+  ],
+  "expected_exercises": [
+    "32.1"
+  ]
+}

@@ -15,6 +15,23 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Summing over the odd clock
+
+[Chapter 32](lean/book/Chapter32.html) combines the
+growth bound of the first chapters and the fall
+charge of Chapter 27. The [new clock bound](guide/visitor_sum.md)
+is uniform over a whole table. The [two new conclusions](research_report/visitor_sum.md)
+about odd cylinders are proved in Mathlib and do not
+use Chapter 31's written existence argument. Neither
+settles a pointwise question.
+
+**Next.** Compare both directions on a single row.
+When can the multiplier test, uniqueness by time
+and uniqueness by rise count disagree? Use the cost
+of falls to localize a disagreement. Then return to
+[the plan for an escaping component](#what-changes-in-the-research-plan).
+No constant tuning is active.
+
 ## 15 December 2026 · An infinite family of winning words
 
 The [written proof](research_report/bounded_winners.md)

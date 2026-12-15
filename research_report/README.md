@@ -117,6 +117,8 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [Winning with a bounded multiplier](bounded_winners.md) gives a written proof [NoLean] that the largest inverse error grows linearly. Lean checks the implication from bounded winners, a winning prefix with no winning child and the arithmetic of skipping or recovering blocks.
 
+[Adding the exceptions](visitor_sum.md) connects a faster fall clock to the odd map. For the exceptional fraction $E_h$ at depth $h$, the series $\sum_h 2^h E_h$ converges and $h\,2^h E_h\to0$. Both results are unconditional in Lean with Mathlib.
+
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).

@@ -313,6 +313,16 @@ is $o(2^{-h})$. This improves the upper bound
 $C(h+2)^K(3/4)^h$ of [167, Proposition 6](cite:weaver2026ballot).
 Both bounds concern the difference of the two families.
 
+[Chapter 32](Chapter32.html) strengthens the asymptotic
+conclusion to [summability](results.html#r-odd-total)
+after multiplication by $2^h$. The key is to count
+the possible depths as well as the possible starts
+at fixed $e$. Both bounds are proved inside Lean.
+With the separate two-logarithm hypothesis from
+[Rhin](cite:rhin1987), a [polynomial threshold in $e$](results.html#r-slow-visitors)
+suffices for strictness. Compare the exponential
+threshold in [167, Proposition 5](cite:weaver2026ballot).
+
 **Fair bits [NoLean].** [178, Theorem 1](cite:weaver2026meeting)
 gives a sharp order for the density avoiding every smaller
 visitor through a given time. This is a lower bound for

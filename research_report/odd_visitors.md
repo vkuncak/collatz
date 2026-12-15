@@ -201,6 +201,10 @@ estimates and the limit, even for the larger sum over
 all shortcut exceptions. See [ExceptionMass](../lean-mathlib/CollatzAnalysis/ExceptionMass.lean)
 and [OddMass](../lean-mathlib/CollatzAnalysis/OddMass.lean).
 
+[Adding all the depths](visitor_sum.md) gives a stronger
+asymptotic statement. The rescaled fractions form a
+summable sequence, and even $h\,2^h E_h$ tends to zero.
+
 **Open question** Is there any valuation word in the
 difference? The limit forces the fall counts of any such
 examples at unbounded depths to grow. This still permits

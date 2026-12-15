@@ -250,6 +250,8 @@ import CollatzAnalysis.BlockStates
 import CollatzAnalysis.TableSize
 import CollatzAnalysis.FiniteMargin
 import CollatzAnalysis.PredictableFlips
+import CollatzAnalysis.VisitorSize
+import CollatzAnalysis.VisitorSeries
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2350,3 +2352,17 @@ import CollatzAnalysis.PredictableFlips
 #print axioms CollatzAnalysis.Survival.block_coin
 #print axioms CollatzAnalysis.Survival.mismatch_prices
 #print axioms CollatzAnalysis.Survival.tilt_prices
+#print axioms CollatzAnalysis.Survival.polynomial_visitors
+#print axioms CollatzAnalysis.Survival.lower_short
+#print axioms CollatzAnalysis.Survival.small_negative
+#print axioms CollatzAnalysis.Survival.fall_gap_cover
+#print axioms CollatzAnalysis.Survival.slow_visitors
+#print axioms CollatzAnalysis.Survival.exception_card
+#print axioms CollatzAnalysis.Survival.eighth_power
+#print axioms CollatzAnalysis.Survival.weighted_visitors
+#print axioms CollatzAnalysis.Survival.zero_after_last
+#print axioms CollatzAnalysis.Survival.lastDepth_bound
+#print axioms CollatzAnalysis.Survival.depth_total
+#print axioms CollatzAnalysis.Survival.column_deadlines
+#print axioms CollatzAnalysis.Survival.exception_series
+#print axioms CollatzAnalysis.Survival.odd_series_total

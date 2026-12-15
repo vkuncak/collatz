@@ -188,3 +188,33 @@ ordinary representatives, where bounded winners cannot
 occur indefinitely? And how much of this effect can
 occur in one dyadic table, or for actual height records?
 No constant tuning is active.
+
+## 6. Returning to the odd clock
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/f0cdd688209514f8bd60ba7287191bdac06afff4) ·
+[Chapter 32](../../lean/book/Chapter32.html) · [Guide](../../guide/visitor_sum.md) ·
+[Proof](../../research_report/visitor_sum.md)
+
+The new [duration bound](../../lean/Collatz/FallDuration.lean)
+applies to every start. The upper base $5/3$ for successive
+fall budgets makes a qualitative difference. Combined with
+the [visitor bound](../../lean/Collatz/VisitorGap.lean)
+it allows a sum over all odd depths. We count possible
+heights of the column using the old cutoff and possible
+starts at each height using the new one. The resulting
+geometric base is $15/16$.
+
+[VisitorSeries](../../lean-mathlib/CollatzAnalysis/VisitorSeries.lean)
+proves summability and the limit for both counts without
+an external assumption. The polynomial cutoff is separate.
+The cumulative checks cover 1,555 core and 2,113 Mathlib
+queries with kernel replay of the four new modules.
+No new native checks.
+
+**Reassessment.** A finite sum cannot exclude even one
+exception at every depth. The proof does also give a
+local test for an individual. Apply the fall charge
+in both directions to compare a deadline, a rise limit
+and winning on one actual row. Then return to one
+escaping component across ranges of starts. No sequence
+of improvements to a constant is under way.

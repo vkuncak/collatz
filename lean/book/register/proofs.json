@@ -406,5 +406,10 @@
   {"ids":"N401","related":"no-child","lean":"Multiplier.closed_live Multiplier.closed_fall Multiplier.closed_rise Multiplier.closed_branch"},
   {"ids":"N402","related":"agreed-block","lean":"Multiplier.common_offset Multiplier.skip_offset Multiplier.forced_agreement Multiplier.cancel_three_gap Multiplier.offset_cancel Multiplier.block_mod Multiplier.recover_block"},
   {"ids":"N403","related":"run-exit","lean":"Multiplier.ballot_segment Multiplier.segment_cap Multiplier.same_tail_bound Multiplier.rival_piece Multiplier.run_exit Multiplier.start_cap Multiplier.equal_gap Multiplier.skip_bound"},
-  {"ids":"N404","related":"predict-flips","lean":"CollatzAnalysis.Survival.Trial.bound CollatzAnalysis.Survival.Trial.tail CollatzAnalysis.Survival.raw_coin CollatzAnalysis.Survival.block_coin CollatzAnalysis.Survival.mismatch_prices CollatzAnalysis.Survival.tilt_prices"}
+  {"ids":"N404","related":"predict-flips","lean":"CollatzAnalysis.Survival.Trial.bound CollatzAnalysis.Survival.Trial.tail CollatzAnalysis.Survival.raw_coin CollatzAnalysis.Survival.block_coin CollatzAnalysis.Survival.mismatch_prices CollatzAnalysis.Survival.tilt_prices"},
+  {"ids":"N405","related":"visitor-range","lean":"Multiplier.visitor_strict Multiplier.fall_room Multiplier.rise_surplus Multiplier.fall_cover Multiplier.strict_visitors Multiplier.LiftException.cutoff"},
+  {"ids":"N406","related":"slow-visitors","lean":"CollatzAnalysis.Survival.lower_short CollatzAnalysis.Survival.small_negative CollatzAnalysis.Survival.fall_gap_cover CollatzAnalysis.Survival.slow_visitors CollatzAnalysis.Survival.polynomial_visitors CollatzAnalysis.Survival.exception_card"},
+  {"ids":"N407","related":"fall-duration","lean":"Multiplier.bits_after_chunk Multiplier.fall_duration Multiplier.LiftException.short"},
+  {"ids":"N408","related":"column-deadlines","lean":"CollatzAnalysis.Survival.column_deadlines"},
+  {"ids":"N409","related":"odd-total","lean":"CollatzAnalysis.Survival.eighth_power CollatzAnalysis.Survival.weighted_visitors CollatzAnalysis.Survival.zero_after_last CollatzAnalysis.Survival.lastDepth_bound CollatzAnalysis.Survival.depth_total CollatzAnalysis.Survival.exception_series CollatzAnalysis.Survival.odd_series_total"}
 ]

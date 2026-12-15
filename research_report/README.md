@@ -23,6 +23,11 @@ $$
              D-a=(D-b)+(b-a),\qquad a\le b\le D.
 $$
 
+* [Three dates per saved fall](fall_lag.md) suffice to
+  test a missed record attained with any fixed positive fall
+  count $b$ once $N\ge\max(2b,8(b-1))$. At most
+  $k^{b-1}+\lceil b/8\rceil$ rows suffice. The same list
+  works for every deadline in the same table.
 * [A record after two falls](record_window.md) can be
   tested at any proposed date by inspecting three columns
   on at most $k+2$ rivals for $2^k\le N<2^{k+1}$.

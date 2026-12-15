@@ -605,3 +605,23 @@ table. Look for a test for arbitrary fall counts with a
 shared list of starts. Such an estimate would accelerate
 a height calculation. An absolute convergence proof still
 needs a descent argument on the other rows.
+
+## 21. How much time can a rival give up?
+
+[Chapter 46](../../lean/book/Chapter46.html) · [Guide](../../guide/fall_lag.md) ·
+[Proofs](../../research_report/fall_lag.md)
+
+The earlier restriction to two falls can be removed. With
+$2b\le N$ and $8(b-1)\le N$ only the last $3r$ dates
+matter for a rival saving $r$ falls. At any fixed positive
+$b$ the number of rows needed is polynomial in bit length.
+The proof turns an exponential additive correction into a
+linear one while a rival stays outside. A six-fall example at
+cutoff 105 has its missed record on the penultimate row.
+
+**Reassessment.** The more useful version of the proof separates
+the actual table size $N$ from the inverse cutoff $D$. A winner
+very near the top can certify a record in a whole range of
+larger tables. Try this for the 64-bit record, which has only
+two falls. Compare the actual cost of kernel reduction for
+the parity list and a sum of residues for the fall positions.

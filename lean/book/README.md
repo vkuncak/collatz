@@ -68,6 +68,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 43](Chapter43.html) uses the last exit to cut the list of extra rows and identify record misses after two falls.
 [Chapter 44](Chapter44.html) uses first drops to certify convergence, the record height and every late inverse deadline for that record.
 [Chapter 45](Chapter45.html) certifies two-fall records from just three dates on a short list of possible rivals.
+[Chapter 46](Chapter46.html) reduces the search for later missed records to polynomially many starting rows for a fixed fall count.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -116,6 +117,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [43](Chapter43.html) | Which rows can rescue a missed height? | [OutsideCost](../Collatz/OutsideCost.lean), [LastExit](../Collatz/LastExit.lean), [SparseRepair](../Collatz/SparseRepair.lean), [ShortWinner](../Collatz/ShortWinner.lean), [FewRecords](../Collatz/FewRecords.lean) |
 | [44](Chapter44.html) | How a first drop certifies an all-time record | [DropClock](../Collatz/DropClock.lean), [PrefixScan](../PrefixScan.lean), [DropBlocks](../Collatz/DropBlocks.lean), [DropTree](../Collatz/DropTree.lean), [DropPeak](../Collatz/DropPeak.lean), [DropWitness](../Collatz/DropWitness.lean), [DropInverse](../Collatz/DropInverse.lean), [DropTable](../Collatz/DropTable.lean), [DropOrdinary](../Collatz/DropOrdinary.lean), [DropNative](../Collatz/DropNative.lean) |
 | [45](Chapter45.html) | When can a missed record keep rising? | [OddRecord](../Collatz/OddRecord.lean), [RecordRun](../Collatz/RecordRun.lean), [TwoWait](../Collatz/TwoWait.lean), [ThreeDates](../Collatz/ThreeDates.lean), [SecondTest](../Collatz/SecondTest.lean) |
+| [46](Chapter46.html) | How many columns can a rival give up? | [FallLag](../Collatz/FallLag.lean), [RecordRivals](../Collatz/RecordRivals.lean), [RecordWindow](../Collatz/RecordWindow.lean), [RivalRows](../Collatz/RivalRows.lean), [RecordSearch](../Collatz/RecordSearch.lean), [RecordExamples](../Collatz/RecordExamples.lean) |
 
 ### Reading path for cycle bounds
 
@@ -436,6 +438,12 @@ solution to the inverse problem.
 after two falls. Three dates and a modular root for each
 possible position of one fall suffice to test the rivals.
 [Guide](../../guide/record_window.md) · [Proofs](../../research_report/record_window.md)
+
+[Chapter 46](Chapter46.html) compares all rivals by counting
+how many falls they save. Under a size condition, testing for
+a missed record with a specified fall count requires only
+polynomially many starting rows in the bit length.
+[Guide](../../guide/fall_lag.md) · [Proofs](../../research_report/fall_lag.md)
 
 ### Returning to competing starts
 

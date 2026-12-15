@@ -15,6 +15,13 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Three dates per saved fall
+
+[Chapter 46](lean/book/Chapter46.html) proves a [general test](research_report/fall_lag.md)
+for missed records with a fixed number of falls. Two cutoffs
+enable a comparison with a wider table. Try the 64-bit peak
+next. See [the reassessment](research_directions/inverse-error-2026-12-15/README.md#21-how-much-time-can-a-rival-give-up).
+
 ## 15 December 2026 · A later run of records
 
 [Chapter 45](lean/book/Chapter45.html) gives an exact

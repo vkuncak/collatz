@@ -225,6 +225,12 @@ import Collatz.RecordRun
 import Collatz.TwoWait
 import Collatz.ThreeDates
 import Collatz.SecondTest
+import Collatz.FallLag
+import Collatz.RecordRivals
+import Collatz.RecordWindow
+import Collatz.RivalRows
+import Collatz.RecordSearch
+import Collatz.RecordExamples
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2307,4 +2313,32 @@ import Collatz.SecondTest
 #print axioms Collatz.Multiplier.two_record
 #print axioms Collatz.Multiplier.second_test
 #print axioms Collatz.Multiplier.four_misses
+#print axioms Collatz.Multiplier.linear_credit
+#print axioms Collatz.Multiplier.shift_bound
+#print axioms Collatz.Multiplier.three_per_fall
+#print axioms Collatz.Multiplier.few_lag
+#print axioms Collatz.Multiplier.more_lag
+#print axioms Collatz.Multiplier.lower_rate
+#print axioms Collatz.Multiplier.edge_source
+#print axioms Collatz.Multiplier.floorTest.excludes
+#print axioms Collatz.Multiplier.floor_edge
+#print axioms Collatz.Multiplier.ceiling_fewer
+#print axioms Collatz.Multiplier.record_late
+#print axioms Collatz.Multiplier.missed_clear
+#print axioms Collatz.Multiplier.surviving_visit
+#print axioms Collatz.Multiplier.visit_key
+#print axioms Collatz.Multiplier.clear_missed
+#print axioms Collatz.Multiplier.test_rivals
+#print axioms Collatz.Multiplier.lift_row
+#print axioms Collatz.Multiplier.parity_mem
+#print axioms Collatz.Multiplier.low_rows
+#print axioms Collatz.Multiplier.low_size
+#print axioms Collatz.Multiplier.watch_size
+#print axioms Collatz.Multiplier.check_lag
+#print axioms Collatz.Multiplier.check_edge
+#print axioms Collatz.Multiplier.row_test
+#print axioms Collatz.Multiplier.find_record
+#print axioms Collatz.Multiplier.watch32
+#print axioms Collatz.Multiplier.three_fall_tables
+#print axioms Collatz.Multiplier.six_fall_table
 #print axioms Collatz.Modification.count_by_weight

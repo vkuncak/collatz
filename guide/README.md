@@ -16,6 +16,8 @@
   detects three missed running records in a row.
   At any proposed date, [a test on three columns](record_window.md)
   settles two-fall runs such as the four records from 111.
+  For [any fixed positive fall count](fall_lag.md), we need
+  only polynomially many starting rows under a size condition.
 * **The first visit to a specified height.** For 71 by
   step five, the [best multiplier](target_shifts.md)
   belongs to the least start 27. Dividing by that

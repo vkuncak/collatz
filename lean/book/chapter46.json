@@ -1,0 +1,34 @@
+{
+  "chapter": 46,
+  "title": "How many columns can a rival give up?",
+  "subtitle": "A linear bound outside the table and a finite search with a prescribed number of falls",
+  "modules": [
+    {
+      "path": "Collatz/FallLag.lean",
+      "title": "A linear allowance for falls"
+    },
+    {
+      "path": "Collatz/RecordRivals.lean",
+      "title": "Comparing two cutoffs"
+    },
+    {
+      "path": "Collatz/RecordWindow.lean",
+      "title": "Why these comparisons suffice"
+    },
+    {
+      "path": "Collatz/RivalRows.lean",
+      "title": "A list of low bits for many deadlines"
+    },
+    {
+      "path": "Collatz/RecordSearch.lean",
+      "title": "A finite test for any positive fall count"
+    },
+    {
+      "path": "Collatz/RecordExamples.lean",
+      "title": "Three small tables"
+    }
+  ],
+  "expected_exercises": [
+    "46.1"
+  ]
+}

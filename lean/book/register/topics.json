@@ -278,5 +278,10 @@
     "id":"record-window","chapter":45,"title":"When can a missed record keep rising?",
     "report":"","guide":"",
     "intro":"Test a strict record after two falls using three dates of one-fall rivals. Read the length of a consecutive run from the height alone."
+  },
+  {
+    "id":"fall-lag","chapter":46,"title":"How many columns can a rival give up?",
+    "report":"","guide":"",
+    "intro":"Saving one fall buys less than three columns under a size condition. Test the relevant dates and compare two cutoffs, one for actual visits and one for the inverse estimate."
   }
 ]

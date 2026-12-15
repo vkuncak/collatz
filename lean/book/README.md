@@ -2,8 +2,9 @@
 
 **The HTML book and Lean sources are authoritative.** The
 [PDF](Collatz-in-Lean.pdf) is a conventional fallback for reading and
-printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/514440ced497f80f1dfc0f4258d76a52ae157369)
-covers Chapters 1–26. Both editions use the same source. See
+printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/ccdc51c9439274078afb11ee8f5d953a2a0ea459)
+covers Chapters 1–63, including the optional Chapter 1A on pages 12–29.
+Both editions use the same source. See
 [Print edition](#print-edition) below.
 
 [Read the book online](https://vkuncak.github.io/collatz/) or open
@@ -819,9 +820,15 @@ python3 scripts/print_book.py --check
 Use the commit that contains the HTML and Lean sources for `--ref`
 so line links survive later edits. The output is `book/Collatz-in-Lean.pdf`.
 Use `--output .lake/preview.pdf` to review a build without changing the
-published copy. The check verifies the HTML, the PDF input fingerprint,
-the authority notice and the structure of the links. It does not need
-network access.
+published copy.
+
+Chromium lays out the book once. The generator fills the reserved page
+number column in the contents, reading paths and statement register
+from the destinations of the printed links. A second layout could move
+those same destinations. The check reads the saved PDF and compares
+each printed number with its link. It also checks the HTML, the PDF
+input fingerprint, the authority notice and the structure of the links.
+It does not need network access.
 
 ## Extend a lesson
 

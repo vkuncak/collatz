@@ -1533,6 +1533,34 @@ check files reproduced their recorded outputs, with
 compiled scans and written arguments retain their stated
 dependencies.
 
+The [source snapshot](https://github.com/vkuncak/collatz/commit/ccdc51c9439274078afb11ee8f5d953a2a0ea459)
+passed the [Pages workflow](https://github.com/vkuncak/collatz/actions/runs/49569577236).
+The book contains 711 results and 1,316 entries in the
+statement register. We checked 70 pages, 54,923 local link
+targets, 141,615 previews and 625 complete Lean sources.
+Reader tests at widths of 320, 360, 768 and 1,100 pixels
+covered the tables, the definition preview, opening the
+source, and the links between Chapters 1A, 2 and 63.
+
+The [print edition](../../lean/book/Collatz-in-Lean.pdf)
+uses that same snapshot. Chapter 1A occupies pages 12–29.
+The [generator](../../lean/scripts/print_book.py) now fills
+the page numbers from the links after a single layout.
+Two consecutive layouts of this book disagreed on 11
+destinations. The new check detected all 11 differences
+in the old output. All 161 printed references to page numbers
+in the contents, short tour and register agree with the
+saved links in this edition. We checked 1,011 pages, 848
+bookmarks and 5,971 internal links.
+
+The [64-bit search](#27-unsigned-arithmetic) was repeated
+with two workers. Its output matched the complete log
+byte for byte, with 15,695,395 candidate replays and
+peak memory use of about 1.76 GiB on this host. The
+sanitized small tests reproduced all 382 comparisons.
+The [C++ enumeration](cyclic.cpp) is outside Lean
+**[NoLean]**. The period cutoff remains 64.
+
 **Assessment.** The two directions answer different questions.
 The maximum controls how long one can trust an entire table
 of machine results. The repeating word gives exact examples

@@ -50,7 +50,7 @@ def one(node, xpath):
 def toc(rows):
     return '<div class="toc">' + "".join(
         f'<a href="#{key}"><span class="num">{n}</span>{escape(title)}'
-        f'<span class="page" data-page="{key}">000</span></a>'
+        f'<span class="page" data-page="{key}">&nbsp;</span></a>'
         for key, n, title in rows) + "</div>"
 
 
@@ -259,6 +259,10 @@ class Edition:
         register = self.statements()
         raw = self.front() + "".join(c[3] for c in self.chapters) + references + results + register
         root = html.fragment_fromstring(raw, create_parent="main")
+        rows = root.xpath(".//span[@data-page]")
+        self.page_labels = {row.get("data-page"): row.getprevious().text for row in rows}
+        if not rows or len(self.page_labels) != len(rows):
+            raise ValueError("Missing or duplicate contents targets")
         ids = set()
         for n in root.xpath(".//*[@id]"):
             key = n.get("id")
@@ -340,26 +344,60 @@ def print_bytes(edition, chromium):
                   flush=True)
             for factor, tex in diagnostics["small"][:12]:
                 print(f"Review scale {factor} for {tex}")
-            previous = {}
-            for _ in range(4):
-                pdf = p.pdf(print_background=True, prefer_css_page_size=True)
-                with fitz.open(stream=pdf, filetype="pdf") as draft:
-                    names = draft.resolve_names()
-                    pagination = {name: item["page"] + 1 for name, item in names.items()}
-                keys = p.eval_on_selector_all("[data-page]", "a=>a.map(n=>n.dataset.page)")
-                pages = {key: pagination[key] for key in keys}
-                if pages == previous:
-                    return pdf
-                p.evaluate("""num=>document.querySelectorAll('[data-page]').forEach(
-                    n=>n.textContent=String(num[n.dataset.page]))""", pages)
-                previous = pages
-            raise ValueError("Unstable table of contents")
+            return p.pdf(print_background=True, prefer_css_page_size=True)
         finally:
             b.close()
 
 
+def contents_rows(doc, labels):
+    """Find the reserved number column in the contents, tour and register.
+
+    The left label and link destination distinguish a row from an ordinary
+    text link to the same chapter. Use the label's baseline even when the
+    title wraps. A change of layout must not silently lose a row.
+    """
+    pending = dict(labels)
+    for page in doc:
+        links = [link for link in page.get_links() if link.get("nameddest") in pending]
+        if not links:
+            continue
+        spans = [s for b in page.get_text("dict")["blocks"]
+                 for line in b.get("lines", []) for s in line["spans"] if s["text"].strip()]
+        for link in links:
+            key, area = link["nameddest"], link["from"]
+            row = [s for s in spans if area.contains(s["origin"])]
+            left = [s for s in row if abs(s["origin"][0] - area.x0) < 1
+                    and s["text"] == pending.get(key)]
+            if not left:
+                continue
+            # Match the 10mm column reserved by book_print.css.
+            edge = area.x1 - 10 * 72 / 25.4
+            if any(s["origin"][0] < edge < s["bbox"][2] for s in row):
+                raise ValueError(f"No room for a page number at {key}")
+            printed = [s["text"] for s in row if s["origin"][0] >= edge]
+            yield page, area.x1, left[0]["origin"][1], str(link["page"] + 1), printed
+            del pending[key]
+        if not pending:
+            break
+    if pending:
+        raise ValueError(f"Missing contents rows: {sorted(pending)}")
+
+
+def number_contents(doc, labels):
+    # A second Chromium pass can move the very targets it is numbering.
+    # Add only the digits to the final layout, inside the existing links.
+    font, size = "hebo", 9.2
+    for page, right, baseline, label, printed in contents_rows(doc, labels):
+        if printed:
+            raise ValueError(f"Occupied page number column on page {page.number + 1}")
+        x = right - fitz.get_text_length(label, fontname=font, fontsize=size)
+        page.insert_text((x, baseline), label, fontname=font, fontsize=size,
+                         color=(0.125, 0.36, 0.28))
+
+
 def publish(edition, pdf, path):
     with fitz.open(stream=pdf, filetype="pdf") as doc:
+        number_contents(doc, edition.page_labels)
         names = doc.resolve_names()
         toc_rows = []
         for level, title, anchor in edition.bookmarks:
@@ -377,12 +415,16 @@ def publish(edition, pdf, path):
         doc.save(path, garbage=3, deflate=True, no_new_id=True)
 
 
-def check(path):
+def check(path, labels):
     with fitz.open(path) as doc:
         if doc.metadata.get("keywords") != "reader-sha256=" + digest():
             raise ValueError("Stale PDF. Regenerate it after the HTML or print code changes.")
         if not all(t in doc[0].get_text() for t in ("authoritative", "conventional fallback")):
             raise ValueError("The print edition must state its scope on page one")
+        for page, _, _, desired, printed in contents_rows(doc, labels):
+            if printed != [desired]:
+                raise ValueError(f"Page {page.number + 1} shows {printed} for a link to {desired}")
+        print(f"Verified {len(labels)} printed page numbers against their destinations")
         internal = external = 0
         for i, pg in enumerate(doc):
             for link in pg.get_links():
@@ -404,16 +446,17 @@ def main():
     parser.add_argument("--chromium", default=shutil.which("chromium") or shutil.which("google-chrome"))
     args = parser.parse_args()
     subprocess.run([sys.executable, "-I", "-S", str(HERE / "render_chapters.py"), "--check"], check=True)
+    edition = Edition(args.ref)
     if args.check:
-        check(args.output)
+        edition.document()
+        check(args.output, edition.page_labels)
         return
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    edition = Edition(args.ref)
     data = print_bytes(edition, args.chromium)
     with TemporaryDirectory(dir=args.output.parent) as temp:
         fresh = Path(temp) / args.output.name
         publish(edition, data, fresh)
-        check(fresh)
+        check(fresh, edition.page_labels)
         fresh.replace(args.output)
     print(args.output)
 

@@ -24,6 +24,8 @@ matches our base, the reviewed head of #74 at
 `6a43562db18058f755ddbf1967f30b4426d0d2d8`.
 The lead owns the proofs and publication. There were
 no other imports. See the [branch registry](research_directions/BRANCHES.md).
+The [reviewed HTML and Lean](https://github.com/vkuncak/collatz/commit/ccdc51c9439274078afb11ee8f5d953a2a0ea459)
+are authoritative. The print edition uses these same sources.
 
 [Chapter 1A](lean/book/Chapter01A.html) is optional. Keeping
 $k$ bits after exact division gives the same step as wrapping

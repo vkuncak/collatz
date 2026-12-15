@@ -28,6 +28,8 @@ experiments, report, guide and book. No other work was
 imported. After #74 merged, #75 was retargeted to `main`.
 The [closing review](inverse-error-2026-12-15/README.md#43-edition-for-review)
 includes Chapter 1A and the book through Chapter 63.
+The [source snapshot](https://github.com/vkuncak/collatz/commit/ccdc51c9439274078afb11ee8f5d953a2a0ea459)
+passed the [Pages check](https://github.com/vkuncak/collatz/actions/runs/49569577236).
 Leave subsequent research for another PR. See the
 [handoff](../CONTINUATION.md).
 

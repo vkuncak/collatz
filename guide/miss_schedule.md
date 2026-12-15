@@ -80,7 +80,7 @@ how the permanent stock of old misses and a stream of
 temporary misses can behave differently. The general theorem
 applies even if some row never comes back.
 
-The next question is the **least** cutoff that would
-make an escaping component visible. The [earlier comparison of rivals](rival_ranges.md)
-bounds the best possible starting estimate from a fixed
-source. It gives a way to approach the cutoff question.
+The [two thresholds](component_thresholds.md) locate
+the least cutoff making an escaping component visible.
+One extra bit also gives an upper bound on the running
+maximum at the original deadline for all large tables.

@@ -55,6 +55,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 36](Chapter36.html) compares the zeroes of the inverse error with convergence, using both height and cycle estimates.
 [Chapter 37](Chapter37.html) tracks the moving target from one start and proves eventual periodicity of the errors.
 [Chapter 38](Chapter38.html) follows each new discovery past its first date and gives the eventual rate of missed heights.
+[Chapter 39](Chapter39.html) locates every cutoff where an escaping component would add a permanent miss per step.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -96,6 +97,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [36](Chapter36.html) | Can an exact inverse detect convergence? | [RoundingRoom](../Collatz/RoundingRoom.lean), [ExactHeights](../Collatz/ExactHeights.lean), [ExactTail](../Collatz/ExactTail.lean), [ExactBlocks](../Collatz/ExactBlocks.lean), [RowBudget](../Collatz/RowBudget.lean), [MovingRow](../Collatz/MovingRow.lean) |
 | [37](Chapter37.html) | Must the inverse error eventually repeat? | [ReadyRows](../Collatz/ReadyRows.lean), [SteadyEstimate](../Collatz/SteadyEstimate.lean), [FixedTarget](../Collatz/FixedTarget.lean), [DiscoveryErrors](../Collatz/DiscoveryErrors.lean) |
 | [38](Chapter38.html) | A fixed delay or a permanent miss? | [DatedPrediction](../Collatz/DatedPrediction.lean), [MissSchedule](../Collatz/MissSchedule.lean), [ThreeLater](../Collatz/ThreeLater.lean), [MissGrowth](../Collatz/MissGrowth.lean), [TwoTables](../Collatz/TwoTables.lean) |
+| [39](Chapter39.html) | Two thresholds for each escaping component | [ComponentCost](../Collatz/ComponentCost.lean), [EntryCutoffs](../Collatz/EntryCutoffs.lean), [GlobalCutoff](../Collatz/GlobalCutoff.lean), [RecordMisses](../Collatz/RecordMisses.lean), [LargerTables](../Collatz/LargerTables.lean), [PeakCertificate](../Collatz/PeakCertificate.lean) |
 
 ### Reading path for cycle bounds
 
@@ -375,6 +377,13 @@ gives [the rate of growth of outstanding misses](results.html#r-miss-rates).
 Read [the same 47 heights in two tables](results.html#r-same-forty-seven)
 for a finite example.
 [Proof and scope](../../research_report/miss_schedule.md)
+
+[Chapter 39](Chapter39.html) changes the cutoff.
+[The two thresholds](results.html#r-component-interval)
+give a [boundedness criterion from record heights](results.html#r-bounded-records).
+[One low predicted peak](results.html#r-peak-certificate)
+in a larger table bounds every future height in the original one.
+[Proof and scope](../../research_report/component_thresholds.md)
 
 ### Returning to competing starts
 

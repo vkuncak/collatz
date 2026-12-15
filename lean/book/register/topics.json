@@ -243,5 +243,10 @@
     "id":"delayed-forecasts","chapter":38,"title":"A fixed delay or a permanent miss?",
     "report":"","guide":"",
     "intro":"A missed prediction at first arrival may become correct with more time. Follow all the discoveries from a fixed finite table, allowing each its own delay."
+  },
+  {
+    "id":"component-thresholds","chapter":39,"title":"Two thresholds for each escaping component",
+    "report":"","guide":"",
+    "intro":"Let the table size vary. An escaping component would enter the actual table before it could supply arbitrarily large predictions. We locate the entire interval between the two thresholds."
   }
 ]

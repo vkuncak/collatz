@@ -542,6 +542,17 @@ per escaping component and [two exact rates](results.html#r-miss-rates).
 The difference already matters for [two small tables](results.html#r-two-tables)
 whose actual trajectories are bounded.
 
+[Chapter 39](Chapter39.html) returns to the unrestricted
+component representative of [207](cite:weaver2026deadline)
+and the minimum charge comparison of [Alhawarat and
+Schimmelpfennig](cite:alhawaratSchimmelpfennig2026costs).
+Rounding the charge on a common tail gives [the second
+of two cutoffs](results.html#r-component-interval).
+It decides when predicted heights in that component
+would be unbounded. Enlarging the table instead of
+waiting longer gives a [finite test for future heights](results.html#r-peak-certificate)
+via the [earlier volume bound](results.html#r-volume-height).
+
 The [discovery limit](results.html#r-discovery-mean) links
 the multiplier comparison to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

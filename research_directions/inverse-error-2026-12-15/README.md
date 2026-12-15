@@ -381,3 +381,24 @@ The question now is why each component has two
 different thresholds and what this means for
 boundedness. Try the absolute best source and the
 least escaping row. No constant refinement is active.
+
+## 13. The extra rows needed for unbounded predictions
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/b9c4aea3713e1206f94908367de65e97bbf44ed8) ·
+[Chapter 39](../../lean/book/Chapter39.html) ·
+[Guide](../../guide/component_thresholds.md) · [Proof](../../research_report/component_thresholds.md)
+
+The least source and the best unrestricted multiplier
+give two separate thresholds for one escaping component.
+There is a table with unbounded heights and eventually
+constant predictions exactly if any trajectory escapes.
+A second argument enlarges the table at the same deadline.
+Combining it with the earlier volume estimate gives
+[one check bounding all future heights](../../lean/Collatz/PeakCertificate.lean).
+Each of the six core files passed kernel replay and the
+receipts cover 1,901 core and 2,132 Mathlib queries.
+
+**Reassessment.** The cost of covering all visits may
+exceed the cost for new records. Study the difference
+at actual table boundaries. The relative bound on the
+cost does not settle it. No constant refinement is active.

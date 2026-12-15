@@ -194,6 +194,12 @@ import Collatz.MissSchedule
 import Collatz.ThreeLater
 import Collatz.MissGrowth
 import Collatz.TwoTables
+import Collatz.ComponentCost
+import Collatz.EntryCutoffs
+import Collatz.GlobalCutoff
+import Collatz.RecordMisses
+import Collatz.LargerTables
+import Collatz.PeakCertificate
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2035,4 +2041,64 @@ import Collatz.TwoTables
 #print axioms Collatz.Multiplier.interval_misses
 #print axioms Collatz.Multiplier.count28
 #print axioms Collatz.Multiplier.count32
+#print axioms Collatz.Multiplier.Best.any_date
+#print axioms Collatz.Multiplier.Best.any_winner
+#print axioms Collatz.Multiplier.Best.any_estimate
+#print axioms Collatz.Multiplier.cost_exists
+#print axioms Collatz.Multiplier.ComponentCost.strict
+#print axioms Collatz.Multiplier.ComponentCost.change
+#print axioms Collatz.Multiplier.ComponentCost.unique
+#print axioms Collatz.Multiplier.ComponentCost.full
+#print axioms Collatz.Multiplier.ComponentCost.cap
+#print axioms Collatz.Multiplier.relative_threshold
+#print axioms Collatz.Multiplier.ComponentCost.present
+#print axioms Collatz.Multiplier.ComponentCost.active
+#print axioms Collatz.Multiplier.ComponentCost.visible
+#print axioms Collatz.Multiplier.ComponentCost.forever
+#print axioms Collatz.Multiplier.ComponentCost.interval
+#print axioms Collatz.Multiplier.early_or_visible
+#print axioms Collatz.Multiplier.ComponentCost.high
+#print axioms Collatz.Multiplier.miss_rate_positive
+#print axioms Collatz.Multiplier.high_escapes
+#print axioms Collatz.Multiplier.high_first_iff
+#print axioms Collatz.Multiplier.ComponentCost.visits
+#print axioms Collatz.Multiplier.some_interval
+#print axioms Collatz.Multiplier.high_seen_iff
+#print axioms Collatz.Multiplier.high_test_iff
+#print axioms Collatz.Multiplier.first_escape
+#print axioms Collatz.Multiplier.FirstEscape.cost
+#print axioms Collatz.Multiplier.FirstEscape.estimate
+#print axioms Collatz.Multiplier.FirstEscape.bounds
+#print axioms Collatz.Multiplier.FirstEscape.threshold
+#print axioms Collatz.Multiplier.FirstEstimate.threshold
+#print axioms Collatz.Multiplier.global_thresholds
+#print axioms Collatz.Multiplier.fixed_predictions
+#print axioms Collatz.Multiplier.FirstEscape.gap
+#print axioms Collatz.Multiplier.escape_table
+#print axioms Collatz.Multiplier.all_bounded_iff
+#print axioms Collatz.Multiplier.bounded_by_prediction
+#print axioms Collatz.Multiplier.FirstEscape.only
+#print axioms Collatz.Multiplier.FirstEscape.permanent
+#print axioms Collatz.Multiplier.FirstEscape.rates
+#print axioms Collatz.Multiplier.HighSeen.record
+#print axioms Collatz.Multiplier.FirstEscape.records
+#print axioms Collatz.Multiplier.bounded_by_records
+#print axioms Collatz.Multiplier.bounded_by_misses
+#print axioms Collatz.Multiplier.covers_fraction
+#print axioms Collatz.Multiplier.covers_double
+#print axioms Collatz.Multiplier.CoversTable.high
+#print axioms Collatz.Multiplier.CoversTable.component
+#print axioms Collatz.Multiplier.CoversTable.count
+#print axioms Collatz.Multiplier.next_bit
+#print axioms Collatz.Multiplier.ComponentCost.one_bit
+#print axioms Collatz.Multiplier.compare_increments
+#print axioms Collatz.Multiplier.CoversTable.rates
+#print axioms Collatz.Multiplier.rates_at_bits
+#print axioms Collatz.Multiplier.predicted_peak_iff
+#print axioms Collatz.Multiplier.peak_le
+#print axioms Collatz.Multiplier.peak_sandwich
+#print axioms Collatz.Multiplier.last_discovery
+#print axioms Collatz.Multiplier.all_predictions
+#print axioms Collatz.Multiplier.peak_ceiling
+#print axioms Collatz.Multiplier.bounded_by_peaks
 #print axioms Collatz.Modification.count_by_weight

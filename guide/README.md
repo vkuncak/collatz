@@ -28,6 +28,10 @@
   the [same peak at two cutoffs](miss_schedule.md).
   At cutoff 32 it is first predicted three dates
   late. At cutoff 28 it is never predicted.
+* **Giving the estimate extra rows.** At the same
+  deadline [one more bit](component_thresholds.md)
+  covers every original visit when $k\ge500$. A single
+  observation can then bound every future height.
 
 [When the clocks agree](clock_agreement.md) relates the
 second and third comparisons. At **any** positive start through
@@ -163,6 +167,11 @@ the table stays fixed.
 [Which misses are permanent?](miss_schedule.md) One
 delay per visible component gives the growth rates of
 the predicted heights and the outstanding misses.
+
+[When does a table see arbitrarily high values?](component_thresholds.md)
+Every escaping component would have two thresholds.
+A table ending with the least escaping start would
+lose every sufficiently high record.
 
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

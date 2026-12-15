@@ -1,0 +1,35 @@
+{
+  "chapter": 39,
+  "title": "Two thresholds for each escaping component",
+  "subtitle": "How the true table and its prediction would differ at the onset of unbounded growth",
+  "modules": [
+    {
+      "path": "Collatz/ComponentCost.lean",
+      "title": "The least row and the best unrestricted multiplier"
+    },
+    {
+      "path": "Collatz/EntryCutoffs.lean",
+      "title": "The exact interval of cutoffs where a component is missed"
+    },
+    {
+      "path": "Collatz/GlobalCutoff.lean",
+      "title": "The first table with an unbounded maximum"
+    },
+    {
+      "path": "Collatz/RecordMisses.lean",
+      "title": "A boundedness criterion using only new running records"
+    },
+    {
+      "path": "Collatz/LargerTables.lean",
+      "title": "One extra bit covers the original table at every deadline"
+    },
+    {
+      "path": "Collatz/PeakCertificate.lean",
+      "title": "One predicted peak bounds all future heights in a smaller table"
+    }
+  ],
+  "expected_exercises": [
+    "39.1",
+    "39.2"
+  ]
+}

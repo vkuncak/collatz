@@ -188,3 +188,8 @@ cd lean
 lake build Collatz.TwoTables
 lake env leanchecker -v Collatz.DatedPrediction Collatz.MissSchedule Collatz.ThreeLater Collatz.MissGrowth Collatz.TwoTables
 ```
+
+[The next chapter](component_thresholds.md) shows that
+existence of a positive rate at some cutoff is equivalent
+to existence of an escaping trajectory. It remains open
+whether either exists.

@@ -466,5 +466,15 @@
   {"ids":"N461","related":"miss-rates","lean":"Multiplier.miss_rate_iff Multiplier.miss_rate_zero Multiplier.MissRate.affine Multiplier.MissRate.le Multiplier.parts_sum Multiplier.detected_rate Multiplier.two_rates"},
   {"ids":"N462","related":"same-forty-seven","lean":"Multiplier.two_visits31 Multiplier.first31 Multiplier.three_later Multiplier.same47"},
   {"ids":"N463","related":"peak-later","lean":"Multiplier.peak_three_later Multiplier.same47"},
-  {"ids":"N464","related":"two-tables","lean":"Multiplier.missed28 Multiplier.missed32 Multiplier.interval_misses Multiplier.count28 Multiplier.count32"}
+  {"ids":"N464","related":"two-tables","lean":"Multiplier.missed28 Multiplier.missed32 Multiplier.interval_misses Multiplier.count28 Multiplier.count32"},
+  {"ids":"N465","related":"component-cost","lean":"Multiplier.cost_exists Multiplier.ComponentCost.unique Multiplier.ComponentCost.change Multiplier.ComponentCost.strict Multiplier.ComponentCost.full"},
+  {"ids":"N466","related":"component-width","lean":"Multiplier.ComponentCost.cap Multiplier.relative_threshold"},
+  {"ids":"N467","related":"component-interval","lean":"Multiplier.ComponentCost.visits Multiplier.ComponentCost.high Multiplier.ComponentCost.interval Multiplier.ComponentCost.forever Multiplier.miss_rate_positive"},
+  {"ids":"N468","related":"global-thresholds","lean":"Multiplier.FirstEscape.estimate Multiplier.FirstEscape.bounds Multiplier.FirstEscape.threshold Multiplier.FirstEstimate.threshold Multiplier.global_thresholds Multiplier.fixed_predictions"},
+  {"ids":"N469","related":"record-misses","lean":"Multiplier.FirstEscape.gap Multiplier.FirstEscape.only Multiplier.FirstEscape.rates Multiplier.FirstEscape.records"},
+  {"ids":"N470","related":"bounded-records","lean":"Multiplier.bounded_by_records Multiplier.bounded_by_misses Multiplier.bounded_by_prediction"},
+  {"ids":"N471","related":"larger-tables","lean":"Multiplier.covers_fraction Multiplier.covers_double Multiplier.next_bit"},
+  {"ids":"N472","related":"one-bit-rate","lean":"Multiplier.CoversTable.count Multiplier.compare_increments Multiplier.CoversTable.rates Multiplier.ComponentCost.one_bit Multiplier.rates_at_bits"},
+  {"ids":"N473","related":"peak-certificate","lean":"Multiplier.peak_sandwich Multiplier.last_discovery Multiplier.all_predictions Multiplier.peak_ceiling"},
+  {"ids":"N474","related":"bounded-peaks","lean":"Multiplier.bounded_by_peaks"}
 ]

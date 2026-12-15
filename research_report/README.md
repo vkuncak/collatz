@@ -12,6 +12,10 @@ $$
              D-a=(D-b)+(b-a),\qquad a\le b\le D.
 $$
 
+* [Two cutoffs for each escaping component](component_thresholds.md)
+  give a boundedness criterion using only new running
+  records. At the same deadline [one extra bit](component_thresholds.md#a-certificate-for-every-future-height)
+  lets a low predicted peak bound all future heights.
 * [Delay and permanent misses](miss_schedule.md)
   gives the eventual increase in outstanding misses
   per step. The count at cutoff 32 is known at
@@ -173,6 +177,11 @@ has positive error at its first date.
 grows eventually by one per escaping component with no
 active row. At cutoff 28 it ends with 54 permanent misses
 and rate zero.
+
+[Each escaping component](component_thresholds.md#the-interval-of-table-sizes)
+contributes to that growth on just one finite interval
+of cutoffs. [One observation at each large bit length](component_thresholds.md#a-certificate-for-every-future-height)
+would be equivalent to boundedness of every trajectory.
 
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

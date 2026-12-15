@@ -15,6 +15,37 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · A finite observation about all future heights
+
+[Chapter 39](lean/book/Chapter39.html) locates the
+[two thresholds](guide/component_thresholds.md) for every
+hypothetical escaping component. The smallest table with
+unbounded actual heights would eventually add one new
+height per step while its prediction stops changing.
+[Only the records](research_report/component_thresholds.md#boundedness-from-misses-and-records)
+suffice to test boundedness, still with unbounded time.
+
+Now give the prediction extra rows. For $k\ge500$ and
+every $t$ the largest predicted height $P$ and the
+running maximum $R$ satisfy
+$P(k,t)\le R(k,t)\le P(k+1,t)$. If $P(k+1,t)<32^m$
+at any $t>29^m+2\cdot27^m$, **every** height from below
+$2^k$ is below $3^{5m}$ forever. See
+[PeakCertificate](lean/Collatz/PeakCertificate.lean).
+Whether every large bit length has such a certificate
+is equivalent to boundedness. Cycles remain a separate
+issue.
+
+**Reassessment.** This brings the investigation of
+inverse errors back to actual maxima. The escape
+intervals $a<N\le D$ may miss all powers of two.
+For a question with concrete finite data, compare the
+cost in extra rows of recovering **all** visits and of
+recovering only the running records, at the original
+deadline. Keep fixed-time maxima $M(k,t)$ separate.
+A larger table may introduce new maxima of its own.
+No constant refinement is active.
+
 ## 15 December 2026 · How long can a miss last?
 
 [Chapter 38](lean/book/Chapter38.html) separates late

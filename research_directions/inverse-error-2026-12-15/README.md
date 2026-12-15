@@ -280,3 +280,30 @@ structure than the count. If it consists of different
 rows, the first is just below the edge and the second
 just above. Vary the cutoff while retaining one component.
 No constant refinement is in progress.
+
+## 9. Reversals at a common height
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/9d5cd7307ee2a53152ffe5c23b66c8695cd25fab) ·
+[Chapter 35](../../lean/book/Chapter35.html) ·
+[Guide](../../guide/shared_dates.md) · [Proof](../../research_report/shared_dates.md)
+
+If there is no joint winner in one bit length of a
+fixed escaping component, varying the cutoff forces
+many pairs of different rows. Their arrival times
+interleave at every sufficiently late common height.
+The [error then drops under a shift](../../lean/Collatz/SharedDates.lean)
+at many distinct deadlines there. No disjointness of
+trajectory segments is assumed. The lead bound needs
+a power gap only up to the proposed difference of dates.
+
+The four core modules and [LongLeads](../../lean-mathlib/CollatzAnalysis/LongLeads.lean)
+passed kernel replay. The cumulative checks cover 1,673
+core and 2,117 Mathlib queries. The result at arbitrarily
+large scales does not use the two-logarithm hypothesis.
+
+**Reassessment.** A theorem ruling out every reversal
+would still leave the possibility of a joint winner.
+The inverse error itself is the next object to study.
+Test whether being exactly right on one fixed path
+can force small height or a short cycle. No constant
+refinement is active.

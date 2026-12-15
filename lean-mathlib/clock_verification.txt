@@ -2111,3 +2111,7 @@
 'CollatzAnalysis.Survival.column_deadlines' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAnalysis.Survival.exception_series' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAnalysis.Survival.odd_series_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Survival.common_reversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Survival.uniform_leads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Survival.large_leads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Survival.rhin_leads' depends on axioms: [propext, Classical.choice, Quot.sound]

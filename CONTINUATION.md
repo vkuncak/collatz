@@ -15,6 +15,32 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Different deadlines at one height
+
+[Chapter 35](lean/book/Chapter35.html) addresses the
+two contests for one component. With no joint winner
+in a sufficiently large bit length the component needs
+[many pairs of distinct rows](guide/shared_dates.md).
+The [ordered dates](research_report/shared_dates.md#common-heights-and-the-failure-of-periodicity)
+place their differences of arrival times in disjoint
+intervals. Their trajectories may share steps. Source
+ordering avoids the need to count those steps twice.
+The [Mathlib proof](lean-mathlib/CollatzAnalysis/LongLeads.lean)
+uses an unconditional estimate at arbitrarily large
+scales. A separate all-scale power bound assumes Rhin.
+
+**Reassessment.** Excluding reversals, even globally,
+would leave joint winners. The [periodic error](guide/clock_agreement.md)
+can be positive. Return to the [height question](#where-this-leaves-the-three-questions)
+with that in mind. Which heights can have **zero** error
+at any deadline? Follow the actual least source of
+$T^n(x)$ as $n$ grows. Its value cannot increase. On
+a fixed path compare the size of the resulting list
+of heights with the time to repeat in a nontrivial
+cycle. This would join two lines of work that the
+escape criterion alone keeps separate. No sequence
+of constant refinements is in progress.
+
 ## 15 December 2026 · One escaping component across intervals
 
 [Chapter 34](lean/book/Chapter34.html) takes up the

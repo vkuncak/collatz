@@ -175,6 +175,10 @@ import Collatz.WindowTest
 import Collatz.WindowHeights
 import Collatz.WindowPair
 import Collatz.WindowCount
+import Collatz.CloseLead
+import Collatz.PairedRows
+import Collatz.SlidingEdge
+import Collatz.SharedDates
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1814,4 +1818,38 @@ import Collatz.WindowCount
 #print axioms Collatz.Multiplier.band_mem
 #print axioms Collatz.Multiplier.five_survive
 #print axioms Collatz.Multiplier.four_left
+#print axioms Collatz.Multiplier.scaled_visit
+#print axioms Collatz.Multiplier.visitor_base
+#print axioms Collatz.Multiplier.two_gaps
+#print axioms Collatz.Multiplier.scaled_comparison
+#print axioms Collatz.Multiplier.ScaledVisit.near
+#print axioms Collatz.Multiplier.lead_gap
+#print axioms Collatz.Multiplier.ScaledVisit.lead
+#print axioms Collatz.Multiplier.scale_from_blocks
+#print axioms Collatz.Multiplier.scale_at_bits
+#print axioms Collatz.Multiplier.integer_gap
+#print axioms Collatz.Multiplier.elementary_lead
+#print axioms Collatz.Multiplier.Reversal.common
+#print axioms Collatz.Multiplier.Reversal.fixed
+#print axioms Collatz.Multiplier.WindowPair.own
+#print axioms Collatz.Multiplier.WindowPair.close
+#print axioms Collatz.Multiplier.WindowPair.choice
+#print axioms Collatz.Multiplier.earlier_own
+#print axioms Collatz.Multiplier.before_leads
+#print axioms Collatz.Multiplier.Leads.later
+#print axioms Collatz.Multiplier.Leads.after
+#print axioms Collatz.Multiplier.Reversal.leads
+#print axioms Collatz.Multiplier.grid_width
+#print axioms Collatz.Multiplier.grid_bounds
+#print axioms Collatz.Multiplier.grid_short
+#print axioms Collatz.Multiplier.grid_order
+#print axioms Collatz.Multiplier.grid_pair
+#print axioms Collatz.Multiplier.joint_or_many
+#print axioms Collatz.Multiplier.every_band
+#print axioms Collatz.Multiplier.Reversal.after
+#print axioms Collatz.Multiplier.common_date
+#print axioms Collatz.Multiplier.Reversals.dates
+#print axioms Collatz.Multiplier.OrderedDates.breaks
+#print axioms Collatz.Multiplier.ManyBreaks.fewer
+#print axioms Collatz.Multiplier.few_breaks_force_joint
 #print axioms Collatz.Modification.count_by_weight

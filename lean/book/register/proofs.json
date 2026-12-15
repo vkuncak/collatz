@@ -429,5 +429,13 @@
   {"ids":"N424","related":"window-height","lean":"Multiplier.window_max"},
   {"ids":"N425","related":"relative-pair","lean":"Multiplier.first_least_at Multiplier.WindowPair.common Multiplier.WindowPair.split Multiplier.window_pair Multiplier.close_pair"},
   {"ids":"N426","related":"geometric-rows","lean":"Multiplier.own_interval Multiplier.pair_fraction Multiplier.in_every_interval Multiplier.geometric_rows Multiplier.many_winners"},
-  {"ids":"N427","related":"five-winners","lean":"Multiplier.five_winners Multiplier.band_mem Multiplier.five_survive Multiplier.four_left"}
+  {"ids":"N427","related":"five-winners","lean":"Multiplier.five_winners Multiplier.band_mem Multiplier.five_survive Multiplier.four_left"},
+  {"ids":"N428","related":"two-gaps","lean":"Multiplier.scaled_visit Multiplier.two_gaps Multiplier.ScaledVisit.near Multiplier.scale_from_blocks Multiplier.scale_at_bits"},
+  {"ids":"N429","related":"lead-gap","lean":"Multiplier.lead_gap Multiplier.ScaledVisit.lead Multiplier.elementary_lead"},
+  {"ids":"N430","related":"pair-grid","lean":"Multiplier.WindowPair.close Multiplier.WindowPair.choice Multiplier.grid_short Multiplier.grid_order Multiplier.grid_pair"},
+  {"ids":"N431","related":"joint-many","lean":"Multiplier.joint_or_many Multiplier.every_band Multiplier.Reversal.fixed"},
+  {"ids":"N432","related":"shared-dates","lean":"Multiplier.before_leads Multiplier.Reversal.leads Multiplier.Reversal.after Multiplier.Reversals.dates Multiplier.OrderedDates.breaks"},
+  {"ids":"N433","related":"few-dates","lean":"Multiplier.few_breaks_force_joint"},
+  {"ids":"N434","related":"large-leads","lean":"Multiplier.joint_or_many Multiplier.Reversals.dates CollatzAnalysis.Survival.common_reversals CollatzAnalysis.Survival.uniform_leads CollatzAnalysis.Survival.large_leads"},
+  {"ids":"N435","related":"rhin-leads","lean":"Multiplier.joint_or_many CollatzAnalysis.Survival.rhin_leads"}
 ]

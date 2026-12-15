@@ -51,6 +51,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 32](Chapter32.html) sums the possible failures at the first start across all odd depths, with exponential weights.
 [Chapter 33](Chapter33.html) checks when the two budgets and the multiplier order agree without changing the start.
 [Chapter 34](Chapter34.html) follows one hypothetical escaping component through every sufficiently large range of starts.
+[Chapter 35](Chapter35.html) asks how many pairs of rows could disagree and how much earlier one would have to arrive.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -88,6 +89,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [32](Chapter32.html) | Adding the possible exceptions | [VisitorGap](../Collatz/VisitorGap.lean), [FallDuration](../Collatz/FallDuration.lean) |
 | [33](Chapter33.html) | When do three tests agree? | [LocalVisitors](../Collatz/LocalVisitors.lean), [TwoPowers](../Collatz/TwoPowers.lean), [VisitorScan](../Collatz/VisitorScan.lean), [VisitorNative](../Collatz/VisitorNative.lean), [SameSource](../Collatz/SameSource.lean), [PeriodLink](../Collatz/PeriodLink.lean), [WholePeriod](../Collatz/WholePeriod.lean) |
 | [34](Chapter34.html) | One escaping component in every large band | [VisitWindow](../Collatz/VisitWindow.lean), [WindowTest](../Collatz/WindowTest.lean), [WindowHeights](../Collatz/WindowHeights.lean), [WindowPair](../Collatz/WindowPair.lean), [WindowCount](../Collatz/WindowCount.lean) |
+| [35](Chapter35.html) | Agreement or many reversals | [CloseLead](../Collatz/CloseLead.lean), [PairedRows](../Collatz/PairedRows.lean), [SlidingEdge](../Collatz/SlidingEdge.lean), [SharedDates](../Collatz/SharedDates.lean) |
 
 ### Reading path for cycle bounds
 
@@ -321,6 +323,14 @@ if the interval loses by a common deadline. Otherwise
 an escaping component would need [five permanent
 winners in three bit lengths](results.html#r-five-winners).
 [Proof and scope](../../research_report/escape_windows.md)
+
+[Chapter 35](Chapter35.html) follows the two winners
+as the table grows. [One row passing both tests or
+many ordered pairs](results.html#r-joint-many)
+would be needed in every large band. At a common target
+the pairs [give different deadlines](results.html#r-shared-dates)
+which break the ternary period.
+[Proof and scope](../../research_report/shared_dates.md)
 
 ### Returning to competing starts
 

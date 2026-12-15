@@ -252,6 +252,7 @@ import CollatzAnalysis.FiniteMargin
 import CollatzAnalysis.PredictableFlips
 import CollatzAnalysis.VisitorSize
 import CollatzAnalysis.VisitorSeries
+import CollatzAnalysis.LongLeads
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2366,3 +2367,7 @@ import CollatzAnalysis.VisitorSeries
 #print axioms CollatzAnalysis.Survival.column_deadlines
 #print axioms CollatzAnalysis.Survival.exception_series
 #print axioms CollatzAnalysis.Survival.odd_series_total
+#print axioms CollatzAnalysis.Survival.common_reversals
+#print axioms CollatzAnalysis.Survival.uniform_leads
+#print axioms CollatzAnalysis.Survival.large_leads
+#print axioms CollatzAnalysis.Survival.rhin_leads

@@ -502,8 +502,17 @@ Their paths must meet, potentially at different times.
 The proof combines the first-arrival table, persistence
 of a loss and the relative correction estimate.
 
+[Chapter 35](Chapter35.html) turns the comparison around.
+A reversal involving two close sources requires a
+[large difference of arrival times](results.html#r-lead-gap).
+The comparison of powers needs to cover only that difference.
+The [result at arbitrarily large scales](results.html#r-large-leads)
+uses the good lengths proved for the earlier record
+problem. An estimate from [Rhin](cite:rhin1987) is
+the explicit hypothesis of the [version at every scale](results.html#r-rhin-leads).
+
 The [discovery limit](results.html#r-discovery-mean) links
-this law to new heights. Weighting by the power $s$ induces
+the multiplier comparison to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of
 [Kontorovich and Lagarias](cite:arxiv0910.1944) and the use
 of mixing by [Tao](cite:tao2022). Our finite average weights

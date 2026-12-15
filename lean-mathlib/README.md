@@ -979,6 +979,21 @@ lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 lake env leanchecker -v CollatzAnalysis.VisitorSize CollatzAnalysis.VisitorSeries
 ```
 
+## The time a competing row saves
+
+[LongLeads](CollatzAnalysis/LongLeads.lean) applies the
+earlier power bounds to the [order of competing visits](../research_report/shared_dates.md).
+The results `uniform_leads` and `large_leads` are
+unconditional. The latter uses arbitrarily large scales.
+The power bound at every scale (`rhin_leads`) assumes
+`RhinTwo`.
+
+```sh
+lake build CollatzAnalysis.LongLeads
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+lake env leanchecker -v CollatzAnalysis.LongLeads
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

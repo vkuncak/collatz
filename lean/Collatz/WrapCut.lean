@@ -33,6 +33,12 @@ theorem parities_add (w a b x : Nat) : parities w (a+b) x =
 
 def odds (w t x : Nat) := ones (parities w t x)
 
+theorem odds_succ (w n x : Nat) :
+    odds w (n+1) x = x%2 + odds w n (step w x) := by
+  by_cases h : x%2=1
+  · simp [odds,ResidueProduct.ones,parities,h,Nat.add_comm]
+  · simp [odds,ResidueProduct.ones,parities,show x%2=0 by omega]
+
 theorem odds_add (w a b x : Nat) :
     odds w (a+b) x = odds w a x + odds w b (orbit (step w) a x) := by
   simp only [odds,parities_add,ones_append]
@@ -134,15 +140,6 @@ more states than the number of bits in its variables.
 **Open question.** Does the unsigned 64-bit program terminate
 for every input? The exact zero count answers one part.
 A cycle of greater period is the remaining possibility.
-
-## Back to exact arithmetic
-
-The loops, their periods and the 214-step deadline here
-concern only fixed-width arithmetic. For ordinary positive
-integers $T$ never sends a positive input to zero.
-[Chapter 2](Chapter02.html) uses a remainder to *select*
-states on the exact trajectory. The next value is still
-computed with all the digits.
 -/
 
 end Collatz.Wrap

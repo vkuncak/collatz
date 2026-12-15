@@ -23,7 +23,10 @@ $$
 Taking a rise costs at most 585 in the logarithmic term.
 A fall saves at least 999. The height change depends on just
 the two residues. The next proof works with these **integer**
-charges. It allows any potential satisfying the step bounds.
+charges (`Windows.cost`). It allows any potential satisfying
+the step bounds. The score (`Windows.score`) sums the charges
+along an exact walk. The transition (`Windows.residue`)
+needs only the current residue and the next parity bit.
 -/
 
 namespace Collatz.Windows

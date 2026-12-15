@@ -309,5 +309,10 @@
     "id":"stream-search","chapter":51,"title":"How much work does a verification need?",
     "report":"","guide":"",
     "intro":"How can we check a proposed deadline without first storing an enormous list? Separate counting from reporting. Use a computable threshold to correct the count and an explicit analytic hypothesis only for the bound on the output."
+  },
+  {
+    "id":"digits","chapter":52,"title":"How often must a particular bit be set?",
+    "report":"","guide":"",
+    "intro":"Observe one fixed binary digit of each input to the exact shortcut. When this digit is zero, its lower neighbors have a deterministic next state. Use a score for these states to count the interruptions needed to avoid a loss of height."
   }
 ]

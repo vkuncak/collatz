@@ -11,4 +11,8 @@ name = "WrapScan"
 precompileModules = true
 
 [[lean_lib]]
+name = "DigitScan"
+precompileModules = true
+
+[[lean_lib]]
 name = "Collatz"

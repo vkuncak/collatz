@@ -4,6 +4,10 @@ An optional [machine arithmetic detour](machine_words.md)
 asks what changes when a numerator **wraps before division**.
 The exact interval and height results below use the full numerator.
 
+[A bit of the exact walk](digit_frequency.md) uses a
+finite machine as an auxiliary calculation. It bounds
+how often bit 31 must be set on a counterexample.
+
 ## Which comparison do we need?
 
 * **An absolute interval and its all-time peak.** The

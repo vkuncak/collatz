@@ -76,6 +76,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 49](Chapter49.html) classifies all extensions and derives a compact modular sieve.
 [Chapter 50](Chapter50.html) counts first drops by modular addition on a partial period.
 [Chapter 51](Chapter51.html) gives an output-sensitive search and explains the separate costs of counting and continuing the survivors.
+[Chapter 52](Chapter52.html) counts the times bit 31 must be set on a hypothetical counterexample and gives a bounded first-hit search.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -131,6 +132,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [49](Chapter49.html) | Screening whole groups by modular arithmetic | [DropClasses](../Collatz/DropClasses.lean), [DropDates](../Collatz/DropDates.lean), [Forced64](../Collatz/Forced64.lean), [ModScreen](../Collatz/ModScreen.lean), [SplitScreen](../Collatz/SplitScreen.lean), [ScreenDeadline](../Collatz/ScreenDeadline.lean) |
 | [50](Chapter50.html) | Counting first drops beyond one period | [WordAddress](../Collatz/WordAddress.lean), [PieceSum](../Collatz/PieceSum.lean), [WordBarrier](../Collatz/WordBarrier.lean), [CountWindow](../Collatz/CountWindow.lean), [WordGroups](../Collatz/WordGroups.lean), [PairAddress](../Collatz/PairAddress.lean), [CountDates](../Collatz/CountDates.lean), [CountDeadline](../Collatz/CountDeadline.lean) |
 | [51](Chapter51.html) | How much work does a verification need? | [ScreenCover](../Collatz/ScreenCover.lean), [ReplayList](../Collatz/ReplayList.lean), [HalfInput](../Collatz/HalfInput.lean), [ExactWindow](../Collatz/ExactWindow.lean), [SmallCorrection](../Collatz/SmallCorrection.lean), [PieceCost](../Collatz/PieceCost.lean), [CostCuts](../Collatz/CostCuts.lean), [CostPool](../Collatz/CostPool.lean), [WindowSpace](../Collatz/WindowSpace.lean), [OuterPiece](../Collatz/OuterPiece.lean), [MeetOutput](../Collatz/MeetOutput.lean) |
+| [52](Chapter52.html) | How often must a particular bit be set? | [DigitLedger](../Collatz/DigitLedger.lean), [DigitCharge](../Collatz/DigitCharge.lean), [DigitGain](../Collatz/DigitGain.lean), [DigitDensity](../Collatz/DigitDensity.lean), [DigitGate](../Collatz/DigitGate.lean), [DigitScan](../DigitScan.lean), [DigitTests](../Collatz/DigitTests.lean), [DigitCap](../Collatz/DigitCap.lean), [DigitNative](../Collatz/DigitNative.lean) |
 
 ### Reading path for cycle bounds
 

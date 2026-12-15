@@ -15,6 +15,22 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Bit 31 on exact trajectories
+
+[Chapter 52](lean/book/Chapter52.html) and its
+[report](research_report/digit_frequency.md) use a
+separate counter on the 32-bit machine. The transfer
+gives a positive lower frequency on any exact
+counterexample and a bounded first-hit search. The
+[64-bit consequence](lean/Collatz/WrapDigit.lean)
+is a gap restriction. The full classification of
+64-bit loops remains unresolved. Compare finite
+lifting and infinite periodicity next, without
+assuming that the positive integer start stays the
+same as the time horizon changes. Keep this separate
+from the search algorithms below. No constant
+refinement is active.
+
 ## 15 December 2026 · Separate detour on unsigned words
 
 [Chapter 1A](lean/book/Chapter01A.html) and the

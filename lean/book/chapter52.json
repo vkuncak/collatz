@@ -1,0 +1,46 @@
+{
+  "chapter": 52,
+  "title": "How often must a particular bit be set?",
+  "subtitle": "A finite score bound on the 32-bit machine forces visits on exact trajectories. A bounded search locates the next visit or a known small value.",
+  "modules": [
+    {
+      "path": "Collatz/DigitLedger.lean",
+      "title": "When the low bits follow a smaller machine"
+    },
+    {
+      "path": "Collatz/DigitCharge.lean",
+      "title": "An inequality for each uninterrupted piece"
+    },
+    {
+      "path": "Collatz/DigitGain.lean",
+      "title": "How many odd steps sustain height?"
+    },
+    {
+      "path": "Collatz/DigitDensity.lean",
+      "title": "A lower bound on the number of visits"
+    },
+    {
+      "path": "Collatz/DigitGate.lean",
+      "title": "Finding the first visit"
+    },
+    {
+      "path": "DigitScan.lean",
+      "title": "A score from fixed-width arithmetic"
+    },
+    {
+      "path": "Collatz/DigitTests.lean",
+      "title": "Checking only the starts ending in 11"
+    },
+    {
+      "path": "Collatz/DigitCap.lean",
+      "title": "Extending a finite check to all lengths"
+    },
+    {
+      "path": "Collatz/DigitNative.lean",
+      "title": "Applying the bound to bit 31"
+    }
+  ],
+  "expected_exercises": [
+    "52.1"
+  ]
+}

@@ -252,3 +252,11 @@ convention. This is a search result with limited coverage.
   The published graph results therefore give a link to $T$,
   but strong connectivity of the full graph does not decide
   termination in this subgraph.
+
+## From the machine to a digit of an exact orbit
+
+[The separate digit estimate](digit_frequency.md) studies
+the exact shortcut using a second 32-bit computation.
+It also gives a necessary condition on a nonterminating
+64-bit loop. Every block of 1306 states after its first
+step has to include one with bit 31 set.

@@ -42,6 +42,10 @@
     {
       "path": "Collatz/WrapCut.lean",
       "title": "Searching by period in two pieces"
+    },
+    {
+      "path": "Collatz/WrapDigit.lean",
+      "title": "A restriction on bit 31 in any 64-bit loop"
     }
   ],
   "expected_exercises": [

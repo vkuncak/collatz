@@ -1,0 +1,84 @@
+'Collatz.Digit.exact_count' does not depend on any axioms
+'Collatz.Digit.wrap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.total_add' depends on axioms: [propext]
+'Collatz.Digit.repeat_sum' depends on axioms: [propext]
+'Collatz.Digit.exact_match' does not depend on any axioms
+'Collatz.Digit.machine_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.restart' does not depend on any axioms
+'Collatz.Digit.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.one_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.dates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.positive_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.on_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.seek_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.search_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Digit.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.tally_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.add_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.scan_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.audit_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.machine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.exact_score' does not depend on any axioms
+'Collatz.Digit.checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Digit.cap31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Digit.odds31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Digit.cycle31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Digit.infinite31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Digit.descent31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Digit.first31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Digit.enough31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1]
+'Collatz.Wrap.high64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.tally64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.gap64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.digit64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Digit.checked._native.native_decide.ax_1_1,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]

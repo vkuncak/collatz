@@ -24,6 +24,26 @@ lake env lean CheckWrap.lean
 `Wrap.checked32` from the exact-orbit check `DropScan.checked32`.
 The C++ period scan has a [separate scope](../research_report/machine_words.md).
 
+## An individual bit of the exact shortcut
+
+[Chapter 52](book/Chapter52.html) proves a quantitative
+necessary condition at bit 31. The finite test runs on the
+auxiliary machine. The statements in `Collatz.Digit` about
+`T` keep the exact trajectory. The [report](../research_report/digit_frequency.md)
+distinguishes these proofs from the 64-bit corollary
+(`Wrap.gap64`).
+
+```sh
+lake build Collatz.WrapDigit
+lake env lean CheckDigits.lean
+```
+
+The [dependency list](digit_verification.txt) shows the
+separate `Digit.checked` computation. The numerical
+consequences for the 64-bit machine also use
+`DropScan.checked32`. The exact digit bounds use only
+the first of these compiled checks.
+
 ## Height and time on three clocks
 
 [FallClock](Collatz/FallClock.lean) implements a shortcut through a

@@ -13,8 +13,10 @@ running. The repeated states might all be above 1.
 
 We will find loops for infinitely many word widths, prove
 termination for every unsigned 32-bit input, and see how
-far we can go for 64 bits. The later chapters use exact
-arithmetic again. You may go straight to
+far we can go for 64 bits. The later chapters study exact
+arithmetic again. [Chapter 52](Chapter52.html) uses a finite
+estimate from this machine to prove a theorem about the
+digits on an exact orbit. You may go straight to
 [Chapter 2](Chapter02.html) without using any result here.
 -/
 

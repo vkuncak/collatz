@@ -648,6 +648,22 @@
       "title": "Determinants of modular Collatz graphs and variants",
       "venue": "Preprint",
       "url": "https://arxiv.org/abs/2601.15463"
+    },
+    {
+      "id": "nashida2026finite",
+      "authors": "Hiroyuki Nashida",
+      "title": "Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps",
+      "year": 2026,
+      "venue": "Zenodo preprint, revision 3",
+      "doi": "10.5281/zenodo.23081448"
+    },
+    {
+      "id": "nashida2026matrix",
+      "authors": "Hiroyuki Nashida",
+      "title": "Dimension-free barriers for matrix interpretations of the Collatz rewriting system, and the maximal one-class weakenings of the modulo-8 conjectures of Yolcu, Aaronson and Heule provable by finite abstractions",
+      "year": 2026,
+      "venue": "Zenodo preprint, revision 3",
+      "doi": "10.5281/zenodo.23081492"
     }
   ]
 }

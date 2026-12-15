@@ -851,3 +851,37 @@ left after forbidding one bit of an exact trajectory. This
 suggests a test of the frequency of that bit on **ordinary**
 paths. The literature comparison is in the
 [report](../../research_report/machine_words.md#literature-and-the-choice-of-representatives).
+
+## 28. Visits to one binary digit
+
+[Chapter 52](../../lean/book/Chapter52.html) ·
+[Report](../../research_report/digit_frequency.md) ·
+[Guide](../../guide/digit_frequency.md)
+
+A separate score scan bounds $5h-3t$ on every lower-half
+32-bit machine segment by 104. Its application to the
+**exact** map counts interruptions of the predicted low
+bits. The result for a cycle is $31t\le20852H$ with $H$
+the number of inputs having bit 31 set. For the 64-bit
+machine, each block of 1306 inputs after the first step
+must have a hit if the loop never exits.
+
+```sh
+cd ../../lean
+lake build Collatz.WrapDigit
+lake env lean CheckDigits.lean > /tmp/bit-check.txt
+cmp /tmp/bit-check.txt digit_verification.txt
+```
+
+The compiled check took about 10 seconds here. Of the 45
+queries the exact numerical results depend on `Digit.checked`.
+The machine corollaries use the earlier `DropScan.checked32`
+as well. None uses `Wrap.checked32`.
+
+**Assessment.** The source of the gain is an estimate of
+the transient score. Knowing that all lower states eventually
+exit would not supply that estimate directly. Next distinguish
+the arbitrary length of a finite path with a given digit from
+the existence of a single infinite trajectory. Compare
+[Nashida, Lemma 2.4](https://doi.org/10.5281/zenodo.23081448)
+on lifting finite paths. No constant refinement is active.

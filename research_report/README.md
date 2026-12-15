@@ -29,6 +29,12 @@ count with an explicit correction at arbitrary later times.
 It also explains which asymptotic estimates give savings
 for checking a proposed deadline.
 
+A [binary digit constraint](digit_frequency.md) connects
+finite arithmetic back to exact walks. In a nontrivial
+shortcut cycle of length $t$, bit 31 must be set on at
+least $31t/20852$ inputs. The finite inequality also
+applies to a divergent path.
+
 ## A separate question about overflow
 
 In the [unsigned loop](machine_words.md) a remainder replaces

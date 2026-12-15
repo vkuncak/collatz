@@ -44,3 +44,11 @@ keep **both** possible arrows of a residue class. The
 unsigned step chooses just the lower-half successor.
 The [book comparison](../lean/book/related-work.html#lit-machine)
 explains why these distinctions matter.
+
+## Which information can go the other way?
+
+Follow [one binary digit](digit_frequency.md) of the exact
+trajectory. On a run of zero digits in position 31, the
+31 low bits follow the 32-bit machine. Counting interruptions
+gives a restriction on hypothetical exact cycles as well as
+a separate gap bound for the 64-bit program.

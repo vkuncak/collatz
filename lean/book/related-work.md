@@ -85,6 +85,27 @@ with cycles and a search by **period** at 64 bits. We did not
 find a published classification of all 64-bit starts for
 this rule.
 
+### From a machine back to an exact orbit
+
+If we remove every vertex with bit $b$ set from the exact
+graph modulo $2^{b+1}$, each remaining vertex has just one
+permitted successor. [Monks et al., Proposition 6.5](cite:Monks2012)
+use the fraction of odd steps on simple cycles to prove
+qualitative visit criteria. [Nashida, Lemma 2.4 and Theorem 4.1](cite:nashida2026finite)
+describes the lifting of residue paths and termination tests
+when expansion and branching are separated. In this graph
+there is no branching. A periodic sequence of residues has
+a rational 2-adic lift. It may have no positive integer lift.
+
+Our [bit 31 argument](Chapter52.html) keeps a **finite** bound
+on the excess of odd steps on every stretch. This controls
+the frequency of visits, even when the digit is occasionally
+set. It also gives a [bounded search](results.html#r-digit-first)
+for an exact trajectory and a separate
+[gap bound](results.html#r-wrap-digit) for the 64-bit machine.
+The 32-bit termination result alone would give no numerical
+value for the excess.
+
 ## Which maximum are we trying to improve? {#growth}
 
 [Oliveira e Silva](cite:oliveira1999) studies record holders.
@@ -1203,6 +1224,18 @@ A label that never increases and strictly drops on selected steps
 proves that those steps occur only finitely often. To repeat this
 argument after removing them, we must still account for every path
 connecting the remaining steps.
+
+[Nashida, Theorem 4.1](cite:nashida2026finite) combines a
+finite ordering of components with a height estimate in
+contracting components and a 2-adic valuation on an isolated
+expanding cycle. The [companion preprint, Theorem 8.2](cite:nashida2026matrix)
+reports seven Lean proofs of weaker alternatives for the
+modulo-eight questions. For example, any nonconverging
+shortcut trajectory must hit $7\bmod8$ or $4089\bmod4096$.
+Theorem 7.1 there concerns sums over fixed binary windows
+with valuation terms for a particular truncated system.
+Its obstruction requires a uniform strict decrease at
+large inputs. The map and the form of the rank both matter.
 
 Our [window example](results.html#r-profile)
 compares actual shortcut states. Two ends of a growing path have the

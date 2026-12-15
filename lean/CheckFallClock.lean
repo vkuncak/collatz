@@ -245,6 +245,12 @@ import Collatz.SharpFarey
 import Collatz.ShortRange
 import Collatz.ExtendCounts
 import Collatz.SharpCounter
+import Collatz.DropClasses
+import Collatz.DropDates
+import Collatz.Forced64
+import Collatz.ModScreen
+import Collatz.SplitScreen
+import Collatz.ScreenDeadline
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2426,4 +2432,35 @@ import Collatz.SharpCounter
 #print axioms Collatz.DropScan.minimal
 #print axioms Collatz.DropScan.right_signs
 #print axioms Collatz.DropScan.sharp_limit
+#print axioms Collatz.DropScan.above_power
+#print axioms Collatz.DropScan.can_wait_only
+#print axioms Collatz.DropScan.all_wait_sufficient
+#print axioms Collatz.DropScan.can_drop
+#print axioms Collatz.DropScan.can_wait
+#print axioms Collatz.DropScan.all_wait_iff
+#print axioms Collatz.DropScan.mixed_iff
+#print axioms Collatz.DropScan.date_necessary
+#print axioms Collatz.DropScan.date_sufficient
+#print axioms Collatz.DropScan.possible_dates
+#print axioms Collatz.DropScan.no_wait
+#print axioms Collatz.DropScan.waiting64
+#print axioms Collatz.DropScan.fixed64
+#print axioms Collatz.DropScan.mixed64
+#print axioms Collatz.DropScan.split_at_47
+#print axioms Collatz.DropScan.split_lengths
+#print axioms Collatz.DropScan.classified64
+#print axioms Collatz.DropScan.phase_spec
+#print axioms Collatz.DropScan.same_suffix
+#print axioms Collatz.DropScan.grow_split
+#print axioms Collatz.DropScan.screen_spec
+#print axioms Collatz.DropScan.growing_screen
+#print axioms Collatz.DropScan.actual_screen
+#print axioms Collatz.DropScan.open_split
+#print axioms Collatz.DropScan.split_screen
+#print axioms Collatz.DropScan.forced
+#print axioms Collatz.DropScan.compact_eq
+#print axioms Collatz.DropScan.rem_iff
+#print axioms Collatz.DropScan.rectangle
+#print axioms Collatz.DropScan.deadline_iff
+#print axioms Collatz.DropScan.small_rotation
 #print axioms Collatz.Modification.count_by_weight

@@ -1,0 +1,34 @@
+{
+  "chapter": 49,
+  "title": "Screening whole groups by modular arithmetic",
+  "subtitle": "The power of low bits, their limits, and a smaller lookup table",
+  "modules": [
+    {
+      "path": "Collatz/DropClasses.lean",
+      "title": "Which answers can the low bits force?"
+    },
+    {
+      "path": "Collatz/DropDates.lean",
+      "title": "An exact test for possible first-drop dates"
+    },
+    {
+      "path": "Collatz/Forced64.lean",
+      "title": "What remains undecided at 64 bits?"
+    },
+    {
+      "path": "Collatz/ModScreen.lean",
+      "title": "One offset for an entire group"
+    },
+    {
+      "path": "Collatz/SplitScreen.lean",
+      "title": "Factoring the table into two lookups"
+    },
+    {
+      "path": "Collatz/ScreenDeadline.lean",
+      "title": "Which rows must we still check?"
+    }
+  ],
+  "expected_exercises": [
+    "49.1"
+  ]
+}

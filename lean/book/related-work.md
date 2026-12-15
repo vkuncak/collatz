@@ -273,6 +273,15 @@ The first arrival allowed by the larger starting interval takes
 gives the least start and best multiplier for this peak at every
 deadline from 189 on.
 
+[Chapter 49](Chapter49.html) uses Angeltveit's ordering of
+a bit vector by multiples of $3^h$. It proves the exact
+[cyclic test and a two-level factorization](results.html#r-modular-batch)
+for first drops. Each undecided position points to a smaller
+cyclic table indexed by the new odd count. We leave out
+internal path mergers, so that no incoming ternary residue
+is needed. The [possible dates](results.html#r-possible-dates)
+clarify exactly what is lost by ignoring the higher bits.
+
 For convergence alone we have more ways to save work. The [two-path sieve](results.html#r-merge)
 uses meetings with smaller starts even when the two paths take
 different numbers of steps. Bařina’s larger bound is an external

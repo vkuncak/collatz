@@ -11,7 +11,8 @@
 * **A first drop detected by parity.** An [integer counter](drop_scores.md)
   works through 125,742 steps for all starts at least two.
   The exact count of starts still waiting after 64 steps
-  uses kernel checks alone.
+  uses kernel checks alone. A [modular sieve](modular_screen.md)
+  checks a whole group of starts by one cyclic lookup.
 * **A short deadline on a huge interval.** With 64-bit
   inputs, [71 residues and their pairs](peak_interval.md)
   settle the maximum through step 73. The kernel proof

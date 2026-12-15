@@ -299,7 +299,7 @@ finite sequence of the two labels as the entire sample before
 termination, even with the sampled inputs in <span class="math-inline" data-math-id="math-lit-density-jechprotectedmath04e77b0577067325x10end-7a8ca2917e" data-tex="S">S</span>.</p></section>
 <section class="topic" id="lit-computation"><h2><a href="#lit-computation">Which steps certify an interval of convergence?</a></h2><p><a href="https://www.ericr.nl/wondrous/techpage.html">Roosendaal</a><sup><a href="#ref-roosendaalTech" title="The convergence algorithm">133</a></sup> and <a href="https://doi.org/10.1007/s11227-025-07337-0">Bařina</a><sup><a href="#ref-barina2025" title="Improved verification limit for the convergence of the Collatz conjecture">15</a></sup>
 explain how to discard starts already accounted for by smaller ones.
-Bařina reports verification below <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmath420fd890adf872fbx0end-89f97acfed" data-tex="2^{71}">2^{71}</span>. The calculation groups
+Bařina reports verification below <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmathba5f152bc62d3b06x0end-295d91ae17" data-tex="2^{71}">2^{71}</span>. The calculation groups
 runs by trailing bits, reuses a sieve across blocks, removes residue
 classes with smaller predecessors and divides the remaining work
 among processors. <a href="https://arxiv.org/abs/2602.10466v1">Angeltveit</a><sup><a href="#ref-angeltveit2026" title="An improved algorithm for checking the Collatz conjecture for all n &lt; 2^N">8</a></sup> treats the
@@ -309,19 +309,27 @@ and the author's <a href="https://github.com/vigleik0/collatz/commit/414cf394bed
 <a href="https://doi.org/10.7546/nntdm.2025.31.3.471-480">Ansari</a><sup><a href="#ref-ansari2025" title="Recursive sufficiency for the Collatz conjecture and computational verification">9</a></sup> uses induction on smaller sources.
 A separate equality for pairs of ternary digits in Lemma 3.1 fails at
 <a href="statements.html#note-N14">the integer 27</a>. The induction itself remains valid.</p>
-<p>Our <a href="results.html#r-verify">kernel calculation</a> reaches <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmath420fd890adf872fbx1end-20d949984f" data-tex="2^{22}">2^{22}</span>.
-A <a href="results.html#r-drop32">second Lean proof</a> reaches <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmath420fd890adf872fbx2end-1a8c9401ee" data-tex="2^{32}">2^{32}</span>
+<p>Our <a href="results.html#r-verify">kernel calculation</a> reaches <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmathba5f152bc62d3b06x1end-ae9cf5b1a0" data-tex="2^{22}">2^{22}</span>.
+A <a href="results.html#r-drop32">second Lean proof</a> reaches <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmathba5f152bc62d3b06x2end-8b783ea2a4" data-tex="2^{32}">2^{32}</span>
 inclusively with one compiled check. The latter also proves the
 latest first drop and the all-time peak on both clocks. Compare
 <a href="https://www.ericr.nl/wondrous/glidrecs.html">Roosendaal’s glide record 22</a><sup><a href="#ref-roosendaalGlide" title="3x+1 Glide Records">135</a></sup>,
-729 ordinary steps at <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmath420fd890adf872fbx3end-9f8920d1de" data-tex="2\,788\,008\,987">2\,788\,008\,987</span>, and
-<a href="https://www.ericr.nl/wondrous/pathrecs.html">path record 44</a><sup><a href="#ref-roosendaalPath" title="3x+1 Path Records">136</a></sup> at <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmath420fd890adf872fbx4end-3caff9b2d2" data-tex="1\,410\,123\,943">1\,410\,123\,943</span>.
+729 ordinary steps at <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmathba5f152bc62d3b06x3end-0c370bed58" data-tex="2\,788\,008\,987">2\,788\,008\,987</span>, and
+<a href="https://www.ericr.nl/wondrous/pathrecs.html">path record 44</a><sup><a href="#ref-roosendaalPath" title="3x+1 Path Records">136</a></sup> at <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmathba5f152bc62d3b06x4end-ea1880b82c" data-tex="1\,410\,123\,943">1\,410\,123\,943</span>.
 <a href="https://arxiv.org/abs/0910.1944">Kontorovich and Lagarias, Table 3</a><sup><a href="#ref-arxiv0910.1944" title="Stochastic Models for the 3x+1 and 5x+1 Problems">75</a></sup>
 give the same shortcut peak against that smaller start.
 The first arrival allowed by the larger starting interval takes
 189 steps, eight fewer. The <a href="results.html#r-five-drop-rows">five-way comparison</a>
 gives the least start and best multiplier for this peak at every
 deadline from 189 on.</p>
+<p><a href="Chapter49.html">Chapter 49</a> uses Angeltveit's ordering of
+a bit vector by multiples of <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmathba5f152bc62d3b06x5end-18a114c0d2" data-tex="3^h">3^h</span>. It proves the exact
+<a href="results.html#r-modular-batch">cyclic test and a two-level factorization</a>
+for first drops. Each undecided position points to a smaller
+cyclic table indexed by the new odd count. We leave out
+internal path mergers, so that no incoming ternary residue
+is needed. The <a href="results.html#r-possible-dates">possible dates</a>
+clarify exactly what is lost by ignoring the higher bits.</p>
 <p>For convergence alone we have more ways to save work. The <a href="results.html#r-merge">two-path sieve</a>
 uses meetings with smaller starts even when the two paths take
 different numbers of steps. Bařina’s larger bound is an external

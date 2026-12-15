@@ -293,5 +293,10 @@
     "id":"drop-score","chapter":48,"title":"How far can one counter predict first drops?",
     "report":"","guide":"",
     "intro":"When can a parity counter replace comparing the actual orbit with its start? Count the waiting rows and locate the exact limit of the integer rule."
+  },
+  {
+    "id":"mod-screen","chapter":49,"title":"Screening whole groups by modular arithmetic",
+    "report":"","guide":"",
+    "intro":"Keep the parity word of a starting residue and vary its higher bits. Decide when the low bits suffice and when a second lookup is necessary."
   }
 ]

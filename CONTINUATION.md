@@ -15,6 +15,18 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Modular lookahead
+
+[Chapter 49](lean/book/Chapter49.html) determines which
+low bits force waiting and exactly when later first drops
+are possible. The [two-level screen](research_report/modular_screen.md)
+preserves the full test with much smaller tables. For
+convergence alone, the direct bitmap roughly halves time
+in the [32-bit benchmark](research_directions/inverse-error-2026-12-15/README.md#24-modular-screening-and-first-drop-dates).
+The previous interval proof also establishes both
+extremal clocks. Compare exact counts on **partial**
+periods next. No constant refinement is active.
+
 ## 15 December 2026 · First drops from a parity word
 
 [Chapter 48](lean/book/Chapter48.html) gives the

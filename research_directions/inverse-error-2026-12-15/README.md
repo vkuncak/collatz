@@ -672,3 +672,47 @@ precision. Compare a modular rotation of an entire group
 of starts with the cost of checking each one. Keep the
 convergence-only comparison separate from the deadline
 and maximum in checkpoint 18. No constant refinement is active.
+
+## 24. Modular screening and first-drop dates
+
+[Chapter 49](../../lean/book/Chapter49.html) · [Guide](../../guide/modular_screen.md) ·
+[Proof and timings](../../research_report/modular_screen.md)
+
+Low bits force all lifts to drop, all to wait, or allow
+both outcomes, with the small-start qualifications in the
+report. For the actual range of lifts use Angeltveit's cyclic
+ordering. Splitting this lookup itself gives an exact smaller
+representation. All six Lean modules use only standard axioms.
+
+For the [separate experiment](screen.cpp) run here with GCC
+or a compatible compiler. Leave assertions enabled.
+
+~~~sh
+g++ -O3 -march=native -std=c++17 -Wall -Wextra screen.cpp -o screen
+./screen 22 20 6
+./screen 22 20 11 -1 1
+python3 bench.py
+~~~
+
+Arguments are input bits, lookahead bits, second part length,
+mode and optional smaller-source tests. Modes 0 through 3 are
+no lookup, direct, packed, and factored. Mode -1 runs all.
+Input bits range from 9 to 40, lookahead from 12 to 24 and
+second part from 6 to 12 with at least six bits in the first
+part. The mode argument defaults to -1. Smaller-source tests
+are off by default. The first two calls cross-check the
+bits at surviving leaves with direct orbits. The same comparison
+passed under GCC's undefined-behavior sanitizer at 9, 14, 17,
+19 and 22 bits for lookaheads 12 and 18, using the portable
+bit deposit. The [32-bit run](screen_results.txt) compares
+counts and sums of surviving starts modulo $2^{64}$. These
+are regression checks. No benchmark is a Lean premise.
+
+**Reassessment.** The lookup saves time, the factored
+representation saves table bytes. Neither alters the
+exponential number of families for a fixed number of lifts.
+Split the word further and count modular sums on the
+actual interval instead. Test the result **past** 64 steps
+where the full-period count no longer applies. Compare
+the work of counting with that of actually reporting and
+settling every remaining start.

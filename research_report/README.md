@@ -16,6 +16,12 @@ The [first-drop counter](drop_scores.md) is exact through
 are minimal and its time boundary is sharp. A separate
 kernel proof through 447 gives the 64-bit survivor count.
 
+A [modular lookup](modular_screen.md) screens many
+lifts together. The two-level version shrinks the stored
+bitmap about 125-fold in the $2^{32}$ experiment.
+The exact classification of higher bits explains which
+part of a 64-bit search still needs a size restriction.
+
 ## What a single date tells us about a large interval
 
 [The kernel proof of the 64-bit peak](peak_interval.md) uses

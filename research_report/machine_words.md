@@ -303,3 +303,9 @@ implementations use a 64-bit register.
 
 See also the [eleven necessary positions](two_missing.md#just-before-an-overflow)
 for laps with an overflow at width 64.
+
+The [same-period projection](five.md#preserving-a-lap-under-projection)
+shows that a wrapping lap must show at least 60 of
+the 63 usable positions at width 64. It lets smaller
+width searches impose constraints without a period
+bound on the larger machine.

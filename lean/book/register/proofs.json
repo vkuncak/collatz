@@ -621,5 +621,11 @@
   {"ids":"N616","related":"width-period","lean":"Width.period Width.carry_repeat Width.cost_bound Width.repeats Width.eventually_periodic"},
   {"ids":"N617","related":"width-seven","lean":"Width.data Width.small_seven Width.widths Width.boundary Width.seven_above Width.fails"},
   {"ids":"N618","related":"width-many","lean":"Width.through Width.record Width.gain Width.exactly Width.family Width.many"},
-  {"ids":"N619","related":"width-distance","lean":"Width.compare Width.spacing Width.widths Gap.wrapped"}
+  {"ids":"N619","related":"width-distance","lean":"Width.compare Width.spacing Width.widths Gap.wrapped"},
+  {"ids":"N620","related":"five-max","lean":"Five.five Five.pattern_of Five.at_most Five.sharp Five.unbounded"},
+  {"ids":"N621","related":"five-witness","lean":"Five.seven_gain Five.sharp Five.example_exact"},
+  {"ids":"N622","related":"five-search","lean":"Five.samples Five.transfer Five.arrives Five.checked Five.never_low Five.small_column"},
+  {"ids":"N623","related":"five-late","lean":"Five.little Five.isolated Five.before Five.window Five.example64"},
+  {"ids":"N624","related":"lap-times","lean":"Five.projected Five.comparison Five.projects_wrap Five.same_word Five.returns Five.required"},
+  {"ids":"N625","related":"lap-sixty","lean":"Five.far Five.apart Five.middle Five.sixty"}
 ]

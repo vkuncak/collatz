@@ -14,6 +14,12 @@ how often bit 31 must be set on a counterexample.
 explains how to reconstruct a start, detect eventual
 periodicity, and force a visit to bit 63.
 
+[Five missing positions](five.md). When an ordinary
+trajectory gains a factor above $2^{128}$, its OR has
+at least 59 of the low 64 bits set. The only extremal
+set of omissions is $12,25,37,50,62$. An overflowing
+64-bit machine lap needs at least 60 usable positions.
+
 [Fourteen values cover twelve leading positions](top_bits.md).
 Take the bitwise OR of any fourteen consecutive exact values.
 It begins with twelve ones, or consists entirely of ones

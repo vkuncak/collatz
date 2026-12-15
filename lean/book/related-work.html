@@ -128,9 +128,9 @@ bits of its trajectory. Applying <span class="math-inline" data-math-id="math-li
 happens when we instead <strong>iterate the inverse coding permutation</strong>
 modulo <span class="math-inline" data-math-id="math-lit-parity-jechprotectedmathb564c452b6041280x13end-d91b9f4ae7" data-tex="2^n">2^n</span>. Their theorem about cycles doubling in length concerns
 that permutation. Its doubling conclusion cannot be applied directly to a cycle of <span class="math-inline" data-math-id="math-lit-parity-jechprotectedmathb564c452b6041280x14end-929e14be58" data-tex="T">T</span>.</p></section>
-<section class="topic" id="lit-machine"><h2><a href="#lit-machine">What happens if the numerator overflows?</a></h2><p><a href="Chapter01A.html">Chapter 1A</a> studies unsigned <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x0end-1429a4f51a" data-tex="w">w</span>-bit
+<section class="topic" id="lit-machine"><h2><a href="#lit-machine">What happens if the numerator overflows?</a></h2><p><a href="Chapter01A.html">Chapter 1A</a> studies unsigned <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x0end-18a58154e5" data-tex="w">w</span>-bit
 arithmetic (<code><a href="Chapter01A.html#decl-Collatz.Wrap.step" data-lemma="Collatz.Wrap.step">Wrap.step</a></code>). Its first division puts the state
-below <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x1end-e2863a831d" data-tex="L=2^{w-1}">L=2^{w-1}</span>, where the rule is <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x2end-1e2772fe35" data-tex="x\mapsto T(x)\bmod L">x\mapsto T(x)\bmod L</span>
+below <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x1end-5d3325f03e" data-tex="L=2^{w-1}">L=2^{w-1}</span>, where the rule is <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x2end-0f91e649f5" data-tex="x\mapsto T(x)\bmod L">x\mapsto T(x)\bmod L</span>
 using the least <strong>nonnegative</strong> remainder.</p>
 <ul>
 <li><a href="https://math.stackexchange.com/q/3203317">Bannis</a><sup><a href="#ref-bannis2019bits" title="Cycles in bit-limited verson of Collatz map">2</a></sup> asked this question in 2019
@@ -148,16 +148,16 @@ using the least <strong>nonnegative</strong> remainder.</p>
   odd number can leave the search before a repeat is detected.
   The Lean proof checks a <strong>strict</strong> drop (<code><a href="Chapter01A.html#decl-Collatz.Wrap.descent32" data-lemma="Collatz.Wrap.descent32">Wrap.descent32</a></code>).</li>
 <li><a href="https://ijmaa.in/index.php/ijmaa/article/view/971">Kannan and Ganesa Moorthy</a><sup><a href="#ref-kannan2016modulo" title="Collatz Conjecture for Modulo an Integer">170</a></sup> use
-  <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x3end-0035023db3" data-tex="1,\ldots,m">1,\ldots,m</span> and study short parity patterns giving returns
-  (Theorems 2.15 and 3.9). For <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x4end-884718a202" data-tex="m=L">m=L</span> their transitions agree
+  <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x3end-f8be468870" data-tex="1,\ldots,m">1,\ldots,m</span> and study short parity patterns giving returns
+  (Theorems 2.15 and 3.9). For <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x4end-91b290f3a5" data-tex="m=L">m=L</span> their transitions agree
   with ours up to the first zero remainder, which they represent
-  by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x5end-b0cc734d32" data-tex="m">m</span>. This distinction matters for exits.</li>
+  by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x5end-313bb32453" data-tex="m">m</span>. This distinction matters for exits.</li>
 <li><a href="https://arxiv.org/abs/1209.3495">Laarhoven and de Weger, Theorem 2.1</a><sup><a href="#ref-laarhovendew2013" title="The Collatz conjecture and De Bruijn graphs">86</a></sup>
-  identify the graph on residues modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x6end-b789623504" data-tex="2^w">2^w</span> with a binary
+  identify the graph on residues modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x6end-b9967a1ea1" data-tex="2^w">2^w</span> with a binary
   de Bruijn graph. <a href="https://arxiv.org/abs/2601.15463">Karras and de Weger, Definition 2</a><sup><a href="#ref-karras2026graphs" title="Determinants of modular Collatz graphs and variants">1</a></sup>
   use the same convention for general moduli. A transition
   is allowed if <strong>some</strong> representative takes it. At a power
-  of two the two successors differ by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x7end-43c63dd893" data-tex="L">L</span>. Keeping just the
+  of two the two successors differ by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x7end-c01d34e375" data-tex="L">L</span>. Keeping just the
   lower-half vertices selects the unsigned loop after its first
   step. This also connects the problem to the graph criteria
   of <a href="https://arxiv.org/abs/1204.3904v2">Monks et al., §6</a><sup><a href="#ref-Monks2012" title="Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph">125</a></sup>.</li>
@@ -173,14 +173,14 @@ back to the host to repeat the computation with
 unlimited precision. <a href="https://doi.org/10.1109/ACCESS.2026.3749972">Georgoulopoulos, §§IV and VI</a><sup><a href="#ref-georgoulopoulos2026" title="A Scalable FPGA Residue-Sieve Engine for Collatz Verification With a Machine-Checked Datapath and Constant-Work Completion Reduction">131</a></sup>
 uses extra guard bits and flags overflow in hardware.
 The reported exhaustive datapath test covers inputs
-below <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x8end-9a7a6b5767" data-tex="2^{20}">2^{20}</span>. Boundary tests and assertions on every
+below <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x8end-8d11a2e5e4" data-tex="2^{20}">2^{20}</span>. Boundary tests and assertions on every
 simulated step give additional checks at 64 bits. Our question concerns
 the trajectory obtained by <strong>keeping</strong> the low bits
 after an overflow.</p>
 <p><a href="https://doi.org/10.5281/zenodo.21844847">Zhou and Zhou, §3.1</a><sup><a href="#ref-zhou2026network" title="Collatz Constraint Network C: Spectral Representation of the Collatz Transfer Operator on the Ring of 2-adic Integers and Asymptotics of Spectral Gaps under Finite Truncation Scale Growth">192</a></sup> study
 saturation. Even the alternative called modular
 wrap-around in Appendix B.4, sensitivity 2, takes
-a remainder modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x9end-b3903ccee9" data-tex="2^b-1">2^b-1</span> <strong>after</strong> division.
+a remainder modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x9end-f921a8e3e0" data-tex="2^b-1">2^b-1</span> <strong>after</strong> division.
 For instance on the odd 12-bit input 1365 that
 alternative gives 2048. Our numerator is 4096
 and the unsigned program exits at zero.</p>
@@ -195,8 +195,8 @@ Each final carry is checked to be zero. Keeping that
 carry as an extra observable is useful when testing an
 implementation against exact arithmetic.</p>
 <h4 data-toc="true" id="heading-lit-machine-from-a-machine-back-to-an-exact-orbit-71b08f75ba">From a machine back to an exact orbit</h4>
-<p>If we remove every vertex with bit <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x10end-41c50e48d8" data-tex="b">b</span> set from the exact
-graph modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x11end-52718b5143" data-tex="2^{b+1}">2^{b+1}</span>, each remaining vertex has just one
+<p>If we remove every vertex with bit <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x10end-b4b338491f" data-tex="b">b</span> set from the exact
+graph modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x11end-64077cde59" data-tex="2^{b+1}">2^{b+1}</span>, each remaining vertex has just one
 permitted successor. <a href="https://arxiv.org/abs/1204.3904v2">Monks et al., Proposition 6.5</a><sup><a href="#ref-Monks2012" title="Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph">125</a></sup>
 use the fraction of odd steps on simple cycles to prove
 qualitative visit criteria. <a href="https://doi.org/10.5281/zenodo.23081448">Nashida, Lemma 2.4 and Theorem 4.1</a><sup><a href="#ref-nashida2026finite" title="Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps">72</a></sup>
@@ -226,16 +226,16 @@ prescribe arbitrary readings of a single bit, generalizing
 ordinary <a href="https://doi.org/10.4153/CJM-1996-060-x">parity coding</a><sup><a href="#ref-bernstein1996" title="The 3x+1 conjugacy map">21</a></sup>. Applying
 the sign test also gives <a href="results.html#r-digit-63">a deadline</a>
 for <strong>exact</strong> starts above the 63rd place value, including
-the endpoint <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x12end-bf6f393d3b" data-tex="2^{63}">2^{63}</span>. This application uses no unproved
+the endpoint <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x12end-68b7a0b616" data-tex="2^{63}">2^{63}</span>. This application uses no unproved
 bound on the length of a cycle.</p>
 <p>For a concrete vertex deletion as in
 <a href="https://arxiv.org/abs/1204.3904v2">Monks et al., §6.2</a><sup><a href="#ref-Monks2012" title="Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph">125</a></sup>, keep just
-<span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x13end-6983c83e24" data-tex="[2^{61},2^{63})">[2^{61},2^{63})</span> modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x14end-bcd37ac209" data-tex="2^{64}">2^{64}</span>. Our
+<span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x13end-a60bb4c1f9" data-tex="[2^{61},2^{63})">[2^{61},2^{63})</span> modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x14end-0b92dbc864" data-tex="2^{64}">2^{64}</span>. Our
 <a href="results.html#r-band-machine">unsigned interval check</a>
 finds a path with 95 vertices and proves there is
 no other path that long. This is where the computation
 enters. By <a href="https://doi.org/10.5281/zenodo.23081448">Nashida&#x27;s finite lifting lemma</a><sup><a href="#ref-nashida2026finite" title="Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps">72</a></sup>
-the 94 transitions specify one class modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x15end-407a6d3f9b" data-tex="2^{158}">2^{158}</span>.
+the 94 transitions specify one class modulo <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x15end-f18d667f4f" data-tex="2^{158}">2^{158}</span>.
 We calculate that <a href="results.html#r-band-class">exact class</a>
 for a run in <strong>three fixed bits</strong>. Requiring the
 whole value to stay in the interval gives a
@@ -249,7 +249,7 @@ principle to show that the best additive allowance
 for odd counts <a href="results.html#r-charge-transfer">agrees exactly</a>
 on the lower-half graph and the exact orbits missing
 a specified bit. With a weight of 2 on odd steps and
-<span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x16end-6126b44394" data-tex="-3">-3</span> on even steps, bounded score on those <strong>exact</strong>
+<span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x16end-3443fcb31e" data-tex="-3">-3</span> on even steps, bounded score on those <strong>exact</strong>
 segments is <a href="results.html#r-charge-end">equivalent</a>
 to all-input termination of the unsigned loop.
 At bit 31 a <a href="results.html#r-charge-exact">184-bit exact start</a>
@@ -267,7 +267,7 @@ including on a single lap of any positive exact cycle.</p>
 <p><a href="Chapter58.html">Chapter 58</a> uses the same finite
 lifting argument in a question about <strong>height</strong>.
 In <a href="https://doi.org/10.5281/zenodo.23081448">Nashida&#x27;s terminology</a><sup><a href="#ref-nashida2026finite" title="Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps">72</a></sup>
-one can stop exact trajectories when bit <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x17end-e1d7cf701a" data-tex="b">b</span> appears.
+one can stop exact trajectories when bit <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x17end-b2200aacd2" data-tex="b">b</span> appears.
 The only expanding components that remain are single
 cycles. A positive start can copy a long piece of such
 a cycle. The sign estimate identifies precisely which
@@ -282,7 +282,7 @@ iterates by local digit updates. The ternary automaton
 follows the shortcut. The binary automaton skips trailing
 zeros. <a href="https://doi.org/10.5281/zenodo.23454298">Galoppo, §3</a><sup><a href="#ref-galoppo2026bits" title="The Collatz Conjecture is a Two Bit Problem">181</a></sup> studies the
 motion of the leading and trailing positions under
-<span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x18end-aee7ad172d" data-tex="U(x)=3x+2^{v_2(x)}">U(x)=3x+2^{v_2(x)}</span> up to arrival at a power of two.
+<span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x18end-b9d75b2684" data-tex="U(x)=3x+2^{v_2(x)}">U(x)=3x+2^{v_2(x)}</span> up to arrival at a power of two.
 The two indicator bits there move with the trailing bit.</p>
 <p><a href="Chapter59.html">Chapter 59</a> keeps the columns fixed
 across the entire window. We allow more than one
@@ -295,7 +295,7 @@ leading and trailing positions on an odd-step encoding.
 Here we ask about a <strong>fixed</strong> digit on the shortcut clock.
 We do not use the period estimate in that preprint.
 In its equations (26)–(28) the approximation of a power
-of two by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x19end-cb66e163b7" data-tex="3^i">3^i</span> would need a one-sided bound to justify
+of two by <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x19end-9dcf16062a" data-tex="3^i">3^i</span> would need a one-sided bound to justify
 the next inequality.</p>
 <h4 data-toc="true" id="heading-lit-machine-what-if-two-columns-are-absent-ddc0a25614">What if two columns are absent?</h4>
 <p><a href="Chapter60.html">Chapter 60</a> makes two deletions in
@@ -320,13 +320,24 @@ In <a href="Chapter61.html">Chapter 61</a> we check
 <a href="results.html#r-width-test">one bit of every phase</a>.
 Admission by the unsigned loop is
 <a href="results.html#r-width-period">eventually periodic in the width</a>.
-For <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x20end-ead747360e" data-tex="1111110">1111110</span> we get
+For <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x20end-f04f8c9fc3" data-tex="1111110">1111110</span> we get
 <a href="results.html#r-width-seven">exactly two progressions</a>.
 For an expanding word, any two admitting widths
 <a href="results.html#r-width-distance">differ by at least twelve</a>.
 The same periodic point also gives
 <a href="results.html#r-width-many">simultaneously missing digits</a>
-on growing paths for ordinary <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath5f3d7a4ff3a3c5e9x21end-245c9e0127" data-tex="T">T</span>.</p></section>
+on growing paths for ordinary <span class="math-inline" data-math-id="math-lit-machine-jechprotectedmath7899d9fbd7263bf0x21end-55bc38c1e8" data-tex="T">T</span>.</p>
+<p><a href="Chapter62.html">Chapter 62</a> combines this with
+the small-width graphs. When a low bit stays clear,
+its readings can determine dozens more digits of
+the same exact start. <a href="results.html#r-five-search">Five sample traces</a>
+and a check of 65,535 states suffice to
+<a href="results.html#r-five-max">classify the five omissions</a>
+possible in the low 64 bits during very large growth.
+On a machine lap <a href="results.html#r-lap-times">projection to an absent bit</a>
+preserves overflow and every return time. A 64-bit
+lap with overflow therefore has to show
+<a href="results.html#r-lap-sixty">at least 60 positions</a>.</p></section>
 <section class="topic" id="lit-growth"><h2><a href="#lit-growth">Which maximum are we trying to improve?</a></h2><p><a href="https://doi.org/10.1090/S0025-5718-99-01031-5">Oliveira e Silva</a><sup><a href="#ref-oliveira1999" title="Maximum excursion and stopping time record-holders for the 3x+1 problem: Computational results">133</a></sup> studies record holders.
 <a href="https://arxiv.org/abs/0910.1944">Kontorovich and Lagarias, Definitions 2.6–2.7</a><sup><a href="#ref-arxiv0910.1944" title="Stochastic Models for the 3x+1 and 5x+1 Problems">81</a></sup>
 let the time vary for one input. Write that maximum excursion as

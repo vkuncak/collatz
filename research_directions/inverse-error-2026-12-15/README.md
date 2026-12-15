@@ -1409,3 +1409,42 @@ separated by twelve has a member below 16. Classify
 the possible low traces there and use extra readings
 of the low bit to determine the other positions.
 There is no ongoing series of constant refinements.
+
+## 41. Five missing positions
+
+[Report](../../research_report/five.md) ·
+[Guide](../../guide/five.md) ·
+[Chapter 62](../../lean/book/Chapter62.html)
+
+For a gain above $2^{128}$ at least 59 low bits
+appear among the first 64. The only five omissions
+are $12,25,37,50,62$. An unsigned 64-bit lap with
+an overflow would have to show 60 positions. A
+projection to a missing bit gives another wrapping
+lap of the same period. This last implication
+uses no estimates on the size of the exact orbit.
+
+```sh
+python3 check_five.py
+cd ../../lean
+lake build Collatz.FiveIllustration Collatz.LapTimes
+lake env lean CheckFive.lean | diff -u five_verification.txt -
+```
+
+The [43 queries](../../lean/five_verification.txt)
+separate the two compiled tests from projection
+and explicit kernel computations. The [script](check_five.py)
+checks the direct cases and obtains five independent
+samples by modular inversion. It tests exact examples
+through 5,600 steps. Ten selected terminating 64-bit
+paths have thirteen overflow inputs late enough for
+both local tests. These examples measure no frequency.
+
+**Assessment.** The upper and lower bounds meet
+on one fixed set of positions. To go further it is
+more useful to understand the first possible gap
+than to decrease the sufficient gain threshold.
+Which periodic paths can keep two bits twelve
+apart clear? Does this determine the density of
+missing bits on larger exact trajectories? Keep
+the original height refinements paused.

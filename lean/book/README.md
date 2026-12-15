@@ -86,6 +86,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 59](Chapter59.html) finds twelve leading ones in the bitwise OR of fourteen consecutive exact values.
 [Chapter 60](Chapter60.html) shows that twelve is the minimum separation of two fixed zero bits permitting unbounded exact gain.
 [Chapter 61](Chapter61.html) classifies the word widths that admit a fixed parity pattern and constructs simultaneous zero bits on exact climbs.
+[Chapter 62](Chapter62.html) finds the unique five positions that can stay clear among the low 64 bits during arbitrarily large exact gains.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -151,6 +152,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [59](Chapter59.html) | Fourteen values cover twelve leading positions | [BitRows](../Collatz/BitRows.lean), [BitViews](../Collatz/BitViews.lean), [TopGrid](../Collatz/TopGrid.lean), [TopTest](../Collatz/TopTest.lean), [TopTwelve](../Collatz/TopTwelve.lean) |
 | [60](Chapter60.html) | Two missing bits and a threshold for growth | [GapGraph](../Collatz/GapGraph.lean), [GapWindow](../Collatz/GapWindow.lean), [GapOdd](../Collatz/GapOdd.lean), [GapSmall](../Collatz/GapSmall.lean), [GapSolid](../Collatz/GapSolid.lean), [GapTest](../Collatz/GapTest.lean), [GapPhase](../Collatz/GapPhase.lean), [GapTime](../Collatz/GapTime.lean), [GapSix](../Collatz/GapSix.lean), [GapMiddle](../Collatz/GapMiddle.lean), [GapSixBound](../Collatz/GapSixBound.lean), [GapNearby](../Collatz/GapNearby.lean), [GapExample](../Collatz/GapExample.lean), [GapGain](../Collatz/GapGain.lean) |
 | [61](Chapter61.html) | Which word widths admit a given loop? | [WidthDigits](../Collatz/WidthDigits.lean), [WidthPeriod](../Collatz/WidthPeriod.lean), [WidthCongruence](../Collatz/WidthCongruence.lean), [WidthStep](../Collatz/WidthStep.lean), [WidthLaps](../Collatz/WidthLaps.lean), [WidthTable](../Collatz/WidthTable.lean), [WidthSeven](../Collatz/WidthSeven.lean), [WidthExact](../Collatz/WidthExact.lean), [WidthMany](../Collatz/WidthMany.lean), [WidthCompare](../Collatz/WidthCompare.lean) |
+| [62](Chapter62.html) | How many of the low 64 bits can stay zero? | [FiveTraces](../Collatz/FiveTraces.lean), [FiveSearch](../Collatz/FiveSearch.lean), [FiveTest](../Collatz/FiveTest.lean), [FiveBound](../Collatz/FiveBound.lean), [FiveColumns](../Collatz/FiveColumns.lean), [FiveSharp](../Collatz/FiveSharp.lean), [FiveBefore](../Collatz/FiveBefore.lean), [LapProjection](../Collatz/LapProjection.lean), [LapTimes](../Collatz/LapTimes.lean), [LapColumns](../Collatz/LapColumns.lean), [FiveIllustration](../Collatz/FiveIllustration.lean) |
 
 ### Reading path for cycle bounds
 

@@ -359,5 +359,10 @@
     "id":"widths","chapter":61,"title":"Which word widths admit a given loop?",
     "report":"","guide":"",
     "intro":"A repeating parity pattern determines a rational cycle. Look at one binary column over that cycle to decide which unsigned machines admit the pattern."
+  },
+  {
+    "id":"five","chapter":62,"title":"How many of the low 64 bits can stay zero?",
+    "report":"","guide":"",
+    "intro":"Long exact climbs and hypothetical machine cycles have different digit constraints. The sharp example in this chapter concerns the ordinary shortcut."
   }
 ]

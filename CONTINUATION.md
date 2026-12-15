@@ -15,6 +15,22 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · The five missing positions
+
+[Chapter 62](lean/book/Chapter62.html) and the
+[proofs](research_report/five.md) settle the question
+on the low 64 positions for very large exact gains.
+Any 64-bit wrapping cycle has to show 60 usable bits.
+A missing bit projects a lap to a smaller width
+without shortening its period or losing all overflows.
+
+[Checks and assessment](research_directions/inverse-error-2026-12-15/README.md#41-five-missing-positions).
+Look at the first possible gap, twelve. Determine
+whether the seven-step family is forced at equality.
+This would explain why the same positions appear
+in several different problems. The high-path
+constant refinements remain paused.
+
 ## 15 December 2026 · Widths for a fixed word
 
 [Chapter 61](lean/book/Chapter61.html) and the

@@ -131,3 +131,8 @@ The pattern works at 63 bits and fails at 64.
 The same calculation gives ordinary trajectories
 growing with many particular columns always zero
 for the length chosen in advance.
+
+[Counting the positions](five.md) proves that a
+wrapping 64-bit cycle must show at least 60 of the
+63 usable bits. Projection to any missing bit preserves
+the least period and the existence of an overflow.

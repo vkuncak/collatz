@@ -266,6 +266,18 @@ The same periodic point also gives
 [simultaneously missing digits](results.html#r-width-many)
 on growing paths for ordinary $T$.
 
+[Chapter 62](Chapter62.html) combines this with
+the small-width graphs. When a low bit stays clear,
+its readings can determine dozens more digits of
+the same exact start. [Five sample traces](results.html#r-five-search)
+and a check of 65,535 states suffice to
+[classify the five omissions](results.html#r-five-max)
+possible in the low 64 bits during very large growth.
+On a machine lap [projection to an absent bit](results.html#r-lap-times)
+preserves overflow and every return time. A 64-bit
+lap with overflow therefore has to show
+[at least 60 positions](results.html#r-lap-sixty).
+
 ## Which maximum are we trying to improve? {#growth}
 
 [Oliveira e Silva](cite:oliveira1999) studies record holders.

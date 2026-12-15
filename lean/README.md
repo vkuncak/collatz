@@ -1594,3 +1594,22 @@ check from Chapter 60. See the [65 queries](width_verification.txt).
 lake build Collatz.WidthMany Collatz.WidthCompare
 lake env lean CheckWidth.lean | diff -u width_verification.txt -
 ```
+
+## Counting missing bit positions
+
+[FiveTraces](Collatz/FiveTraces.lean) through [FiveSharp](Collatz/FiveSharp.lean)
+prove the sharp 59-position result for exact gains.
+[FiveBefore](Collatz/FiveBefore.lean) and [LapColumns](Collatz/LapColumns.lean)
+include the local 201-input result and at least 60 positions
+on a wrapping lap. The two upper bounds on omissions use
+compiled checks of the graph and the small starts.
+[LapProjection](Collatz/LapProjection.lean) and
+[LapTimes](Collatz/LapTimes.lean) prove preservation of overflow
+and return times without those checks. See
+[FiveIllustration](Collatz/FiveIllustration.lean) for examples
+and the [43 queries](five_verification.txt) for dependencies.
+
+```sh
+lake build Collatz.FiveIllustration Collatz.LapTimes
+lake env lean CheckFive.lean | diff -u five_verification.txt -
+```

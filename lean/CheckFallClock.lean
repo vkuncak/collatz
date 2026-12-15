@@ -251,6 +251,14 @@ import Collatz.Forced64
 import Collatz.ModScreen
 import Collatz.SplitScreen
 import Collatz.ScreenDeadline
+import Collatz.WordAddress
+import Collatz.PieceSum
+import Collatz.WordBarrier
+import Collatz.CountWindow
+import Collatz.WordGroups
+import Collatz.PairAddress
+import Collatz.CountDates
+import Collatz.CountDeadline
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2463,4 +2471,51 @@ import Collatz.ScreenDeadline
 #print axioms Collatz.DropScan.rectangle
 #print axioms Collatz.DropScan.deadline_iff
 #print axioms Collatz.DropScan.small_rotation
+#print axioms Collatz.DropScan.address_lt
+#print axioms Collatz.DropScan.address_iff
+#print axioms Collatz.DropScan.realizes_address
+#print axioms Collatz.DropScan.address_inj
+#print axioms Collatz.DropScan.prefix_count
+#print axioms Collatz.DropScan.prefix_address
+#print axioms Collatz.DropScan.word_of_size
+#print axioms Collatz.DropScan.factor_eq
+#print axioms Collatz.DropScan.four_exact
+#print axioms Collatz.DropScan.four_address
+#print axioms Collatz.DropScan.four_match
+#print axioms Collatz.DropScan.unique_join
+#print axioms Collatz.DropScan.pass_pair
+#print axioms Collatz.DropScan.pass_four
+#print axioms Collatz.DropScan.pass_iff
+#print axioms Collatz.DropScan.four_test
+#print axioms Collatz.DropScan.end_iff
+#print axioms Collatz.DropScan.one_window
+#print axioms Collatz.DropScan.rank_identity
+#print axioms Collatz.DropScan.by_offset
+#print axioms Collatz.DropScan.pair_count
+#print axioms Collatz.DropScan.full_iff
+#print axioms Collatz.DropScan.all_nodup
+#print axioms Collatz.DropScan.nodup_bind
+#print axioms Collatz.DropScan.head_iff
+#print axioms Collatz.DropScan.tail_iff
+#print axioms Collatz.DropScan.group_iff
+#print axioms Collatz.DropScan.together_iff
+#print axioms Collatz.DropScan.group_nodup
+#print axioms Collatz.DropScan.together_nodup
+#print axioms Collatz.DropScan.cancel_tail
+#print axioms Collatz.DropScan.pair_address
+#print axioms Collatz.DropScan.ranked_group
+#print axioms Collatz.DropScan.ranks_count
+#print axioms Collatz.DropScan.joined_nodup
+#print axioms Collatz.DropScan.joined_exact
+#print axioms Collatz.DropScan.ranked_eq
+#print axioms Collatz.DropScan.hit_iff
+#print axioms Collatz.DropScan.drops_by_ranks
+#print axioms Collatz.DropScan.late_initial
+#print axioms Collatz.DropScan.separate_date
+#print axioms Collatz.DropScan.split_date
+#print axioms Collatz.DropScan.subtract_hits
+#print axioms Collatz.DropScan.next_by_ranks
+#print axioms Collatz.DropScan.all_drop_iff
+#print axioms Collatz.DropScan.short_counts
+#print axioms Collatz.DropScan.eight_by_counts
 #print axioms Collatz.Modification.count_by_weight

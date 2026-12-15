@@ -298,5 +298,10 @@
     "id":"mod-screen","chapter":49,"title":"Screening whole groups by modular arithmetic",
     "report":"","guide":"",
     "intro":"Keep the parity word of a starting residue and vary its higher bits. Decide when the low bits suffice and when a second lookup is necessary."
+  },
+  {
+    "id":"count-dates","chapter":50,"title":"Counting first drops beyond one period",
+    "report":"","guide":"",
+    "intro":"Beyond the number of input bits, full periods give the wrong counts. Group the words by their intermediate odd counts and determine whether the sum of their addresses lies in our interval."
   }
 ]

@@ -1,0 +1,42 @@
+{
+  "chapter": 50,
+  "title": "Counting first drops beyond one period",
+  "subtitle": "Use four shorter parity words and two ranks to count a long interval without visiting every start.",
+  "modules": [
+    {
+      "path": "Collatz/WordAddress.lean",
+      "title": "Each word has an address"
+    },
+    {
+      "path": "Collatz/PieceSum.lean",
+      "title": "How four pieces contribute"
+    },
+    {
+      "path": "Collatz/WordBarrier.lean",
+      "title": "Test each piece separately"
+    },
+    {
+      "path": "Collatz/CountWindow.lean",
+      "title": "From an interval to two ranks"
+    },
+    {
+      "path": "Collatz/WordGroups.lean",
+      "title": "Combining compatible pieces"
+    },
+    {
+      "path": "Collatz/PairAddress.lean",
+      "title": "The sum on each half"
+    },
+    {
+      "path": "Collatz/CountDates.lean",
+      "title": "Counting the actual starts"
+    },
+    {
+      "path": "Collatz/CountDeadline.lean",
+      "title": "When the count reaches zero"
+    }
+  ],
+  "expected_exercises": [
+    "50.1"
+  ]
+}

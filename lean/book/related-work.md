@@ -282,6 +282,17 @@ internal path mergers, so that no incoming ternary residue
 is needed. The [possible dates](results.html#r-possible-dates)
 clarify exactly what is lost by ignoring the higher bits.
 
+What if we want an exact **count** on a short part of a
+period? The classical parity bijection gives a modular
+address for each word. [Schroeppel and Shamir](cite:ss1981)
+generate sums from four short lists using much less storage
+than the lists of all pair sums. [Chapter 50](Chapter50.html)
+combines these ideas with a restriction on the intermediate
+odd counts and [two rank queries](results.html#r-drop-ranks).
+The separate C++ computation uses high bits to process
+the sums in small batches. It counts first drops at times
+65 to 73 for 64-bit starts.
+
 For convergence alone we have more ways to save work. The [two-path sieve](results.html#r-merge)
 uses meetings with smaller starts even when the two paths take
 different numbers of steps. Bařina’s larger bound is an external

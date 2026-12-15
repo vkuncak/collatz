@@ -72,6 +72,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 47](Chapter47.html) uses a pair of fall positions to certify the 64-bit maximum and all table sizes with the same peak.
 [Chapter 48](Chapter48.html) proves the counter range and sizes the work left by the first 64 steps.
 [Chapter 49](Chapter49.html) classifies all extensions and derives a compact modular sieve.
+[Chapter 50](Chapter50.html) counts first drops by modular addition on a partial period.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -124,6 +125,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [47](Chapter47.html) | A kernel proof of the 64-bit peak | [FallSum](../Collatz/FallSum.lean), [ResiduePairs](../Collatz/ResiduePairs.lean), [TwoFallCover](../Collatz/TwoFallCover.lean), [PeakInterval](../Collatz/PeakInterval.lean), [Peak64](../Collatz/Peak64.lean), [Inverse64](../Collatz/Inverse64.lean) |
 | [48](Chapter48.html) | How far can one counter predict first drops? | [Timely](../Collatz/Timely.lean), [CutTree](../Collatz/CutTree.lean), [CheckCut](../Collatz/CheckCut.lean), [WaitCount](../Collatz/WaitCount.lean), [SharpFarey](../Collatz/SharpFarey.lean), [ShortRange](../Collatz/ShortRange.lean), [ExtendCounts](../Collatz/ExtendCounts.lean), [SharpCounter](../Collatz/SharpCounter.lean), [LongRange](../Collatz/LongRange.lean) |
 | [49](Chapter49.html) | Screening whole groups by modular arithmetic | [DropClasses](../Collatz/DropClasses.lean), [DropDates](../Collatz/DropDates.lean), [Forced64](../Collatz/Forced64.lean), [ModScreen](../Collatz/ModScreen.lean), [SplitScreen](../Collatz/SplitScreen.lean), [ScreenDeadline](../Collatz/ScreenDeadline.lean) |
+| [50](Chapter50.html) | Counting first drops beyond one period | [WordAddress](../Collatz/WordAddress.lean), [PieceSum](../Collatz/PieceSum.lean), [WordBarrier](../Collatz/WordBarrier.lean), [CountWindow](../Collatz/CountWindow.lean), [WordGroups](../Collatz/WordGroups.lean), [PairAddress](../Collatz/PairAddress.lean), [CountDates](../Collatz/CountDates.lean), [CountDeadline](../Collatz/CountDeadline.lean) |
 
 ### Reading path for cycle bounds
 

@@ -716,3 +716,39 @@ actual interval instead. Test the result **past** 64 steps
 where the full-period count no longer applies. Compare
 the work of counting with that of actually reporting and
 settling every remaining start.
+
+## 25. Counts beyond one period
+
+[Guide](../../guide/count_dates.md) · [Report](../../research_report/count_dates.md) ·
+[Chapter 50](../../lean/book/Chapter50.html) · [Measurements](count_results.txt)
+
+We counted first drops instead of extending individual
+orbits. At 65, 67, 69, 70, 72 and 73 steps, rank queries
+on partial periods cut the number waiting below $2^{64}$
+from 27,542,195,013,871,668 to 16,277,367,199,623,761.
+The other dates in between have zero first drops.
+The modular identities, counting theorem, subtraction
+and worked example are in Lean. The measurements after
+time 64 are C++ only. To repeat from this directory use
+
+~~~sh
+g++ -O3 -march=native -std=c++17 -Wall -Wextra -fopenmp count.cpp -o count
+OMP_NUM_THREADS=3 python3 table.py
+~~~
+
+The optional `screen` executable from checkpoint 24 supplies
+an independent check at time 46 for 32-bit starts. The
+first four parameters after the program name are the
+input width, date, length of the first half and bucket
+width in bits. No arguments runs small comparisons.
+Repeated all small comparisons, `32 46 25 6` and
+`64 65 35 9` under `-fsanitize=undefined -fno-sanitize-recover=all`.
+
+**Assessment.** A count can be much cheaper than a list.
+The remaining question is how to build a list at a longer
+deadline with a cost comparable to its size. The
+[Schroeppel–Shamir method](https://doi.org/10.1137/0210033)
+suggests streaming pair sums. The 64-bit maximum through
+73 and the first drops through 73 now describe the same
+starts up to the same step. We need additional control
+of the later trajectory. No cutoff refinement is active.

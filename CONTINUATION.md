@@ -15,6 +15,18 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Counting beyond a period
+
+The [rank identities](research_report/count_dates.md) in
+[Chapter 50](lean/book/Chapter50.html) work on any initial
+piece of a period. The separate [program](research_directions/inverse-error-2026-12-15/count.cpp)
+counts first drops for 64-bit starts through step 73.
+The next question is how to **produce** the waiting
+starts when there are fewer of them than there are
+surviving low parts. Compare to analytic stopping-time
+bounds with explicit deadlines. No constant refinement
+is active.
+
 ## 15 December 2026 · Modular lookahead
 
 [Chapter 49](lean/book/Chapter49.html) determines which

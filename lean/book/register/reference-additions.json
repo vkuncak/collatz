@@ -558,6 +558,14 @@
       "title": "Probability inequalities for sums of bounded random variables",
       "venue": "Journal of the American Statistical Association 58, 13–30",
       "doi": "10.1080/01621459.1963.10500830"
+    },
+    {
+      "id": "ss1981",
+      "authors": "Richard Schroeppel and Adi Shamir",
+      "year": 1981,
+      "title": "A T = O(2ⁿᐟ²), S = O(2ⁿᐟ⁴) Algorithm for Certain NP-Complete Problems",
+      "venue": "SIAM Journal on Computing 10(3), 456–464",
+      "doi": "10.1137/0210033"
     }
   ]
 }

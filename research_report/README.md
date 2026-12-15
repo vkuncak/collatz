@@ -21,6 +21,9 @@ lifts together. The two-level version shrinks the stored
 bitmap about 125-fold in the $2^{32}$ experiment.
 The exact classification of higher bits explains which
 part of a 64-bit search still needs a size restriction.
+[Two ranks per prefix](count_dates.md) count first drops
+on any partial period. The separate numerical experiment
+continues the 64-bit count through step 73.
 
 ## What a single date tells us about a large interval
 

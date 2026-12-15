@@ -1,0 +1,99 @@
+'Collatz.Gap.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.even_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.Stays.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.initial_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.no_all_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.scan_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.low_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.low_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.bit_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.exact_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.checked' depends on axioms: [propext, Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.centers_ok' does not depend on any axioms
+'Collatz.Gap.cluster_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.small_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.distortion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.exact_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.time_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.Near.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.Near.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.Near.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.odd_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.small_error' does not depend on any axioms
+'Collatz.Gap.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.six_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.six57' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.max_delay' does not depend on any axioms
+'Collatz.Gap.closes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.recent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.nearby' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.before64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.window64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.periodic_hit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.wrapped' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.lap64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.seven_steps' does not depend on any axioms
+'Collatz.Gap.always' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.after_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.bound_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.no_large_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Gap.twelve_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]

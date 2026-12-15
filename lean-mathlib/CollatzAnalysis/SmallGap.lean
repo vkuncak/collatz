@@ -72,8 +72,10 @@ ordered list argument is used.
 def FitsRange (n p b : ℕ) (A D : ℝ) : Prop :=
   2*(n:ℝ)+n*(A+D)+D/(117/200)*rate^(n-b) ≤ 83/317*p
 
-theorem Account.below_period {P O J n p b T : ℕ} {A D : ℝ} {r : List Entry}
-    (a : Account P O J r (2^22)) (few : J≤n) (pa : 0≤A) (pd : 0≤D)
+/-- The passage from counted cuts to an upper bound on the period
+uses only the account, so the starting threshold can be arbitrary. -/
+theorem Account.below_period {P O J n p b T M : ℕ} {A D : ℝ} {r : List Entry}
+    (a : Account P O J r M) (few : J≤n) (pa : 0≤A) (pd : 0≤D)
     (cost : ∀ e ∈ r, e.value<T → Controls e.value A D)
     (many : b<below T r) (room : FitsRange n p b A D) : P<p := by
   have start := a.total pd cost (by omega)

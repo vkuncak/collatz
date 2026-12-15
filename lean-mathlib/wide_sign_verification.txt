@@ -1,0 +1,24 @@
+'CollatzAnalysis.Wide.valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Wide.factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Wide.segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Wide.deadline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Wide.reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Wide.solid62' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]

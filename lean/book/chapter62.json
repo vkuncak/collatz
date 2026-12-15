@@ -1,0 +1,54 @@
+{
+  "chapter": 62,
+  "title": "How many of the low 64 bits can stay zero?",
+  "subtitle": "Large exact growth forces 59 positions, with a unique extremal set. An overflowing 64-bit lap must show at least 60 positions.",
+  "modules": [
+    {
+      "path": "Collatz/FiveTraces.lean",
+      "title": "One column can determine many others"
+    },
+    {
+      "path": "Collatz/FiveSearch.lean",
+      "title": "Checking that the list suffices"
+    },
+    {
+      "path": "Collatz/FiveTest.lean",
+      "title": "What Lean computes"
+    },
+    {
+      "path": "Collatz/FiveBound.lean",
+      "title": "Why a tiny state rules out large gain"
+    },
+    {
+      "path": "Collatz/FiveColumns.lean",
+      "title": "Five positions force the entire list"
+    },
+    {
+      "path": "Collatz/FiveSharp.lean",
+      "title": "Examples with arbitrarily large gains"
+    },
+    {
+      "path": "Collatz/FiveBefore.lean",
+      "title": "The low positions before overflow"
+    },
+    {
+      "path": "Collatz/LapProjection.lean",
+      "title": "A missing digit on a machine lap"
+    },
+    {
+      "path": "Collatz/LapTimes.lean",
+      "title": "The smaller lap has the same least period"
+    },
+    {
+      "path": "Collatz/LapColumns.lean",
+      "title": "What a wrapping 64-bit lap must show"
+    },
+    {
+      "path": "Collatz/FiveIllustration.lean",
+      "title": "Two concrete witnesses"
+    }
+  ],
+  "expected_exercises": [
+    "62.1"
+  ]
+}

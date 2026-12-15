@@ -146,7 +146,7 @@ which can be checked directly. See [ProfileCheck](../lean/Collatz/ProfileCheck.l
 The independent [Python check](../research_directions/rival-ranges-2026-12-14/miss.py)
 uses 38045 recursive calls.
 
-## Comparison and next question
+## Comparison and later answer
 
 The profile and winning-word tests are discussed in
 [the comparison with the literature](multiplier_order.md#relation-to-earlier-work).
@@ -156,6 +156,11 @@ We combine them with a uniform correction along a first
 arrival to locate and then repair misses at all horizons.
 We claim no priority for the ingredients.
 
-**Open question** Is the additive error $D_n(y)-a_n(y)$
-bounded independently of $n$ and $y$? The relative estimate
-by itself leaves this open.
+**Later answer [NoLean].** There is no absolute bound
+on $D_n(y)-a_n(y)$ independent of $n$ and $y$. The
+[written existence proof](bounded_winners.md) gives
+at least linear growth of the worst error. This is
+compatible with relative accuracy. [Chapter 34](escape_windows.md)
+uses the relative estimate to place two permanent
+winners near one another without assuming that their
+starting rows coincide.

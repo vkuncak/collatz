@@ -15,6 +15,889 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Closing review of PR #75
+
+[PR #75](https://github.com/vkuncak/collatz/pull/75) on
+`research/inverse-error-2026-12-15` targets `main` at
+`f3d8995a464222764714f3f74123f040a14944d9`. The tree
+matches our base, the reviewed head of #74 at
+`6a43562db18058f755ddbf1967f30b4426d0d2d8`.
+The lead owns the proofs and publication. There were
+no other imports. See the [branch registry](research_directions/BRANCHES.md).
+The [reviewed HTML and Lean](https://github.com/vkuncak/collatz/commit/ccdc51c9439274078afb11ee8f5d953a2a0ea459)
+are authoritative. The print edition uses these same sources.
+
+[Chapter 1A](lean/book/Chapter01A.html) is optional. Keeping
+$k$ bits after exact division gives the same step as wrapping
+the numerator at $k+1$ bits. The starting domains differ.
+The [comparison with exact arithmetic](research_report/machine_words.md)
+uses $M(n,i)$ for the first possible overflow and gives a
+criterion for arbitrarily large exact gains with bit $k$
+missing. The starting integer can depend on the requested
+gain. The reduced map modulo $2^{12}$ cycles from 703
+without ever visiting 20 modulo 27. Keep the exact
+arithmetic assumption in Chapter 2. The 64-bit termination
+question remains open.
+[Checks and reading paths](research_directions/inverse-error-2026-12-15/README.md#43-edition-for-review).
+
+**Use a fresh PR for subsequent work.** Keep the primary
+questions about exact trajectories visible. Can a few
+first-drop dates certify whole families of peaks? When
+does the [inverse estimate](research_report/exact_inverse.md)
+become accurate on the same trajectory that sets a record?
+Record the start and the clock, including the time cost
+whenever a segment is compressed.
+
+For a separate machine follow-up, test whether a 64-bit
+cycle with overflow must use every bit below position 63.
+Combine the [smaller machine test](research_report/twelve.md)
+with a search on leading bits that preserves every possible
+cycle. Distinguish a wrapping cycle, a cycle already present
+in exact arithmetic and a computation covering only bounded
+periods. Keep the earlier high-path constant work paused.
+No new sequence of constant refinements is in progress.
+
+## 15 December 2026 · A common word test
+
+[Chapter 63](lean/book/Chapter63.html) and the
+[proofs](research_report/twelve.md) give a necessary
+and sufficient condition for unbounded ordinary gains
+with a fixed list of zero bits. An expanding word must
+return at all the requested widths. Only cycles of the
+smallest machine need be tested. A pair twelve apart
+forces the seven-step cycle. For $n\ge2$ missing bits
+the least possible top position is $\lfloor25n/2\rfloor$.
+
+[Checks and assessment](research_directions/inverse-error-2026-12-15/README.md#42-common-words).
+Study actual width pairs at low memory cost. Preserve
+the distinction between pairs and the single remaining
+bit 63. The high-path constant work remains paused.
+
+## 15 December 2026 · The five missing positions
+
+[Chapter 62](lean/book/Chapter62.html) and the
+[proofs](research_report/five.md) settle the question
+on the low 64 positions for very large exact gains.
+Any 64-bit wrapping cycle has to show 60 usable bits.
+A missing bit projects a lap to a smaller width
+without shortening its period or losing all overflows.
+
+[Checks and assessment](research_directions/inverse-error-2026-12-15/README.md#41-five-missing-positions).
+Look at the first possible gap, twelve. Determine
+whether the seven-step family is forced at equality.
+This would explain why the same positions appear
+in several different problems. The high-path
+constant refinements remain paused.
+
+## 15 December 2026 · Widths for a fixed word
+
+[Chapter 61](lean/book/Chapter61.html) and the
+[proofs](research_report/widths.md) give a test
+by rotations and an eventual period. Six odd
+inputs then an even one work at widths congruent
+to 1 or 13 modulo 25, starting at 13. There is
+a corresponding exact growth family with five
+specific zero positions below 64.
+
+[Checks and assessment](research_directions/inverse-error-2026-12-15/README.md#40-widths-of-a-given-word).
+Try to classify simultaneous absences under large
+gain using the smallest position and the spacing
+bound. This concerns exact growth, not an exhaustive
+64-bit computation. Tuning of high-path constants
+remains paused.
+
+## 15 December 2026 · Two missing bits
+
+[Chapter 60](lean/book/Chapter60.html) and the
+[proofs](research_report/two_missing.md) give a
+sharp separation threshold of twelve for two
+missing bits to permit unbounded growth. The
+[calculation](research_directions/inverse-error-2026-12-15/README.md#39-two-missing-bits)
+also forces eleven positions before 64-bit overflow.
+
+Study the periodic point of the seven-step word
+and classify its widths. Look for a general
+criterion for expanding words. Keep the question
+of all 64-bit starts separate. Tuning higher
+thresholds on the main height problem remains
+paused.
+
+## 15 December 2026 · Fourteen values
+
+[Chapter 59](lean/book/Chapter59.html) proves a
+[leading-digit theorem](research_report/top_bits.md)
+on exact trajectories of unrestricted size. Every
+fourteen values cover the top twelve positions of
+their maximum. The [check](research_directions/inverse-error-2026-12-15/README.md#38-fourteen-values)
+uses a graph of possible high digits, without trying
+to recover the low bits. Both constants are sharp.
+
+Return to the machine question. Watch two missing
+digits in exact arithmetic. Keep the upper remainder
+in the graph and determine when every intervening
+bit must clear. Investigate any exceptional paths,
+including the family of seven-step cycles. Tuning of
+the high-path estimates remains paused.
+
+## 15 December 2026 · Exact height and a missing bit
+
+[Chapter 58](lean/book/Chapter58.html) and the
+[comparison with prior work](research_report/missing_height.md)
+answer the question from the preceding checkpoint.
+Unbounded relative gains with bit $b$ clear are
+equivalent to an overflowing cycle at width $b+1$.
+A first drop or a set bit by a common deadline for
+all exact starts above 1 is equivalent to unsigned
+termination. The [checks](research_directions/inverse-error-2026-12-15/README.md#37-height-and-first-drops)
+separate the analytic input from the arithmetic.
+There is still no decision here at 64 bits.
+
+Use the actual seven-step family to study the dependence
+on width. Which **other** bits disappear simultaneously
+from the same growing exact trajectories? Look for a
+general test using the 2-adic periodic point of a
+fixed parity word. The numerical refinements on the
+main exact-height question remain paused.
+
+## 15 December 2026 · Two columns of an exact trajectory
+
+The [exact criterion](research_report/machine_criterion.md)
+and [Chapter 57](lean/book/Chapter57.html) prove equality
+of the best score bounds on both sides. All unsigned words
+terminate at width $b+1$ iff $5h-3t$ is uniformly bounded
+on exact paths missing bit $b$. The [proof record](research_directions/inverse-error-2026-12-15/README.md#36-two-bit-counts)
+separates the general statement from the two compiled
+applications. This leaves the 64-bit question open.
+
+Next compare actual gains, using the all-width sign result.
+Aim to distinguish a genuinely wrapping cycle from an
+exact cycle in the lower half. Test the generalization on
+the explicit seven-step family. Keep constant tuning paused.
+
+## 15 December 2026 · An exact record from an unsigned search
+
+[Checkpoint 35](research_directions/inverse-error-2026-12-15/README.md#35-the-upper-interval)
+settles the two high-interval deadlines from checkpoint 34
+in Lean. The [guide](guide/high_band.md) and
+[report](research_report/high_band.md) distinguish the
+unsigned state, the exact integer and its low 64 bits.
+The last interpretation gives a sharp theorem for every
+positive integer. Exactly one class modulo $2^{158}$ has
+95 successive values with bits 63 through 61 in 001, 010,
+011. The maximum for full values in the same band is 82.
+The least-failure restriction still leaves many candidates.
+Do not claim termination at 64 bits or a longer ordinary
+convergence prefix from these results.
+
+The machine remains an optional detour. Prefer a general
+transfer or a width-independent explanation of what makes
+the search small over moving the lower edge or checking
+more periods. Return to the exact height and time questions
+when this no longer gives structural information. The earlier
+high-path constant chase remains paused. No new constant
+sequence is running.
+
+## 15 December 2026 · Inverse paths in a binary sieve
+
+[Chapter 56](lean/book/Chapter56.html) and the
+[report](research_report/inverse_sieve.md) prove the
+inverse table, the restriction at a cut and a necessary
+condition on the least nonterminating 64-bit input.
+The timing comparison, including table construction,
+is in [checkpoint 34](research_directions/inverse-error-2026-12-15/README.md#34-many-paths-to-a-single-state).
+No further tuning of the comparison is planned.
+
+Next investigate the high interval $[2^{61},2^{63})$
+for the unsigned 64-bit loop. A preliminary C++ split
+at each overflow found a first drop by 87 and exit from
+the entire interval by 95. Verify independently before
+using these numbers. See whether the proof can use
+a short native check. Record the distinction between
+a high exit and actual program termination. This is
+separate from the paused exact high-path constants.
+
+## 15 December 2026 · Every column
+
+[Chapter 55](lean/book/Chapter55.html) and the
+[proof](research_report/global_residue.md) cover
+arbitrary simple paths before 1. The ratio to the parity
+prediction stays below $e$. Now every column up to the
+leading bit of the maximum is set by at least one exact
+value through step $n\ge x>0$. See [checkpoint 33](research_directions/inverse-error-2026-12-15/README.md#33-every-column).
+The width restriction on the sign test is gone. The
+64-bit termination question remains open here.
+
+Return to inverse competition for the exact interval
+algorithm. Compare cost including initialization as
+well as the survivor count. For the machine look for
+a constraint on long wrapping cycles. Numerical tuning
+of the high-path floors remains paused.
+
+## 15 December 2026 · One loss per overflow
+
+[The count theorem](research_report/overflow_count.md)
+uses the previous error bound for widths at least 63.
+The [exact application](guide/bit_readings.md#combining-the-columns)
+is a gap-free bitwise OR above position 61. Next try
+to remove the high floor completely for simple paths
+before their first visit to 1. See [checkpoint 32](research_directions/inverse-error-2026-12-15/README.md#32-each-overflow).
+This asks a different question from improving a floor.
+Keep the numerical tuning paused.
+
+## 15 December 2026 · A whole path between wraps
+
+[Chapter 54](lean/book/Chapter54.html) and the
+[score proof](research_report/score_paths.md) give a
+correction below $e$ on every simple exact segment with
+inputs at least $2^{32}$. This is independent of length
+and maximum. The other two rows give record results for
+$k\ge64$ and $k\ge96$. Next use the first row on the
+exact pieces between wraps for any width at least 64,
+then revisit the digit argument. Keep the [initial
+interval agenda](#15-december-2026--finding-the-survivors)
+distinct. The choice of test depth and floors took less
+than 20 minutes. Further refinement of the numerical
+constants is paused.
+
+## 15 December 2026 · One column and the whole trajectory
+
+[The exact bit theorem](research_report/bit_readings.md)
+now uses the 64-bit sign result. Any exact start at least
+$2^{63}$ shows bit 63 eventually. A period in just one
+column detects an actual repeat. See [checkpoint 30](research_directions/inverse-error-2026-12-15/README.md#30-reading-a-single-bit).
+Next ask whether the reciprocal sum can be bounded on
+any simple high exact arc independently of its length
+and maximum, then apply this to the stretches between
+wraps. No sequence of constant refinements is active.
+
+## 15 December 2026 · Sign of the 64-bit parity multiplier
+
+[The sign proof](research_report/wrap_multiplier.md)
+applies to a cycle of any period at width 64. A wrapped
+lap must have multiplier above one. The proof uses a
+packing argument and two rotations, with the one earlier
+exact height check. Apply this to bit 63 on a fixed
+exact trajectory next. [The separate agenda](#15-december-2026--finding-the-survivors)
+for initial intervals remains in place. No constant
+refinement is active.
+
+## 15 December 2026 · Bit 31 on exact trajectories
+
+[Chapter 52](lean/book/Chapter52.html) and its
+[report](research_report/digit_frequency.md) use a
+separate counter on the 32-bit machine. The transfer
+gives a positive lower frequency on any exact
+counterexample and a bounded first-hit search. The
+[64-bit consequence](lean/Collatz/WrapDigit.lean)
+is a gap restriction. The full classification of
+64-bit loops remains unresolved. Compare finite
+lifting and infinite periodicity next, without
+assuming that the positive integer start stays the
+same as the time horizon changes. Keep this separate
+from the search algorithms below. No constant
+refinement is active.
+
+## 15 December 2026 · Separate detour on unsigned words
+
+[Chapter 1A](lean/book/Chapter01A.html) and the
+[report](research_report/machine_words.md) concern wraparound
+**before** division. The 32-bit check proves termination at
+0 or 1. A complete answer at 64 bits is still missing.
+[Reproduction](research_directions/inverse-error-2026-12-15/README.md#27-unsigned-arithmetic)
+separates the search by period from the Lean statements.
+Do not transfer a machine trajectory to exact arithmetic without
+a proof. In the other direction a bounded height avoids overflow.
+For a possible link to the main project, a run with one fixed
+digit absent can be projected onto a smaller machine graph.
+Test quantitative restrictions on that digit. This does not
+change the priorities for ordinary maps below.
+
+## 15 December 2026 · Finding the survivors
+
+Read [Chapter 51](lean/book/Chapter51.html), the
+[algorithm and estimates](research_report/stream_search.md)
+and the [reference program](research_directions/inverse-error-2026-12-15/streams.py).
+The search can now **count** the starts still waiting
+at a chosen time and **report** them with their exact
+states. The [Mathlib proof](lean-mathlib/CollatzAnalysis/StreamBound.lean)
+uses our earlier logarithm bound to control the small
+correction. The estimate from Jha bounds the output and
+is an explicit hypothesis only. Do not infer a sufficient
+drop deadline. The 64-bit prefix still lacks a local proof.
+
+Next compare the cost of producing actual survivors and
+continuing their paths to the earlier modular bitmap on
+the same machine. Consider sharing the extra work across
+reports of a common future. Preserve both the date and
+the height at which each future is reached. No constant
+refinement is active.
+
+## 15 December 2026 · Counting beyond a period
+
+The [rank identities](research_report/count_dates.md) in
+[Chapter 50](lean/book/Chapter50.html) work on any initial
+piece of a period. The separate [program](research_directions/inverse-error-2026-12-15/count.cpp)
+counts first drops for 64-bit starts through step 73.
+The next question is how to **produce** the waiting
+starts when there are fewer of them than there are
+surviving low parts. Compare to analytic stopping-time
+bounds with explicit deadlines. No constant refinement
+is active.
+
+## 15 December 2026 · Modular lookahead
+
+[Chapter 49](lean/book/Chapter49.html) determines which
+low bits force waiting and exactly when later first drops
+are possible. The [two-level screen](research_report/modular_screen.md)
+preserves the full test with much smaller tables. For
+convergence alone, the direct bitmap roughly halves time
+in the [32-bit benchmark](research_directions/inverse-error-2026-12-15/README.md#24-modular-screening-and-first-drop-dates).
+The previous interval proof also establishes both
+extremal clocks. Compare exact counts on **partial**
+periods next. No constant refinement is active.
+
+## 15 December 2026 · First drops from a parity word
+
+[Chapter 48](lean/book/Chapter48.html) gives the
+[exact range of the counter](research_report/drop_scores.md)
+$+27767,-47468$. The rule tests the first nonpositive
+score after time zero. The kernel proof through 447
+gives a 64-bit count. The compiled interval extends
+the range to 125,742 and yields a longer block theorem
+for running maxima on every band. The first date of
+failure and optimal increments have kernel proofs.
+See [the checkpoint](research_directions/inverse-error-2026-12-15/README.md#23-how-much-can-parity-predict-about-first-drops)
+for the plan to screen whole groups by modular arithmetic.
+
+## 15 December 2026 · A kernel proof at 64 bits
+
+[Chapter 47](lean/book/Chapter47.html) certifies the 64-bit
+maximum through 73 steps by a [pair of residues](research_report/peak_interval.md).
+See [both axiom checks](lean/README.md#checking-the-64-bit-record).
+The new statement includes the full interval of table sizes
+and the inverse estimates along the winner. The convergence
+bound is separate. The [research log](research_directions/inverse-error-2026-12-15/README.md#22-a-kernel-proof-of-the-64-bit-peak-and-both-endpoints)
+explains which kind of compression made this feasible.
+
+## 15 December 2026 · Three dates per saved fall
+
+[Chapter 46](lean/book/Chapter46.html) proves a [general test](research_report/fall_lag.md)
+for missed records with a fixed number of falls. Two cutoffs
+enable a comparison with a wider table. Try the 64-bit peak
+next. See [the reassessment](research_directions/inverse-error-2026-12-15/README.md#21-how-much-time-can-a-rival-give-up).
+
+## 15 December 2026 · A later run of records
+
+[Chapter 45](lean/book/Chapter45.html) gives an exact
+[three-column test](research_report/record_window.md) for
+two-fall records at any date. It works after a break in
+the first run. The number of further misses is exactly $\nu_2(y+1)$.
+Try to remove the restriction to two falls. Compare rival
+dates before enumerating rival starts. See
+[the research log](research_directions/inverse-error-2026-12-15/README.md#20-from-a-two-fall-record-to-an-exact-run-length).
+
+## 15 December 2026 · Consequences of the same check for cycles
+
+The new [period results](research_report/local_periods.md)
+use the very same compiled evaluation. Every nontrivial
+positive cycle has at least 125,743 shortcut steps, 79,335
+odd inputs and 205,078 ordinary steps. Comparing two counts
+of small cuts also gives at least 33 visits to $20\bmod27$
+and the same minimum positive period for $F$. The
+[Mathlib implications](lean-mathlib/README.md#bounds-without-an-external-interval)
+at a minimum of $2^{32}$ use only the standard axioms.
+The stronger external conclusions retain their explicit inputs.
+
+**Reassessment.** Stop tuning the thresholds. The main questions
+are how the growth and first-drop bounds can work together
+on families of starts, and whether we can certify two-fall
+records using only a few dates of the simpler competitors.
+See [the checkpoint](research_directions/inverse-error-2026-12-15/README.md#19-using-the-absolute-interval-twice).
+
+## 15 December 2026 · An absolute interval and both extremal clocks
+
+The [drop certificate](research_report/drop_scan.md) in
+[Chapter 44](lean/book/Chapter44.html) proves convergence through
+$2^{32}$ using one native evaluation axiom. The kernel-only
+interval remains $2^{22}$. The 64-bit result is about heights
+through step 73. The $2^{71}$ interval is external.
+
+On the shortcut clock the last first drop takes 447 steps, but
+the peak is $M(32,189)$. Five visits before a drop determine the
+least source and best multiplier of that peak at every deadline
+from 189 onwards. All successful starts through $2^{32}$ share
+the last 189 steps. The [ordinary-clock translation](guide/drop_scan.md)
+gives 729 and 326. See [reproduction and priorities](research_directions/inverse-error-2026-12-15/README.md#18-a-drop-deadline-and-an-all-time-record).
+
+**Reassessment.** The useful change is to certify a row only to
+its first drop, bound skipped peaks by a shifted growth inequality,
+then use the same certificate to solve an unrestricted inverse
+problem. Average descent alone can leave one exception. Seek
+family certificates for the rows that survive a binary sieve
+and separate mere return from strict descent. Keep the unresolved
+two-fall record question below. No constant refinement is active.
+
+## 15 December 2026 · First visits charge half a row per fall
+
+[Chapter 43](lean/book/Chapter43.html) combines
+[first visits](guide/outside_cost.md) with the
+[fall clock](guide/fall_clock.md). From the last exit
+$x<N$, a missed visit needs at least $3d+1$ rises
+and $2d-1$ falls with $d=N-x$. It also needs
+$x\equiv3\bmod4$. At most $\lceil b/8\rceil$
+extra forward paths recover the running maximum
+through $S_b(k)$ at cutoff $2^k$. The inverse search
+is additional. At most $\lfloor(n+15)/20\rfloor$
+extra paths suffice for **all** discoveries at deadline $n$.
+
+At a first date with at most $2d$ falls the actual
+multiplier is best, even in a partial block. With
+one or two falls a running record is missed exactly
+when its source is $N-1$. See [proofs](research_report/outside_cost.md).
+The revised [book](lean/book/README.md) offers a short tour
+above the broader highlights and the complete index.
+
+**Reassessment.** This answers the question about
+two falls **given** the record. Can we certify the
+record by testing fewer-fall rivals at only a few
+dates? Use the strong lower bound from the last row
+against the charged upper bound on others. The new
+search width uses a different source after a restart.
+It does not replace the bound on the error at the
+least source. No constant refinement is active.
+
+## 15 December 2026 · The least period is settled for all horizons
+
+[Chapter 42](lean/book/Chapter42.html) uses the one-fall
+inverse again, now on **all** heights. For $N=2^r m$,
+$r\ge2$, no visit through $r+2$ is missed. In one further
+step only $8y=3^{r+2}m+1$ can be missed and this happens
+exactly when $3^r m\equiv7\bmod8$. The [least eventual
+period](research_report/discovery_period.md) in $N$ of
+the cost and even of its positivity is exactly $2^n$
+at every $n\ge5$. [Guide example](guide/discovery_period.md).
+
+**Reassessment.** This closes the zero-allowance problem.
+Higher allowances are a distinct question. The priority
+remains height versus time and the transition from
+one-fall record runs to later records. Full periods
+do not prove that search is expensive or that an
+individual trajectory grows. No constant refinement is active.
+
+## 15 December 2026 · The fixed-time maximum detects missed records
+
+[Chapter 41](lean/book/Chapter41.html) answers the question
+about 27 in the previous checkpoint. With $2^k\le N<2^{k+1}$
+the earliest possible record miss is at $k+2$. For $k\ge1$
+and $L\ge2$, some such table misses consecutive strict
+records through $k+2+L$ starting at that first date iff
+$$
+       2^L(M(k+1,k+2+L)+1)>3^{k+L}.
+$$
+There are [arbitrarily long runs](guide/missed_runs.md).
+The last row is the only visitor by each date and its
+estimate is one too high. [The search](lean/Collatz/RunSearch.lean)
+gives $M(23,26)=96499056779$. The cutoffs have density zero
+but the bit lengths with a qualifying cutoff have density one
+for fixed $L\ge2$. See [both Mathlib proofs](lean-mathlib/CollatzAnalysis/RunDensity.lean).
+The [growing range](research_report/missed_runs.md#growing-lengths-nolean)
+uses a written result.
+
+**Reassessment.** This links a fixed-time extremum to
+first visits, without identifying a changed table with a
+single orbit. The argument uses the upper bound for paths
+with two falls. Ask what happens after that comparison
+expires. Keep the original cutoff for any claim about
+permanent misses. Before extending the search, settle
+how the same one-fall comparison affects the period
+question from Chapter 40. No constant refinement is active.
+
+## 15 December 2026 · All discoveries versus running records
+
+At time $t$ with $2^t\le N$ the column and running
+maxima agree. They equal $3^t\lfloor N/2^t\rfloor-1$
+and the inverse gets the least start exactly. The next
+column after this regime cannot make a new record.
+For every horizon $n$, [Chapter 40](lean/book/Chapter40.html)
+counts [the extra rows](guide/extra_rows.md) needed for
+**all** discoveries. That cost is periodic in $N$ from
+$2^n$ on. The first failure of each allowance on arbitrarily
+large tables forces the full period. See the
+[proof and status](research_report/extra_rows.md).
+
+**Reassessment.** We have a separation even on arbitrarily
+large tables. Some need eight rows through step 51 while
+their records need none. The next test is at the first
+date a record can fail. Does the family starting at 27
+explain more than the example at cutoff 28? Keep the
+records, the fixed-time maxima and the first dates of
+ordinary heights distinct. No constant refinement is active.
+
+## 15 December 2026 · A finite observation about all future heights
+
+[Chapter 39](lean/book/Chapter39.html) locates the
+[two thresholds](guide/component_thresholds.md) for every
+hypothetical escaping component. The smallest table with
+unbounded actual heights would eventually add one new
+height per step while its prediction stops changing.
+[Only the records](research_report/component_thresholds.md#boundedness-from-misses-and-records)
+suffice to test boundedness, still with unbounded time.
+
+Now give the prediction extra rows. For $k\ge500$ and
+every $t$ the largest predicted height $P$ and the
+running maximum $R$ satisfy
+$P(k,t)\le R(k,t)\le P(k+1,t)$. If $P(k+1,t)<32^m$
+at any $t>29^m+2\cdot27^m$, **every** height from below
+$2^k$ is below $3^{5m}$ forever. See
+[PeakCertificate](lean/Collatz/PeakCertificate.lean).
+Whether every large bit length has such a certificate
+is equivalent to boundedness. Cycles remain a separate
+issue.
+
+**Reassessment.** This brings the investigation of
+inverse errors back to actual maxima. The escape
+intervals $a<N\le D$ may miss all powers of two.
+For a question with concrete finite data, compare the
+cost in extra rows of recovering **all** visits and of
+recovering only the running records, at the original
+deadline. Keep fixed-time maxima $M(k,t)$ separate.
+A larger table may introduce new maxima of its own.
+No constant refinement is active.
+
+## 15 December 2026 · How long can a miss last?
+
+[Chapter 38](lean/book/Chapter38.html) separates late
+predictions from permanent misses. At fixed cutoff $N$,
+the [number of outstanding misses](research_report/miss_schedule.md)
+eventually grows by one per escaping component in the
+table without an active row. An active row is one whose
+height divided by its path multiplier stays below $N$.
+If such a row is present in the component there is one
+fixed delay on all sufficiently late discoveries.
+[The two small tables](guide/miss_schedule.md) have the
+same eventual rate of zero, yet leave respectively
+54 and zero heights undetected.
+
+**Reassessment.** Ask how the rate changes with the
+cutoff. The [absolute best representative](lean/Collatz/BestSource.lean)
+of an escaping component competes even with later
+arrivals. Connect its eventual estimate to the
+**least table size** at which its component is visible.
+Start at the opposite end with the least escaping
+row, if there is one. Its component must appear in
+the true table before the inverse calculation can
+detect arbitrarily large heights. This returns to
+[boundedness and actual records](#where-this-leaves-the-three-questions).
+No constant refinement is in progress.
+
+## 15 December 2026 · Fixed starts and changing targets
+
+[Chapter 37](lean/book/Chapter37.html) proves [eventual
+periodicity of the inverse error](guide/repeating_error.md)
+for **every** start. On a hypothetical escape the whole
+set of maximizing visits eventually just appends a common
+suffix. The error becomes constant even though the target
+height escapes to infinity. The [stable list of triples](research_report/repeating_error.md#a-stable-list-for-each-finite-table)
+at a fixed cutoff records one error and one shifted error
+per escaping component. A newly discovered height can have
+zero error only during a short initial interval.
+
+**Reassessment.** A positive error on a first arrival
+may leave the answer inside the table. A miss at that
+deadline can also be repaired later. Make the distinction
+precise. For a fixed cutoff, a row stops supplying
+predictions forever as soon as its normalized cost reaches
+the cutoff (`Multiplier.Over.later`). For a permanent
+first source, compare every late discovery with the
+surviving rows in its component. Determine what happens
+to the number of distinct heights still missed by each
+date. Keep [height, time, convergence](#where-this-leaves-the-three-questions)
+separate. No constant refinement is in progress.
+
+## 15 December 2026 · When a correct estimate detects convergence
+
+[Chapter 36](lean/book/Chapter36.html) joins the
+[height and convergence questions](#where-this-leaves-the-three-questions).
+The [least source](guide/exact_inverse.md) of $T^n(x)$
+by time $n$ is nonincreasing. If it is below $2^k$,
+an exact estimate forces the height below $3^k$,
+at every deadline. Bounds on nontrivial cycles and a
+count of trailing binary ones give [a theorem for every
+block](research_report/exact_inverse.md#paying-for-a-change-of-row).
+On a path from $x>0$, a run of $5x+1$ exact estimates
+contains a visit to one. The [Lean equivalence](lean-mathlib/CollatzAnalysis/CycleSpacing.lean)
+also works with arbitrarily long runs or eventual exactness.
+There is no bound on when such a run starts. Computing
+the inverse is expensive.
+
+**Reassessment.** An error of one suffices to defeat
+exactness but may leave the prediction within the
+original table. Keep those questions apart. Next study
+the **entire error sequence** on a fixed path. On a
+hypothetical escape the least row settles. Does the best
+multiplier eventually come from a fixed row too? If so,
+follow its actual visits and bound the resulting estimate.
+On a cycle, vary the deadline at each fixed height. Compare
+the result with the [linear worst case across different
+starts](guide/bounded_winners.md). No constant refinement
+is in progress.
+
+## 15 December 2026 · Different deadlines at one height
+
+[Chapter 35](lean/book/Chapter35.html) addresses the
+two contests for one component. With no joint winner
+in a sufficiently large bit length the component needs
+[many pairs of distinct rows](guide/shared_dates.md).
+The [ordered dates](research_report/shared_dates.md#common-heights-and-the-failure-of-periodicity)
+place their differences of arrival times in disjoint
+intervals. Their trajectories may share steps. Source
+ordering avoids the need to count those steps twice.
+The [Mathlib proof](lean-mathlib/CollatzAnalysis/LongLeads.lean)
+uses an unconditional estimate at arbitrarily large
+scales. A separate all-scale power bound assumes Rhin.
+
+**Reassessment.** Excluding reversals, even globally,
+would leave joint winners. The [periodic error](guide/clock_agreement.md)
+can be positive. Return to the [height question](#where-this-leaves-the-three-questions)
+with that in mind. Which heights can have **zero** error
+at any deadline? Follow the actual least source of
+$T^n(x)$ as $n$ grows. Its value cannot increase. On
+a fixed path compare the size of the resulting list
+of heights with the time to repeat in a nontrivial
+cycle. This would join two lines of work that the
+escape criterion alone keeps separate. No sequence
+of constant refinements is in progress.
+
+## 15 December 2026 · One escaping component across intervals
+
+[Chapter 34](lean/book/Chapter34.html) takes up the
+[third question](#where-this-leaves-the-three-questions).
+A single escaping component needs five permanent multiplier
+winners in every sufficiently large block of three bit lengths.
+The [guide](guide/escape_windows.md) distinguishes these rows
+from a single best source in the unrestricted comparison.
+The [proof](research_report/escape_windows.md) is entirely
+in core Lean. The interval test is a structural criterion,
+with no feasible new computation of a convergence limit.
+
+**Height and time.** The finite version applies to any
+path. Count $D$ winning cells in one interval before
+a common loss date. Then the [last new value](research_report/escape_windows.md#bounds-on-height-and-discovery-time)
+in a possibly much larger lower table of $N$ rows appears
+by step $D$. Each individual row repeats by $N+D$. The
+height bound uses a running maximum because replacement
+can change both the row and the time.
+
+**Next.** Compare the two permanent winners as the
+cutoff moves. A different pair must straddle the cutoff
+inside the [error interval](research_report/rival_ranges.md).
+Can the same pair do so for many cutoffs? Look for a
+dichotomy between a row satisfying **both** tests and
+many distinct conflicts on the same component. Compare
+the time leads as well as the gaps between sources.
+Avoid treating shared portions of two orbits as disjoint
+when counting additions. Keep [the fixed-time record
+question](#where-this-leaves-the-three-questions) open.
+No constant tuning is active.
+
+## 15 December 2026 · Compare the same visit three ways
+
+[Chapter 33](lean/book/Chapter33.html) and the
+[guide](guide/clock_agreement.md) return to one row.
+Winning by multiplier and uniqueness by time or rises agree
+through 1,024 steps, or through 341 falls, or on all rows
+$0<x<2^{20}$ for any duration. This excludes an exceptional
+odd word through 646 rises. The [proof](research_report/clock_agreement.md)
+uses one native check for these ranges. The equivalence of
+the two periodicity laws is independent of that check.
+
+### Where this leaves the three questions
+
+1. For the **running maximum**, the [fall budget](guide/fall_charges.md)
+   answers the first part of the [closing plan](#what-changes-in-the-research-plan).
+   In the checked ranges the actual row selected by the best
+   multiplier even recovers the entire set seen by the deadline.
+   Dividing and rounding down still loses rows. For $M(k,t)$
+   we need an extremum **in** column $t$. Can a missed row win
+   a new height record in infinitely many dyadic tables?
+2. For **worst errors** with varying starts, [Chapters 27–31](guide/bounded_winners.md)
+   give linear growth. The lower bound has a written existence
+   proof [NoLean]. This answers the question about additions.
+   Whether the best multiplier ever needs a strictly larger
+   row is open. Study what makes two actual paths meet with
+   almost identical multipliers before enlarging a scan.
+3. For **one starting number**, return to successive exits
+   from larger intervals in the same hypothetical escaping
+   component. Look for permanent winners with a controlled
+   starting range and a common future. Keep the separate
+   cycle question on the [landing map](guide/README.md#where-to-start).
+   Boundedness alone would still allow cycles.
+
+No constant refinement is in progress.
+
+## 15 December 2026 · Summing over the odd clock
+
+[Chapter 32](lean/book/Chapter32.html) combines the
+growth bound of the first chapters and the fall
+charge of Chapter 27. The [new clock bound](guide/visitor_sum.md)
+is uniform over a whole table. The [two new conclusions](research_report/visitor_sum.md)
+about odd cylinders are proved in Mathlib and do not
+use Chapter 31's written existence argument. Neither
+settles a pointwise question.
+
+**Next.** Compare both directions on a single row.
+When can the multiplier test, uniqueness by time
+and uniqueness by rise count disagree? Use the cost
+of falls to localize a disagreement. Then return to
+[the plan for an escaping component](#what-changes-in-the-research-plan).
+No constant tuning is active.
+
+## 15 December 2026 · An infinite family of winning words
+
+The [written proof](research_report/bounded_winners.md)
+[NoLean] gives a positive lower rate for the maximum
+inverse error at **every** sufficiently large deadline.
+The [guide](guide/bounded_winners.md) and [Chapter 31](lean/book/Chapter31.html)
+explain which implications Lean checks. Each length has
+a witness between $2^n$ and $2^{n+1}-1$ giving misses on
+the same row for many times. There are also arbitrarily
+large witnesses. These are first appearances. No record
+or divergence claim follows.
+
+**Review priority.** The main new point is that a long
+comparison can skip blocks, with no dependence charge
+for those variables. Check the [projection and counting](research_report/bounded_winners.md#very-long-comparisons-reveal-only-selected-blocks)
+and the treatment of the [change of law](research_report/bounded_winners.md#short-rivals-and-the-change-of-law)
+before using the lower bound. The theorem in Lean
+`linear_worst` assumes `BoundedWinners K`. Keep the
+probability input visible in further consequences.
+
+**Next.** Bounded winners cannot come from one natural
+starting value. Return to the [overall plan](#what-changes-in-the-research-plan).
+Study what an escaping component would force in
+successive bands of ordinary integers. Revisit the
+[odd visitor exception](research_report/odd_visitors.md)
+using the costs of falls. For the growth question,
+distinguish an error in rows from an attained height
+and distinguish a first appearance from the first time
+a threshold is reached. No constant tuning is under way.
+
+## 15 December 2026 · How large must the start be?
+
+[Chapter 30](lean/book/Chapter30.html) brings three older
+ideas together. Near equality in the rotation bound
+forces nearly mechanical rise counts. At matching times
+the states are small, so their next few parities determine
+them. A first visit needs distinct states. The [result](guide/table_margin.md)
+is a strict gap below the upper rate for every polynomial
+table size. The [finite search](research_report/table_margin.md#an-exact-finite-test-for-all-missing-rows)
+computes the running worst error over **all** table sizes
+from the first binary period at each time. The [log](research_directions/inverse-error-2026-12-15/README.md)
+separates this from an estimate at a single deadline.
+
+**Next.** Look for a lower bound attained by actual
+winners as the deadline grows. Vary the order of near-critical
+segments, using the [first-meeting argument](research_report/late_rivals.md).
+Check the behaviour of **all prefixes** at the interfaces
+between segments. Distinguish an infinite parity sequence
+from a single ordinary integer. Alongside this, ask what
+the results on [fixed competitors](research_report/rival_ranges.md)
+force for an escaping component across successively
+larger tables. Return to the [overall plan](#what-changes-in-the-research-plan)
+before pursuing better constants. No refinement clock is running.
+
+## 15 December 2026 · One weight per step
+
+The [new upper bound](research_report/error_law.md)
+is uniform over targets. Normalize the multiplier of
+each remaining part of a visit from the minimum by
+the best multiplier for that target. The coordinate
+$4x+1$ gives the same addition at every step and an
+irrational rotation bounds the total weight.
+[Chapter 29](lean/book/Chapter29.html) proves that the
+largest inverse error has upper rate $1/(6\ln3)$ per
+step with no first-return hypothesis. [Near equality](guide/error_law.md)
+is characterized by unused time, the cost of taking a
+weaker multiplier, and deviations from the lowest
+allowable prefix count. The [log](research_directions/inverse-error-2026-12-15/README.md)
+records the proof boundary.
+
+**Next.** Connect this last count to
+[mechanical words](research_report/sections/background_words.tex).
+A first visit has distinct states. Near-optimal prefix
+counts leave few local parity patterns. Combine those
+facts with the size of the input to bound the error when
+the minimum grows only polynomially in the deadline.
+In the opposite direction try constructing many winning
+words near the threshold. Keep [the broader plan](#what-changes-in-the-research-plan)
+in view. A best possible inverse error for changing targets
+and a test that defeats each permanent winner are distinct
+questions. No constant refinement is in progress.
+
+## 15 December 2026 · Exact inverse errors through step 8,192
+
+[PR #75](https://github.com/vkuncak/collatz/pull/75) opened as
+a draft while [PR #74](https://github.com/vkuncak/collatz/pull/74)
+was ready for review at `6a43562db18058f755ddbf1967f30b4426d0d2d8`.
+The draft initially targeted that reviewed branch.
+The [registry](research_directions/BRANCHES.md) records both bases.
+
+**What changed.** [Chapter 28](lean/book/Chapter28.html)
+gives the [exact formula](guide/error_sweep.md) for the
+maximum error over targets through 8,192 steps. A
+[shortest rival](research_report/error_sweep.md) has
+just one extra rise when aligned. It loses that extra rise
+immediately. Two integers then suffice for the comparison.
+The [general proof](lean/Collatz/BracketTime.lean) uses no
+native evaluation. The [finite interval](lean/Collatz/OrderNative.lean)
+uses three native checks plus a fourth for the final
+value 1,243. The [independent program](research_directions/inverse-error-2026-12-15/verify.mjs)
+allows more initial differences and uses another return
+cutoff. The particular results at 19 and 51 use kernel
+reduction alone.
+
+**Next.** The aim is a growth law across deadlines.
+Set aside larger finite checks. For an unconditional
+upper bound compare the multiplier of a least visit
+to the best multiplier, keeping the ratio in front
+of every addition. For lower bounds ask how a winning
+word can keep its prefixes close to the multiplier
+threshold. Try the [count by rivals](research_report/surviving_words.md)
+and [first meetings](research_report/late_rivals.md)
+on segments with small net growth. The target can
+vary for this question. Keep the [single-orbit question](#what-changes-in-the-research-plan)
+and the first time of a running record distinct.
+No constant refinement is in progress.
+
+## 15 December 2026 · From fall budgets to an exact worst case
+
+[The new log](research_directions/inverse-error-2026-12-15/README.md)
+begins at the [print revision of #74](https://github.com/vkuncak/collatz/commit/6a43562db18058f755ddbf1967f30b4426d0d2d8)
+after the [final Pages check](https://github.com/vkuncak/collatz/actions/runs/49434891833).
+The print snapshot has 687 pages through Chapter 26.
+[Chapter 27](lean/book/Chapter27.html) continues in HTML and Lean.
+
+**Height and time.** For every binary table, the
+[fall clock](guide/fall_charges.md) gives a sufficient
+number of final rows to correct the running maximum.
+The [proof](research_report/fall_charges.md) charges
+additions in two coordinates. At step 51 the worst
+error over all targets is eight. The kernel checks
+the complete argument. The upper bound through
+10,439,860,590 uses an explicit first-drop input.
+Receipts cover 1,422 core and 1,967 Mathlib queries.
+
+**Next.** Test the proposed order against a shortest
+rival. Seek a reason it can keep winning. If the order
+fails, study the nearest alternatives and cumulative
+cost. The [research plan](#what-changes-in-the-research-plan)
+still applies. A different start at each deadline
+can certify the worst error. For boundedness we need
+a defeat for every fixed positive start. Return to
+the finite list of possible winners at successive
+exits of one component. No constant refinement is in
+progress.
+
 ## 15 December 2026 · Closing review of PR #74
 
 [Chapters 24–26](lean/book/README.md#one-example-three-questions)

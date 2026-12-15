@@ -1,0 +1,23 @@
+{
+  "chapter": 29,
+  "title": "How fast can the error grow?",
+  "subtitle": "Weight every step and compare the whole path with a rotation.",
+  "modules": [
+    {
+      "path": "Collatz/QuarterStep.lean",
+      "title": "The same addition on every step"
+    },
+    {
+      "path": "Collatz/WorstRow.lean",
+      "title": "A maximum over infinitely many targets"
+    },
+    {
+      "path": "Collatz/TightWord.lean",
+      "title": "How much can a path depart from the greedy rule?"
+    }
+  ],
+  "expected_exercises": [
+    "29.1",
+    "29.2"
+  ]
+}

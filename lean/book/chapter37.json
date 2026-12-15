@@ -1,0 +1,27 @@
+{
+  "chapter": 37,
+  "title": "Must the inverse error eventually repeat?",
+  "subtitle": "Fixing the input while the target moves separates periodic error from a growing worst case",
+  "modules": [
+    {
+      "path": "Collatz/ReadyRows.lean",
+      "title": "A finite set of potential winners"
+    },
+    {
+      "path": "Collatz/SteadyEstimate.lean",
+      "title": "Two positive constants on a hypothetical escape"
+    },
+    {
+      "path": "Collatz/FixedTarget.lean",
+      "title": "Why repeated trajectories have repeating answers"
+    },
+    {
+      "path": "Collatz/DiscoveryErrors.lean",
+      "title": "One stable list of errors for each finite table"
+    }
+  ],
+  "expected_exercises": [
+    "37.1",
+    "37.2"
+  ]
+}

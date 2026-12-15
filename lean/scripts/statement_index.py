@@ -189,7 +189,7 @@ def write(book, refs, output):
             chapters.append(chapter)
         options.append(f'<option value="{key}">{chapter} · {title}</option>')
         heading = (f'<h2><a href="#{key}">{title}</a></h2>'
-                   f'<p class="context"><a href="Chapter{chapter:02d}.html">Chapter {chapter}</a> · '
+                   f'<p class="context"><a href="Chapter{reader.chapter_tag(chapter)}.html">Chapter {chapter}</a> · '
                    f'<a href="results.html#chapter-{chapter}">Main results</a></p>')
         for name in re.findall(r"`([^`]+)`", t["intro"]):
             if not refs.name_href(name, PAGE):
@@ -197,7 +197,7 @@ def write(book, refs, output):
         intro = render(t["intro"], key)
         parts.append(f'<section id="{key}" data-chapter="{chapter}">{anchor}{heading}{intro}\n'
                      + "\n".join(item(r) for r in t["rows"]) + "</section>")
-    if chapters != list(range(1, len(refs.pages)+1)):
+    if [f"Chapter{reader.chapter_tag(n)}.html" for n in chapters] != sorted(refs.pages):
         raise reader.RenderError("Expected a register entry for every chapter in order")
     fields = {"topics": "\n".join(parts), "options": "".join(options),
               "chapters": "".join(f'<option value="{n}">{n}</option>' for n in chapters),

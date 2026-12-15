@@ -1,0 +1,31 @@
+{
+  "chapter": 38,
+  "title": "A fixed delay or a permanent miss?",
+  "subtitle": "How many distinct heights stay undetected as the deadline increases?",
+  "modules": [
+    {
+      "path": "Collatz/DatedPrediction.lean",
+      "title": "The last retirement and the first prediction"
+    },
+    {
+      "path": "Collatz/MissSchedule.lean",
+      "title": "Shifting the discovery date and deadline together"
+    },
+    {
+      "path": "Collatz/ThreeLater.lean",
+      "title": "Forty-seven heights in the tables of size 28 and 32"
+    },
+    {
+      "path": "Collatz/MissGrowth.lean",
+      "title": "The eventual growth rates of missed and detected heights"
+    },
+    {
+      "path": "Collatz/TwoTables.lean",
+      "title": "All misses at every deadline in both tables"
+    }
+  ],
+  "expected_exercises": [
+    "38.1",
+    "38.2"
+  ]
+}

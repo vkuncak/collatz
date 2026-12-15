@@ -1,0 +1,61 @@
+'Collatz.Competitor.top_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.at_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.reward_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.local_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.reward_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.positive_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.at_twenty' does not depend on any axioms
+'Collatz.Competitor.separation' does not depend on any axioms
+'Collatz.Competitor.merger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.Least.first' depends on axioms: [propext]
+'Collatz.Competitor.Least.size' depends on axioms: [propext]
+'Collatz.Competitor.Least.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.Least.initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Competitor.Least.inequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Competitor.exists_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Competitor.Least.base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Competitor.Least.extra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Competitor.Least.protect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Competitor.Least.eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]

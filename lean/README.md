@@ -8,6 +8,69 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## Optional unsigned arithmetic
+
+[Chapter 1A](book/Chapter01A.html) has a separate namespace
+`Collatz.Wrap`. Its modular shortcut `Wrap.reduced k` keeps $k$
+bits after division. The same step occurs in a machine with
+a $(k+1)$-bit numerator. [WrapMod](Collatz/WrapMod.lean)
+classifies reachability of zero by the parity of $k$ and
+exhibits a cycle of the reduced map missing 20 modulo 27.
+[WrapMaximum](Collatz/WrapMaximum.lean)
+uses $M$ to predict when all intermediate results fit.
+[WrapConnection](Collatz/WrapConnection.lean) relates an
+expanding machine lap to large exact gains missing a digit.
+Check these [eighteen theorems](wrap_mod_verification.txt)
+and the original unsigned results with
+
+```sh
+lake build Collatz.WrapFamily Collatz.WrapZero Collatz.WrapNative Collatz.WrapBudget Collatz.WrapCut Collatz.WrapSign
+lake env lean CheckWrap.lean
+lake build Collatz.WrapConnection
+lake env lean CheckWrapMod.lean | diff -u wrap_mod_verification.txt -
+```
+
+[Dependencies](wrap_verification.txt) separate the native
+`Wrap.checked32` from the exact-orbit check `DropScan.checked32`.
+[The estimate for all periods](../lean-mathlib/README.md#detecting-a-wrap-on-a-cycle-of-any-length)
+uses Mathlib and the earlier exact height check.
+The C++ period scan has a [separate scope](../research_report/machine_words.md).
+
+## Several missing positions at once
+
+[Chapter 63](book/Chapter63.html) asks when ordinary
+gains are unbounded with a list of bits held at zero.
+`Twelve.criterion` reduces this to common expanding
+cycles of length bounded by the smallest machine.
+Its [proof](Collatz/TwelveMask.lean) uses no compiled
+check. `Twelve.capacity` uses finite calculations from
+Chapters 60, 62 and 63. See the [proof dependencies](twelve_verification.txt).
+
+```sh
+lake build Collatz.TwelveRank
+lake env lean CheckTwelve.lean | diff -u twelve_verification.txt -
+```
+
+## An individual bit of the exact shortcut
+
+[Chapter 52](book/Chapter52.html) proves a quantitative
+necessary condition at bit 31. The finite test runs on the
+auxiliary machine. The statements in `Collatz.Digit` about
+`T` keep the exact trajectory. The [report](../research_report/digit_frequency.md)
+distinguishes these proofs from the 64-bit corollary
+(`Wrap.gap64`).
+
+```sh
+lake build Collatz.WrapDigit
+lake env lean CheckDigits.lean
+```
+
+The [dependency list](digit_verification.txt) shows the
+separate `Digit.checked` computation. The numerical
+consequences for the 64-bit machine also use
+`DropScan.checked32`. The exact digit bounds use only
+the first of these compiled checks.
+
 ## Height and time on three clocks
 
 [FallClock](Collatz/FallClock.lean) implements a shortcut through a
@@ -331,6 +394,220 @@ equivalences with the odd map, including `last_valuation_iff`.
 `strict_odd_iff` and `exception_iff`. The [Mathlib project](../lean-mathlib/README.md#exceptional-cylinders)
 proves the required gap and the mass estimates.
 
+[FallCharge](Collatz/FallCharge.lean) gives `excess_falls` and
+`excess_quarter` for arbitrary targets. [ClockError](Collatz/ClockError.lean)
+uses the fall clock for `patch_maximum` and `patch_first`.
+[ErrorWitness](Collatz/ErrorWitness.lean) gives the exact error
+on winning lifts and the infinite progression `eight_rows`.
+[LastRise](Collatz/LastRise.lean) proves `max_cost` for all
+ballot words up to a given length. [ErrorMaximum](Collatz/ErrorMaximum.lean)
+separates the unconditional `large_error_bound` from
+`error_bound_of_return`. [RowReturn](Collatz/RowReturn.lean)
+proves `maximum51` by discharging both finite checks with kernel
+reduction. [ErrorRange](../lean-mathlib/CollatzAnalysis/ErrorRange.lean)
+uses a published first-drop result as an explicit assumption
+for the longer range.
+
+[Chapter 28](book/Chapter28.html) compares the rule with a
+[shortest rival](Collatz/ShortRival.lean). The
+[narrow range](Collatz/LowStrip.lean) of prefix gains leaves
+[a short list](Collatz/CutLabels.lean) of input differences
+to try. [GapStep](Collatz/GapStep.lean) and [AllCuts](Collatz/AllCuts.lean)
+prove `checked_order`. [BracketTime](Collatz/BracketTime.lean)
+proves `checked_max` and discharges the example at 19 in
+the kernel. The [optional native module](Collatz/OrderNative.lean)
+discharges all deadlines through 8,192. It adds three compiler
+axioms for `maximum_range` and one further axiom for the
+specific error 1,243 at the last deadline. Its [separate
+receipt](order_verification.txt) also checks that `checked_max`
+uses none of these. [CostNative](Collatz/CostNative.lean)
+reuses the order check and adds a single native evaluation for
+the two tags at 8,189 and 8,190. Its general implications are in
+[CostLevels](Collatz/CostLevels.lean), without the compiler axioms.
+
+```sh
+lake build Collatz.OrderNative Collatz.CostNative
+lake env lean CheckOrder.lean | diff -u order_verification.txt -
+lake env leanchecker -v Collatz.OrderNative Collatz.CostNative
+```
+
+[QuarterStep](Collatz/QuarterStep.lean) charges all positions
+in the coordinate $4x+1$. [WorstRow](Collatz/WorstRow.lean)
+defines `worstError`, proves attainment and bounds the
+error for each fixed starting value. [TightWord](Collatz/TightWord.lean)
+identifies the two possibilities when all proper prefix
+multipliers stay in $[1,3)$ under the ballot constraint.
+See [the real-valued results](../lean-mathlib/README.md#the-rotation-bound-for-inverse-errors)
+for the unconditional upper rate and both directions of
+the characterization of near equality.
+
+[DistinctBlocks](Collatz/DistinctBlocks.lean) recovers a small
+state from its next parities and bounds its contribution to
+the target. [RowMargin](Collatz/RowMargin.lean) defines the
+finite test `marginTest` and the running maximum `margin`.
+Its reduction assumes `WinsAbovePeriod`. [FiniteMargin](../lean-mathlib/CollatzAnalysis/FiniteMargin.lean)
+discharges this with the binary minimum theorem and proves
+a strict saving for polynomial tables. See [Chapter 30](book/Chapter30.html).
+
+[BoundedCredit](Collatz/BoundedCredit.lean) and
+[ManyMisses](Collatz/ManyMisses.lean) take `BoundedWinners K`
+as a premise for the linear lower bound and the simultaneous
+misses. [ClosedWinner](Collatz/ClosedWinner.lean) gives a
+kernel-checked length-17 winner whose two children lose.
+[AgreedBlock](Collatz/AgreedBlock.lean) and
+[RunOffsets](Collatz/RunOffsets.lean) prove forward skipping,
+backward recovery and the bound on possible exits. The
+[existence proof](../research_report/bounded_winners.md) in
+[Chapter 31](book/Chapter31.html) remains [NoLean].
+
+[VisitorGap](Collatz/VisitorGap.lean) charges at most the
+winner's number of falls when testing a second visitor.
+[FallDuration](Collatz/FallDuration.lean) bounds the duration
+of any path with a fixed fall budget. The [sum over all
+odd depths](../research_report/visitor_sum.md) is proved
+in the Mathlib project.
+
+[LocalVisitors](Collatz/LocalVisitors.lean) limits a disagreement
+to the nearby rows, [TwoPowers](Collatz/TwoPowers.lean)
+certifies two power gaps and [VisitorScan](Collatz/VisitorScan.lean)
+reduces agreement over infinitely many starts and times to a
+finite test. [SameSource](Collatz/SameSource.lean) and
+[PeriodLink](Collatz/PeriodLink.lean) prove the general equivalence
+between choosing the right row, binary periodicity of first arrival
+and ternary periodicity of the inverse error.
+
+The [finite check](Collatz/VisitorNative.lean) and its
+[implications for every target](Collatz/WholePeriod.lean)
+are separate. Here is how to check the one native axiom
+and its uses.
+
+```sh
+lake build Collatz.WholePeriod
+lake env lean CheckVisitors.lean | diff -u visitor_verification.txt -
+lake env leanchecker -v Collatz.VisitorNative Collatz.WholePeriod
+```
+
+[VisitWindow](Collatz/VisitWindow.lean) replaces a high visit
+by a winning one. [WindowTest](Collatz/WindowTest.lean)
+keeps the escaping component and [WindowHeights](Collatz/WindowHeights.lean)
+gives explicit bounds on height and time from a finite test.
+[WindowPair](Collatz/WindowPair.lean) locates two permanent
+winners for different contests. [WindowCount](Collatz/WindowCount.lean)
+requires five multiplier winners in every sufficiently late
+block of three bit lengths. These results use core Lean and
+do not depend on the checks in `VisitorNative`.
+
+[CloseLead](Collatz/CloseLead.lean) bounds the lead
+required by a competitor, [PairedRows](Collatz/PairedRows.lean)
+orders the dates of common visits, and [SlidingEdge](Collatz/SlidingEdge.lean)
+gives the dichotomy between one joint winner and many
+reversals. [SharedDates](Collatz/SharedDates.lean)
+returns to the ternary period at one common height.
+
+[RoundingRoom](Collatz/RoundingRoom.lean) characterizes
+exact inverse estimates by two parity patterns.
+[ExactHeights](Collatz/ExactHeights.lean) gives the sharp
+height $3^k-1$ for zero error with starts below $2^k$.
+[ExactTail](Collatz/ExactTail.lean) follows one fixed
+positive start. [ExactBlocks](Collatz/ExactBlocks.lean),
+[RowBudget](Collatz/RowBudget.lean) and [MovingRow](Collatz/MovingRow.lean)
+bound the count of exact estimates using the explicit
+premise `Multiplier.LongLaps`, proved in
+[CycleSpacing](../lean-mathlib/CollatzAnalysis/CycleSpacing.lean).
+[Chapter 36](book/Chapter36.html) gives the criterion
+for convergence and the [report](../research_report/exact_inverse.md)
+records its scope.
+
+[ReadyRows](Collatz/ReadyRows.lean) carries all
+maximizing visits forward at once on an escape.
+[SteadyEstimate](Collatz/SteadyEstimate.lean) gives two
+positive error constants. [FixedTarget](Collatz/FixedTarget.lean)
+combines this with the repeated case. [DiscoveryErrors](Collatz/DiscoveryErrors.lean)
+records the stable list of triples for first arrivals
+in any fixed table. See [Chapter 37](book/Chapter37.html)
+and the [report](../research_report/repeating_error.md).
+
+[DatedPrediction](Collatz/DatedPrediction.lean) proves
+the delay law. [MissSchedule](Collatz/MissSchedule.lean)
+and [MissGrowth](Collatz/MissGrowth.lean) give two exact
+rates for a fixed table. [ThreeLater](Collatz/ThreeLater.lean)
+and [TwoTables](Collatz/TwoTables.lean) give the full
+counts at cutoffs 28 and 32, with a delay of three
+on 47 discoveries in the latter table.
+[Chapter 38](book/Chapter38.html) · [Report](../research_report/miss_schedule.md)
+
+[ComponentCost](Collatz/ComponentCost.lean) and
+[EntryCutoffs](Collatz/EntryCutoffs.lean) give the
+two exact thresholds for each escaping component.
+[GlobalCutoff](Collatz/GlobalCutoff.lean) and
+[RecordMisses](Collatz/RecordMisses.lean) characterize
+boundedness by the prediction of new records.
+[LargerTables](Collatz/LargerTables.lean) compares all
+deadlines at two cutoffs. [PeakCertificate](Collatz/PeakCertificate.lean)
+bounds every future height from one predicted peak.
+[Chapter 39](book/Chapter39.html) · [Report](../research_report/component_thresholds.md)
+
+[CompleteClimbs](Collatz/CompleteClimbs.lean) computes the early
+maximum for any cutoff, including partial blocks.
+[ExtraRows](Collatz/ExtraRows.lean) gives the least enlargement
+covering every discovery at its original date.
+[CutoffPeriod](Collatz/CutoffPeriod.lean) gives a period in the
+number of rows. [CutoffWidth](../lean-mathlib/CollatzAnalysis/CutoffWidth.lean)
+discharges `WinsAbovePeriod` for the sharp starting threshold.
+[LeastCostPeriod](Collatz/LeastCostPeriod.lean) proves minimality
+at the first failure of a given allowance on arbitrarily large tables.
+[CostLevels](Collatz/CostLevels.lean) gives exact examples through 51
+and states the uniform extension with `BoundedWinners` as a premise.
+[Chapter 40](book/Chapter40.html) · [Report](../research_report/extra_rows.md)
+
+[OneFallEstimate](Collatz/OneFallEstimate.lean) and
+[SingleVisit](Collatz/SingleVisit.lean) give a one-row miss
+and the only visit. [RecordEdge](Collatz/RecordEdge.lean) and
+[FirstRun](Collatz/FirstRun.lean) characterize the first possible
+run of missed records. [RunFrequency](Collatz/RunFrequency.lean)
+counts such runs along a doubling sequence.
+[RunWindow](Collatz/RunWindow.lean) relates them to the maximum
+at a single time. [RunSearch](Collatz/RunSearch.lean) computes
+all qualifying cutoffs in a band, evaluates $M(23,26)$ and proves
+a finite count of failing bit lengths. All use kernel proofs.
+[Chapter 41](book/Chapter41.html) · [Report](../research_report/missed_runs.md)
+
+[LastThree](Collatz/LastThree.lean) checks the final three
+steps after complete blocks. [SingleCutoff](Collatz/SingleCutoff.lean)
+shows which heights a shorter path rescues.
+[EveryPeriod](Collatz/EveryPeriod.lean) proves that asking
+whether any extra row is needed requires the entire eventual
+period at every horizon from five on. These are kernel proofs.
+[Chapter 42](book/Chapter42.html) · [Report](../research_report/discovery_period.md)
+
+[OutsideCost](Collatz/OutsideCost.lean) and [LastExit](Collatz/LastExit.lean)
+charge at most half a row per fall up to the stated allowance.
+[SparseRepair](Collatz/SparseRepair.lean) needs at most
+$\lceil b/8\rceil$ forward paths in addition to the inverse test
+for the running maximum through $S_b(k)$.
+[ShortWinner](Collatz/ShortWinner.lean) gives a condition under
+which a first visit maximizes the multiplier.
+[FewRecords](Collatz/FewRecords.lean) characterizes missed
+records after one or two falls.
+[Chapter 43](book/Chapter43.html) · [Report](../research_report/outside_cost.md)
+
+[OddRecord](Collatz/OddRecord.lean) propagates a missed record
+through every rise. [RecordRun](Collatz/RecordRun.lean) proves
+the converse through two falls. [TwoWait](Collatz/TwoWait.lean),
+[ThreeDates](Collatz/ThreeDates.lean) and [SecondTest](Collatz/SecondTest.lean)
+certify a two-fall run by testing at most three columns on each
+one-fall rival. The example with 112 starts uses kernel reduction.
+[Chapter 45](book/Chapter45.html) · [Report](../research_report/record_window.md)
+
+[FallLag](Collatz/FallLag.lean) proves the linear bound for a
+path outside the table. [RecordRivals](Collatz/RecordRivals.lean)
+and [RecordWindow](Collatz/RecordWindow.lean) compare rival
+dates with separate cutoffs for visits and prediction.
+[RivalRows](Collatz/RivalRows.lean), [RecordSearch](Collatz/RecordSearch.lean)
+and [RecordExamples](Collatz/RecordExamples.lean) give an exact
+finite test for any positive fall count under the size conditions.
+[Chapter 46](book/Chapter46.html) · [Report](../research_report/fall_lag.md)
+
 The [polynomial formula](../lean-mathlib/README.md#fixed-fall-counts)
 is proved in the separate Mathlib project.
 
@@ -340,7 +617,7 @@ uses Mathlib.
 
 ```sh
 lake build Collatz.RecordNodes Collatz.ClockExamples Collatz.TwoLandings Collatz.ClockLap Collatz.OneClimb Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
-lake build Collatz.VolumeHeight Collatz.IndexRate Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls Collatz.TopFraction Collatz.ZeroDigit Collatz.HiddenDigits Collatz.BlockSources Collatz.MissingValues Collatz.ForcedEnd Collatz.FirstLoss Collatz.InverseLengths Collatz.FirstTime Collatz.ArrivalGaps Collatz.SyracuseCost Collatz.ExactCosts Collatz.LastGap Collatz.FirstCompanion Collatz.BinaryDelays Collatz.DelayedRecords Collatz.RecordCompanion Collatz.PathOrder Collatz.BestSource Collatz.BestProfile Collatz.WordTest Collatz.FreeTest Collatz.WordChoice Collatz.WinnerWord Collatz.WinningColumn Collatz.NewRival Collatz.PairOffset Collatz.WinningMass Collatz.WinningRows Collatz.WaitingRows Collatz.PowerRows Collatz.FirstWinner Collatz.CopyGap Collatz.RisingFloor Collatz.MarginCode Collatz.PartialPeriod Collatz.OnlyVisit Collatz.CornerRule Collatz.DueCopies Collatz.FirstSquares Collatz.WholeLayers Collatz.ProfileSums Collatz.ThreeSums Collatz.FixedRivals Collatz.CopyCutoff Collatz.CopyPrefix Collatz.ScreenRivals Collatz.RivalRange Collatz.SmallRivals Collatz.TestCopies Collatz.RelativeCost Collatz.RecoveryRows Collatz.ProfileCheck Collatz.StrideGap Collatz.LeastShift Collatz.MissIntervals Collatz.RowWinner Collatz.GapContest Collatz.OneBinary Collatz.LaterScore Collatz.OddVisitors Collatz.FallVisitor Collatz.ExceptionSize Collatz.SyracuseMinimum Collatz.OddCylinder
+lake build Collatz.VolumeHeight Collatz.IndexRate Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls Collatz.TopFraction Collatz.ZeroDigit Collatz.HiddenDigits Collatz.BlockSources Collatz.MissingValues Collatz.ForcedEnd Collatz.FirstLoss Collatz.InverseLengths Collatz.FirstTime Collatz.ArrivalGaps Collatz.SyracuseCost Collatz.ExactCosts Collatz.LastGap Collatz.FirstCompanion Collatz.BinaryDelays Collatz.DelayedRecords Collatz.RecordCompanion Collatz.PathOrder Collatz.BestSource Collatz.BestProfile Collatz.WordTest Collatz.FreeTest Collatz.WordChoice Collatz.WinnerWord Collatz.WinningColumn Collatz.NewRival Collatz.PairOffset Collatz.WinningMass Collatz.WinningRows Collatz.WaitingRows Collatz.PowerRows Collatz.FirstWinner Collatz.CopyGap Collatz.RisingFloor Collatz.MarginCode Collatz.PartialPeriod Collatz.OnlyVisit Collatz.CornerRule Collatz.DueCopies Collatz.FirstSquares Collatz.WholeLayers Collatz.ProfileSums Collatz.ThreeSums Collatz.FixedRivals Collatz.CopyCutoff Collatz.CopyPrefix Collatz.ScreenRivals Collatz.RivalRange Collatz.SmallRivals Collatz.TestCopies Collatz.RelativeCost Collatz.RecoveryRows Collatz.ProfileCheck Collatz.StrideGap Collatz.LeastShift Collatz.MissIntervals Collatz.RowWinner Collatz.GapContest Collatz.OneBinary Collatz.LaterScore Collatz.OddVisitors Collatz.FallVisitor Collatz.ExceptionSize Collatz.SyracuseMinimum Collatz.OddCylinder Collatz.FallCharge Collatz.ClockError Collatz.ErrorWitness Collatz.LastRise Collatz.ErrorMaximum Collatz.RowReturn Collatz.ShortRival Collatz.LowStrip Collatz.CutLabels Collatz.GapStep Collatz.AllCuts Collatz.BracketTime Collatz.QuarterStep Collatz.WorstRow Collatz.TightWord Collatz.DistinctBlocks Collatz.RowMargin Collatz.BoundedCredit Collatz.AgreedBlock Collatz.RunOffsets Collatz.ManyMisses Collatz.ClosedWinner Collatz.VisitorGap Collatz.FallDuration Collatz.LocalVisitors Collatz.TwoPowers Collatz.VisitorScan Collatz.SameSource Collatz.PeriodLink Collatz.VisitWindow Collatz.WindowTest Collatz.WindowHeights Collatz.WindowPair Collatz.WindowCount Collatz.CloseLead Collatz.PairedRows Collatz.SlidingEdge Collatz.SharedDates Collatz.RoundingRoom Collatz.ExactHeights Collatz.ExactTail Collatz.ExactBlocks Collatz.RowBudget Collatz.MovingRow Collatz.ReadyRows Collatz.SteadyEstimate Collatz.FixedTarget Collatz.DiscoveryErrors Collatz.DatedPrediction Collatz.MissSchedule Collatz.ThreeLater Collatz.MissGrowth Collatz.TwoTables Collatz.ComponentCost Collatz.EntryCutoffs Collatz.GlobalCutoff Collatz.RecordMisses Collatz.LargerTables Collatz.PeakCertificate Collatz.CompleteClimbs Collatz.ExtraRows Collatz.CutoffPeriod Collatz.LeastCostPeriod Collatz.CostLevels Collatz.OneFallEstimate Collatz.SingleVisit Collatz.RecordEdge Collatz.FirstRun Collatz.RunFrequency Collatz.RunWindow Collatz.RunSearch Collatz.LastThree Collatz.SingleCutoff Collatz.EveryPeriod Collatz.OutsideCost Collatz.LastExit Collatz.SparseRepair Collatz.ShortWinner Collatz.FewRecords Collatz.OddRecord Collatz.RecordRun Collatz.TwoWait Collatz.ThreeDates Collatz.SecondTest Collatz.FallLag Collatz.RecordRivals Collatz.RecordWindow Collatz.RivalRows Collatz.RecordSearch Collatz.RecordExamples Collatz.FallSum Collatz.ResiduePairs Collatz.TwoFallCover Collatz.PeakInterval Collatz.Peak64 Collatz.Inverse64 Collatz.Timely Collatz.CutTree Collatz.CheckCut Collatz.WaitCount Collatz.SharpFarey Collatz.ShortRange Collatz.ExtendCounts Collatz.SharpCounter Collatz.DropClasses Collatz.DropDates Collatz.Forced64 Collatz.ModScreen Collatz.SplitScreen Collatz.ScreenDeadline Collatz.WordAddress Collatz.PieceSum Collatz.WordBarrier Collatz.CountWindow Collatz.WordGroups Collatz.PairAddress Collatz.CountDates Collatz.CountDeadline Collatz.ScreenCover Collatz.ReplayList Collatz.HalfInput Collatz.ExactWindow Collatz.SmallCorrection Collatz.PieceCost Collatz.CostCuts Collatz.CostPool Collatz.WindowSpace Collatz.OuterPiece Collatz.MeetOutput
 lake env lean CheckFallClock.lean | diff -u fall_clock_verification.txt -
 lake env leanchecker -v Collatz.FixedTime Collatz.FallClock Collatz.ClockMaximum Collatz.TwoTimes Collatz.BandRecord Collatz.TwoLandings Collatz.BinaryWords Collatz.HighArc Collatz.ArcCount Collatz.ArcBudget Collatz.TimeEnvelope
 lake env leanchecker -v Collatz.FiniteRank Collatz.TerminalClock Collatz.LastTwoTicks Collatz.TerminalOrder Collatz.ClockExamples
@@ -349,10 +626,90 @@ lake env leanchecker -v Collatz.WordShape Collatz.PeakPosition Collatz.OneClimb
 lake env leanchecker -v Collatz.WordComparison Collatz.PeakRecords Collatz.IntegerScore Collatz.CoefficientSearch Collatz.RecordScores Collatz.SmallScores
 lake env leanchecker -v Collatz.DyadicPair Collatz.BandFilter Collatz.RecordTree Collatz.RecordCount Collatz.RecordNodes
 lake env leanchecker -v Collatz.AboveBand Collatz.FirstRows Collatz.NewStates Collatz.FirstBand Collatz.VolumeHeight Collatz.SameRate Collatz.IndexRate
-lake env leanchecker -v Collatz.InverseProfile Collatz.ProfileVolume Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls Collatz.TopFraction Collatz.ZeroDigit Collatz.HiddenDigits Collatz.BlockSources Collatz.MissingValues Collatz.ForcedEnd Collatz.FirstLoss Collatz.InverseLengths Collatz.FirstTime Collatz.ArrivalGaps Collatz.SyracuseCost Collatz.ExactCosts Collatz.LastGap Collatz.FirstCompanion Collatz.BinaryDelays Collatz.DelayedRecords Collatz.RecordCompanion Collatz.PathOrder Collatz.BestSource Collatz.BestProfile Collatz.WordTest Collatz.FreeTest Collatz.WordChoice Collatz.WinnerWord Collatz.WinningColumn Collatz.NewRival Collatz.PairOffset Collatz.WinningMass Collatz.WinningRows Collatz.WaitingRows Collatz.PowerRows Collatz.FirstWinner Collatz.CopyGap Collatz.RisingFloor Collatz.MarginCode Collatz.PartialPeriod Collatz.OnlyVisit Collatz.CornerRule Collatz.DueCopies Collatz.FirstSquares Collatz.WholeLayers Collatz.ProfileSums Collatz.ThreeSums Collatz.FixedRivals Collatz.CopyCutoff Collatz.CopyPrefix Collatz.ScreenRivals Collatz.RivalRange Collatz.SmallRivals Collatz.TestCopies Collatz.RelativeCost Collatz.RecoveryRows Collatz.ProfileCheck Collatz.StrideGap Collatz.LeastShift Collatz.MissIntervals Collatz.RowWinner Collatz.GapContest Collatz.OneBinary Collatz.LaterScore Collatz.OddVisitors Collatz.FallVisitor Collatz.ExceptionSize Collatz.SyracuseMinimum Collatz.OddCylinder
+lake env leanchecker -v Collatz.InverseProfile Collatz.ProfileVolume Collatz.DiscoveryWidth Collatz.TernaryProfile Collatz.WordCredit Collatz.WordRoot Collatz.HeightTable Collatz.RootPath Collatz.HeightShare Collatz.DiscoveryHeight Collatz.FourGroups Collatz.BestCut Collatz.OnePeriod Collatz.ThreeHigh Collatz.HighWindow Collatz.BoundaryTime Collatz.HighSplit Collatz.HeightFactors Collatz.TimeAndHeight Collatz.PowerSample Collatz.PrefixOrder Collatz.SourceDigits Collatz.PowerLimit Collatz.BalancedRows Collatz.QuietRows Collatz.PairWeights Collatz.HeightNeighbors Collatz.ReachRight Collatz.IsolatedRows Collatz.HeightFilters Collatz.PeakValues Collatz.FewFalls Collatz.TwoLongRuns Collatz.WidePeaks Collatz.PadClimbs Collatz.FallDigits Collatz.FiberCarry Collatz.CarryRank Collatz.LongDigit Collatz.MeetingDigits Collatz.PairedCarries Collatz.LoopSpacing Collatz.FourFalls Collatz.TopFraction Collatz.ZeroDigit Collatz.HiddenDigits Collatz.BlockSources Collatz.MissingValues Collatz.ForcedEnd Collatz.FirstLoss Collatz.InverseLengths Collatz.FirstTime Collatz.ArrivalGaps Collatz.SyracuseCost Collatz.ExactCosts Collatz.LastGap Collatz.FirstCompanion Collatz.BinaryDelays Collatz.DelayedRecords Collatz.RecordCompanion Collatz.PathOrder Collatz.BestSource Collatz.BestProfile Collatz.WordTest Collatz.FreeTest Collatz.WordChoice Collatz.WinnerWord Collatz.WinningColumn Collatz.NewRival Collatz.PairOffset Collatz.WinningMass Collatz.WinningRows Collatz.WaitingRows Collatz.PowerRows Collatz.FirstWinner Collatz.CopyGap Collatz.RisingFloor Collatz.MarginCode Collatz.PartialPeriod Collatz.OnlyVisit Collatz.CornerRule Collatz.DueCopies Collatz.FirstSquares Collatz.WholeLayers Collatz.ProfileSums Collatz.ThreeSums Collatz.FixedRivals Collatz.CopyCutoff Collatz.CopyPrefix Collatz.ScreenRivals Collatz.RivalRange Collatz.SmallRivals Collatz.TestCopies Collatz.RelativeCost Collatz.RecoveryRows Collatz.ProfileCheck Collatz.StrideGap Collatz.LeastShift Collatz.MissIntervals Collatz.RowWinner Collatz.GapContest Collatz.OneBinary Collatz.LaterScore Collatz.OddVisitors Collatz.FallVisitor Collatz.ExceptionSize Collatz.SyracuseMinimum Collatz.OddCylinder Collatz.FallCharge Collatz.ClockError Collatz.ErrorWitness Collatz.LastRise Collatz.ErrorMaximum Collatz.RowReturn Collatz.ShortRival Collatz.LowStrip Collatz.CutLabels Collatz.GapStep Collatz.AllCuts Collatz.BracketTime Collatz.QuarterStep Collatz.WorstRow Collatz.TightWord Collatz.DistinctBlocks Collatz.RowMargin Collatz.BoundedCredit Collatz.AgreedBlock Collatz.RunOffsets Collatz.ManyMisses Collatz.ClosedWinner Collatz.VisitorGap Collatz.FallDuration Collatz.LocalVisitors Collatz.TwoPowers Collatz.VisitorScan Collatz.SameSource Collatz.PeriodLink Collatz.VisitWindow Collatz.WindowTest Collatz.WindowHeights Collatz.WindowPair Collatz.WindowCount Collatz.CloseLead Collatz.PairedRows Collatz.SlidingEdge Collatz.SharedDates Collatz.RoundingRoom Collatz.ExactHeights Collatz.ExactTail Collatz.ExactBlocks Collatz.RowBudget Collatz.MovingRow Collatz.ReadyRows Collatz.SteadyEstimate Collatz.FixedTarget Collatz.DiscoveryErrors Collatz.DatedPrediction Collatz.MissSchedule Collatz.ThreeLater Collatz.MissGrowth Collatz.TwoTables Collatz.ComponentCost Collatz.EntryCutoffs Collatz.GlobalCutoff Collatz.RecordMisses Collatz.LargerTables Collatz.PeakCertificate Collatz.CompleteClimbs Collatz.ExtraRows Collatz.CutoffPeriod Collatz.LeastCostPeriod Collatz.CostLevels Collatz.OneFallEstimate Collatz.SingleVisit Collatz.RecordEdge Collatz.FirstRun Collatz.RunFrequency Collatz.RunWindow Collatz.RunSearch Collatz.LastThree Collatz.SingleCutoff Collatz.EveryPeriod Collatz.OutsideCost Collatz.LastExit Collatz.SparseRepair Collatz.ShortWinner Collatz.FewRecords Collatz.OddRecord Collatz.RecordRun Collatz.TwoWait Collatz.ThreeDates Collatz.SecondTest Collatz.FallLag Collatz.RecordRivals Collatz.RecordWindow Collatz.RivalRows Collatz.RecordSearch Collatz.RecordExamples Collatz.FallSum Collatz.ResiduePairs Collatz.TwoFallCover Collatz.PeakInterval Collatz.Peak64 Collatz.Inverse64 Collatz.Timely Collatz.CutTree Collatz.CheckCut Collatz.WaitCount Collatz.SharpFarey Collatz.ShortRange Collatz.ExtendCounts Collatz.SharpCounter Collatz.DropClasses Collatz.DropDates Collatz.Forced64 Collatz.ModScreen Collatz.SplitScreen Collatz.ScreenDeadline Collatz.WordAddress Collatz.PieceSum Collatz.WordBarrier Collatz.CountWindow Collatz.WordGroups Collatz.PairAddress Collatz.CountDates Collatz.CountDeadline Collatz.ScreenCover Collatz.ReplayList Collatz.HalfInput Collatz.ExactWindow Collatz.SmallCorrection Collatz.PieceCost Collatz.CostCuts Collatz.CostPool Collatz.WindowSpace Collatz.OuterPiece Collatz.MeetOutput
 ```
 
+### Checking the first-drop counter
+
+[Chapter 48](book/Chapter48.html) proves exactness through
+447 for all starts using the [small tree](Collatz/CutTree.lean)
+and [two neighboring fractions](Collatz/SharpFarey.lean). It
+also proves the [64-bit count](Collatz/ShortRange.lean),
+[optimal increments and failure examples](Collatz/SharpCounter.lean)
+by kernel checks. [LongRange](Collatz/LongRange.lean)
+uses the native interval certificate for 125,742 steps.
+The theorem for running maxima additionally uses the smaller
+band computation. [Proofs](../research_report/drop_scores.md) ·
+[Dependency report](drop_scores_verification.txt)
+
+~~~sh
+lake build Collatz.LongRange
+lake env lean CheckDropScores.lean | diff -u drop_scores_verification.txt -
+lake env leanchecker -v Collatz.LongRange
+~~~
+
+### Modular screening
+
+[Chapter 49](book/Chapter49.html) proves the
+[classification of extensions](Collatz/DropClasses.lean),
+[exact possible dates](Collatz/DropDates.lean) and
+[two counts](Collatz/Forced64.lean). [ModScreen](Collatz/ModScreen.lean)
+proves the circular lookup, [SplitScreen](Collatz/SplitScreen.lean)
+factors it, and [ScreenDeadline](Collatz/ScreenDeadline.lean)
+reduces the deadline obligation to the surviving bits.
+These modules are covered by the standard axiom audit
+above. The [C++ implementation and measurements](../research_report/modular_screen.md)
+are separate.
+
+### Counting first drops on partial periods
+
+[Chapter 50](book/Chapter50.html) proves the
+[four-piece sum](Collatz/PieceSum.lean), [local word tests](Collatz/WordBarrier.lean)
+and [rank formula](Collatz/CountWindow.lean). The main
+[correctness theorems](Collatz/CountDates.lean) are
+`DropScan.ranked_eq` and `DropScan.drops_by_ranks`.
+[CountDeadline](Collatz/CountDeadline.lean) proves the
+subtraction identity and the worked deadline through 8.
+The audit above covers the formal modules. The
+[64-bit measurements after step 64](../research_report/count_dates.md)
+come from separate software.
+
+### Time and memory for checking a deadline
+
+[Chapter 51](book/Chapter51.html) proves the coverage obligation
+([ScreenCover](Collatz/ScreenCover.lean), [ReplayList](Collatz/ReplayList.lean))
+and the [exact correction](Collatz/SmallCorrection.lean) at every time.
+See [StreamBound](../lean-mathlib/CollatzAnalysis/StreamBound.lean)
+for the growth estimate with standard axioms. The unique cuts,
+list bounds and window sizes are checked from
+[PieceCost](Collatz/PieceCost.lean) to [OuterPiece](Collatz/OuterPiece.lean).
+[MeetOutput](Collatz/MeetOutput.lean) gives the output identities.
+Only the bound on the number of exceptions uses
+[an explicit assumption](Collatz/HalfInput.lean) from Jha.
+The [heap costs](../research_report/stream_search.md)
+are written arguments. The core proofs use the audit above.
+
 ### Checking the 64-bit record
+
+There are two independent computational proofs of the same
+height bound. For the kernel proof follow [FallSum](Collatz/FallSum.lean)
+and [ResiduePairs](Collatz/ResiduePairs.lean) to
+[TwoFallCover](Collatz/TwoFallCover.lean). One cut at step 71
+controls the whole table through step 73. [PeakInterval](Collatz/PeakInterval.lean)
+and [Peak64](Collatz/Peak64.lean) give the exact interval of
+table sizes, the unique winner and `FallResidue.maximum64_kernel`.
+[Inverse64](Collatz/Inverse64.lean) proves the inverse result
+at each intermediate date. [Chapter 47](book/Chapter47.html) ·
+[Report](../research_report/peak_interval.md) ·
+[Axioms](record64_kernel_verification.txt)
+
+```sh
+lake build Collatz.Inverse64 Collatz.Timely Collatz.CutTree Collatz.CheckCut Collatz.WaitCount Collatz.SharpFarey Collatz.ShortRange Collatz.ExtendCounts Collatz.SharpCounter Collatz.DropClasses Collatz.DropDates Collatz.Forced64 Collatz.ModScreen Collatz.SplitScreen Collatz.ScreenDeadline Collatz.WordAddress Collatz.PieceSum Collatz.WordBarrier Collatz.CountWindow Collatz.WordGroups Collatz.PairAddress Collatz.CountDates Collatz.CountDeadline Collatz.ScreenCover Collatz.ReplayList Collatz.HalfInput Collatz.ExactWindow Collatz.SmallCorrection Collatz.PieceCost Collatz.CostCuts Collatz.CostPool Collatz.WindowSpace Collatz.OuterPiece Collatz.MeetOutput
+lake env lean Check64Kernel.lean | diff -u record64_kernel_verification.txt -
+lake env leanchecker -v Collatz.FallSum Collatz.ResiduePairs Collatz.TwoFallCover Collatz.PeakInterval Collatz.Peak64 Collatz.Inverse64 Collatz.Timely Collatz.CutTree Collatz.CheckCut Collatz.WaitCount Collatz.SharpFarey Collatz.ShortRange Collatz.ExtendCounts Collatz.SharpCounter Collatz.DropClasses Collatz.DropDates Collatz.Forced64 Collatz.ModScreen Collatz.SplitScreen Collatz.ScreenDeadline Collatz.WordAddress Collatz.PieceSum Collatz.WordBarrier Collatz.CountWindow Collatz.WordGroups Collatz.PairAddress Collatz.CountDates Collatz.CountDeadline Collatz.ScreenCover Collatz.ReplayList Collatz.HalfInput Collatz.ExactWindow Collatz.SmallCorrection Collatz.PieceCost Collatz.CostCuts Collatz.CostPool Collatz.WindowSpace Collatz.OuterPiece Collatz.MeetOutput
+```
+
+The original proof by a compiled search is also available.
 
 [DyadicPair](Collatz/DyadicPair.lean) pairs a start with a
 negative trajectory. [BandFilter](Collatz/BandFilter.lean)
@@ -941,8 +1298,31 @@ lake env lean CheckTransitions.lean
 
 ## Absolute initial interval
 
+For the largest interval in this project see
+[Chapter 44](book/Chapter44.html). Both maps reach 1 from every
+positive start through $2^{32}$. The latest first drops are
+447 shortcut and 729 ordinary steps. The all-time peak on
+the shortcut clock is $M(32,189)$, and the [inverse problem](Collatz/DropTable.lean)
+for that height reduces to five visits.
+
+```sh
+lake build Collatz.DropNative
+lake env lean CheckDrop32.lean
+```
+
+[DropNative](Collatz/DropNative.lean) contains `DropScan.reaches32`,
+`ordinary32`, `deadline32`, `record32`, `gate32`, `least32` and
+their ordinary-clock counterparts. See the [axiom receipt](drop32_verification.txt).
+One `native_decide` axiom supplies `DropScan.checked32`.
+[DropClock](Collatz/DropClock.lean), [DropBlocks](Collatz/DropBlocks.lean),
+[DropTree](Collatz/DropTree.lean), [DropPeak](Collatz/DropPeak.lean),
+[DropWitness](Collatz/DropWitness.lean), [DropInverse](Collatz/DropInverse.lean),
+[DropTable](Collatz/DropTable.lean) and [DropOrdinary](Collatz/DropOrdinary.lean)
+are independent of it. Use the Lake build above so the small
+[checker library](PrefixScan.lean) is compiled and loaded.
+
 Import [`Collatz.PrefixMerge`](Collatz/PrefixMerge.lean) for the
-current theorems `Collatz.Prefix.reaches22` and `Collatz.Prefix.ordinary22`
+kernel-only theorems `Collatz.Prefix.reaches22` and `Collatz.Prefix.ordinary22`
 on all positive inputs through $2^{22}$. [The comparison with Barina](../research_directions/certified-prefix-2026-12-12/BARINA.md)
 includes [the replay](prefix_merge_verification.txt) and a separate
 [unequal-time lifting rule](Collatz/PrefixLift.lean).
@@ -1041,3 +1421,220 @@ For the last row take ranks $1,0,2+v_2(x+1)$ respectively. They are at most $4x$
 For every other residue, the 54 parity and residue cases give $w'<2w$ on even steps and $5w'<3w$ on odd steps. Since $T(x)\le5x/3$ for odd $x>1$, the rank drops strictly until a stop. Thus the initial search takes at most $R(x)$ steps and the positive return search at most $1+R(Tx)$. Neither search needs to guess a cutoff.
 
 The rank can increase again when leaving $S$. The construction gives a finite computation for one return. It does not establish convergence of all iterates, decide whether all cycles are trivial, or exclude a divergent orbit.
+
+## Reading a single column
+
+[DigitReading](Collatz/DigitReading.lean) prescribes a bit of
+the exact iterates. [DigitShadow](Collatz/DigitShadow.lean)
+identifies all finite machine lifts. [DigitStream](Collatz/DigitStream.lean)
+builds the class in one pass. [DigitTrace](Collatz/DigitTrace.lean)
+detects eventual periodicity. [DigitCycle](Collatz/DigitCycle.lean)
+and [DigitSpan](Collatz/DigitSpan.lean) prove a deadline assuming
+`Digit.Faithful`. [Examples](Collatz/DigitExamples.lean) include
+a sharp coefficient and two finite lifts. The core
+[36 queries](readings_verification.txt) use no native evaluation.
+The [application at bit 63](../lean-mathlib/CollatzAnalysis/HighDigit.lean)
+uses the compiled exact 32-bit interval check via the sign theorem.
+
+```sh
+lake build Collatz.DigitExamples Collatz.DigitStream
+lake env lean CheckReadings.lean | diff -u readings_verification.txt -
+```
+
+## The error on a high simple path
+
+[ScorePrefix](Collatz/ScorePrefix.lean) tests a prefix score
+and [ScoreTree](Collatz/ScoreTree.lean) evaluates the
+weights by recursion on depth and score. [ScoreClocks](Collatz/ScoreClocks.lean)
+assumes a correction below $4/3$ to locate records.
+[ScoreSource](Collatz/ScoreSource.lean) assumes a correction
+below $30/11$ and a finite interval to bound the size
+of rivals. [The 23 checks](score_verification.txt) have
+no native dependency. For the discharges see
+[the Mathlib proof](../lean-mathlib/CollatzAnalysis/ScoreRecords.lean)
+and [the escape corollaries](../lean-mathlib/CollatzAnalysis/ScoreEscape.lean).
+
+```sh
+lake build Collatz.ScoreSource
+lake env lean CheckScore.lean | diff -u score_verification.txt -
+```
+
+## A cost per overflow
+
+[OverflowArc](Collatz/OverflowArc.lean) reduces the proof to
+one exact path. [OverflowPiece](Collatz/OverflowPiece.lean)
+includes the wrap. [OverflowJoin](Collatz/OverflowJoin.lean)
+multiplies the inequalities. [OverflowSign](Collatz/OverflowSign.lean)
+and [OverflowBits](Collatz/OverflowBits.lean) apply the result
+to the exact orbit. Of [28 core queries](overflow_verification.txt)
+only `Overflow.calibrated` uses the compiled exact height check.
+
+```sh
+lake build Collatz.OverflowBits
+lake env lean CheckOverflow.lean | diff -u overflow_verification.txt -
+```
+
+## All binary positions
+
+[ResidueDrop](Collatz/ResidueDrop.lean) extracts a quantitative
+drop from the compiled check through $2^{32}$.
+[ResidueScan](ResidueScan.lean) computes a rounded budget,
+[ResidueBase](Collatz/ResidueBase.lean) proves its correctness
+and [ResidueNative](Collatz/ResidueNative.lean) includes the
+compiled check through $2^{20}$.
+[ResidueConsequences](Collatz/ResidueConsequences.lean)
+takes the resulting error bound as a premise. Its discharge
+is in [AllWidths](../lean-mathlib/CollatzAnalysis/AllWidths.lean).
+See the [14 core queries](residue_verification.txt).
+
+```sh
+lake build Collatz.ResidueDrop Collatz.ResidueNative Collatz.ResidueConsequences
+lake env lean CheckResidue.lean | diff -u residue_verification.txt -
+```
+
+## Inverse paths in a convergence test
+
+[InverseTable](Collatz/InverseTable.lean) defines the
+score recursion. [InversePass](Collatz/InversePass.lean)
+identifies the profile test. See
+[InverseMask](Collatz/InverseMask.lean) and
+[InverseCertificate](Collatz/InverseCertificate.lean)
+for the interval reduction. [InverseExample](Collatz/InverseExample.lean)
+uses kernel reduction at eight odd steps. The concluding
+machine theorems in [MachineExtra](Collatz/MachineExtra.lean)
+use the existing `DropScan.checked32`. See the
+[43 queries](rivals_verification.txt).
+
+```sh
+lake build Collatz.MachineExtra Collatz.InverseExample
+lake env lean CheckRivals.lean | diff -u rivals_verification.txt -
+```
+
+## A high unsigned interval and three bits of exact orbits
+
+[BandScan](BandScan.lean) combines 25 odd-to-odd transitions
+with 33 forward steps. [BandRecords](Collatz/BandRecords.lean)
+takes the result of the computation as a hypothesis and
+checks both witnesses in the kernel.
+[BandSharp](Collatz/BandSharp.lean) uses `Band.checked`
+to prove uniqueness and the sharp deadlines of 87, 95 and
+96. [BandClass](Collatz/BandClass.lean) transfers the
+95-value record to **exact** orbits. The explicit 158-bit
+representative is a kernel calculation. The lower cutoff
+and congruences in [BandLeast](Collatz/BandLeast.lean)
+also use the older `DropScan.checked32`.
+
+[BandExactScan](BandExactScan.lean) is a separate forward
+test for exact values. [BandExact](Collatz/BandExact.lean)
+uses only `Band.checkedExact` as extra evaluation axiom.
+The exact maximum is 82 values. See the
+[85 queries](band_verification.txt) and the
+[reproduction notes](../research_directions/inverse-error-2026-12-15/README.md#35-the-upper-interval).
+
+```sh
+lake build Collatz.BandLeast Collatz.BandClass Collatz.BandExact
+lake env lean CheckBand.lean | diff -u band_verification.txt -
+```
+
+## Counting two columns and unsigned termination
+
+[ExactCharges](Collatz/ExactCharges.lean) proves that
+the best constants in the finite and unbounded domains
+coincide. [ScoreBridge](Collatz/ScoreBridge.lean) gives
+the all-width termination criterion without a native
+assumption. [ExactCharges32](Collatz/ExactCharges32.lean)
+uses `Digit.checked` for the upper bound of 104 and
+kernel reduction for the 184-bit exact witness.
+[ExactCharges64](Collatz/ExactCharges64.lean) separately
+uses `DropScan.checked32` for the stronger fraction on
+all prefixes at bit 63. See the
+[36 queries](charge_verification.txt).
+
+```sh
+lake build Collatz.ExactCharges32 Collatz.ExactCharges64
+lake env lean CheckCharge.lean | diff -u charge_verification.txt -
+```
+
+## A first drop or a set digit
+
+[QuietBound](Collatz/QuietBound.lean) and
+[QuietPeak](Collatz/QuietPeak.lean) prove the peak and
+representative reductions. [QuietPower](Collatz/QuietPower.lean)
+and [QuietCriterion](Collatz/QuietCriterion.lean) use
+`Overflow.SmallError` for the exponential families.
+[QuietTest](Collatz/QuietTest.lean) includes the nine-bit
+example by kernel reduction. None of these
+[42 queries](quiet_verification.txt) needs native
+evaluation. [QuietHeight](../lean-mathlib/CollatzAnalysis/QuietHeight.lean)
+supplies the multiplier hypothesis.
+
+```sh
+lake build Collatz.QuietTest
+lake env lean CheckQuiet.lean | diff -u quiet_verification.txt -
+```
+
+## Leading positions in fourteen values
+
+[BitRows](Collatz/BitRows.lean) bounds the effect of
+discarded binary digits. [BitViews](Collatz/BitViews.lean)
+proves the dynamic program correct. [TopGrid](Collatz/TopGrid.lean)
+and [TopTwelve](Collatz/TopTwelve.lean) reduce the theorem
+to a single compiled check in [TopTest](Collatz/TopTest.lean).
+Both counterexamples are kernel reductions. See the
+[17 queries](top_bits_verification.txt).
+
+```sh
+lake build Collatz.TopTwelve
+lake env lean CheckTopBits.lean | diff -u top_bits_verification.txt -
+```
+
+## Which pairs of zero bits limit growth?
+
+[GapGraph](Collatz/GapGraph.lean) through [GapGain](Collatz/GapGain.lean)
+prove the least separation of two fixed clear bits permitting
+unbounded exact gain. The 64-bit consequence is in
+[GapNearby](Collatz/GapNearby.lean). One compiled check
+[GapTest](Collatz/GapTest.lean) enters the upper bounds.
+The examples at separations six and twelve and the small
+table of centers use kernel proofs. See the
+[60 queries](gap_verification.txt).
+
+```sh
+lake build Collatz.GapGain
+lake env lean CheckGap.lean | diff -u gap_verification.txt -
+```
+
+## Parity words across machine widths
+
+[WidthDigits](Collatz/WidthDigits.lean) through [WidthTable](Collatz/WidthTable.lean)
+give a test by rotation and a period bound for both signs
+of the multiplier. [WidthSeven](Collatz/WidthSeven.lean)
+through [WidthMany](Collatz/WidthMany.lean) classify the
+seven-step family and prove the growth and digit formulas
+on exact inputs. Only the spacing corollary in
+[WidthCompare](Collatz/WidthCompare.lean) uses the compiled
+check from Chapter 60. See the [65 queries](width_verification.txt).
+
+```sh
+lake build Collatz.WidthMany Collatz.WidthCompare
+lake env lean CheckWidth.lean | diff -u width_verification.txt -
+```
+
+## Counting missing bit positions
+
+[FiveTraces](Collatz/FiveTraces.lean) through [FiveSharp](Collatz/FiveSharp.lean)
+prove the sharp 59-position result for exact gains.
+[FiveBefore](Collatz/FiveBefore.lean) and [LapColumns](Collatz/LapColumns.lean)
+include the local 201-input result and at least 60 positions
+on a wrapping lap. The two upper bounds on omissions use
+compiled checks of the graph and the small starts.
+[LapProjection](Collatz/LapProjection.lean) and
+[LapTimes](Collatz/LapTimes.lean) prove preservation of overflow
+and return times without those checks. See
+[FiveIllustration](Collatz/FiveIllustration.lean) for examples
+and the [43 queries](five_verification.txt) for dependencies.
+
+```sh
+lake build Collatz.FiveIllustration Collatz.LapTimes
+lake env lean CheckFive.lean | diff -u five_verification.txt -
+```

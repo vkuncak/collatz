@@ -1,0 +1,154 @@
+{
+  "chapter": "1A",
+  "title": "What if the machine overflows?",
+  "subtitle": "Wrap the numerator or keep the low bits after division. Every unsigned 32-bit input exits. Does every 64-bit input exit?",
+  "modules": [
+    {
+      "path": "Collatz/Wrapped.lean",
+      "title": "Why a finite loop might never exit"
+    },
+    {
+      "path": "Collatz/WrapMod.lean",
+      "title": "The shortcut modulo a power of two"
+    },
+    {
+      "path": "Collatz/WrapMaximum.lean",
+      "title": "Which exact maxima still fit?"
+    },
+    {
+      "path": "Collatz/WrapFamily.lean",
+      "title": "A seven-step cycle for infinitely many widths"
+    },
+    {
+      "path": "Collatz/WrapZero.lean",
+      "title": "Finding every input that exits at zero"
+    },
+    {
+      "path": "WrapScan.lean",
+      "title": "The compiled unsigned loop"
+    },
+    {
+      "path": "Collatz/WrapDrop.lean",
+      "title": "Proving the search sufficient"
+    },
+    {
+      "path": "Collatz/WrapNative.lean",
+      "title": "Every unsigned 32-bit input exits"
+    },
+    {
+      "path": "Collatz/WrapWide.lean",
+      "title": "The 64-bit inputs covered by a height bound"
+    },
+    {
+      "path": "Collatz/WrapWord.lean",
+      "title": "One candidate for a proposed sequence of parities"
+    },
+    {
+      "path": "Collatz/WrapBudget.lean",
+      "title": "Counting the odd steps that actually grow"
+    },
+    {
+      "path": "Collatz/WrapCut.lean",
+      "title": "Searching by period in two pieces"
+    },
+    {
+      "path": "Collatz/WrapShare.lean",
+      "title": "A 32-step estimate on the 64-bit machine"
+    },
+    {
+      "path": "Collatz/WrapSign.lean",
+      "title": "A test for overflow on cycles of any length"
+    },
+    {
+      "path": "Collatz/WrapDigit.lean",
+      "title": "A restriction on bit 31 in any 64-bit loop"
+    },
+    {
+      "path": "Collatz/OverflowArc.lean",
+      "title": "Why each exact piece is simple"
+    },
+    {
+      "path": "Collatz/OverflowPiece.lean",
+      "title": "The last step of a piece"
+    },
+    {
+      "path": "Collatz/OverflowJoin.lean",
+      "title": "A bound for every overflow on a lap"
+    },
+    {
+      "path": "BandScan.lean",
+      "title": "Two small searches for a very large interval"
+    },
+    {
+      "path": "Collatz/BandLocal.lean",
+      "title": "Finding the first odd state"
+    },
+    {
+      "path": "Collatz/BandArrow.lean",
+      "title": "One ternary digit tells us the previous odd value"
+    },
+    {
+      "path": "Collatz/BandKey.lean",
+      "title": "What 25 odd transitions buy us"
+    },
+    {
+      "path": "Collatz/BandWindow.lean",
+      "title": "Pruning impossible combinations"
+    },
+    {
+      "path": "Collatz/BandTable.lean",
+      "title": "A table of possible keys"
+    },
+    {
+      "path": "Collatz/BandCover.lean",
+      "title": "Every failure supplies a key"
+    },
+    {
+      "path": "Collatz/BandJoin.lean",
+      "title": "Looking up a whole progression at once"
+    },
+    {
+      "path": "Collatz/BandBranch.lean",
+      "title": "Following a progression across an overflow"
+    },
+    {
+      "path": "Collatz/BandTrace.lean",
+      "title": "Why the test suffices"
+    },
+    {
+      "path": "Collatz/BandRecords.lean",
+      "title": "The two starts that take longest"
+    },
+    {
+      "path": "Collatz/BandNative.lean",
+      "title": "The compiled equality"
+    },
+    {
+      "path": "Collatz/BandSharp.lean",
+      "title": "Exactly how long the machine can stay high"
+    },
+    {
+      "path": "Collatz/MachineRival.lean",
+      "title": "Fitting inverse paths into a machine word"
+    },
+    {
+      "path": "Collatz/MachineRaceBase.lean",
+      "title": "Comparing two routes"
+    },
+    {
+      "path": "Collatz/MachineExtra.lean",
+      "title": "An inequality for a least failure"
+    },
+    {
+      "path": "Collatz/BandLeast.lean",
+      "title": "Where could a first failure hide?"
+    },
+    {
+      "path": "Collatz/WrapConnection.lean",
+      "title": "From a machine cycle to large exact gains"
+    }
+  ],
+  "expected_exercises": [
+    "1A.1"
+  ]
+}

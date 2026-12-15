@@ -884,6 +884,157 @@ lake build CollatzAnalysis.GapBelow CollatzAnalysis.ExceptionMass CollatzAnalysi
 lake env leanchecker -v CollatzAnalysis.GapBelow CollatzAnalysis.ExceptionMass CollatzAnalysis.OddMass
 ```
 
+## From first drops to inverse error
+
+[ErrorRange](CollatzAnalysis/ErrorRange.lean) imports the
+[core bound](../lean/Collatz/ErrorMaximum.lean) and the
+coefficient search in [ScoreRanges](CollatzAnalysis/ScoreRanges.lean).
+`CollatzAnalysis.Survival.error_range` bounds the inverse
+error by the tag of the last rise rule through step
+10,439,860,590, assuming `Comparison.SmallStartCST`.
+The [exact maximum at 51](../lean/Collatz/RowReturn.lean)
+is a separate unconditional result in core Lean.
+
+```sh
+lake build CollatzAnalysis.ErrorRange
+lake env leanchecker -v CollatzAnalysis.ErrorRange
+```
+
+## The rotation bound for inverse errors
+
+[Chapter 29](../lean/book/Chapter29.html) and the
+[report](../research_report/error_law.md) describe the bound.
+[NearTurns](CollatzAnalysis/NearTurns.lean) and
+[TurnMean](CollatzAnalysis/TurnMean.lean) prove the rotation
+estimate uniformly over all phases. [WholeWeights](CollatzAnalysis/WholeWeights.lean)
+and [TurnGap](CollatzAnalysis/TurnGap.lean) compare each
+suffix multiplier with the best one. [ErrorLaw](CollatzAnalysis/ErrorLaw.lean)
+proves `uniform_inverse_error` with no return hypothesis,
+and `last_limit` and `low_limit` for the two word costs.
+[ErrorShape](CollatzAnalysis/ErrorShape.lean) proves
+`shape_iff` for any sequence of visits from the minimum.
+[WorstGrowth](CollatzAnalysis/WorstGrowth.lean) gives
+`worst_rate`, `linear_needs_rows` and the matching limit
+`tight_along` on any sequence of winning deadlines.
+The last statement assumes such a sequence is supplied.
+The other results above are unconditional. None of these
+modules imports the separate native check.
+
+```sh
+lake build CollatzAnalysis.WorstGrowth
+lake env leanchecker -v CollatzAnalysis.NearTurns CollatzAnalysis.TurnMean CollatzAnalysis.WholeWeights CollatzAnalysis.TurnGap CollatzAnalysis.ErrorLaw CollatzAnalysis.ErrorShape CollatzAnalysis.WorstGrowth
+```
+
+## Starting size and inverse errors
+
+[Chapter 30](../lean/book/Chapter30.html) and
+[the report](../research_report/table_margin.md) compare
+polynomial tables with the worst error over all sizes.
+[CutRank](CollatzAnalysis/CutRank.lean) recovers mechanical
+blocks by their rank. [BlockEdits](CollatzAnalysis/BlockEdits.lean)
+and [EditWeights](CollatzAnalysis/EditWeights.lean) give the
+general `edit_size` bound on sequences near a rounded affine
+line. [BlockStates](CollatzAnalysis/BlockStates.lean) applies
+it to a first visit from the least start. [TableSize](CollatzAnalysis/TableSize.lean)
+gives `polynomial_table` and `needs_large_inputs`.
+[FiniteMargin](CollatzAnalysis/FiniteMargin.lean) uses
+[BinaryMinimum](CollatzAnalysis/BinaryMinimum.lean) to prove
+`all_margins` and `largest_through` without external inputs.
+The correction rows in `polynomial_patch` are fixed through
+the final deadline. Use the pinned toolchain from this directory.
+
+```sh
+lake build CollatzAnalysis.FiniteMargin
+lake env leanchecker -v CollatzAnalysis.CutRank CollatzAnalysis.BlockEdits CollatzAnalysis.EditWeights CollatzAnalysis.BlockStates CollatzAnalysis.TableSize CollatzAnalysis.FiniteMargin
+```
+
+## Predictable changes of the next bit
+
+[PredictableFlips](CollatzAnalysis/PredictableFlips.lean)
+gives the finite binary tree inequality `Trial.bound` with
+a charge for conditioning. It proves the two sets of numerical
+bounds used in [the construction](../research_report/bounded_winners.md).
+The choice of events, block distributions, use of the Lovász
+local lemma and dimension estimate remain [NoLean].
+
+```sh
+lake build CollatzAnalysis.PredictableFlips
+lake env leanchecker -v CollatzAnalysis.PredictableFlips
+```
+
+## Summing over odd depths
+
+[VisitorSize](CollatzAnalysis/VisitorSize.lean) proves
+a cutoff in the number of falls for a winning word to
+be strict, with no external hypothesis. The separate
+polynomial cutoff assumes `RhinTwo`.
+[VisitorSeries](CollatzAnalysis/VisitorSeries.lean)
+proves the general array lemma `column_deadlines`
+and the unconditional series and limit for odd
+classes in `odd_series_total`. [Argument](../research_report/visitor_sum.md)
+
+```sh
+lake build CollatzAnalysis.VisitorSize CollatzAnalysis.VisitorSeries
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+lake env leanchecker -v CollatzAnalysis.VisitorSize CollatzAnalysis.VisitorSeries
+```
+
+## The time a competing row saves
+
+[LongLeads](CollatzAnalysis/LongLeads.lean) applies the
+earlier power bounds to the [order of competing visits](../research_report/shared_dates.md).
+The results `uniform_leads` and `large_leads` are
+unconditional. The latter uses arbitrarily large scales.
+The power bound at every scale (`rhin_leads`) assumes
+`RhinTwo`.
+
+```sh
+lake build CollatzAnalysis.LongLeads
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+lake env leanchecker -v CollatzAnalysis.LongLeads
+```
+
+## Detecting convergence from inverse estimates
+
+[CycleSpacing](CollatzAnalysis/CycleSpacing.lean) combines
+the [core count](../lean/Collatz/MovingRow.lean) with
+`CyclePair.price`, `Cofactor.distance` and the kernel prefix
+through $2^{20}$. Any period avoiding one with every value
+at least $2^k$ exceeds $10(2k+5)$. This is enough to prove
+that $5x+1$ consecutive exact estimates on a trajectory
+from $x>0$ force a visit to one in that interval. See
+[the proof](../research_report/exact_inverse.md).
+
+```sh
+lake build CollatzAnalysis.CycleSpacing
+lake env leanchecker -v CollatzAnalysis.CycleSpacing
+```
+
+[CutoffWidth](CollatzAnalysis/CutoffWidth.lean) applies
+`above_period` from [FiniteMargin](CollatzAnalysis/FiniteMargin.lean)
+to the extra rows needed for a table. The cost can only decrease
+on the first binary shift, then repeats. The second block alone
+decides whether an allowance fails arbitrarily far out.
+[Chapter 40](../lean/book/Chapter40.html) · [Report](../research_report/extra_rows.md)
+
+```sh
+lake build CollatzAnalysis.CutoffWidth
+lake env leanchecker -v CollatzAnalysis.CutoffWidth
+```
+
+[RunDensity](CollatzAnalysis/RunDensity.lean) turns uniform
+block counts into natural density one (`typical_of_blocks`).
+For runs of any fixed length of at least three starting at the
+first possible missed record, almost all cutoffs have no such
+run. Almost all bit lengths have some such cutoff. Both limits
+use `Typical` from [Density](CollatzAnalysis/Density.lean).
+[Chapter 41](../lean/book/Chapter41.html) · [Report](../research_report/missed_runs.md)
+
+```sh
+lake build CollatzAnalysis.RunDensity
+lake env leanchecker -v CollatzAnalysis.RunDensity
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced
@@ -914,6 +1065,22 @@ lake env leanchecker -v CollatzAnalysis.GridWeight CollatzAnalysis.LocalLength
 ```
 
 ## Bounds without an external interval
+
+[FromDrop32](CollatzAnalysis/FromDrop32.lean) uses one native check,
+[the verified interval through $2^{32}$](../lean/Collatz/DropNative.lean).
+[DropLength32](CollatzAnalysis/DropLength32.lean) gives at least
+125,743 shortcut steps and 79,335 odd inputs, hence 205,078 ordinary
+steps. [DropVisits32](CollatzAnalysis/DropVisits32.lean) gives at least
+33 returns to $20\bmod27$ without additional tree checks.
+The [implications at a minimum](from_drop32_verification.txt)
+use only standard axioms. See the
+[calculations](../research_report/local_periods.md#two-thresholds-for-33-visits).
+
+```sh
+lake build CollatzAnalysis.FromDrop32
+lake env lean CheckFromDrop32.lean | diff -u from_drop32_verification.txt -
+lake env leanchecker -v CollatzAnalysis.SmallGap CollatzAnalysis.DropLength32 CollatzAnalysis.DropVisits32 CollatzAnalysis.FromDrop32
+```
 
 Use [Periods17](CollatzAnalysis/Periods17.lean) for the theorem
 with just the standard axioms and [Periods23](CollatzAnalysis/Periods23.lean)
@@ -1005,6 +1172,20 @@ lake env lean CheckCofactor.lean | diff -u cofactor_verification.txt -
 lake env lean CheckCyclePair.lean | diff -u cycle_pair_verification.txt -
 lake env leanchecker -v CollatzAnalysis.Suffix CollatzAnalysis.Cofactor CollatzAnalysis.CyclePair
 ```
+
+## Counting after the first period
+
+[StreamBound](CollatzAnalysis/StreamBound.lean) bounds the size of the
+direct correction to the [rank count](../research_report/stream_search.md)
+using the existing `Suffix.long_gap`. Its three theorems are included
+in [the clock audit](clock_verification.txt). They have no external
+hypothesis on logarithms or stopping times.
+
+~~~sh
+lake build CollatzAnalysis.StreamBound
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+lake env leanchecker -v CollatzAnalysis.StreamBound
+~~~
 
 ## What is checked
 
@@ -1131,3 +1312,103 @@ For the fast development alone use `cd ../lean` and its usual commands.
 The HTML reader includes direct disclosures for selected Mathlib
 statements and proofs. Its generator reads the source files directly
 and does not run either compiler.
+
+## Detecting a wrap on a cycle of any length
+
+[Chapter 1A](../lean/book/Chapter01A.html) concerns unsigned
+arithmetic. [WrapSeparation](CollatzAnalysis/WrapSeparation.lean)
+proves that an overflowing 64-bit cycle has parity multiplier
+above one. The [proof](../research_report/wrap_multiplier.md)
+uses a small parity count, an injective assignment to pairs
+of 32-bit parts and two rotations of a lap. Its
+[31 queries](machine_verification.txt) distinguish the
+arithmetic from uses of the earlier exact height certificate
+`DropScan.checked32`. No other native check is used.
+
+```sh
+lake build CollatzAnalysis.WrapSeparation
+lake env lean CheckMachine.lean | diff -u machine_verification.txt -
+lake env leanchecker -v CollatzAnalysis.WrapResidues CollatzAnalysis.WrapHarmonic CollatzAnalysis.WrapPacking CollatzAnalysis.WrapRotation CollatzAnalysis.WrapWeights CollatzAnalysis.WrapLog CollatzAnalysis.WrapSeparation
+```
+
+## Bit 63 of the exact trajectory
+
+[HighDigit](CollatzAnalysis/HighDigit.lean) discharges the
+machine hypothesis in [Chapter 53](../lean/book/Chapter53.html).
+Every exact $x\ge 2^{63}$ eventually shows bit 63. The
+[six checks](high_digit_verification.txt) use only the native
+axiom of `DropScan.checked32` in addition to standard Lean
+axioms. `Machine.with_interval` separately takes a larger
+interval as a parameter.
+
+```sh
+lake build CollatzAnalysis.HighDigit
+lake env lean CheckHighDigit.lean | diff -u high_digit_verification.txt -
+lake env leanchecker -v CollatzAnalysis.HighDigit
+```
+
+## Correction bounds from a prefix score
+
+[ScoreMass](CollatzAnalysis/ScoreMass.lean), [ScoreBand](CollatzAnalysis/ScoreBand.lean)
+and [ScorePack](CollatzAnalysis/ScorePack.lean) bound the total
+weight of all flagged inputs. [ScorePotential](CollatzAnalysis/ScorePotential.lean),
+[ScorePay](CollatzAnalysis/ScorePay.lean), [ScoreTail](CollatzAnalysis/ScoreTail.lean)
+and [ScoreCharge](CollatzAnalysis/ScoreCharge.lean) bound the
+reciprocal sum on one segment. [ScoreLog](CollatzAnalysis/ScoreLog.lean)
+and [ScoreRecords](CollatzAnalysis/ScoreRecords.lean) give the
+correction inequalities and the record-time consequences.
+Among [56 queries](high_paths_verification.txt) only the
+three [ScoreEscape](CollatzAnalysis/ScoreEscape.lean) corollaries
+use native evaluation, via `DropScan.checked32`.
+
+```sh
+lake build CollatzAnalysis.ScoreEscape
+lake env lean CheckHighPaths.lean | diff -u high_paths_verification.txt -
+lake env leanchecker -v CollatzAnalysis.ScoreMass CollatzAnalysis.ScoreBand CollatzAnalysis.ScorePack CollatzAnalysis.ScorePotential CollatzAnalysis.ScorePay CollatzAnalysis.ScoreTail CollatzAnalysis.ScoreCharge CollatzAnalysis.ScoreLog CollatzAnalysis.ScoreRecords CollatzAnalysis.ScoreEscape
+```
+
+## A cost per overflow
+
+[WideSign](CollatzAnalysis/WideSign.lean) applies the exact
+segment bound from [ScoreRecords](CollatzAnalysis/ScoreRecords.lean)
+at every word width of at least 63. [Six checks](wide_sign_verification.txt)
+use the native height result from `DropScan.checked32`.
+
+```sh
+lake build CollatzAnalysis.WideSign
+lake env lean CheckWideSign.lean | diff -u wide_sign_verification.txt -
+lake env leanchecker -v CollatzAnalysis.WideSign
+```
+
+## The whole path before one
+
+[UnitCost](CollatzAnalysis/UnitCost.lean) controls the
+odd reciprocal sum on the high part with standard axioms.
+[MiddleCost](CollatzAnalysis/MiddleCost.lean) uses the
+two compiled calculations on exact arithmetic.
+[WholeCost](CollatzAnalysis/WholeCost.lean) bounds the
+error and [AllWidths](CollatzAnalysis/AllWidths.lean)
+deduces the per-wrap and exact column results for every
+width. See the [35 queries](whole_verification.txt).
+
+```sh
+lake build CollatzAnalysis.AllWidths
+lake env lean CheckWhole.lean | diff -u whole_verification.txt -
+lake env leanchecker -v CollatzAnalysis.UnitBand CollatzAnalysis.UnitPack CollatzAnalysis.UnitArc CollatzAnalysis.UnitCost CollatzAnalysis.SmallCost CollatzAnalysis.MiddleCost CollatzAnalysis.WholeCost CollatzAnalysis.AllWidths
+```
+
+## Heights and unsigned termination
+
+[QuietHeight](CollatzAnalysis/QuietHeight.lean) closes the
+hypothesis of the core [first-drop test](../lean/Collatz/QuietDrop.lean).
+The general equivalences inherit both compiled exact checks.
+The 64-bit versions need only `DropScan.checked32`.
+The exact interval below $2^{63}$ is an explicit additional
+premise of `with_exact_interval` alone. See the
+[11 queries](quiet_height_verification.txt).
+
+```sh
+lake build CollatzAnalysis.QuietHeight
+lake env lean CheckQuietHeight.lean | diff -u quiet_height_verification.txt -
+lake env leanchecker -v CollatzAnalysis.QuietHeight
+```

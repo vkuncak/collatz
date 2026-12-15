@@ -87,6 +87,15 @@ forces another fall after a bounded time for every start
 on such a finite list. The [proof](../research_report/odd_visitors.md#the-mass-of-exceptional-cylinders)
 uses both.
 
+[Adding all the depths](visitor_sum.md) gives a stronger
+asymptotic statement. The rescaled fractions form a
+summable sequence, and even $h\,2^h E_h$ tends to zero.
+
+The [comparison on the original row](clock_agreement.md)
+excludes every exception through 646 odd steps and,
+at any depth, with at most 341 falls (Lean with one
+native check). This uses a separate argument.
+
 **Open question** Can the least member ever fail step 2
 after the word passes step 1? The mass estimate alone
 does not answer this. A single cylinder can have very

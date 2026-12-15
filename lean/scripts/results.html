@@ -35,11 +35,12 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
 </style></head><body>
 <nav aria-label="Book navigation"><a href="index.html">Collatz in Lean</a><a href="lemma-index.html">Search Lean</a><a href="statements.html">Statement register</a></nav>
 <main><header><h1>Results by question</h1>
-<p>Start with the highlights or search all questions. Select a name to read a Lean proof. The <a href="lemma-index.html">Lean index</a> also lists intermediate lemmas.</p>
-<aside class="picks" aria-label="Jump to a highlight"><span>Jump to</span><a href="#r-first-hit">Cycles</a><a href="#r-two-times">Peak times</a><a href="#r-maximum-64">64-bit maximum</a><a href="#r-single">A sufficient class</a><a href="#r-two-tails">High values</a><a href="#r-half-height">Half the sum</a><a href="#r-high-count">Near the top</a><a href="#r-three-clocks">Power sums</a><a href="#r-discovery-mean">Last column</a><a href="#r-one-failure">Boundedness</a></aside>
+<p>The short tour follows the main questions from cycles to record heights. Search all results by topic or Lean name. The <a href="lemma-index.html">Lean index</a> includes intermediate lemmas.</p>
+<aside class="picks" aria-label="Short tour"><span>Jump to</span><!-- picks --></aside>
 <p><strong class="no-lean">[NoLean]</strong> marks a result whose full proof still needs a written argument. “Lean with Mathlib” uses the separate analysis project. Named assumptions remain hypotheses. Each <strong>Open question</strong> lies outside the proved statement.</p></header>
 <div class="views" role="group" aria-label="Which results to show" hidden>
-<button id="highlights" aria-pressed="true">Highlights (<!-- featured -->)</button>
+<button id="tour" aria-pressed="true">Short tour (<!-- tour -->)</button>
+<button id="highlights" aria-pressed="false">Highlights (<!-- featured -->)</button>
 <button id="everything" aria-pressed="false">All questions (<!-- count -->)</button></div>
 <div class="filters">
 <label>Search this index<input id="query" type="search" autocomplete="off" placeholder="Topic or Lean name"></label>
@@ -61,18 +62,20 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
   for (const m of document.querySelectorAll("[data-tex]")) {
     katex.render(m.dataset.tex,m,{displayMode:m.classList.contains("math-display"),trust:false,throwOnError:true});
   }
-  let highlights = true;
+  let view = "tour";
   const views=document.querySelector(".views");
   views.hidden=false;
   const filter = () => {
-    el("highlights").setAttribute("aria-pressed", String(highlights));
-    el("everything").setAttribute("aria-pressed", String(!highlights));
+    for (const button of views.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(view === button.id));
+    }
     let n=0;
     const words=query.value.trim().toLowerCase().split(/\s+/);
     for (const {section,rows} of groups) {
       const before=n;
       for (const {node,text} of rows) {
-        node.hidden = !!((highlights && !node.dataset.featured) || (kind.value && kind.value !== node.dataset.kind)
+        const outside = view === "tour" ? !node.dataset.tour : view === "highlights" && !node.dataset.featured;
+        node.hidden = !!(outside || (kind.value && kind.value !== node.dataset.kind)
           || (chapter.value && chapter.value !== section.dataset.chapter)
           || !words.every(w=>text.includes(w)));
         if (!node.hidden) n++;
@@ -81,8 +84,8 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
     }
     el("total").textContent = n === 0 ? "No matches. Try a shorter term or reset the filters." : n + (n === 1 ? " result" : " results");
   };
-  const reset = (featured = true) => {
-    highlights = featured;
+  const reset = (selection = "tour") => {
+    view = selection;
     query.value=chapter.value=kind.value="";
     filter();
   };
@@ -90,22 +93,23 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
     const target=el(location.hash.slice(1));
     if (!target) return;
     if (target.tagName === "SECTION") {
-      highlights=false;
+      view="everything";
       chapter.value=target.dataset.chapter;
       query.value=kind.value="";
       filter();
     } else if (target.tagName === "ARTICLE") {
-      if (target.hidden) reset(false);
+      if (target.hidden) reset(target.dataset.tour ? "tour" : "everything");
     } else return;
     document.fonts.ready.then(()=>target.scrollIntoView());
   };
-  const allFiltered = () => {highlights=false; filter();};
+  const allFiltered = () => {view="everything"; filter();};
   query.addEventListener("input",allFiltered);
   chapter.addEventListener("change",allFiltered);
   kind.addEventListener("change",allFiltered);
   el("clear").addEventListener("click",()=>reset());
-  el("highlights").addEventListener("click",()=>reset());
-  el("everything").addEventListener("click",()=>reset(false));
+  for (const button of views.querySelectorAll("button")) {
+    button.addEventListener("click",()=>reset(button.id));
+  }
   document.querySelector(".picks").addEventListener("click",e=>{
     const a=e.target.closest("a");
     if (a && a.hash===location.hash) reveal();

@@ -1,0 +1,39 @@
+{
+  "chapter": 41,
+  "title": "Can the estimate miss record after record?",
+  "subtitle": "A test for consecutive missed records, the fixed-time maximum and two density laws",
+  "modules": [
+    {
+      "path": "Collatz/OneFallEstimate.lean",
+      "title": "An estimate off by exactly one"
+    },
+    {
+      "path": "Collatz/SingleVisit.lean",
+      "title": "The only visit by the deadline"
+    },
+    {
+      "path": "Collatz/RecordEdge.lean",
+      "title": "What a missed record forces one step later"
+    },
+    {
+      "path": "Collatz/FirstRun.lean",
+      "title": "The exact test for a run from the earliest possible date"
+    },
+    {
+      "path": "Collatz/RunFrequency.lean",
+      "title": "How often the run occurs when we double the table"
+    },
+    {
+      "path": "Collatz/RunWindow.lean",
+      "title": "One height test for a whole sequence of records"
+    },
+    {
+      "path": "Collatz/RunSearch.lean",
+      "title": "Rare table sizes in almost every band"
+    }
+  ],
+  "expected_exercises": [
+    "41.1",
+    "41.2"
+  ]
+}

@@ -1,0 +1,52 @@
+'CollatzAnalysis.QuietHeight.gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.QuietHeight.returning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.QuietHeight.early' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.QuietHeight.exponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.QuietHeight.nine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.QuietHeight.split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.QuietHeight.deadline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.QuietHeight.finite_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.QuietHeight.gain64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.QuietHeight.exact64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.QuietHeight.with_exact_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]

@@ -31,7 +31,23 @@ point any of them reaches through step 73, the
 candidates. A [short certificate](results.html#r-maximum-64)
 checks the maximum (`BandRecord.maximum64`). The proof
 separates the single winning trajectory from the native
-computation that checks the upper bound.
+computation that checks the upper bound. In
+[Chapter 47](Chapter47.html) we revisit the same
+example using two fall positions. The new proof
+(`FallResidue.maximum64_kernel`) uses kernel reduction
+for both bounds.
+
+**How far have we verified convergence?**
+
+The [kernel calculation](results.html#r-verify) below covers
+all positive starts through $2^{22}$. In
+[Chapter 44](Chapter44.html) a separate compiled calculation
+reaches $2^{32}$ (`DropScan.reaches32`). It also proves the
+**all-time** peak for this interval. The 64-bit calculation
+above bounds a height over 73 steps. It leaves convergence
+for that band open in our Lean development. We use the
+reported [external computation](related-work.html#lit-computation)
+below $2^{71}$ only with its assumption explicit.
 -/
 
 /-!

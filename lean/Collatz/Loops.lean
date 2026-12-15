@@ -116,6 +116,15 @@ The [proof for 17](results.html#r-local-periods) needs only the
 standard Lean axioms. One short `native_decide` calculation raises
 the bound to **23**, with the extra trust in the compiler.
 
+The [interval through $2^{32}$](results.html#r-drop32) now gives
+**at least 33 visits** (`CollatzAnalysis.FromDrop32.periods`).
+This bound needs just the compiled interval check. It also
+applies to positive cycles of the index map (`indexStep`).
+The idea is to record one value between successive visits.
+If too few of these values are small, the multiplier is forced
+very close to one. If many are small, they limit the lengths
+of the climbs ahead. With 32 visits those constraints conflict.
+
 **With a large minimum.** For a closed path of positive length
 with minimum at least $2^{71}$, we have $J\ge90$
 (`CollatzAnalysis.Lap.ninety`). With 810 more tree checks

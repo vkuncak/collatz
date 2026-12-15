@@ -67,6 +67,11 @@ start is below $2^n$, the comparisons may be harder.
 checks for disagreement between least starts and the
 best multiplier at every deadline [NoLean]. It found none.
 
+The [comparison on the original row](clock_agreement.md)
+now proves agreement through 1,024 steps for **all** starts
+and at every deadline for $0<x<2^{20}$, with one native
+Lean check. Agreement leaves the first loss time open.
+
 **Open question** Must every positive $x$ eventually
 get a yes? A proof would establish boundedness. We
 would still need to exclude nontrivial cycles to establish

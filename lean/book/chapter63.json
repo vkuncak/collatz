@@ -1,0 +1,58 @@
+{
+  "chapter": 63,
+  "title": "Which bits can stay zero as the gain grows?",
+  "subtitle": "A search at the smallest width, the pattern forced by a gap of twelve and a sharp count for any number of positions.",
+  "modules": [
+    {
+      "path": "Collatz/TwelveRows.lean",
+      "title": "Why keep fifteen bits?"
+    },
+    {
+      "path": "Collatz/TwelveTest.lean",
+      "title": "Checking a proposed list of phases"
+    },
+    {
+      "path": "Collatz/TwelvePath.lean",
+      "title": "From rows to real steps"
+    },
+    {
+      "path": "Collatz/TwelveTrace.lean",
+      "title": "Why the state returns after seven steps"
+    },
+    {
+      "path": "Collatz/TwelveEquality.lean",
+      "title": "Getting into the interval"
+    },
+    {
+      "path": "Collatz/TwelveTransfer.lean",
+      "title": "Changing the start of a lap"
+    },
+    {
+      "path": "Collatz/TwelveSupport.lean",
+      "title": "At most two widths in twenty-five"
+    },
+    {
+      "path": "Collatz/TwelveRise.lean",
+      "title": "Finding an expanding lap"
+    },
+    {
+      "path": "Collatz/TwelveCopy.lean",
+      "title": "Copying one word across several widths"
+    },
+    {
+      "path": "Collatz/TwelveMask.lean",
+      "title": "Search the smallest machine first"
+    },
+    {
+      "path": "Collatz/TwelveHeight.lean",
+      "title": "Which positions can accompany a gap of twelve?"
+    },
+    {
+      "path": "Collatz/TwelveRank.lean",
+      "title": "How far up must we look for the next missing bit?"
+    }
+  ],
+  "expected_exercises": [
+    "63.1"
+  ]
+}

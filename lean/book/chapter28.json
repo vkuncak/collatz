@@ -1,0 +1,39 @@
+{
+  "chapter": 28,
+  "title": "Testing the worst order",
+  "subtitle": "What would a shorter path have to do to win?",
+  "modules": [
+    {
+      "path": "Collatz/ShortRival.lean",
+      "title": "The shortest way to beat a word"
+    },
+    {
+      "path": "Collatz/LowStrip.lean",
+      "title": "A path in a narrow range"
+    },
+    {
+      "path": "Collatz/CutLabels.lean",
+      "title": "A small list of possible differences"
+    },
+    {
+      "path": "Collatz/GapStep.lean",
+      "title": "Two integers to follow a rival"
+    },
+    {
+      "path": "Collatz/AllCuts.lean",
+      "title": "One calculation for many deadlines"
+    },
+    {
+      "path": "Collatz/BracketTime.lean",
+      "title": "Checking the return condition in one pass"
+    },
+    {
+      "path": "Collatz/OrderNative.lean",
+      "title": "The exact answer through 8,192 steps"
+    }
+  ],
+  "expected_exercises": [
+    "28.1",
+    "28.2"
+  ]
+}

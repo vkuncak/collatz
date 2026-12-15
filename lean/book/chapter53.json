@@ -1,0 +1,67 @@
+{
+  "chapter": 53,
+  "title": "What can one binary digit reveal?",
+  "subtitle": "One column detects periodicity. Three neighboring bits give a sharp limit of 95 consecutive readings in a specified set.",
+  "modules": [
+    {
+      "path": "Collatz/DigitReading.lean",
+      "title": "Binary readings select a class"
+    },
+    {
+      "path": "Collatz/DigitShadow.lean",
+      "title": "Reproducing a finite machine path"
+    },
+    {
+      "path": "Collatz/DigitStream.lean",
+      "title": "An algorithm with four registers"
+    },
+    {
+      "path": "Collatz/BandClass.lean",
+      "title": "An exact record with three bits"
+    },
+    {
+      "path": "BandExactScan.lean",
+      "title": "What if we keep the whole number?"
+    },
+    {
+      "path": "Collatz/BandStay.lean",
+      "title": "Proving the forward search complete"
+    },
+    {
+      "path": "Collatz/BandExactNative.lean",
+      "title": "A second, independent test"
+    },
+    {
+      "path": "Collatz/BandExact.lean",
+      "title": "Three different questions about the same interval"
+    },
+    {
+      "path": "Collatz/DigitCycle.lean",
+      "title": "Projecting an exact cycle"
+    },
+    {
+      "path": "Collatz/DigitSpan.lean",
+      "title": "How long can a digit stay clear?"
+    },
+    {
+      "path": "Collatz/DigitTrace.lean",
+      "title": "Eventual periodicity"
+    },
+    {
+      "path": "Collatz/DigitExamples.lean",
+      "title": "Examples and limits on deadlines"
+    },
+    {
+      "path": "Collatz/OverflowSign.lean",
+      "title": "From the number of overflows to a visit"
+    },
+    {
+      "path": "Collatz/OverflowBits.lean",
+      "title": "Recover the leading position with bitwise OR"
+    }
+  ],
+  "expected_exercises": [
+    "53.1",
+    "53.2"
+  ]
+}

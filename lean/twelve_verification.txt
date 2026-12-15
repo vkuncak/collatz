@@ -1,0 +1,118 @@
+'Collatz.Twelve.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.checked' depends on axioms: [propext, Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.inside.after' depends on axioms: [propext]
+'Collatz.Twelve.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.enter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.label' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.no_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.zero_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.tiny' depends on axioms: [propext, Quot.sound]
+'Collatz.Twelve.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.rigid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.same_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.tighter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.expands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.at_twelve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.pair_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.every_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.two_in_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Twelve.sixty_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]
+'Collatz.Twelve.capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1,
+ Collatz.Twelve.checked._native.native_decide.ax_1_1]

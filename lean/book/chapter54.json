@@ -1,0 +1,26 @@
+{
+  "chapter": 54,
+  "title": "How much can the added ones change a path?",
+  "subtitle": "A score on short binary words controls the entire error on a high path of distinct inputs. Use it to compare the time of a record with its number of falls.",
+  "modules": [
+    {
+      "path": "Collatz/ScorePrefix.lean",
+      "title": "A test on all prefixes"
+    },
+    {
+      "path": "Collatz/ScoreTree.lean",
+      "title": "A sum over every later depth"
+    },
+    {
+      "path": "Collatz/ScoreClocks.lean",
+      "title": "The cost of a simple path and the time of a peak"
+    },
+    {
+      "path": "Collatz/ScoreSource.lean",
+      "title": "A finite interval for stronger rivals"
+    }
+  ],
+  "expected_exercises": [
+    "54.1"
+  ]
+}

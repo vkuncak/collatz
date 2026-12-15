@@ -14,6 +14,7 @@
     "report":"48","guide":"H1-H2",
     "intro":"These two functions of a complex variable agree with the shortcut on the integers. Try the [complex explorer](../../complex-explorer/index.html). The basin of a cycle consists of starting points approaching it. Comparing derivatives explains why two formulas agreeing at every integer can give very different pictures around the integers. Here $F$ and $G$ name the functions in H1."
   },
+  {"id":"machine","chapter":"1A","title":"Unsigned arithmetic with overflow","report":"","guide":"","intro":"The unsigned machine (`Wrap.step`) wraps the numerator before halving. Its formula at width $w$ is the modular shortcut (`Wrap.reduced`) keeping $w-1$ bits after division. The program exits at 0 or 1 (`Wrap.Stops`). Chapters 52–63 relate machine paths to digits and heights of ordinary trajectories. The map $T$ always uses exact arithmetic."},
   {
     "id":"section","chapter":2,"title":"Visits to 20 modulo 27",
     "report":"64-65","guide":"S1-S3,S30-S31",
@@ -183,5 +184,190 @@
     "id":"oddvisitors","chapter":26,"title":"Unlimited time and a cap on odd steps",
     "report":"","guide":"",
     "intro":"The first [positive copy](results.html#r-odd-lift) of a winning word already excludes all smaller visitors with no more odd steps. The [fall count](results.html#r-fall-visitor) restricts where an exception can occur in the first binary period."
+  },
+  {
+    "id":"chargefall","chapter":27,"title":"How wrong can the inverse estimate be?",
+    "report":"","guide":"",
+    "intro":"Two counts bound the [number of rows](results.html#r-quarter-error) by which the inverse estimate can miss the least start. The [fall clock](results.html#r-final-rows) gives one small correction for the running maximum. [Winning words](results.html#r-error-witness) turn the effect of additions into actual errors at arbitrarily large targets."
+  },
+  {
+    "id":"short-rival","chapter":28,"title":"Testing the worst order",
+    "report":"","guide":"",
+    "intro":"Do the words with the largest additions actually win? Compare a shortest challenger with the end of a path and keep just the difference of two aligned inputs."
+  },
+  {
+    "id":"rotateerror","chapter":29,"title":"How fast can the error grow?",
+    "report":"","guide":"",
+    "intro":"Replace the two charges of Chapter 27 by a single charge at each time. A rotation gives the exact leading coefficient for the cost of the extremal order and an upper bound for the actual error."
+  },
+  {
+    "id":"block-size","chapter":30,"title":"How large must the start be?",
+    "report":"","guide":"",
+    "intro":"Start with a first visit. The weights from Chapter 29 constrain how many parity blocks can appear among its distinct states."
+  },
+  {
+    "id":"boundedwords","chapter":31,"title":"Can large errors persist?",
+    "report":"","guide":"",
+    "intro":"The upper rate concerns the hardest targets. For a lower bound seek one infinite sequence of parity choices with all prefix multipliers bounded and all prefixes winning. Separate the resulting residue system from an ordinary starting number."
+  },
+  {
+    "id":"odd-sum","chapter":32,"title":"Adding the possible exceptions",
+    "report":"","guide":"",
+    "intro":"How far can a winning word be from giving the least start? Combine a test that counts falls with a bound on how long a climb can go without many of them."
+  },
+  {
+    "id":"clock-agreement","chapter":33,"title":"When do three tests agree?",
+    "report":"","guide":"",
+    "intro":"How do we tell which row won a race to a given height? Both sides of a possible disagreement can be tested in a small interval of starts."
+  },
+  {
+    "id":"escape-windows","chapter":34,"title":"One escaping component in every large band",
+    "report":"","guide":"",
+    "intro":"Keep one starting value fixed as the cutoff increases. A visit from a winning row can replace it, and the two paths must meet."
+  },
+  {
+    "id":"close-leads","chapter":35,"title":"Agreement or many reversals",
+    "report":"","guide":"",
+    "intro":"Fix one component and slide the table cutoff. Either one row wins both contests forever, or many pairs of different rows have to reverse the order."
+  },
+  {
+    "id":"exact-inverse","chapter":36,"title":"Can an exact inverse detect convergence?",
+    "report":"","guide":"",
+    "intro":"Follow the inverse estimate along a single trajectory. Exactness restricts its possible heights, and a short repeat would contradict the known separation of powers."
+  },
+  {
+    "id":"repeating-error","chapter":37,"title":"Must the inverse error eventually repeat?",
+    "report":"","guide":"",
+    "intro":"Keep the ordinary start fixed. At each new height compare the least start by that date with the rounded inverse estimate. We analyze repeated and escaping paths separately."
+  },
+  {
+    "id":"delayed-forecasts","chapter":38,"title":"A fixed delay or a permanent miss?",
+    "report":"","guide":"",
+    "intro":"A missed prediction at first arrival may become correct with more time. Follow all the discoveries from a fixed finite table, allowing each its own delay."
+  },
+  {
+    "id":"component-thresholds","chapter":39,"title":"Two thresholds for each escaping component",
+    "report":"","guide":"",
+    "intro":"Let the table size vary. An escaping component would enter the actual table before it could supply arbitrarily large predictions. We locate the entire interval between the two thresholds."
+  },
+  {
+    "id":"partial-blocks","chapter":40,"title":"Can all the records be right while many heights are missed?",
+    "report":"","guide":"",
+    "intro":"Use all starts below an arbitrary cutoff. Compare the largest height with the other arrivals, keeping the same deadline."
+  },
+  {
+    "id":"missed-runs","chapter":41,"title":"Can the estimate miss record after record?",
+    "report":"","guide":"",
+    "intro":"We follow the final row through two climbs and a single fall. The small inverse error has a large effect on which records the table can see."
+  },
+  {
+    "id":"full-period","chapter":42,"title":"How large a period does one yes or no answer need?",
+    "report":"","guide":"",
+    "intro":"Hold the horizon fixed and vary the upper bound on the starting number. Can we predict every visit by its own date?"
+  },
+  {
+    "id":"outside-cost","chapter":43,"title":"Which rows can rescue a missed height?",
+    "report":"","guide":"",
+    "intro":"Compare the cost of a short list of forward paths with the error in estimating a starting number. The table includes zero and both clocks count inputs to the shortcut."
+  },
+  {
+    "id":"drop-scan","chapter":44,"title":"How a first drop certifies an all-time record",
+    "report":"","guide":"",
+    "intro":"A row can be finished once it falls below itself. The same check controls every later height, including the ties at a record. The numerical bounds use a compiled check with its own Lean axiom."
+  },
+  {
+    "id":"record-window","chapter":45,"title":"When can a missed record keep rising?",
+    "report":"","guide":"",
+    "intro":"Test a strict record after two falls using three dates of one-fall rivals. Read the length of a consecutive run from the height alone."
+  },
+  {
+    "id":"fall-lag","chapter":46,"title":"How many columns can a rival give up?",
+    "report":"","guide":"",
+    "intro":"Saving one fall buys less than three columns under a size condition. Test the relevant dates and compare two cutoffs, one for actual visits and one for the inverse estimate."
+  },
+  {
+    "id":"peak-interval","chapter":47,"title":"A kernel proof of the 64-bit peak",
+    "report":"","guide":"",
+    "intro":"The 64-bit peak through step 73 persists across a whole interval of table sizes. A second proof uses only kernel reduction for the computation."
+  },
+  {
+    "id":"drop-score","chapter":48,"title":"How far can one counter predict first drops?",
+    "report":"","guide":"",
+    "intro":"When can a parity counter replace comparing the actual orbit with its start? Count the waiting rows and locate the exact limit of the integer rule."
+  },
+  {
+    "id":"mod-screen","chapter":49,"title":"Screening whole groups by modular arithmetic",
+    "report":"","guide":"",
+    "intro":"Keep the parity word of a starting residue and vary its higher bits. Decide when the low bits suffice and when a second lookup is necessary."
+  },
+  {
+    "id":"count-dates","chapter":50,"title":"Counting first drops beyond one period",
+    "report":"","guide":"",
+    "intro":"Beyond the number of input bits, full periods give the wrong counts. Group the words by their intermediate odd counts and determine whether the sum of their addresses lies in our interval."
+  },
+  {
+    "id":"stream-search","chapter":51,"title":"How much work does a verification need?",
+    "report":"","guide":"",
+    "intro":"How can we check a proposed deadline without first storing an enormous list? Separate counting from reporting. Use a computable threshold to correct the count and an explicit analytic hypothesis only for the bound on the output."
+  },
+  {
+    "id":"digits","chapter":52,"title":"How often must a particular bit be set?",
+    "report":"","guide":"",
+    "intro":"Observe one fixed binary digit of each input to the exact shortcut. When this digit is zero, its lower neighbors have a deterministic next state. Use a score for these states to count the interruptions needed to avoid a loss of height."
+  },
+  {
+    "id":"bit-readings","chapter":53,"title":"What can one binary digit reveal?",
+    "report":"","guide":"",
+    "intro":"Fix a column in the binary expansion of each exact iterate. Short prescriptions, infinite readings and the visit theorem for column 63 have different quantifiers."
+  },
+  {
+    "id":"score-path","chapter":54,"title":"How much can the added ones change a path?",
+    "report":"","guide":"",
+    "intro":"The exact trajectory follows a parity word. We bound the error of keeping only its multiplier, then apply the bound to records and to rival starts."
+  },
+  {
+    "id":"all-bits","chapter":55,"title":"From the error before one to every binary digit",
+    "report":"","guide":"",
+    "intro":"The ratio of the true endpoint to its prediction from the odd count is below $e$ on every segment of distinct inputs greater than 1. Use this before each overflow at every width. On the exact map the OR of the values through time $n\\ge x$ is a row of ones through the leading bit of the maximum."
+  },
+  {
+    "id":"many-preimages","chapter":56,"title":"Testing many paths to the same destination",
+    "report":"","guide":"",
+    "intro":"One can still prove convergence for a start that has yet to drop if a smaller start can reach the same point. The best additive score for up to $j$ odd steps on the other path only needs the final residue modulo $3^j$. On the machine its trajectory must fit as well."
+  },
+  {
+    "id":"machine-criterion","chapter":57,"title":"Can two bits decide unsigned termination?",
+    "report":"","guide":"",
+    "intro":"Finite path lifting gives the converse to the odd-count estimate, including the sharp constant. A least failure would violate it on exact paths of every prescribed length."
+  },
+  {
+    "id":"quiet-height","chapter":58,"title":"How high can an orbit go while one bit stays clear?",
+    "report":"","guide":"",
+    "intro":"Keep one bit clear on a segment including its endpoint. The gains on such segments determine whether a machine cycle can overflow. A separate first-drop test accounts for cycles without overflow as well."
+  },
+  {
+    "id":"leading-bits","chapter":59,"title":"Fourteen values cover twelve leading positions",
+    "report":"","guide":"",
+    "intro":"Observe a short window of exact iterates. Measure binary positions from the top of the largest value in that window. Discarding low digits gives a finite test for all starting sizes."
+  },
+  {
+    "id":"two-missing","chapter":60,"title":"Two missing bits and a threshold for growth",
+    "report":"","guide":"",
+    "intro":"Two digits that stay clear can limit growth on the exact path. The first possible exception has separation twelve. The proof also gives a local check just before a 64-bit overflow."
+  },
+  {
+    "id":"widths","chapter":61,"title":"Which word widths admit a given loop?",
+    "report":"","guide":"",
+    "intro":"A repeating parity pattern determines a rational cycle. Look at one binary column over that cycle to decide which unsigned machines admit the pattern."
+  },
+  {
+    "id":"five","chapter":62,"title":"How many of the low 64 bits can stay zero?",
+    "report":"","guide":"",
+    "intro":"Long exact climbs and hypothetical machine cycles have different digit constraints. The sharp example in this chapter concerns the ordinary shortcut."
+  },
+  {
+    "id":"twelve","chapter":63,"title":"Which bits can stay zero as the gain grows?",
+    "report":"","guide":"",
+    "intro":"For arbitrarily large exact gains, test simultaneous zeros by one expanding word at several machine widths."
   }
 ]

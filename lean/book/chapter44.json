@@ -1,0 +1,51 @@
+{
+  "chapter": 44,
+  "title": "How a first drop certifies an all-time record",
+  "subtitle": "Convergence through 2³², the latest first drop and the five ways to minimize the start for one peak",
+  "modules": [
+    {
+      "path": "Collatz/DropClock.lean",
+      "title": "What a first drop buys us"
+    },
+    {
+      "path": "PrefixScan.lean",
+      "title": "The compiled checker"
+    },
+    {
+      "path": "Collatz/DropBlocks.lean",
+      "title": "Every height inside a jump"
+    },
+    {
+      "path": "Collatz/DropTree.lean",
+      "title": "The proof for binary progressions"
+    },
+    {
+      "path": "Collatz/DropPeak.lean",
+      "title": "All future times"
+    },
+    {
+      "path": "Collatz/DropWitness.lean",
+      "title": "Two witnesses and a common path"
+    },
+    {
+      "path": "Collatz/DropInverse.lean",
+      "title": "The inverse problem over all starts"
+    },
+    {
+      "path": "Collatz/DropTable.lean",
+      "title": "One peak and five deadlines"
+    },
+    {
+      "path": "Collatz/DropOrdinary.lean",
+      "title": "On the ordinary clock"
+    },
+    {
+      "path": "Collatz/DropNative.lean",
+      "title": "A certificate through 2³²"
+    }
+  ],
+  "expected_exercises": [
+    "44.1",
+    "44.2"
+  ]
+}

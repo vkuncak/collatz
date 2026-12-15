@@ -1,0 +1,33 @@
+import CollatzAnalysis.WrapSeparation
+
+#print axioms CollatzAnalysis.Machine.tally_next
+#print axioms CollatzAnalysis.Machine.tally_zero
+#print axioms CollatzAnalysis.Machine.tally_eq
+#print axioms CollatzAnalysis.Machine.card_tags
+#print axioms CollatzAnalysis.Machine.count32
+#print axioms CollatzAnalysis.Machine.tag_mod
+#print axioms CollatzAnalysis.Machine.wt_nonneg
+#print axioms CollatzAnalysis.Machine.interval
+#print axioms CollatzAnalysis.Machine.block
+#print axioms CollatzAnalysis.Machine.harmonic
+#print axioms CollatzAnalysis.Machine.code_inj
+#print axioms CollatzAnalysis.Machine.fits
+#print axioms CollatzAnalysis.Machine.price
+#print axioms CollatzAnalysis.Machine.capacity
+#print axioms CollatzAnalysis.Machine.pack_aux
+#print axioms CollatzAnalysis.Machine.pack
+#print axioms CollatzAnalysis.Machine.Lap.above
+#print axioms CollatzAnalysis.Machine.Lap.band
+#print axioms CollatzAnalysis.Machine.shift
+#print axioms CollatzAnalysis.Machine.one_weight
+#print axioms CollatzAnalysis.Machine.all_weight
+#print axioms CollatzAnalysis.Machine.small_weight
+#print axioms CollatzAnalysis.Machine.light_weight
+#print axioms CollatzAnalysis.Machine.reciprocal
+#print axioms CollatzAnalysis.Machine.one_log
+#print axioms CollatzAnalysis.Machine.across
+#print axioms CollatzAnalysis.Machine.corrected
+#print axioms CollatzAnalysis.Machine.factor
+#print axioms CollatzAnalysis.Machine.dichotomy
+#print axioms CollatzAnalysis.Machine.least_simple
+#print axioms CollatzAnalysis.Machine.separated

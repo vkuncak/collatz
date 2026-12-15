@@ -1,0 +1,54 @@
+{
+  "chapter": 51,
+  "title": "How much work does a verification need?",
+  "subtitle": "A stream of candidates, exact counts at longer times and the role of an analytic bound",
+  "modules": [
+    {
+      "path": "Collatz/ScreenCover.lean",
+      "title": "Two tests for a long deadline"
+    },
+    {
+      "path": "Collatz/ReplayList.lean",
+      "title": "Checking a proposed list"
+    },
+    {
+      "path": "Collatz/HalfInput.lean",
+      "title": "The role of the number of exceptions"
+    },
+    {
+      "path": "Collatz/ExactWindow.lean",
+      "title": "How to repair a strict parity test"
+    },
+    {
+      "path": "Collatz/SmallCorrection.lean",
+      "title": "A computable limit for the correction"
+    },
+    {
+      "path": "Collatz/PieceCost.lean",
+      "title": "A budget for a word"
+    },
+    {
+      "path": "Collatz/CostCuts.lean",
+      "title": "Making the four pieces"
+    },
+    {
+      "path": "Collatz/CostPool.lean",
+      "title": "Fibonacci numbers bound the lists"
+    },
+    {
+      "path": "Collatz/WindowSpace.lean",
+      "title": "Memory for one prefix"
+    },
+    {
+      "path": "Collatz/OuterPiece.lean",
+      "title": "An optional leading word"
+    },
+    {
+      "path": "Collatz/MeetOutput.lean",
+      "title": "Getting the start and the state"
+    }
+  ],
+  "expected_exercises": [
+    "51.1"
+  ]
+}

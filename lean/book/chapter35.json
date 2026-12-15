@@ -1,0 +1,26 @@
+{
+  "chapter": 35,
+  "title": "Agreement or many reversals",
+  "subtitle": "A difference of starting rows forces a lead in time in the same escaping component",
+  "modules": [
+    {
+      "path": "Collatz/CloseLead.lean",
+      "title": "The time saved by a competing row"
+    },
+    {
+      "path": "Collatz/PairedRows.lean",
+      "title": "Opposite orders at a common height"
+    },
+    {
+      "path": "Collatz/SlidingEdge.lean",
+      "title": "Move the cutoff, keep the component"
+    },
+    {
+      "path": "Collatz/SharedDates.lean",
+      "title": "Different deadlines at one target"
+    }
+  ],
+  "expected_exercises": [
+    "35.1"
+  ]
+}

@@ -28,12 +28,276 @@ to stabilize at a positive value. For example, the words $1^t$ have least
 representatives $2^t-1$. These approach $-1$ in the 2-adic sense.
 No positive integer realizes the infinite string of ones.
 
+The [pair test for the 64-bit peak](results.html#r-residue-pairs)
+is a finite application of this coding. Shifting the start
+by one makes a word with very few **even** inputs especially
+simple. Each of two falls contributes one power of $2/3$,
+with a factor of two on the second, modulo $2^s$. The
+additional step is to [compare dates of possible rivals](results.html#r-fall-lag)
+so that a test at $s=71$ settles a deadline of 73.
+
 There are two different maps here. The parity code sends $x$ to the
 bits of its trajectory. Applying $T$ deletes the first bit.
 [Bernstein and Lagarias, Theorem 3.1](cite:bernstein1996) study what
 happens when we instead **iterate the inverse coding permutation**
 modulo $2^n$. Their theorem about cycles doubling in length concerns
 that permutation. Its doubling conclusion cannot be applied directly to a cycle of $T$.
+
+## What happens if the numerator overflows? {#machine}
+
+[Chapter 1A](Chapter01A.html) studies unsigned $w$-bit
+arithmetic (`Wrap.step`). Its first division puts the state
+below $L=2^{w-1}$, where the rule is $x\mapsto T(x)\bmod L$
+using the least **nonnegative** remainder. In the
+[modulo $2^k$ version](results.html#r-wrap-reduced)
+(`Wrap.reduced`) we keep $k=w-1$ bits **after**
+performing the exact shortcut. The input representative
+matters because division by two cannot be inverted
+modulo $2^k$. The [finite agreement test](results.html#r-wrap-board)
+uses the same maximum $M$ as Chapter 1.
+
+* [Bannis](cite:bannis2019bits) asked this question in 2019
+  with the odd operation and its halving written separately.
+  She reported cycles at 9 and 11 bits. The odd result is even
+  after reduction, so combining the steps preserves these
+  nontrivial cycles. [Sigrist's A323424](cite:sigrist2019cycles)
+  also counts cycles for the separate-step convention across
+  general moduli, including the cycles at 0 and 1 when present.
+* [Pirson](cite:pirson2019bits) gives the odd starts reaching
+  zero for 8, 16, 24 and 32 bits. The
+  [program documentation](cite:pirson2016program) and our
+  32-bit list agree. The [source](https://bitbucket.org/OPiMedia/severalgos/src/709487efa915622d52b8f3d88556887de968cbfb/3np1_mod_problem/Cpp/lib_3np1_mod/lib_3np1_mod.cpp)
+  includes a 64-bit routine. A first return to its starting
+  odd number can leave the search before a repeat is detected.
+  The Lean proof checks a **strict** drop (`Wrap.descent32`).
+* [Kannan and Ganesa Moorthy](cite:kannan2016modulo) use
+  $1,\ldots,m$ and study short parity patterns giving returns
+  (Theorems 2.15 and 3.9). For $m=L$ their transitions agree
+  with ours up to the first zero remainder, which they represent
+  by $m$. This distinction matters for exits.
+* [Laarhoven and de Weger, Theorem 2.1](cite:laarhovendew2013)
+  identify the graph on residues modulo $2^w$ with a binary
+  de Bruijn graph. [Karras and de Weger, Definition 2](cite:karras2026graphs)
+  use the same convention for general moduli. A transition
+  is allowed if **some** representative takes it. At a power
+  of two the two successors differ by $L$. Keeping just the
+  lower-half vertices selects the unsigned loop after its first
+  step. This also connects the problem to the graph criteria
+  of [Monks et al., §6](cite:Monks2012).
+
+The [results for unsigned words](results.html#chapter-1A)
+separate a complete 32-bit test, an infinite family of widths
+with cycles and a search by **period** at 64 bits. We did not
+find a published classification of all 64-bit starts for
+this rule.
+
+### How is overflow handled?
+
+[Ito and Nakano](cite:itonakano2009) send overflows
+back to the host to repeat the computation with
+unlimited precision. [Georgoulopoulos, §§IV and VI](cite:georgoulopoulos2026)
+uses extra guard bits and flags overflow in hardware.
+The reported exhaustive datapath test covers inputs
+below $2^{20}$. Boundary tests and assertions on every
+simulated step give additional checks at 64 bits. Our question concerns
+the trajectory obtained by **keeping** the low bits
+after an overflow.
+
+[Zhou and Zhou, §3.1](cite:zhou2026network) study
+saturation. Even the alternative called modular
+wrap-around in Appendix B.4, sensitivity 2, takes
+a remainder modulo $2^b-1$ **after** division.
+For instance on the odd 12-bit input 1365 that
+alternative gives 2048. Our numerator is 4096
+and the unsigned program exits at zero.
+
+Two other finite implementations address different questions.
+[Yamamoto, §2.2](cite:yamamoto2026bounded) studies a 64-bit
+control system. On inputs congruent to 3 modulo 4 its core
+takes the bitwise complement. Range preservation for that
+rule does not settle termination for the unsigned loop here.
+[Oishi, §6](cite:oishi2026ant) realizes the shortcut on a
+17-bit circuit for 200 rounds on inputs through 1023.
+Each final carry is checked to be zero. Keeping that
+carry as an extra observable is useful when testing an
+implementation against exact arithmetic.
+
+### From a machine back to an exact orbit
+
+If we remove every vertex with bit $b$ set from the exact
+graph modulo $2^{b+1}$, each remaining vertex has just one
+permitted successor. [Monks et al., Proposition 6.5](cite:Monks2012)
+use the fraction of odd steps on simple cycles to prove
+qualitative visit criteria. [Nashida, Lemma 2.4 and Theorem 4.1](cite:nashida2026finite)
+describes the lifting of residue paths and termination tests
+when expansion and branching are separated. In this graph
+there is no branching. A periodic sequence of residues has
+a rational 2-adic lift. It may have no positive integer lift.
+
+Our [bit 31 argument](Chapter52.html) keeps a **finite** bound
+on the excess of odd steps on every stretch. This controls
+the frequency of visits, even when the digit is occasionally
+set. It also gives a [bounded search](results.html#r-digit-first)
+for an exact trajectory and a separate
+[gap bound](results.html#r-wrap-digit) for the 64-bit machine.
+The 32-bit termination result alone would give no numerical
+value for the excess.
+
+At width 64, [the sign of the parity multiplier](results.html#r-wrap-sign)
+distinguishes a wrapped cycle from an exact cycle at **every**
+period. The estimate uses [reciprocal weights](results.html#r-wrap-reciprocal)
+on the same finite lap shifted by one and 32 steps.
+Compare the sparsity results of [Garcia and Tal](cite:garciatal1999)
+and [Said Duran](cite:said2026injective) for injective exact orbits.
+
+[Chapter 53](Chapter53.html) constructs the unique class of
+[starts that reproduce a finite trace](results.html#r-shadow-word).
+The general finite path lifting principle is already in
+[Nashida](cite:nashida2026finite). The construction can
+prescribe arbitrary readings of a single bit, generalizing
+ordinary [parity coding](cite:bernstein1996). Applying
+the sign test also gives [a deadline](results.html#r-digit-63)
+for **exact** starts above the 63rd place value, including
+the endpoint $2^{63}$. This application uses no unproved
+bound on the length of a cycle.
+
+For a concrete vertex deletion as in
+[Monks et al., §6.2](cite:Monks2012), keep just
+$[2^{61},2^{63})$ modulo $2^{64}$. Our
+[unsigned interval check](results.html#r-band-machine)
+finds a path with 95 vertices and proves there is
+no other path that long. This is where the computation
+enters. By [Nashida's finite lifting lemma](cite:nashida2026finite)
+the 94 transitions specify one class modulo $2^{158}$.
+We calculate that [exact class](results.html#r-band-class)
+for a run in **three fixed bits**. Requiring the
+whole value to stay in the interval gives a
+[shorter record of 82](results.html#r-band-exact).
+We found no earlier computation of these specific
+records. The finite path lifting principle itself
+is prior work.
+
+The direction of the comparison also matters.
+[Chapter 57](Chapter57.html) uses the same lifting
+principle to show that the best additive allowance
+for odd counts [agrees exactly](results.html#r-charge-transfer)
+on the lower-half graph and the exact orbits missing
+a specified bit. With a weight of 2 on odd steps and
+$-3$ on even steps, bounded score on those **exact**
+segments is [equivalent](results.html#r-charge-end)
+to all-input termination of the unsigned loop.
+At bit 31 a [184-bit exact start](results.html#r-charge-exact)
+attains the optimal allowance of 104.
+
+The [estimate per overflow](results.html#r-overflow-count)
+uses the [score estimate](results.html#r-score-arc) once
+between consecutive wraps. It implies a
+[bitwise OR constraint](results.html#r-wide-solid) on
+exact trajectories. No classification of the possible
+machine periods enters either result.
+[Chapter 55](Chapter55.html) now proves the
+[sign condition at every width](results.html#r-all-widths).
+Consequently the OR identity covers [all columns](results.html#r-allbits),
+including on a single lap of any positive exact cycle.
+
+[Chapter 58](Chapter58.html) uses the same finite
+lifting argument in a question about **height**.
+In [Nashida's terminology](cite:nashida2026finite)
+one can stop exact trajectories when bit $b$ appears.
+The only expanding components that remain are single
+cycles. A positive start can copy a long piece of such
+a cycle. The sign estimate identifies precisely which
+cycles expand. This gives both an [exact gain test](results.html#r-quiet-height)
+and a [uniform first-drop criterion](results.html#r-quiet-drop)
+for the unsigned program. The criterion needs no
+assumption about the convergence of a large exact
+interval.
+
+### How many leading positions must appear?
+
+[Chen, Theorems 1 and 3](cite:chen2013digits) represents
+iterates by local digit updates. The ternary automaton
+follows the shortcut. The binary automaton skips trailing
+zeros. [Galoppo, §3](cite:galoppo2026bits) studies the
+motion of the leading and trailing positions under
+$U(x)=3x+2^{v_2(x)}$ up to arrival at a power of two.
+The two indicator bits there move with the trailing bit.
+
+[Chapter 59](Chapter59.html) keeps the columns fixed
+across the entire window. We allow more than one
+successor to cover all possible carries from discarded
+digits. The resulting graph gives a
+[sharp bound on fourteen consecutive exact values](results.html#r-top-twelve).
+This uses a fixed number of rows for every input size.
+
+[Kiemes, §§3 and 7](cite:kiemes2025) follows the moving
+leading and trailing positions on an odd-step encoding.
+Here we ask about a **fixed** digit on the shortcut clock.
+We do not use the period estimate in that preprint.
+In its equations (26)–(28) the approximation of a power
+of two by $3^i$ would need a one-sided bound to justify
+the next inequality.
+
+### What if two columns are absent?
+
+[Chapter 60](Chapter60.html) makes two deletions in
+a modular graph in the sense of [Monks et al.](cite:Monks2012).
+Small residues can still lie on cycles. Requiring a
+large final residue instead makes the remaining path
+lengths tractable at short separations. A seven-step
+lap at width 38 and the finite lifting principle of
+[Nashida](cite:nashida2026finite) show that
+[twelve is the first separation](results.html#r-gap-twelve)
+allowing unbounded exact gain. At separation six
+the [waiting time](results.html#r-gap-six) grows with
+the digit position. The same computation checks
+[eleven bits before overflow](results.html#r-gap-overflow)
+at width 64.
+
+### Fix the parity word and vary the width
+
+[Lagarias, Theorem 2.1](cite:lagarias1990cycles)
+gives the rational orbit for a repeating word.
+[Nashida, Lemma 2.4](cite:nashida2026finite)
+links a periodic graph path to its rational point.
+In [Chapter 61](Chapter61.html) we check
+[one bit of every phase](results.html#r-width-test).
+Admission by the unsigned loop is
+[eventually periodic in the width](results.html#r-width-period).
+For $1111110$ we get
+[exactly two progressions](results.html#r-width-seven).
+For an expanding word, any two admitting widths
+[differ by at least twelve](results.html#r-width-distance).
+The same periodic point also gives
+[simultaneously missing digits](results.html#r-width-many)
+on growing paths for ordinary $T$.
+
+[Chapter 62](Chapter62.html) combines this with
+the small-width graphs. When a low bit stays clear,
+its readings can determine dozens more digits of
+the same exact start. [Five sample traces](results.html#r-five-search)
+and a check of 65,535 states suffice to
+[classify the five omissions](results.html#r-five-max)
+possible in the low 64 bits during very large growth.
+On a machine lap [projection to an absent bit](results.html#r-lap-times)
+preserves overflow and every return time. A 64-bit
+lap with overflow therefore has to show
+[at least 60 positions](results.html#r-lap-sixty).
+
+### Can several positions stay clear through arbitrarily large gains?
+
+The same rational orbit can meet the lower-half condition
+at several widths. [Chapter 63](Chapter63.html) turns
+the lifting and periodicity arguments above into a
+[finite test at the smallest width](results.html#r-twelve-mask).
+For the necessity direction, stopping at the first
+sufficiently high value forces an expanding lap. The
+proof needs no convergence interval. A separate
+[finite graph calculation](results.html#r-twelve-rigid)
+classifies equality at separation twelve and leads
+to a [sharp count for every number of positions](results.html#r-twelve-rank).
+We have not located these particular statements
+in the papers above.
 
 ## Which maximum are we trying to improve? {#growth}
 
@@ -141,6 +405,8 @@ through $2^{d+1}-1$. For late deadlines we prove that the list
 is exactly the set where [the modified map](results.html#r-record-tree)
 changes its rule. One [native verification](results.html#r-maximum-64)
 finds the largest value through step 73 for 64-bit starts.
+A [second proof](results.html#r-plateau64) uses kernel reduction
+and identifies every table size with this same record.
 A convergence check of an initial interval, such as Bařina's,
 has a different stopping rule and a different output.
 
@@ -170,8 +436,36 @@ on terminating trajectories also follows by summing the
 inverse potential in a [binary count](statements.html#note-N102)
 on the shortcut clock. Combined with the reported delay record,
 it gives [a residue below four thirds](statements.html#note-N101).
-This threshold also occurs in his Theorem 4.3. The stronger
+This threshold also occurs in his Theorem 4.3.
+His Theorem 6.5 and Table 1 give separate estimates on
+distinct odd Syracuse inputs above six floors from
+$2^{60}$ through $2^{71}$. In particular his table
+gives a factor at most $1.05693302$ above $2^{64}$.
+We do not use the numerical table in the Lean proof. The stronger
 claim that the largest residue occurs at 993 remains open here.
+
+[Chapter 54](Chapter54.html) uses the same idea of paying
+for blocks from an inverse potential. The exceptional words
+are now counted by the score $5h-3t$ on their prefixes.
+A [single recursion](results.html#r-score-tree) bounds the
+cost at all later depths. On exact paths of distinct inputs
+the [resulting estimates](results.html#r-score-arc) start
+at $2^{32}$. The factor $4/3$ in this calculation applies
+above $2^{63}$ and makes no assertion about the remaining
+path below that floor. It gives a
+[comparison of records and fall counts](results.html#r-score-clocks)
+for the entire band of 64-bit starts at every time.
+
+[The whole-path bound](results.html#r-global-correction)
+in Chapter 55 revisits the finite part in Corollary 7.1
+of [Nadir](cite:nadir2026). For a simple path before 1
+it gives $R_t<e$. The proof combines a restriction modulo
+three on the high path, a first-drop deadline through
+$2^{32}$ and a rounded reciprocal sum through $2^{20}$.
+The last two are compiled Lean checks on exact arithmetic.
+[The rounded maximum](results.html#r-residue-payment)
+at 993 is a finite check of a different quantity from
+the exact product in Roosendaal's conjecture.
 
 Our [ordering theorem](results.html#r-terminal-order) takes the
 four-thirds bound as a premise. It recovers the longest stopping
@@ -234,6 +528,38 @@ orbits. The [construction in the note](note:06-chang) realizes any
 finite sequence of the two labels as the entire sample before
 termination, even with the sampled inputs in $S$.
 
+### How many starts still need work at a specified time?
+
+The full-period word count has exponential rate
+$H_2(\log_3 2)\simeq0.9499555$, where $H_2$ is binary
+entropy. [Nashida, Theorems 1.1 and 1.2](cite:nashida2026)
+improves this exponent in part of the range in which
+the parity word is longer than the input. The
+[Lean development](https://github.com/harappa/collatz-terras-bound-improvement)
+uses an explicit logarithm hypothesis of Bugeaud.
+Compare Lemma 17.1 on the possible disagreement between
+coefficient and actual stopping times with our
+[exact count and computable correction](results.html#r-corrected-ranks).
+
+For $N=2^k$, [Weaver and Wren](cite:ww110) report an
+exponent saving of $1/251$ for failure to halve at
+$k+\lfloor k/10\rfloor$ steps. [Jha, Theorem 1](cite:jha2026long)
+reports $O(N^{0.9288})$ and $O(N^{0.9229})$ on any
+interval of length $N$ at $\lfloor1.5k\rfloor$ and
+$\lfloor1.91k\rfloor$ respectively. We regenerated the
+four numerical certificates in Jha's supplement and
+reproduced the checks. The analytic bounds enter our
+[Lean implication](results.html#r-output-cover) as explicit
+hypotheses. Their constants are ineffective.
+
+Jha's Theorem 8 also bounds the number of different
+pairs of state and odd count after $16k$ steps by
+$O(N^{0.923})$. This is relevant to following common
+futures. For [Chapter 51](Chapter51.html), the number of
+**inputs** is what controls the cost of writing the list.
+The modular block sums also occur in Jha's §2. Here we
+order the sums and look for matches in a moving interval.
+
 ## Which steps certify an interval of convergence? {#computation}
 
 [Roosendaal](cite:roosendaalTech) and [Bařina](cite:barina2025)
@@ -249,10 +575,61 @@ and the author's [correction](https://github.com/vigleik0/collatz/commit/414cf39
 A separate equality for pairs of ternary digits in Lemma 3.1 fails at
 [the integer 27](statements.html#note-N14). The induction itself remains valid.
 
-Our [Lean certificate](results.html#r-verify) reaches $2^{22}$
-inclusively. Rechecking one finite Boolean computation quickly
-with `native_decide` helps with execution cost. The number of
-residual cases still matters. The [two-path sieve](results.html#r-merge)
+[Georgoulopoulos, Algorithm 1 and §V](cite:georgoulopoulos2026)
+compares two different savings for an exact first-drop
+sieve. With depth eight, about 85% of the odd starts
+are skipped in the reported samples, but those starts
+cost only about half the steps. The relevant statistic
+is the **sum of the first-drop times** in the surviving
+tail. A table of depth $K$ costs $2^K$ bits just for the
+skip decisions. Compare our [two levels of tables](results.html#r-modular-batch).
+
+Our [kernel calculation](results.html#r-verify) reaches $2^{22}$.
+A [second Lean proof](results.html#r-drop32) reaches $2^{32}$
+inclusively with one compiled check. The latter also proves the
+latest first drop and the all-time peak on both clocks. Compare
+[Roosendaal’s glide record 22](cite:roosendaalGlide),
+729 ordinary steps at $2\,788\,008\,987$, and
+[path record 44](cite:roosendaalPath) at $1\,410\,123\,943$.
+[Kontorovich and Lagarias, Table 3](cite:arxiv0910.1944)
+give the same shortcut peak against that smaller start.
+The first arrival allowed by the larger starting interval takes
+189 steps, eight fewer. The [five-way comparison](results.html#r-five-drop-rows)
+gives the least start and best multiplier for this peak at every
+deadline from 189 on.
+
+[Chapter 49](Chapter49.html) uses Angeltveit's ordering of
+a bit vector by multiples of $3^h$. It proves the exact
+[cyclic test and a two-level factorization](results.html#r-modular-batch)
+for first drops. Each undecided position points to a smaller
+cyclic table indexed by the new odd count. Chapter 49 leaves out
+internal path mergers. The [possible dates](results.html#r-possible-dates)
+clarify exactly what is lost by ignoring the higher bits.
+
+[Chapter 56](Chapter56.html) restores internal mergers.
+[Angeltveit, §2.3 and Definition 4.3](cite:angeltveit2026)
+includes a test for one odd predecessor and discusses
+higher powers of three. Here the [ternary table](results.html#r-rival-table)
+maximizes over all arrangements of up to $j$ odd steps.
+Allowing at most as many odd steps as have occurred since
+the cut gives [a binary test](results.html#r-rival-rotation)
+without carrying in a ternary digit. An [example](results.html#r-rival-eight)
+separates seven from eight odd steps on an infinite class.
+For the [64-bit machine](results.html#r-machine-rival) one
+must check that the competing route fits.
+
+What if we want an exact **count** on a short part of a
+period? The classical parity bijection gives a modular
+address for each word. [Schroeppel and Shamir](cite:ss1981)
+generate sums from four short lists using much less storage
+than the lists of all pair sums. [Chapter 50](Chapter50.html)
+combines these ideas with a restriction on the intermediate
+odd counts and [two rank queries](results.html#r-drop-ranks).
+The separate C++ computation uses high bits to process
+the sums in small batches. It counts first drops at times
+65 to 73 for 64-bit starts.
+
+For convergence alone we have more ways to save work. The [two-path sieve](results.html#r-merge)
 uses meetings with smaller starts even when the two paths take
 different numbers of steps. Bařina’s larger bound is an external
 input wherever a written argument invokes it. Compare
@@ -313,6 +690,26 @@ is $o(2^{-h})$. This improves the upper bound
 $C(h+2)^K(3/4)^h$ of [167, Proposition 6](cite:weaver2026ballot).
 Both bounds concern the difference of the two families.
 
+[Chapter 32](Chapter32.html) strengthens the asymptotic
+conclusion to [summability](results.html#r-odd-total)
+after multiplication by $2^h$. The key is to count
+the possible depths as well as the possible starts
+at fixed $e$. Both bounds are proved inside Lean.
+With the separate two-logarithm hypothesis from
+[Rhin](cite:rhin1987), a [polynomial threshold in $e$](results.html#r-slow-visitors)
+suffices for strictness. Compare the exponential
+threshold in [167, Proposition 5](cite:weaver2026ballot).
+
+[Chapter 33](Chapter33.html) addresses the pointwise
+question left open in [167](cite:weaver2026ballot).
+The check there through depth twelve tests the trajectory
+conventions. Here a [comparison of visitors](results.html#r-agree-clocks)
+excludes a difference between the strict and eventual
+families for [every valuation word through depth 646](results.html#r-no-646)
+and at arbitrary depth with at most 341 extra divisions.
+The numerical result uses one native Lean check. Equality
+at every depth remains open.
+
 **Fair bits [NoLean].** [178, Theorem 1](cite:weaver2026meeting)
 gives a sharp order for the density avoiding every smaller
 visitor through a given time. This is a lower bound for
@@ -331,6 +728,32 @@ At probability $9/10$ this answers a question about
 [the sum of squares](results.html#r-winning-squares) over an
 entire column.
 
+The [rank argument](results.html#r-mechanical-rank) in
+[Chapter 30](Chapter30.html) is the elementary upper bound
+on factor complexity from the theory of mechanical words.
+See [Morse and Hedlund](cite:morsehedlund1940) and
+[Lothaire, Chapter 2](cite:lothaire2002sturmian).
+[Weaver 84](cite:rstationmechanical2026) treats exact
+mechanical agreement, including the case of repeated states.
+[Weaver 173](cite:rstationcomplexity2026) forces descent
+from low local complexity. For the inverse problem the
+first visit already rules out repeated states. We allow
+mistakes in the mechanical pattern and [count their
+locations](results.html#r-edit-weight). This gives a
+[strict gap](results.html#r-table-gap) on every polynomial
+table without assuming either manuscript.
+
+[Chapter 31](Chapter31.html) uses [Hoeffding’s inequalities](cite:hoeffding1963)
+for independent bits and sampling without replacement.
+The [infinite construction](results.html#r-bounded-winners)
+[NoLean] uses the finite asymmetric Lovász local lemma
+as stated by [Moser and Tardos, Theorem 1.1](cite:mosertardos2010),
+followed by compactness. Which bits a comparison must
+inspect matters. The [block comparison](results.html#r-agreed-block)
+can skip long intervals even though the corresponding
+event spans them. The proof uses only existence from
+the local lemma. It gives no efficient sampling algorithm.
+
 The [first-meeting estimate](results.html#r-first-meet-exp)
 uses aligned clocks and the prediction of agreement as in
 [187](cite:weaver2026saved). It fixes both remaining rise
@@ -340,6 +763,16 @@ single [decreasing weight](results.html#r-pair-barrier).
 The resulting exponential estimate is uniform in those three
 integers. [Leen](cite:leen2026synchronization) studies
 synchronization at equal counts.
+
+[Chapter 28](Chapter28.html) uses the same alignment idea
+from [187](cite:weaver2026saved) for a prescribed word.
+A shortest rival has [less than a factor of $3/2$](results.html#r-short-window)
+to spare. For the rule maximizing the additions this
+leaves [only one extra rise](results.html#r-one-more-rise)
+at the alignment point. A [two-integer test](results.html#r-clear-cuts)
+checks [all deadlines through 8,192](results.html#r-worst-range)
+using native evaluation. This application needs an
+actual winner at each length.
 
 At $p=\log_3 2$ the score is a centered random walk.
 For classical questions about walks conditioned to stay positive
@@ -433,8 +866,104 @@ takes [Rhin's estimate](cite:rhin1987) as an explicit
 hypothesis. The growing counts and allowance laws of
 207 remain outside this formalization.
 
+[Chapter 34](Chapter34.html) varies the interval of
+starting values in a **single** escaping component.
+The representative minimizing corrected height in
+[207](cite:weaver2026deadline) works against all rivals
+without a time restriction on the multiplier comparison.
+The [many representatives](results.html#r-geometric-rows)
+here need only win at their own deadlines. A single
+component would require [at least five in each sufficiently
+late block of three bit lengths](results.html#r-five-winners).
+Their paths must meet, potentially at different times.
+The proof combines the first-arrival table, persistence
+of a loss and the relative correction estimate.
+
+[Chapter 35](Chapter35.html) turns the comparison around.
+A reversal involving two close sources requires a
+[large difference of arrival times](results.html#r-lead-gap).
+The comparison of powers needs to cover only that difference.
+The [result at arbitrarily large scales](results.html#r-large-leads)
+uses the good lengths proved for the earlier record
+problem. An estimate from [Rhin](cite:rhin1987) is
+the explicit hypothesis of the [version at every scale](results.html#r-rhin-leads).
+
+[Chapter 36](Chapter36.html) keeps the ordinary positive
+start fixed throughout. In contrast to the lifted
+competition of [207](cite:weaver2026deadline), the event
+counted here is equality of an integer estimate with the
+least source. [The two parity patterns](results.html#r-exact-shape)
+follow from the familiar affine recursion. The
+[period comparison](results.html#r-exact-spacing) uses
+[Marshall's estimate](sources.html#gelfond-credit) with
+the kernel prefix through $2^{20}$. Together they give
+[a prescribed window length](results.html#r-exact-window)
+for a convergence criterion covering both escape and cycles.
+
+[Chapter 37](Chapter37.html) uses the finite comparison
+on each fixed input. In [207](cite:weaver2026deadline) the
+component representative meets rivals without a time limit.
+Here we follow [all maximizers by the moving deadline](results.html#r-ready-winners).
+This gives [eventual periodicity](results.html#r-periodic-errors)
+for the error at every start. Allowing a different input at
+each date in [the lower bound](Chapter31.html) [NoLean]
+changes the conclusion.
+
+[Chapter 38](Chapter38.html) varies the amount of time
+allowed after a discovery in a fixed table. The [allowances
+in 207](cite:weaver2026deadline) concern competing visits.
+A visit supplies a prediction only when its height divided
+by its multiplier is below the cutoff. This extra condition
+gives [a fixed delay or no eventual prediction](results.html#r-delay-law)
+per escaping component and [two exact rates](results.html#r-miss-rates).
+The difference already matters for [two small tables](results.html#r-two-tables)
+whose actual trajectories are bounded.
+
+[Chapter 39](Chapter39.html) returns to the unrestricted
+component representative of [207](cite:weaver2026deadline)
+and the minimum charge comparison of [Alhawarat and
+Schimmelpfennig](cite:alhawaratSchimmelpfennig2026costs).
+Rounding the charge on a common tail gives [the second
+of two cutoffs](results.html#r-component-interval).
+It decides when predicted heights in that component
+would be unbounded. Enlarging the table instead of
+waiting longer gives a [finite test for future heights](results.html#r-peak-certificate)
+via the [earlier volume bound](results.html#r-volume-height).
+
+For a [partial block of rows](results.html#r-partial-peak)
+we can compute the maximum and its exact inverse.
+In contrast, covering **every** discovery by its first
+date requires [an allowance in rows](results.html#r-extra-rows).
+The parity blocks of [Terras](cite:terras1976) help explain
+why $2^n$ is a [period of this cost](results.html#r-cutoff-period).
+The competition in [207](cite:weaver2026deadline) concerns
+a single target. Here the boundary moves. At the first
+horizon where arbitrarily large tables exceed a given
+allowance, even its [yes or no test](results.html#r-allowance-period)
+requires the whole binary period.
+
+The [run test](results.html#r-peak-run) changes both the
+question and the counting variable. One high endpoint
+characterizes a sequence of missed records when the
+table stops at that row. [Inselmann](cite:Inselmann2024)
+studies typical starting values. Counting cutoffs at which
+the inverse estimate misses this run gives density zero.
+Counting bit lengths with **some** such cutoff gives
+[density one](results.html#r-run-density). The second count
+uses the supply of [one-fall starts](results.html#r-near)
+near the top of the band. It gives no estimate of how
+often an individual trajectory escapes.
+
+With zero extra rows the [full period](results.html#r-every-period)
+is required at **every** horizon from five onward.
+For a cutoff divisible by $2^{n-3}$, the parity comparison
+reduces the last three steps to eight cases. A [shorter
+witness](results.html#r-three-steps) can rescue a target
+missed by its own path. After this comparison only one
+possible exception remains.
+
 The [discovery limit](results.html#r-discovery-mean) links
-this law to new heights. Weighting by the power $s$ induces
+the multiplier comparison to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of
 [Kontorovich and Lagarias](cite:arxiv0910.1944) and the use
 of mixing by [Tao](cite:tao2022). Our finite average weights
@@ -827,7 +1356,14 @@ separate logarithm assumption from the period proofs.
 
 Using our own [interval verification](results.html#r-local-periods)
 through $2^{22}$, Lean proves 17 visits using the standard axioms
-and 23 with one `native_decide` check. At minimum $2^{71}$ we
+and 23 with one `native_decide` check. With the
+[compiled interval proof](results.html#r-drop32) through
+$2^{32}$ we obtain **33 visits** without further tree checks,
+as well as [125,743 shortcut steps](results.html#r-step-counts).
+These counts concern closed paths. They do not bound the
+number of steps until a general trajectory reaches 1.
+
+At minimum $2^{71}$ we
 obtain 90, or 96 with 810 specified tree checks. A different
 [table for 98](statements.html#note-N87) uses a smaller coefficient
 for climbs many visits apart. **External inputs [NoLean].**
@@ -860,11 +1396,42 @@ pair of neighboring fractions, [Gurwell, Corollary 4.2](cite:gurwell2026)
 requires a counterexample to take at least 10,439,860,591 steps.
 Our [bounded searches](results.html#r-first-coefficient) recover
 that time threshold in Lean with the small-start result explicit.
+[Chapter 48](Chapter48.html) supplies a smaller range internally.
+The first test is exact through 447 for every start at least two
+by kernel checks, and through 125,742 using the compiled
+interval. The [optimality and failure examples](results.html#r-sharp-counter)
+concern two fixed integer increments. The exact multiplier
+continues to work on those examples. Compare the shorter score
+in [Angeltveit, §4](cite:angeltveit2026).
 Gurwell's Theorem 6.4 also gives a sharper starting-size
 threshold for the next range by summing a rotation sequence.
 We use a different hypothesis, a floor at the outputs of falls,
 to [order all pairs](results.html#r-word-order) in a block and
 compute [band records with a counter](results.html#r-integer-score).
+
+[Chapter 27](Chapter27.html) uses a consequence of agreement
+at the first drop. A shortest visit from the least start
+would contradict an earlier return to or below that start.
+Hence every prefix of this visit must keep its multiplier
+at least one when the two first times agree. The [last rise
+rule](results.html#r-last-rise) optimizes the normalized
+additions under this constraint with a fixed deadline and
+variable rise count. This gives an [inverse error bound](results.html#r-error-range)
+in the same time range, with the input from
+[Rozier and Terracol](cite:rozierterracol2026) explicit.
+For [the exact maximum at time 51](results.html#r-worst-51)
+Lean checks the small starts directly. Turning an upper
+bound into an attained value requires winning the comparison
+at the endpoint as well.
+
+The [rotation in Chapter 29](results.html#r-turn-mean)
+is related to [Gurwell's sum](cite:gurwell2026) and
+the [cycle estimate](results.html#r-lap-length).
+A phase depending on the best rival now keeps every
+suffix weight at most one. This removes the return
+hypothesis for [the asymptotic error bound](results.html#r-error-slope).
+It also gives [a converse](results.html#r-error-shape)
+in terms of cumulative rise counts.
 
 Two further December manuscripts illustrate other parameters.
 [Hikawa](cite:hikawa2026) groups candidate words by their number
@@ -898,6 +1465,18 @@ A label that never increases and strictly drops on selected steps
 proves that those steps occur only finitely often. To repeat this
 argument after removing them, we must still account for every path
 connecting the remaining steps.
+
+[Nashida, Theorem 4.1](cite:nashida2026finite) combines a
+finite ordering of components with a height estimate in
+contracting components and a 2-adic valuation on an isolated
+expanding cycle. The [companion preprint, Theorem 8.2](cite:nashida2026matrix)
+reports seven Lean proofs of weaker alternatives for the
+modulo-eight questions. For example, any nonconverging
+shortcut trajectory must hit $7\bmod8$ or $4089\bmod4096$.
+Theorem 7.1 there concerns sums over fixed binary windows
+with valuation terms for a particular truncated system.
+Its obstruction requires a uniform strict decrease at
+large inputs. The map and the form of the rank both matter.
 
 Our [window example](results.html#r-profile)
 compares actual shortcut states. Two ends of a growing path have the
@@ -952,6 +1531,12 @@ holomorphic extensions. These maps agree with the shortcut at integer
 inputs. They can have very different behaviour away from the integers.
 The guide’s [H1](statements.html#guide-H1) and [H2](statements.html#guide-H2)
 compare the derivatives and the basin formulations.
+
+The factorization of the trigonometric extension also
+appears on the integers in [Chapter 29](Chapter29.html).
+In the coordinate $4x+1$ each step [adds one before
+multiplying](results.html#r-quarter-step). Its use here
+only requires integer orbits.
 
 Try the [complex explorer](../../complex-explorer/index.html).
 Select **Basin boundary**, then switch between $F$ and $G$ without

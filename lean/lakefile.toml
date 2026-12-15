@@ -3,4 +3,28 @@ version = "0.1.0"
 defaultTargets = ["Collatz"]
 
 [[lean_lib]]
+name = "PrefixScan"
+precompileModules = true
+
+[[lean_lib]]
+name = "WrapScan"
+precompileModules = true
+
+[[lean_lib]]
+name = "DigitScan"
+precompileModules = true
+
+[[lean_lib]]
+name = "ResidueScan"
+precompileModules = true
+
+[[lean_lib]]
+name = "BandScan"
+precompileModules = true
+
+[[lean_lib]]
+name = "BandExactScan"
+precompileModules = true
+
+[[lean_lib]]
 name = "Collatz"

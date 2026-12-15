@@ -1,0 +1,8 @@
+'Collatz.FallResidue.residue64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FallResidue.hit64' does not depend on any axioms
+'Collatz.FallResidue.top64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FallResidue.plateau64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FallResidue.maximum64_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FallResidue.first64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FallResidue.predict64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FallResidue.cutoff64' depends on axioms: [propext, Classical.choice, Quot.sound]

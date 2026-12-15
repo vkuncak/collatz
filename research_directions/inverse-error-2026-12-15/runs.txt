@@ -1,0 +1,6 @@
+Direct record and prediction checks at 32766 table sizes.
+Single-column comparisons for 393192 pairs (start, extra steps).
+Cutoffs and initial missed run lengths (capped at 14): [(28, 3), (104, 1), (240, 2), (448, 1), (1472, 2), (1820, 3), (3712, 1), (3944, 1), (7168, 2), (7936, 2), (12136, 2), (26624, 2), (27136, 2), (28288, 5), (29936, 1)]
+23-bit starts, three records. Cutoff, last start, height at time 26:
+7456540 7456539 94143178826
+7643136 7643135 96499056779

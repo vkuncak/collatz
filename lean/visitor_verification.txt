@@ -1,0 +1,52 @@
+'Collatz.Multiplier.three_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.checked_million' depends on axioms: [checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.agree_ranges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.short_rise_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.no_exception' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.cylinder_ranges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.test_ranges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.binary_ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Multiplier.period1024' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.binary1024' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.rise_period1024' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.always_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.right_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.true_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.preferred_seen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]
+'Collatz.Multiplier.preferred_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked_million._native.native_decide.ax_1_1]

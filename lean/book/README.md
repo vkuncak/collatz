@@ -2,8 +2,9 @@
 
 **The HTML book and Lean sources are authoritative.** The
 [PDF](Collatz-in-Lean.pdf) is a conventional fallback for reading and
-printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/514440ced497f80f1dfc0f4258d76a52ae157369)
-covers Chapters 1–26. Both editions use the same source. See
+printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/ccdc51c9439274078afb11ee8f5d953a2a0ea459)
+covers Chapters 1–63, including the optional Chapter 1A on pages 12–29.
+Both editions use the same source. See
 [Print edition](#print-edition) below.
 
 [Read the book online](https://vkuncak.github.io/collatz/) or open
@@ -22,9 +23,20 @@ Start with a positive integer and follow the arrows. All arithmetic
 notation, the two clocks and the meaning of convergence are introduced
 in Chapter 1. The [fixed-time maximum](../Collatz/FixedTime.lean) appears
 there too, with a [comparison to maximum excursion](../../research_directions/word-growth-2026-12-13/LITERATURE.md).
-The first four chapters form a short course. The remaining
-chapters are a guided tour of the research, with links to the actual
-definitions and theorems. The conjecture is open.
+Chapters 1–4 form a short course. [Chapter 1A](Chapter01A.html)
+is an optional detour into the shortcut modulo $2^k$.
+It explains why a $w$-bit numerator leaves $w-1$ bits after
+halving and how $M$ predicts the first possible overflow.
+Chapters 52–63 also use the machine to study digits of exact
+trajectories. Throughout the book $T$ means the ordinary, exact
+shortcut. We name the finite map whenever we use it.
+The conjecture is open.
+
+For a short route, [take the tour](results.html) or
+[follow 27 and 31](#one-example-three-questions). They reach
+242 on different dates. Changing which of them is in the table
+changes when 242 sets a record. Keeping the table fixed and
+changing the deadline asks when a prediction catches up.
 
 To follow **height and time**, start with [four three-bit numbers](Chapter01.html#module-collatz-fixedtime-878a848667),
 compare [the highest and latest peaks](Chapter03.html#module-collatz-twotimes-7ee5ac005a),
@@ -43,10 +55,48 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 24](Chapter24.html) bounds the starting values of rivals at every deadline.
 [Chapter 25](Chapter25.html) asks when the best multiplier gives the smallest possible start.
 [Chapter 26](Chapter26.html) lets a smaller visitor take as much time as it wants, with a cap on odd steps.
+[Chapter 27](Chapter27.html) returns to records and the error in estimating the least starting value.
+[Chapter 28](Chapter28.html) explains how to test thousands of deadlines by comparing a shortest rival with a suffix.
+[Chapter 29](Chapter29.html) gives an unconditional asymptotic upper bound and describes paths close to it.
+[Chapter 30](Chapter30.html) bounds inverse errors for tables whose starting values grow polynomially in the deadline.
+[Chapter 31](Chapter31.html) uses comparisons in both directions to ask for a positive error per step.
+[Chapter 32](Chapter32.html) sums the possible failures at the first start across all odd depths, with exponential weights.
+[Chapter 33](Chapter33.html) checks when the two budgets and the multiplier order agree without changing the start.
+[Chapter 34](Chapter34.html) follows one hypothetical escaping component through every sufficiently large range of starts.
+[Chapter 35](Chapter35.html) asks how many pairs of rows could disagree and how much earlier one would have to arrive.
+[Chapter 36](Chapter36.html) compares the zeroes of the inverse error with convergence, using both height and cycle estimates.
+[Chapter 37](Chapter37.html) tracks the moving target from one start and proves eventual periodicity of the errors.
+[Chapter 38](Chapter38.html) follows each new discovery past its first date and gives the eventual rate of missed heights.
+[Chapter 39](Chapter39.html) locates every cutoff where an escaping component would add a permanent miss per step.
+[Chapter 40](Chapter40.html) compares the cost of predicting the running records with that of covering every discovery.
+[Chapter 41](Chapter41.html) starts at the first possible missed record. One halving between two climbs gives as many consecutive missed records as we ask for.
+[Chapter 42](Chapter42.html) finds a single possible miss and uses it to identify the least period of the all-heights test at every horizon.
+[Chapter 43](Chapter43.html) uses the last exit to cut the list of extra rows and identify record misses after two falls.
+[Chapter 44](Chapter44.html) uses first drops to certify convergence, the record height and every late inverse deadline for that record.
+[Chapter 45](Chapter45.html) certifies two-fall records from just three dates on a short list of possible rivals.
+[Chapter 46](Chapter46.html) reduces the search for later missed records to polynomially many starting rows for a fixed fall count.
+[Chapter 47](Chapter47.html) uses a pair of fall positions to certify the 64-bit maximum and all table sizes with the same peak.
+[Chapter 48](Chapter48.html) proves the counter range and sizes the work left by the first 64 steps.
+[Chapter 49](Chapter49.html) classifies all extensions and derives a compact modular sieve.
+[Chapter 50](Chapter50.html) counts first drops by modular addition on a partial period.
+[Chapter 51](Chapter51.html) gives an output-sensitive search and explains the separate costs of counting and continuing the survivors.
+[Chapter 52](Chapter52.html) counts the times bit 31 must be set on a hypothetical counterexample and gives a bounded first-hit search.
+[Chapter 53](Chapter53.html) constructs exact lifts of finite traces, detects repetitions from one column and proves a deadline for bit 63.
+[Chapter 54](Chapter54.html) charges the correction to a score on binary words and applies it to records from 64-bit starts.
+[Chapter 55](Chapter55.html) removes the size threshold from the correction estimate on distinct inputs above one. The application detects every binary digit.
+[Chapter 56](Chapter56.html) compares many shorter inverse paths by one lookup, with a proof for convergence and a separate application to unsigned arithmetic.
+[Chapter 57](Chapter57.html) turns the termination question into a uniform inequality on two columns of exact orbits.
+[Chapter 58](Chapter58.html) uses gains and first drops of exact trajectories to detect unsigned cycles.
+[Chapter 59](Chapter59.html) finds twelve leading ones in the bitwise OR of fourteen consecutive exact values.
+[Chapter 60](Chapter60.html) shows that twelve is the minimum separation of two fixed zero bits permitting unbounded exact gain.
+[Chapter 61](Chapter61.html) classifies the word widths that admit a fixed parity pattern and constructs simultaneous zero bits on exact climbs.
+[Chapter 62](Chapter62.html) finds the unique five positions that can stay clear among the low 64 bits during arbitrarily large exact gains.
+[Chapter 63](Chapter63.html) classifies the first possible gap between missing positions and reduces a general list of bits to the smallest machine.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
 | [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean), [FixedTime](../Collatz/FixedTime.lean) |
+| [1A](Chapter01A.html) | What if the machine overflows? | [Wrapped](../Collatz/Wrapped.lean), [WrapMod](../Collatz/WrapMod.lean), [WrapMaximum](../Collatz/WrapMaximum.lean), [WrapFamily](../Collatz/WrapFamily.lean), [WrapZero](../Collatz/WrapZero.lean), [WrapScan](../WrapScan.lean), [WrapDrop](../Collatz/WrapDrop.lean), [WrapNative](../Collatz/WrapNative.lean), [WrapWide](../Collatz/WrapWide.lean), [WrapWord](../Collatz/WrapWord.lean), [WrapBudget](../Collatz/WrapBudget.lean), [WrapCut](../Collatz/WrapCut.lean), [WrapShare](../Collatz/WrapShare.lean), [WrapSign](../Collatz/WrapSign.lean), [WrapDigit](../Collatz/WrapDigit.lean), [OverflowArc](../Collatz/OverflowArc.lean), [OverflowPiece](../Collatz/OverflowPiece.lean), [OverflowJoin](../Collatz/OverflowJoin.lean), [BandScan](../BandScan.lean), [BandLocal](../Collatz/BandLocal.lean), [BandArrow](../Collatz/BandArrow.lean), [BandKey](../Collatz/BandKey.lean), [BandWindow](../Collatz/BandWindow.lean), [BandTable](../Collatz/BandTable.lean), [BandCover](../Collatz/BandCover.lean), [BandJoin](../Collatz/BandJoin.lean), [BandBranch](../Collatz/BandBranch.lean), [BandTrace](../Collatz/BandTrace.lean), [BandRecords](../Collatz/BandRecords.lean), [BandNative](../Collatz/BandNative.lean), [BandSharp](../Collatz/BandSharp.lean), [MachineRival](../Collatz/MachineRival.lean), [MachineRaceBase](../Collatz/MachineRaceBase.lean), [MachineExtra](../Collatz/MachineExtra.lean), [BandLeast](../Collatz/BandLeast.lean), [WrapConnection](../Collatz/WrapConnection.lean) |
 | [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean), [RationalDigits](../Collatz/RationalDigits.lean) |
 | [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean), [Realize](../Collatz/Realize.lean), [WordGrowth](../Collatz/WordGrowth.lean), [OneFall](../Collatz/OneFall.lean) |
 | [4](Chapter04.html) | Can we certify a maximum over $2^{63}$ starts? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean), [BinaryRoot](../Collatz/BinaryRoot.lean), [SixtyFour](../Collatz/SixtyFour.lean) |
@@ -72,6 +122,56 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [24](Chapter24.html) | How many rival starts must we check? | [RivalRange](../Collatz/RivalRange.lean), [SmallRivals](../Collatz/SmallRivals.lean), [TestCopies](../Collatz/TestCopies.lean), [RelativeCost](../Collatz/RelativeCost.lean), [RecoveryRows](../Collatz/RecoveryRows.lean), [ProfileCheck](../Collatz/ProfileCheck.lean) |
 | [25](Chapter25.html) | When does the best multiplier find the least start? | [StrideGap](../Collatz/StrideGap.lean), [LeastShift](../Collatz/LeastShift.lean), [MissIntervals](../Collatz/MissIntervals.lean), [RowWinner](../Collatz/RowWinner.lean), [GapContest](../Collatz/GapContest.lean), [OneBinary](../Collatz/OneBinary.lean), [LaterScore](../Collatz/LaterScore.lean) |
 | [26](Chapter26.html) | Can the first member of a winning class be exceptional? | [OddVisitors](../Collatz/OddVisitors.lean), [FallVisitor](../Collatz/FallVisitor.lean), [ExceptionSize](../Collatz/ExceptionSize.lean), [SyracuseMinimum](../Collatz/SyracuseMinimum.lean), [OddCylinder](../Collatz/OddCylinder.lean) |
+| [27](Chapter27.html) | How wrong can the inverse estimate be? | [FallCharge](../Collatz/FallCharge.lean), [ClockError](../Collatz/ClockError.lean), [ErrorWitness](../Collatz/ErrorWitness.lean), [LastRise](../Collatz/LastRise.lean), [ErrorMaximum](../Collatz/ErrorMaximum.lean), [RowReturn](../Collatz/RowReturn.lean) |
+| [28](Chapter28.html) | Testing the worst order | [ShortRival](../Collatz/ShortRival.lean), [LowStrip](../Collatz/LowStrip.lean), [CutLabels](../Collatz/CutLabels.lean), [GapStep](../Collatz/GapStep.lean), [AllCuts](../Collatz/AllCuts.lean), [BracketTime](../Collatz/BracketTime.lean), [OrderNative](../Collatz/OrderNative.lean) |
+| [29](Chapter29.html) | How fast can the error grow? | [QuarterStep](../Collatz/QuarterStep.lean), [WorstRow](../Collatz/WorstRow.lean), [TightWord](../Collatz/TightWord.lean) |
+| [30](Chapter30.html) | How large must the start be? | [DistinctBlocks](../Collatz/DistinctBlocks.lean), [RowMargin](../Collatz/RowMargin.lean) |
+| [31](Chapter31.html) | Can large errors persist? | [BoundedCredit](../Collatz/BoundedCredit.lean), [AgreedBlock](../Collatz/AgreedBlock.lean), [RunOffsets](../Collatz/RunOffsets.lean), [ManyMisses](../Collatz/ManyMisses.lean), [ClosedWinner](../Collatz/ClosedWinner.lean) |
+| [32](Chapter32.html) | Adding the possible exceptions | [VisitorGap](../Collatz/VisitorGap.lean), [FallDuration](../Collatz/FallDuration.lean) |
+| [33](Chapter33.html) | When do three tests agree? | [LocalVisitors](../Collatz/LocalVisitors.lean), [TwoPowers](../Collatz/TwoPowers.lean), [VisitorScan](../Collatz/VisitorScan.lean), [VisitorNative](../Collatz/VisitorNative.lean), [SameSource](../Collatz/SameSource.lean), [PeriodLink](../Collatz/PeriodLink.lean), [WholePeriod](../Collatz/WholePeriod.lean) |
+| [34](Chapter34.html) | One escaping component in every large band | [VisitWindow](../Collatz/VisitWindow.lean), [WindowTest](../Collatz/WindowTest.lean), [WindowHeights](../Collatz/WindowHeights.lean), [WindowPair](../Collatz/WindowPair.lean), [WindowCount](../Collatz/WindowCount.lean) |
+| [35](Chapter35.html) | Agreement or many reversals | [CloseLead](../Collatz/CloseLead.lean), [PairedRows](../Collatz/PairedRows.lean), [SlidingEdge](../Collatz/SlidingEdge.lean), [SharedDates](../Collatz/SharedDates.lean) |
+| [36](Chapter36.html) | Can an exact inverse detect convergence? | [RoundingRoom](../Collatz/RoundingRoom.lean), [ExactHeights](../Collatz/ExactHeights.lean), [ExactTail](../Collatz/ExactTail.lean), [ExactBlocks](../Collatz/ExactBlocks.lean), [RowBudget](../Collatz/RowBudget.lean), [MovingRow](../Collatz/MovingRow.lean) |
+| [37](Chapter37.html) | Must the inverse error eventually repeat? | [ReadyRows](../Collatz/ReadyRows.lean), [SteadyEstimate](../Collatz/SteadyEstimate.lean), [FixedTarget](../Collatz/FixedTarget.lean), [DiscoveryErrors](../Collatz/DiscoveryErrors.lean) |
+| [38](Chapter38.html) | A fixed delay or a permanent miss? | [DatedPrediction](../Collatz/DatedPrediction.lean), [MissSchedule](../Collatz/MissSchedule.lean), [ThreeLater](../Collatz/ThreeLater.lean), [MissGrowth](../Collatz/MissGrowth.lean), [TwoTables](../Collatz/TwoTables.lean) |
+| [39](Chapter39.html) | Two thresholds for each escaping component | [ComponentCost](../Collatz/ComponentCost.lean), [EntryCutoffs](../Collatz/EntryCutoffs.lean), [GlobalCutoff](../Collatz/GlobalCutoff.lean), [RecordMisses](../Collatz/RecordMisses.lean), [LargerTables](../Collatz/LargerTables.lean), [PeakCertificate](../Collatz/PeakCertificate.lean) |
+| [40](Chapter40.html) | Can all the records be right while many heights are missed? | [CompleteClimbs](../Collatz/CompleteClimbs.lean), [ExtraRows](../Collatz/ExtraRows.lean), [CutoffPeriod](../Collatz/CutoffPeriod.lean), [LeastCostPeriod](../Collatz/LeastCostPeriod.lean), [CostLevels](../Collatz/CostLevels.lean), [CostNative](../Collatz/CostNative.lean) |
+| [41](Chapter41.html) | Can the estimate miss record after record? | [OneFallEstimate](../Collatz/OneFallEstimate.lean), [SingleVisit](../Collatz/SingleVisit.lean), [RecordEdge](../Collatz/RecordEdge.lean), [FirstRun](../Collatz/FirstRun.lean), [RunFrequency](../Collatz/RunFrequency.lean), [RunWindow](../Collatz/RunWindow.lean), [RunSearch](../Collatz/RunSearch.lean) |
+| [42](Chapter42.html) | How large a period does one yes or no answer need? | [LastThree](../Collatz/LastThree.lean), [SingleCutoff](../Collatz/SingleCutoff.lean), [EveryPeriod](../Collatz/EveryPeriod.lean) |
+| [43](Chapter43.html) | Which rows can rescue a missed height? | [OutsideCost](../Collatz/OutsideCost.lean), [LastExit](../Collatz/LastExit.lean), [SparseRepair](../Collatz/SparseRepair.lean), [ShortWinner](../Collatz/ShortWinner.lean), [FewRecords](../Collatz/FewRecords.lean) |
+| [44](Chapter44.html) | How a first drop certifies an all-time record | [DropClock](../Collatz/DropClock.lean), [PrefixScan](../PrefixScan.lean), [DropBlocks](../Collatz/DropBlocks.lean), [DropTree](../Collatz/DropTree.lean), [DropPeak](../Collatz/DropPeak.lean), [DropWitness](../Collatz/DropWitness.lean), [DropInverse](../Collatz/DropInverse.lean), [DropTable](../Collatz/DropTable.lean), [DropOrdinary](../Collatz/DropOrdinary.lean), [DropNative](../Collatz/DropNative.lean) |
+| [45](Chapter45.html) | When can a missed record keep rising? | [OddRecord](../Collatz/OddRecord.lean), [RecordRun](../Collatz/RecordRun.lean), [TwoWait](../Collatz/TwoWait.lean), [ThreeDates](../Collatz/ThreeDates.lean), [SecondTest](../Collatz/SecondTest.lean) |
+| [46](Chapter46.html) | How many columns can a rival give up? | [FallLag](../Collatz/FallLag.lean), [RecordRivals](../Collatz/RecordRivals.lean), [RecordWindow](../Collatz/RecordWindow.lean), [RivalRows](../Collatz/RivalRows.lean), [RecordSearch](../Collatz/RecordSearch.lean), [RecordExamples](../Collatz/RecordExamples.lean) |
+| [47](Chapter47.html) | A kernel proof of the 64-bit peak | [FallSum](../Collatz/FallSum.lean), [ResiduePairs](../Collatz/ResiduePairs.lean), [TwoFallCover](../Collatz/TwoFallCover.lean), [PeakInterval](../Collatz/PeakInterval.lean), [Peak64](../Collatz/Peak64.lean), [Inverse64](../Collatz/Inverse64.lean) |
+| [48](Chapter48.html) | How far can one counter predict first drops? | [Timely](../Collatz/Timely.lean), [CutTree](../Collatz/CutTree.lean), [CheckCut](../Collatz/CheckCut.lean), [WaitCount](../Collatz/WaitCount.lean), [SharpFarey](../Collatz/SharpFarey.lean), [ShortRange](../Collatz/ShortRange.lean), [ExtendCounts](../Collatz/ExtendCounts.lean), [SharpCounter](../Collatz/SharpCounter.lean), [LongRange](../Collatz/LongRange.lean) |
+| [49](Chapter49.html) | Screening whole groups by modular arithmetic | [DropClasses](../Collatz/DropClasses.lean), [DropDates](../Collatz/DropDates.lean), [Forced64](../Collatz/Forced64.lean), [ModScreen](../Collatz/ModScreen.lean), [SplitScreen](../Collatz/SplitScreen.lean), [ScreenDeadline](../Collatz/ScreenDeadline.lean) |
+| [50](Chapter50.html) | Counting first drops beyond one period | [WordAddress](../Collatz/WordAddress.lean), [PieceSum](../Collatz/PieceSum.lean), [WordBarrier](../Collatz/WordBarrier.lean), [CountWindow](../Collatz/CountWindow.lean), [WordGroups](../Collatz/WordGroups.lean), [PairAddress](../Collatz/PairAddress.lean), [CountDates](../Collatz/CountDates.lean), [CountDeadline](../Collatz/CountDeadline.lean) |
+| [51](Chapter51.html) | How much work does a verification need? | [ScreenCover](../Collatz/ScreenCover.lean), [ReplayList](../Collatz/ReplayList.lean), [HalfInput](../Collatz/HalfInput.lean), [ExactWindow](../Collatz/ExactWindow.lean), [SmallCorrection](../Collatz/SmallCorrection.lean), [PieceCost](../Collatz/PieceCost.lean), [CostCuts](../Collatz/CostCuts.lean), [CostPool](../Collatz/CostPool.lean), [WindowSpace](../Collatz/WindowSpace.lean), [OuterPiece](../Collatz/OuterPiece.lean), [MeetOutput](../Collatz/MeetOutput.lean) |
+| [52](Chapter52.html) | How often must a particular bit be set? | [DigitLedger](../Collatz/DigitLedger.lean), [DigitCharge](../Collatz/DigitCharge.lean), [DigitGain](../Collatz/DigitGain.lean), [DigitDensity](../Collatz/DigitDensity.lean), [DigitGate](../Collatz/DigitGate.lean), [DigitScan](../DigitScan.lean), [DigitTests](../Collatz/DigitTests.lean), [DigitCap](../Collatz/DigitCap.lean), [DigitNative](../Collatz/DigitNative.lean) |
+| [53](Chapter53.html) | What can one binary digit reveal? | [DigitReading](../Collatz/DigitReading.lean), [DigitShadow](../Collatz/DigitShadow.lean), [DigitStream](../Collatz/DigitStream.lean), [BandClass](../Collatz/BandClass.lean), [BandExactScan](../BandExactScan.lean), [BandStay](../Collatz/BandStay.lean), [BandExactNative](../Collatz/BandExactNative.lean), [BandExact](../Collatz/BandExact.lean), [DigitCycle](../Collatz/DigitCycle.lean), [DigitSpan](../Collatz/DigitSpan.lean), [DigitTrace](../Collatz/DigitTrace.lean), [DigitExamples](../Collatz/DigitExamples.lean), [OverflowSign](../Collatz/OverflowSign.lean), [OverflowBits](../Collatz/OverflowBits.lean) |
+| [54](Chapter54.html) | How much can the added ones change a path? | [ScorePrefix](../Collatz/ScorePrefix.lean), [ScoreTree](../Collatz/ScoreTree.lean), [ScoreClocks](../Collatz/ScoreClocks.lean), [ScoreSource](../Collatz/ScoreSource.lean) |
+| [55](Chapter55.html) | From the error before one to every binary digit | [ResidueDrop](../Collatz/ResidueDrop.lean), [ResidueScan](../ResidueScan.lean), [ResidueBase](../Collatz/ResidueBase.lean), [ResidueNative](../Collatz/ResidueNative.lean), [ResidueConsequences](../Collatz/ResidueConsequences.lean) |
+| [56](Chapter56.html) | Testing many paths to the same destination | [InverseTable](../Collatz/InverseTable.lean), [InverseReal](../Collatz/InverseReal.lean), [InversePass](../Collatz/InversePass.lean), [InverseMask](../Collatz/InverseMask.lean), [InverseCertificate](../Collatz/InverseCertificate.lean), [InverseExample](../Collatz/InverseExample.lean) |
+| [57](Chapter57.html) | Can two bits decide unsigned termination? | [ExactCharges](../Collatz/ExactCharges.lean), [StoppedScore](../Collatz/StoppedScore.lean), [LeastScore](../Collatz/LeastScore.lean), [ScoreBridge](../Collatz/ScoreBridge.lean), [ExactCharges32](../Collatz/ExactCharges32.lean), [ExactCharges64](../Collatz/ExactCharges64.lean) |
+| [58](Chapter58.html) | How high can an orbit go while one bit stays clear? | [QuietBound](../Collatz/QuietBound.lean), [QuietPeak](../Collatz/QuietPeak.lean), [QuietRise](../Collatz/QuietRise.lean), [QuietPower](../Collatz/QuietPower.lean), [QuietCriterion](../Collatz/QuietCriterion.lean), [QuietStops](../Collatz/QuietStops.lean), [QuietDrop](../Collatz/QuietDrop.lean), [QuietTest](../Collatz/QuietTest.lean) |
+| [59](Chapter59.html) | Fourteen values cover twelve leading positions | [BitRows](../Collatz/BitRows.lean), [BitViews](../Collatz/BitViews.lean), [TopGrid](../Collatz/TopGrid.lean), [TopTest](../Collatz/TopTest.lean), [TopTwelve](../Collatz/TopTwelve.lean) |
+| [60](Chapter60.html) | Two missing bits and a threshold for growth | [GapGraph](../Collatz/GapGraph.lean), [GapWindow](../Collatz/GapWindow.lean), [GapOdd](../Collatz/GapOdd.lean), [GapSmall](../Collatz/GapSmall.lean), [GapSolid](../Collatz/GapSolid.lean), [GapTest](../Collatz/GapTest.lean), [GapPhase](../Collatz/GapPhase.lean), [GapTime](../Collatz/GapTime.lean), [GapSix](../Collatz/GapSix.lean), [GapMiddle](../Collatz/GapMiddle.lean), [GapSixBound](../Collatz/GapSixBound.lean), [GapNearby](../Collatz/GapNearby.lean), [GapExample](../Collatz/GapExample.lean), [GapGain](../Collatz/GapGain.lean) |
+| [61](Chapter61.html) | Which word widths admit a given loop? | [WidthDigits](../Collatz/WidthDigits.lean), [WidthPeriod](../Collatz/WidthPeriod.lean), [WidthCongruence](../Collatz/WidthCongruence.lean), [WidthStep](../Collatz/WidthStep.lean), [WidthLaps](../Collatz/WidthLaps.lean), [WidthTable](../Collatz/WidthTable.lean), [WidthSeven](../Collatz/WidthSeven.lean), [WidthExact](../Collatz/WidthExact.lean), [WidthMany](../Collatz/WidthMany.lean), [WidthCompare](../Collatz/WidthCompare.lean) |
+| [62](Chapter62.html) | How many of the low 64 bits can stay zero? | [FiveTraces](../Collatz/FiveTraces.lean), [FiveSearch](../Collatz/FiveSearch.lean), [FiveTest](../Collatz/FiveTest.lean), [FiveBound](../Collatz/FiveBound.lean), [FiveColumns](../Collatz/FiveColumns.lean), [FiveSharp](../Collatz/FiveSharp.lean), [FiveBefore](../Collatz/FiveBefore.lean), [LapProjection](../Collatz/LapProjection.lean), [LapTimes](../Collatz/LapTimes.lean), [LapColumns](../Collatz/LapColumns.lean), [FiveIllustration](../Collatz/FiveIllustration.lean) |
+| [63](Chapter63.html) | Which bits can stay zero as the gain grows? | [TwelveRows](../Collatz/TwelveRows.lean), [TwelveTest](../Collatz/TwelveTest.lean), [TwelvePath](../Collatz/TwelvePath.lean), [TwelveTrace](../Collatz/TwelveTrace.lean), [TwelveEquality](../Collatz/TwelveEquality.lean), [TwelveTransfer](../Collatz/TwelveTransfer.lean), [TwelveSupport](../Collatz/TwelveSupport.lean), [TwelveRise](../Collatz/TwelveRise.lean), [TwelveCopy](../Collatz/TwelveCopy.lean), [TwelveMask](../Collatz/TwelveMask.lean), [TwelveHeight](../Collatz/TwelveHeight.lean), [TwelveRank](../Collatz/TwelveRank.lean) |
+
+### Reading path for machine arithmetic
+
+Compare [the two orders of division and reduction](results.html#r-wrap-reduced)
+before choosing the width. With a 64-bit numerator the reduced
+map keeps 63 bits. Its [zero count](results.html#r-wrap-positive)
+depends on which inputs we allow. For a quick route back to
+ordinary integers, follow [the first overflow](results.html#r-wrap-board)
+from 40-bit starts and [the cycle from 47](results.html#r-wrap-exact).
+The latter leads to [Chapter 63](Chapter63.html), which tests
+for large exact gains with several prescribed zero bits.
+In the other direction, [the cycle from 703](results.html#r-wrap-section)
+shows why the search for 20 modulo 27 needs exact arithmetic.
 
 ### Reading path for cycle bounds
 
@@ -84,7 +184,7 @@ takes just $J$ steps.
 | Question | Where to look |
 | --- | --- |
 | Why must $J$ be positive? | [Forced visits](results.html#r-first-hit) and [return loops](results.html#r-jump-loop) |
-| How large must $J$ be using only local checks? | [17 in the kernel, 23 with native evaluation](results.html#r-local-periods) |
+| How large must $J$ be using only local checks? | [17 in the kernel, 23 with the tree check, 33 with the interval check](results.html#r-local-periods) |
 | What changes with a larger verified interval? | [90, 96 and 98](results.html#r-lap-length) and [the external calculations](statements.html#note-N96) |
 | How can large $P$ and small $J$ conflict? | [The correction per visit](results.html#r-sharp-correction), [the ordered sum](results.html#r-cut-sum) and [the logarithm estimate](results.html#r-period-log) |
 | What would a short cycle look like? | [Many visits](results.html#r-short-lap), [few possible count pairs](results.html#r-cycle-pairs) and [many small odd values](results.html#r-short-values) |
@@ -113,6 +213,8 @@ check and what changes with an external delay input.
 [the prefix tests](results.html#r-record-filter) select starts.
 Follow [the resulting list](results.html#r-record-tree) to a
 [64-bit maximum](results.html#r-maximum-64) with an isolated native check.
+Then see [the new kernel proof](Chapter47.html), which determines
+every table size with the same peak.
 The [landing maximum](results.html#r-two-landings) uses the bit length
 of an index and measures a different set of endpoints.
 
@@ -190,6 +292,20 @@ then try to recover the start from the other end.
    requires one such defeat for **every** fixed positive
    start. It still allows nontrivial cycles.
 
+Keep 27 fixed as the target moves. Its first five
+inverse estimates are right. At date five, the last
+step of $11011$ violates [the two exact patterns](results.html#r-exact-shape).
+For **any** positive start $x$ a run of $5x+1$ correct
+estimates [forces a visit to one inside that run](results.html#r-exact-window).
+The starting date of such a run is unknown in general.
+
+Both paths also reach 4,616. For starts below 28 the
+first date is 45 and the inverse estimate **never**
+detects the peak. For starts below 32 the new maximum
+appears at 42 from 31. [It is predicted at 45](results.html#r-peak-later)
+using 27. The [two tables](results.html#r-two-tables)
+give the count of missing heights at every date.
+
 For another clock [count only odd inputs](results.html#r-odd-strict).
 See the [guide](../../guide/README.md#which-comparison-do-we-need)
 for the example of 7 and 29, the [report](../../research_report/README.md#what-the-inverse-test-can-decide)
@@ -237,6 +353,158 @@ give different answers for [two infinite classes](results.html#r-odd-strict).
 The [fall cutoff](results.html#r-fall-visitor) and the
 [active list](results.html#r-record-tree) together bound
 [how often eventual success can differ from strict success](results.html#r-odd-mass).
+
+In [Chapter 27](Chapter27.html), the same fall clock
+gives [enough rows to correct a record](results.html#r-final-rows).
+The two paths to compare are the one with the best
+multiplier and the one from the minimum. On
+[the path to 71](results.html#r-worst-five) they agree
+and the estimate is still one too high. Try [choosing
+the order](results.html#r-last-rise) to amplify the additions.
+At [deadline 51](results.html#r-worst-51) this gives an
+eight-row error, the worst possible at that deadline.
+The [first-drop hypothesis](results.html#r-error-range)
+is used only for the separate long-range statement.
+
+[Chapter 28](Chapter28.html) tests the proposed order
+by following [a shortest rival](results.html#r-short-window)
+with [two integers](results.html#r-clear-cuts). Try time 19.
+The last rise makes a two-row error into three. The
+[exact formula through 8,192](results.html#r-worst-range)
+uses three native checks and has a separate axiom list.
+
+[Chapter 29](Chapter29.html) charges every step in
+the coordinate $4x+1$. The [rotation average](results.html#r-turn-mean)
+gives [a bound for every target](results.html#r-error-slope)
+without the first-drop premise. To see why a worst-case
+example has to change with the deadline, compare
+[one fixed row](results.html#r-worst-row) with
+[near equality](results.html#r-error-shape).
+
+[Chapter 30](Chapter30.html) asks which starts could
+approach that rate. The [count with edits](results.html#r-edit-weight)
+gives a [strict gap for polynomial tables](results.html#r-table-gap).
+The [finite margin](results.html#r-finite-margin) recovers
+the largest error through a deadline by testing the
+first binary period at each earlier time.
+
+[Chapter 31](Chapter31.html) gives a [linear lower bound](results.html#r-bounded-winners)
+[NoLean]. The [finite implication](results.html#r-capped-error)
+in Lean assumes a uniform bound on the multipliers of
+winning words at each length. A [seventeen-step example](results.html#r-no-child)
+explains why extending one arbitrary winner is insufficient.
+Compare [the same row at many times](results.html#r-missed-row)
+with the exclusion of a fixed starting number for all time.
+
+[Chapter 32](Chapter32.html) returns to the odd clock.
+The [time limit for a fall budget](results.html#r-fall-duration)
+bounds the number of possible depths for each fall count.
+The [bound on a second visitor](results.html#r-visitor-range)
+limits the number of starts at each depth.
+The [sum of the rescaled exceptions](results.html#r-odd-total)
+converges. [Proof and scope](../../research_report/visitor_sum.md)
+
+[Chapter 33](Chapter33.html) compares the two clocks
+on the same visit. The [three answers](results.html#r-agree-clocks)
+agree through 1,024 steps, including on the smallest
+representative. The [two periodicity laws](results.html#r-binary-ternary)
+stand or fall together at any horizon. The
+[least row attaining the best multiplier](results.html#r-right-path)
+recovers the entire set seen in time in the checked ranges.
+[Proof and scope](../../research_report/clock_agreement.md)
+
+[Chapter 34](Chapter34.html) returns to a fixed component.
+[One interval of rows](results.html#r-window-visit)
+can reproduce every high visit. Counting the winning
+visits there gives [a date for the last discovery](results.html#r-window-date)
+if the interval loses by a common deadline. Otherwise
+an escaping component would need [five permanent
+winners in three bit lengths](results.html#r-five-winners).
+[Proof and scope](../../research_report/escape_windows.md)
+
+[Chapter 35](Chapter35.html) follows the two winners
+as the table grows. [One row passing both tests or
+many ordered pairs](results.html#r-joint-many)
+would be needed in every large band. At a common target
+the pairs [give different deadlines](results.html#r-shared-dates)
+which break the ternary period.
+[Proof and scope](../../research_report/shared_dates.md)
+
+[Chapter 36](Chapter36.html) asks when rounding
+the inverse gives the actual least source. Its
+[sharp height limit](results.html#r-exact-height)
+connects the first climb to every later deadline.
+A [comparison of cycles with bit length](results.html#r-exact-spacing)
+and a [binary digit identity](results.html#r-exact-cost)
+give [a count on any interval](results.html#r-exact-count).
+A single run of known length detects convergence.
+[Proof and scope](../../research_report/exact_inverse.md)
+
+[Chapter 37](Chapter37.html) compares [the two positive
+error constants on escape](results.html#r-escape-constants)
+with [eventual periodicity for all starts](results.html#r-periodic-errors).
+[An entire list of discovery errors](results.html#r-discovery-errors)
+settles at each fixed table size.
+[Proof and scope](../../research_report/repeating_error.md)
+
+[Chapter 38](Chapter38.html) allows extra time after the
+first arrival. [One eventual delay per component](results.html#r-delay-law)
+gives [the rate of growth of outstanding misses](results.html#r-miss-rates).
+Read [the same 47 heights in two tables](results.html#r-same-forty-seven)
+for a finite example.
+[Proof and scope](../../research_report/miss_schedule.md)
+
+[Chapter 39](Chapter39.html) changes the cutoff.
+[The two thresholds](results.html#r-component-interval)
+give a [boundedness criterion from record heights](results.html#r-bounded-records).
+[One low predicted peak](results.html#r-peak-certificate)
+in a larger table bounds every future height in the original one.
+[Proof and scope](../../research_report/component_thresholds.md)
+
+[Chapter 40](Chapter40.html) computes the early maximum
+between powers of two. The least extra allowance to predict
+all discoveries by their original dates can require an
+entire binary period even with the records all correct.
+[Guide](../../guide/extra_rows.md) · [Proofs](../../research_report/extra_rows.md)
+
+[Chapter 41](Chapter41.html) returns to 27 and 31. It connects a
+fixed-time maximum to consecutive missed records. A short search
+gives $M(23,26)$ and two density theorems explain the difference
+between counting table sizes and counting bit lengths.
+[Guide](../../guide/missed_runs.md) · [Proofs](../../research_report/missed_runs.md)
+
+[Chapter 42](Chapter42.html) considers all discoveries. The least
+period in the cutoff is exactly $2^n$ for each $n\ge5$ even when
+we ask only whether any extra row is needed.
+[Guide](../../guide/discovery_period.md) · [Proofs](../../research_report/discovery_period.md)
+
+[Chapter 43](Chapter43.html) uses the last exit from the starting
+table to reduce the number of forward paths needed to correct the
+maximum. A first visit with one or two falls always attains the
+best multiplier, including when the estimate misses a record.
+[Guide](../../guide/outside_cost.md) · [Proofs](../../research_report/outside_cost.md)
+
+[Chapter 44](Chapter44.html) turns first drops into a certificate
+for **every** future height. One compiled computation gives
+convergence through $2^{32}$, two extremal times and a five-row
+solution to the inverse problem.
+[Guide](../../guide/drop_scan.md) · [Proofs](../../research_report/drop_scan.md)
+
+[Chapter 45](Chapter45.html) recognizes later runs of records
+after two falls. Three dates and a modular root for each
+possible position of one fall suffice to test the rivals.
+[Guide](../../guide/record_window.md) · [Proofs](../../research_report/record_window.md)
+
+[Chapter 46](Chapter46.html) compares all rivals by counting
+how many falls they save. Under a size condition, testing for
+a missed record with a specified fall count requires only
+polynomially many starting rows in the bit length.
+[Guide](../../guide/fall_lag.md) · [Proofs](../../research_report/fall_lag.md)
+
+[Chapter 47](Chapter47.html) tests one date using 71 residues
+and their pairs. It gives the 64-bit peak, both endpoints of the
+interval of winning table sizes and all 74 inverse estimates.
+[Guide](../../guide/peak_interval.md) · [Proofs](../../research_report/peak_interval.md)
 
 ### Returning to competing starts
 
@@ -288,7 +556,7 @@ The same shortcuts appear at the top and bottom of the contents page.
 
 | If you know… | Start here |
 | --- | --- |
-| A mathematical question | [Results by question](results.html) starts with highlights and groups stronger and weaker versions. |
+| A mathematical question | [Results by question](results.html) opens with the short tour and links to the strongest result for each question. |
 | A numbered statement or a result from the notes | The [statement register](statements.html) gives its wording, status and source, including results without a Lean proof. |
 | A Lean name such as `landing` | [Search Lean](lemma-index.html) covers public definitions, theorems and lemmas in the chapters and the optional Mathlib development. Filter by section or kind. The old lemma links still work. |
 | A file, a private helper or a historical declaration | The [source index](sources.html) locates the file or declaration. Use **Used by** to follow a name into later arguments. |
@@ -302,9 +570,10 @@ numerical experiments. See the [mathematical conventions](../../complex-explorer
 
 The [index of non-subsumed results](results.html) is a reading guide.
 The [contents](index.html) suggest two paths, one through examples
-and one through the main questions. The result list opens with a
-selection of highlights. Choose **All questions** to browse farther, or search across
-the entire list by topic or Lean name and filter by chapter or proof type.
+and one through the main questions. The **Short tour** gives a first selection.
+Choose **Highlights** for a wider view, or **All questions** to browse
+the entire list. Searching by topic or Lean name and filtering by chapter
+or proof type reach all entries. Reset brings back the tour.
 The title carries **[NoLean]** when a written argument is still
 needed for the full statement. A mixed entry also lists the formal
 lemmas used in that argument. The optional Mathlib project distinguishes
@@ -330,6 +599,10 @@ what is missing.
 If the new result implies
 an older one in the same scope, replace the older entry and list its
 name in `subsumes`. Keep incomparable hypotheses or conclusions separate.
+Use `featured` for a highlight. For a short tour stop, also give
+it a `start` label for the jump links. Keep that selection small.
+The PDF reading guide and HTML tour use the same entries, in the
+same order. The full result index follows the chapters in print.
 The renderer checks names, paths, chapter coverage and links. Deciding
 whether the mathematical implication holds is an editorial task.
 
@@ -513,7 +786,8 @@ uses theorem previews on prose links. Here the previews also cover
 definitions, unopened declarations, links in code and the indexes.
 
 The [axiom receipt](../lessons_verification.txt) covers the 19 theorems in
-the three lessons. The module inventory includes all of `lean/Collatz/`.
+the three lessons. The module inventory includes all of `lean/Collatz/` and the
+precompiled checker `lean/PrefixScan.lean`.
 The import-only root, the standalone `Check*.lean` drivers and the historical
 projects under `collatz_ordinal/` remain separate.
 
@@ -546,9 +820,15 @@ python3 scripts/print_book.py --check
 Use the commit that contains the HTML and Lean sources for `--ref`
 so line links survive later edits. The output is `book/Collatz-in-Lean.pdf`.
 Use `--output .lake/preview.pdf` to review a build without changing the
-published copy. The check verifies the HTML, the PDF input fingerprint,
-the authority notice and the structure of the links. It does not need
-network access.
+published copy.
+
+Chromium lays out the book once. The generator fills the reserved page
+number column in the contents, reading paths and statement register
+from the destinations of the printed links. A second layout could move
+those same destinations. The check reads the saved PDF and compares
+each printed number with its link. It also checks the HTML, the PDF
+input fingerprint, the authority notice and the structure of the links.
+It does not need network access.
 
 ## Extend a lesson
 
@@ -570,6 +850,10 @@ network access.
    `<details class="proof" markdown="1">` block with `<summary>Solution</summary>`.
    Add the number to `expected_exercises` in the corresponding
    [chapter manifest](chapter01.json). Include a new module exactly once.
+   Optional detours use a letter after the number, as in
+   [chapter01A.json](chapter01A.json) with number `"1A"`.
+   Add them in reading order in the statement register too.
+   This preserves existing chapter numbers and URLs.
 5. Build changed Lean modules, regenerate the book, run both checks, and
    commit the comments, manifests, pages and summary together.
 

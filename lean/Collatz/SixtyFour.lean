@@ -19,12 +19,18 @@ tests on the first 63 bits leave 37,694 starts. Each node
 already knows the state to use at time 64. We only need the
 remaining nine steps.
 
-This computation uses `native_decide` for the **upper**
+This first computation uses `native_decide` for the **upper**
 bound and thus trusts Lean's compiler. The single trajectory,
 the reduction to the finite check and its soundness use the
 ordinary kernel. This is an exact maximum for a short time
 interval. The question of how long all these inputs take to
 reach one is separate.
+
+[Chapter 47](Chapter47.html) gives a second proof
+(`FallResidue.maximum64_kernel`) with only the
+standard axioms. It counts falls in a different way
+and finds exactly which larger and smaller tables
+give the same maximum.
 -/
 
 namespace Collatz.BandRecord

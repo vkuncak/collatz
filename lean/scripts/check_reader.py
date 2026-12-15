@@ -50,6 +50,12 @@ class Page(HTMLParser):
             if len(re.findall(r'<code><a href="[^"]*#decl-', overview[0])) < 2:
                 raise ValueError(f"{self.name}: introduce the key definitions in the opening prose")
         if self.name == "results.html":
+            tour = re.search(r'<aside class="picks"[^>]*>(.*?)</aside>', raw, re.S)
+            if not tour:
+                raise ValueError("Missing short tour of the results")
+            self.shortcuts = re.findall(r'<a href="#r-([^"]+)">', tour[1])
+            self.tour = re.findall(r'<article id="r-([^"]+)"[^>]* data-tour="true"', raw)
+            self.highlights = re.findall(r'<article id="r-([^"]+)"[^>]* data-featured="true"', raw)
             self.open_questions = {key for key, body in re.findall(
                 r'<article id="r-([^"]+)"[^>]*>(.*?)</article>', raw, re.S)
                 if '<p class="open-question"><strong>Open question</strong>' in body}
@@ -217,6 +223,13 @@ def main():
     actual = {x for x in pages["results.html"].ids if x.startswith("r-")}
     if len(anchors) != len(results) or anchors != actual:
         raise ValueError(f"Results index mismatch. Missing {anchors-actual}, extra {actual-anchors}")
+    index = pages["results.html"]
+    tour = {row["id"] for row in results if row.get("start")}
+    featured = {row["id"] for row in results if row.get("featured")}
+    if not tour or index.shortcuts != index.tour or set(index.tour) != tour:
+        raise ValueError("The short tour and its links must present the same results in order")
+    if not tour <= featured or set(index.highlights) != featured:
+        raise ValueError("The short tour must be a subset of the highlights")
     if pages["results.html"].open_questions != {row["id"] for row in results if row.get("open")}:
         raise ValueError("Open questions must be separate from the proof statements")
     unformalized = {row["id"] for row in results if row.get("source")}
@@ -232,6 +245,9 @@ def main():
         if expected != actual:
             raise ValueError(f"{row['id']}: missing links {expected-actual}, extra {actual-expected}")
     expected = Counter(p.relative_to(ROOT).as_posix() for p in (ROOT / "Collatz").rglob("*.lean"))
+    # Standalone precompiled libraries in lakefile.toml.
+    expected.update(["PrefixScan.lean", "WrapScan.lean", "DigitScan.lean", "ResidueScan.lean",
+                     "BandScan.lean", "BandExactScan.lean"])
     seen = Counter(name for page in pages.values() for name in page.files)
     if expected != seen:
         raise ValueError(f"Missing {expected-seen}, extra {seen-expected}")

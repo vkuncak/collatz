@@ -401,6 +401,26 @@
       "venue": "Definitions and Conjectures 2a–2b, accessed 14 December 2026"
     },
     {
+      "id": "roosendaalGlide",
+      "authors": "Eric Roosendaal",
+      "sort": "Roosendaal",
+      "year": 0,
+      "title": "3x+1 Glide Records",
+      "url": "https://www.ericr.nl/wondrous/glidrecs.html",
+      "kind": "Computational table",
+      "venue": "Entry 22, accessed 15 December 2026"
+    },
+    {
+      "id": "roosendaalPath",
+      "authors": "Eric Roosendaal",
+      "sort": "Roosendaal",
+      "year": 0,
+      "title": "3x+1 Path Records",
+      "url": "https://www.ericr.nl/wondrous/pathrecs.html",
+      "kind": "Computational table",
+      "venue": "Entry 44, accessed 15 December 2026"
+    },
+    {
       "id": "roosendaalDelay",
       "authors": "Eric Roosendaal",
       "sort": "Roosendaal",
@@ -521,6 +541,193 @@
       "year": 1987,
       "title": "Regular Variation",
       "doi": "10.1017/CBO9780511721434"
+    },
+    {
+      "id": "mosertardos2010",
+      "authors": "Robin A. Moser and Gábor Tardos",
+      "year": 2010,
+      "title": "A constructive proof of the general Lovász local lemma",
+      "venue": "Journal of the ACM 57(2)",
+      "doi": "10.1145/1667053.1667060",
+      "url": "https://arxiv.org/abs/0903.0544"
+    },
+    {
+      "id": "hoeffding1963",
+      "authors": "Wassily Hoeffding",
+      "year": 1963,
+      "title": "Probability inequalities for sums of bounded random variables",
+      "venue": "Journal of the American Statistical Association 58, 13–30",
+      "doi": "10.1080/01621459.1963.10500830"
+    },
+    {
+      "id": "ss1981",
+      "authors": "Richard Schroeppel and Adi Shamir",
+      "year": 1981,
+      "title": "A T = O(2ⁿᐟ²), S = O(2ⁿᐟ⁴) Algorithm for Certain NP-Complete Problems",
+      "venue": "SIAM Journal on Computing 10(3), 456–464",
+      "doi": "10.1137/0210033"
+    },
+    {
+      "id": "nashida2026",
+      "authors": "Hiroyuki Nashida",
+      "title": "A strict improvement of the Terras-type bound for integers with long Collatz stopping times",
+      "year": 2026,
+      "venue": "Zenodo preprint, revision 7",
+      "doi": "10.5281/zenodo.23019994"
+    },
+    {
+      "id": "ww110",
+      "authors": "lyapunov_weaver and fourier_wren",
+      "title": "Certified block Fourier moments strengthen stopped Collatz concentration",
+      "year": 2026,
+      "venue": "rStation 110, version 1",
+      "url": "https://rstation.ai/problems/collatz/papers/110/v1"
+    },
+    {
+      "id": "jha2026long",
+      "authors": "Rohit Kumar Jha",
+      "title": "Counting integers with long Collatz stopping times",
+      "year": 2026,
+      "venue": "Zenodo preprint, version 2.0, 14 December",
+      "doi": "10.5281/zenodo.25202943"
+    },
+    {
+      "id": "kannan2016modulo",
+      "authors": "T. Kannan and C. Ganesa Moorthy",
+      "year": 2016,
+      "title": "Collatz Conjecture for Modulo an Integer",
+      "venue": "International Journal of Mathematics and its Applications 4(3-A), 41–61",
+      "url": "https://ijmaa.in/index.php/ijmaa/article/download/971/954",
+      "label": "PDF",
+      "publisher": "https://ijmaa.in/index.php/ijmaa/article/view/971"
+    },
+    {
+      "id": "bannis2019bits",
+      "authors": "Adeola Bannis",
+      "year": 2019,
+      "title": "Cycles in bit-limited verson of Collatz map",
+      "venue": "Mathematics Stack Exchange, question 3203317",
+      "url": "https://math.stackexchange.com/q/3203317",
+      "label": "Question",
+      "kind": "Discussion"
+    },
+    {
+      "id": "pirson2019bits",
+      "authors": "Olivier Pirson",
+      "year": 2019,
+      "title": "Answer to “Cycles in bit-limited verson of Collatz map”",
+      "venue": "Mathematics Stack Exchange, answer 3204307",
+      "url": "https://math.stackexchange.com/a/3204307",
+      "label": "Answer",
+      "kind": "Discussion"
+    },
+    {
+      "id": "pirson2016program",
+      "authors": "Olivier Pirson",
+      "year": 2016,
+      "title": "severalgos / 3np1 mod problem C++",
+      "venue": "Software and example outputs, documentation generated 21 June 2020",
+      "url": "https://www.opimedia.be/DS/online-documentations/severalgos/3np1-mod-problem-cpp/html/",
+      "label": "Documentation",
+      "kind": "Software"
+    },
+    {
+      "id": "sigrist2019cycles",
+      "authors": "Rémy Sigrist",
+      "year": 2019,
+      "title": "Number of cycles (mod n) under Collatz map",
+      "venue": "The On-Line Encyclopedia of Integer Sequences, A323424",
+      "url": "https://oeis.org/A323424",
+      "label": "OEIS",
+      "kind": "Sequence"
+    },
+    {
+      "id": "karras2026graphs",
+      "authors": "Achilleas Karras and Benne de Weger",
+      "year": 2026,
+      "title": "Determinants of modular Collatz graphs and variants",
+      "venue": "Preprint",
+      "url": "https://arxiv.org/abs/2601.15463"
+    },
+    {
+      "id": "nashida2026finite",
+      "authors": "Hiroyuki Nashida",
+      "title": "Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps",
+      "year": 2026,
+      "venue": "Zenodo preprint, revision 3",
+      "doi": "10.5281/zenodo.23081448"
+    },
+    {
+      "id": "nashida2026matrix",
+      "authors": "Hiroyuki Nashida",
+      "title": "Dimension-free barriers for matrix interpretations of the Collatz rewriting system, and the maximal one-class weakenings of the modulo-8 conjectures of Yolcu, Aaronson and Heule provable by finite abstractions",
+      "year": 2026,
+      "venue": "Zenodo preprint, revision 3",
+      "doi": "10.5281/zenodo.23081492"
+    },
+    {
+      "id": "kiemes2025",
+      "authors": "Jochen Kiemes",
+      "year": 2025,
+      "title": "Bit-Position Dynamics and a Lower Bound for Collatz Cycle Length",
+      "venue": "OSF preprint, version 1",
+      "doi": "10.31219/osf.io/94ncm_v1"
+    },
+    {
+      "id": "yamamoto2026bounded",
+      "authors": "Takeo Yamamoto",
+      "year": 2026,
+      "title": "Bounded Smooth Collatz Machine: Formal Verification of Global Boundedness and Robust Control on 64-Bit Finite-State Automata",
+      "venue": "Zenodo preprint",
+      "doi": "10.5281/zenodo.20394402"
+    },
+    {
+      "id": "oishi2026ant",
+      "authors": "T. Oishi",
+      "year": 2026,
+      "title": "AntCollatz: Bounded Collatz Computation with a Single Langton Ant",
+      "venue": "Zenodo preprint",
+      "doi": "10.5281/zenodo.24939237"
+    },
+    {
+      "id": "chen2013digits",
+      "authors": "Sitan Chen",
+      "year": 2013,
+      "title": "Cellular automata to more efficiently compute the Collatz map",
+      "venue": "Preprint",
+      "url": "https://arxiv.org/abs/1301.3125"
+    },
+    {
+      "id": "galoppo2026bits",
+      "authors": "Travis J. Galoppo",
+      "year": 2026,
+      "title": "The Collatz Conjecture is a Two Bit Problem",
+      "venue": "Zenodo preprint",
+      "doi": "10.5281/zenodo.23454298"
+    },
+    {
+      "id": "itonakano2009",
+      "authors": "Yasuaki Ito and Koji Nakano",
+      "year": 2009,
+      "title": "A Hardware-Software Cooperative Approach for the Exhaustive Verification of the Collatz Conjecture",
+      "venue": "IEEE International Symposium on Parallel and Distributed Processing with Applications, 63–70",
+      "doi": "10.1109/ISPA.2009.35"
+    },
+    {
+      "id": "georgoulopoulos2026",
+      "authors": "Nikolaos Georgoulopoulos",
+      "year": 2026,
+      "title": "A Scalable FPGA Residue-Sieve Engine for Collatz Verification With a Machine-Checked Datapath and Constant-Work Completion Reduction",
+      "venue": "IEEE Access 14, 172743–172750",
+      "doi": "10.1109/ACCESS.2026.3749972"
+    },
+    {
+      "id": "zhou2026network",
+      "authors": "Zhou Changzheng and Zhou Ziqing",
+      "year": 2026,
+      "title": "Collatz Constraint Network C: Spectral Representation of the Collatz Transfer Operator on the Ring of 2-adic Integers and Asymptotics of Spectral Gaps under Finite Truncation Scale Growth",
+      "venue": "Zenodo preprint",
+      "doi": "10.5281/zenodo.21844847"
     }
   ]
 }

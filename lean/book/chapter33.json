@@ -1,0 +1,38 @@
+{
+  "chapter": 33,
+  "title": "When do three tests agree?",
+  "subtitle": "Comparing actual visits by time and by rises with the multiplier test on the original row",
+  "modules": [
+    {
+      "path": "Collatz/LocalVisitors.lean",
+      "title": "Where to look for a disagreement"
+    },
+    {
+      "path": "Collatz/TwoPowers.lean",
+      "title": "A gap certificate with two pairs of powers"
+    },
+    {
+      "path": "Collatz/VisitorScan.lean",
+      "title": "Scan the neighboring starts"
+    },
+    {
+      "path": "Collatz/VisitorNative.lean",
+      "title": "When changing the clock is safe"
+    },
+    {
+      "path": "Collatz/SameSource.lean",
+      "title": "Why the comparison matters to the inverse estimate"
+    },
+    {
+      "path": "Collatz/PeriodLink.lean",
+      "title": "Binary periodicity and ternary periodicity"
+    },
+    {
+      "path": "Collatz/WholePeriod.lean",
+      "title": "The right row for every target"
+    }
+  ],
+  "expected_exercises": [
+    "33.1"
+  ]
+}

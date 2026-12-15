@@ -1,0 +1,103 @@
+'Collatz.Five.samples' depends on axioms: [propext, Classical.choice]
+'Collatz.Five.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.arrives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.checked' depends on axioms: [Collatz.Five.checked._native.native_decide.ax_1_1]
+'Collatz.Five.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.never_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.small_column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1]
+'Collatz.Five.space' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.pattern_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.at_most' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.seven_gain' depends on axioms: [propext]
+'Collatz.Five.realize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.unbounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.little' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1]
+'Collatz.Five.isolated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1]
+'Collatz.Five.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.before' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1]
+'Collatz.Five.all_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.projects_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.same_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.far' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.apart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1]
+'Collatz.Five.middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.omit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Five.sixty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]
+'Collatz.Five.example64' does not depend on any axioms
+'Collatz.Five.example_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Five.checked._native.native_decide.ax_1_1,
+ Collatz.Gap.checked._native.native_decide.ax_1_1]

@@ -1,22 +1,162 @@
 # Collatz research guide
 
+An optional [machine arithmetic detour](machine_words.md)
+asks what changes when a numerator **wraps before division**.
+The same step results from keeping $w-1$ bits **after**
+the exact shortcut. [Chapter 1A](../lean/book/Chapter01A.html)
+uses $M$ to locate the first possible disagreement and
+a machine cycle to construct large exact gains.
+
+[Three bits and a sharp deadline](high_band.md) shows how
+a 64-bit search also bounds runs of patterns on **exact**
+orbits of arbitrary size. A longest run has 95 values.
+The exact interval and height results use the full numerator.
+
+[A bit of the exact walk](digit_frequency.md) uses a
+finite machine as an auxiliary calculation. It bounds
+how often bit 31 must be set on a counterexample.
+[What a single column can tell us](bit_readings.md)
+explains how to reconstruct a start, detect eventual
+periodicity, and force a visit to bit 63.
+
+[Testing many zero positions](twelve.md) reduces unbounded
+exact gain to one expanding word common to the requested
+widths. Begin with the smallest machine. For $n\ge2$
+omissions, the sharp lower bound on the highest
+position is $\lfloor25n/2\rfloor$.
+
+[Five missing positions](five.md). When an ordinary
+trajectory gains a factor above $2^{128}$, its OR has
+at least 59 of the low 64 bits set. The only extremal
+set of omissions is $12,25,37,50,62$. An overflowing
+64-bit machine lap needs at least 60 usable positions.
+
+[Fourteen values cover twelve leading positions](top_bits.md).
+Take the bitwise OR of any fourteen consecutive exact values.
+It begins with twelve ones, or consists entirely of ones
+if shorter. Both constants are sharp.
+
+[Two missing bits limit growth](two_missing.md).
+Twelve is the first separation where two fixed
+positions can stay clear during arbitrarily large
+relative gains. Every 64-bit lap with an overflow
+has to show bits 52 through 62.
+
+[Widths supporting one pattern](widths.md) eventually
+repeat. Six odd inputs and one even input give a loop
+precisely at widths $w\ge2$ congruent to 1 or 13
+modulo 25. The same calculation yields exact paths
+missing many digits while growing exponentially.
+
+[Counting two columns](machine_criterion.md) gives an
+equivalent formulation of unsigned termination at width
+$b+1$. Ask whether the odd-count excess $5h-3t$ stays
+bounded on exact walks with bit $b$ clear. The optimal
+bound at bit 31 is 104. At bit 63 even finiteness is open.
+
+[A return in the low bits](missing_height.md) relates
+the largest possible gain and the time of the first
+drop to unsigned termination. A single growing return
+while bit $b$ stays clear forces exponentially growing
+families of exact starts.
+
+[The error in a parity prediction](score_paths.md) can
+be bounded independently of time on any high path without
+repeated inputs. This gives minimum fall count at every
+record from $k=64$ and bounds on possible rival starts.
+
+[An exact path and its binary columns](global_residue.md)
+combines these ideas. Up to time $n\ge x>0$ the bitwise
+OR of all values has a one in every position through
+the top bit of the largest value. On a cycle one lap
+suffices.
+
+[Checking several earlier starts at once](inverse_sieve.md)
+uses a small ternary table inside a binary sieve. It
+illustrates how a convergence test can discard additional
+starts and what needs care in unsigned arithmetic.
+
 ## Which comparison do we need?
 
+* **An absolute interval and its all-time peak.** The
+  [same proof](drop_scan.md) gives convergence through
+  $2^{32}$ and the earliest all-time record. Five visits
+  settle the inverse problem for every deadline from 189
+  on. The numerical upper bounds use one native Lean check.
+  The same check rules out [cycles with fewer than 33 landings](short_periods.md).
+* **A first drop detected by parity.** An [integer counter](drop_scores.md)
+  works through 125,742 steps for all starts at least two.
+  The exact count of starts still waiting after 64 steps
+  uses kernel checks alone. A [modular sieve](modular_screen.md)
+  checks a whole group of starts by one cyclic lookup.
+  [Counting by modular sums](count_dates.md) continues
+  past the first 64 parities without enumerating the starts.
+  [Reporting the survivors](stream_search.md) separates the
+  costs of counting, listing and checking a proposed deadline.
+* **A short deadline on a huge interval.** With 64-bit
+  inputs, [71 residues and their pairs](peak_interval.md)
+  settle the maximum through step 73. The kernel proof
+  also gives every table size with this peak and the
+  entire sequence of inverse estimates on the winning row.
 * **A height at a specified time.** Compare the five-bit
   starts [27 and 31](../lean/book/results.html#r-fixed-time).
   Both reach 242, at times eight and five. Changing the
-  column changes which one wins.
+  column changes which one wins. Now [end the table
+  at 27](missed_runs.md). Its endpoint at time eight
+  detects three missed running records in a row.
+  At any proposed date, [a test on three columns](record_window.md)
+  settles two-fall runs such as the four records from 111.
+  For [any fixed positive fall count](fall_lag.md), we need
+  only polynomially many starting rows under a size condition.
 * **The first visit to a specified height.** For 71 by
   step five, the [best multiplier](target_shifts.md)
   belongs to the least start 27. Dividing by that
   multiplier still gives the wrong starting row. See
   [how to correct a whole table](recovery_rows.md).
+* **Rechecking starting rows.** To recover all discoveries
+  through step 51 from starts below 28, add just
+  [19, 23 and 27](outside_cost.md) to the inverse test.
+  For a budget of eight falls even 27 alone suffices.
+  Trying a few existing rows and increasing the number
+  of rows allowed by the predictor are different operations.
 * **A smaller visitor on one trajectory.** Add $2^n$
   to a fixed $x$ before running $n$ steps. The
   [race to 101](one_binary.md) shows how a smaller visitor
   can win before the larger start ever drops. For the
   odd map, [compare 7 with 29](odd_visitors.md) and
   count odd inputs instead of elapsed steps.
+* **Accuracy on one fixed trajectory.** Leave $x$
+  unchanged. Track the [least start of each successive
+  height](exact_inverse.md) and compare it with the
+  rounded estimate. A run of $5x+1$ correct answers
+  forces a visit to one within the run. The
+  [errors eventually repeat](repeating_error.md)
+  even on a hypothetical escape.
+* **Giving a missed height extra time.** Compare
+  the [same peak at two cutoffs](miss_schedule.md).
+  At cutoff 32 it is first predicted three dates
+  late. At cutoff 28 it is never predicted.
+* **Giving the estimate extra rows.** At the same
+  deadline [one more bit](component_thresholds.md)
+  covers every original visit when $k\ge500$. A single
+  observation can then bound every future height.
+  We can also [price each extra row](extra_rows.md).
+  Some tables need eight through step 51 even with
+  all the records right. For the question whether
+  **any** allowance is needed, the [full period](discovery_period.md)
+  is necessary at every deadline from five on.
+
+[When the clocks agree](clock_agreement.md) relates the
+second and third comparisons. At **any** positive start through
+1,024 steps the multiplier test and both uniqueness
+tests give the same answer. This leaves room for a
+large rounding error even on the correct row.
+
+[Where would the winners of one escape have to be?](escape_windows.md)
+Every sufficiently late block of three bit lengths would
+need at least five winning starts from its component.
+Counting winning visits can also bound the step of the
+last new value in a whole table.
 
 The [research plan](../CONTINUATION.md#what-changes-in-the-research-plan)
 explains why an excellent estimate for most entries can
@@ -93,6 +233,64 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 [One binary copy](one_binary.md) identifies the exact step when a smaller visitor appears. It connects the winning words with the boundedness criterion in [manuscript 207](https://rstation.ai/problems/collatz/papers/207/v1).
 
 [One member of an odd cylinder](odd_visitors.md) decides whether an eventual winner passes the comparison on every positive start. The total exceptional weight is $o(2^{-h})$ at odd depth $h$, strengthening the estimate in [manuscript 167](https://rstation.ai/problems/collatz/papers/167/v1).
+
+[How many rows can the inverse test miss?](fall_charges.md) Every row of error needs three rises and a fall. Through the latest time with $b$ falls, adding the last $b$ rows to the inverse test recovers the running maximum of a binary table. [Chapter 27](../lean/book/Chapter27.html) proves that eight is the exact worst error over all heights at deadline 51.
+
+[The exact worst error](error_sweep.md) is now known for every deadline through 8,192. A shortest rival can be followed using two integers. [Chapter 28](../lean/book/Chapter28.html) includes a kernel example at 19 and native checks for the full range. At 8,192 the estimate can be 1,243 rows too high.
+
+[An unconditional upper rate](error_law.md) bounds the maximum error divided by the deadline by $1/(6\ln3)+o(1)$. [Chapter 29](../lean/book/Chapter29.html) describes near equality using the number of rises along one path. The greedy word cost has this exact rate. Attainment by real targets at unbounded deadlines remains open.
+
+[How large must the start be?](table_margin.md) For tables of polynomial size the inverse error per step stays strictly below the upper rate. One finite test gives the exact margin for locating all missed visits across table sizes and deadlines.
+
+[Winning with a bounded multiplier](bounded_winners.md) gives a written proof [NoLean] that the largest inverse error grows linearly. Lean checks the implication from bounded winners, a winning prefix with no winning child and the arithmetic of skipping or recovering blocks.
+
+[Adding the exceptions](visitor_sum.md) connects a faster fall clock to the odd map. For the exceptional fraction $E_h$ at depth $h$, the series $\sum_h 2^h E_h$ converges and $h\,2^h E_h\to0$. Both results are unconditional in Lean with Mathlib.
+
+[When the clocks agree](clock_agreement.md) explains a
+connection between the two periods. At **every** deadline
+through $N$, first arrival repeats with binary period $2^n$
+if and only if the inverse error repeats with ternary
+period $3^n$. Both hold through $N=1024$. The equivalence
+is in core Lean. The numerical range uses one native check.
+
+[One component in every large band](escape_windows.md)
+joins arrival time to the multiplier comparison. A visit
+at or above $\lfloor3m/2\rfloor$ from below that cutoff
+can be reproduced at least as early by a winning row in
+$[m,5m/3]$ for $m\ge2^{500}$. This also bounds the
+height and number of discoveries from a successful test.
+
+[One joint winner or many reversals](shared_dates.md)
+uses the same component and one bit length. Without a
+joint winner many pairs of competing rows would have
+to exhibit a different winner by time and by multiplier.
+Their arrival times interleave. They give many distinct
+deadlines breaking the ternary period at one target.
+
+[Which estimates are exact?](exact_inverse.md) Only two
+parity patterns suffice to test this on the least row.
+The last height allowing an exact estimate from below
+$2^k$ is exactly $3^k-1$, over **all** deadlines.
+
+[The error on a fixed path](repeating_error.md)
+is eventually periodic. Even the list of errors at
+**newly discovered heights** becomes constant when
+the table stays fixed.
+
+[Which misses are permanent?](miss_schedule.md) One
+delay per visible component gives the growth rates of
+the predicted heights and the outstanding misses.
+
+[When does a table see arbitrarily high values?](component_thresholds.md)
+Every escaping component would have two thresholds.
+A table ending with the least escaping start would
+lose every sufficiently high record.
+
+[Exact maxima between powers of two](extra_rows.md) explains why all the records can be right while the prediction misses other heights.
+
+[One high endpoint and a whole run of records](missed_runs.md) gives an exact test and a search over fall positions. The cutoffs are sparse. Almost every bit length has examples.
+
+[When can we trust every prediction?](discovery_period.md) uses two routes to 71 to explain why the shortest useful path can change the answer.
 
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

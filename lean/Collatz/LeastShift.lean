@@ -156,6 +156,12 @@ To bound the error for **all** targets at a fixed
 deadline, it suffices to check $0\le y<3^n$.
 This is still an exponential search.
 
+[Chapter 33](Chapter33.html) excludes a strict decrease
+for every target through time 1,024 using one native
+check. Its [general criterion](results.html#r-binary-ternary)
+connects this question about targets with periodicity
+in the starting number.
+
 **Open question** Does a strict decrease ever occur?
 The [example with error five](results.html#r-last-four)
 only shows an error in the numerical estimate. Its

@@ -180,7 +180,12 @@ impossible since $x<2z$ for any two starts in the band.
 See [HighArc](../lean/Collatz/HighArc.lean), including the
 explicit hypothesis `BandRecord.ArcBound`.
 
-**Two ways to discharge the hypothesis.**
+**Three ways to discharge the hypothesis.**
+
+* The [score proof](score_paths.md) now discharges it at
+  $2^{96}$ with Mathlib. It also proves minimum falls at
+  every record from $k=64$, with three possible times for
+  a new peak in the intermediate range.
 
 * For $X=2^{500}$ the integer proof below is
   [checked in Lean](../lean/Collatz/ArcBudget.lean). It needs
@@ -980,6 +985,10 @@ Every earlier column is strictly smaller.
 [SixtyFour](../lean/Collatz/SixtyFour.lean) proves attainment from
 $18045084708591108095$ by kernel reduction. The upper check
 uses [one separate native axiom](../lean/record64_verification.txt).
+A [second proof](peak_interval.md) compares two cutoffs and
+uses kernel reduction for both computations. It proves
+uniqueness and identifies the exact interval of table sizes
+with this value at and through the deadline.
 The [two Python calculations](../research_directions/fall-clock-2026-12-14/records.py)
 also agree. No part of this proof uses the published verification
 of convergence on an initial interval. This is a different

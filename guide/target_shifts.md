@@ -59,8 +59,14 @@ table sizes in the family need not be powers of two.
 Having a constant absolute error is compatible with
 a vanishing relative error.
 
+An [independent check](../research_directions/rival-ranges-2026-12-14/shift.txt)
+found no strict decrease through ten steps [NoLean].
+The [comparison of the clocks](clock_agreement.md)
+proves there is none through 1,024 steps in Lean,
+with one native check. The error due to the additions
+alone can be [arbitrarily large](bounded_winners.md) [NoLean].
+
 **Open question** Does the best multiplier ever force us
 to use a larger start? If it does, at the same deadline
 we will see the error decrease strictly on shifting the
-target once. An [independent check](../research_directions/rival-ranges-2026-12-14/shift.txt)
-found no such decrease through ten steps [NoLean].
+target once.

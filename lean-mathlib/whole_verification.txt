@@ -1,0 +1,102 @@
+'CollatzAnalysis.ScoreBound.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.unit_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.per_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.unit_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.unit_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.unit_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.after_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.odd_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.unit_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.below_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.tick_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.cost_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.charge_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.initial_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.ScoreBound.whole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.total_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.whole_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.wraps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.deadline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.allbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]
+'CollatzAnalysis.ScoreBound.periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.ResidueBound.checked20._native.native_decide.ax_1_1]

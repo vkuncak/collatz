@@ -49,13 +49,13 @@ BOOK_TITLE = "Collatz in Lean"
 LEMMA_INDEX_PAGE = "lemma-index.html"
 
 NUMBERED_RESULT = re.compile(
-    r"\b(?:Definition|Lemma|Theorem|Proposition|Corollary)\s+\d+\.\d+(?:\([ivxlcdm]+\))?"
+    r"\b(?:Definition|Lemma|Theorem|Proposition|Corollary)\s+\d+[A-Z]?\.\d+(?:\([ivxlcdm]+\))?"
     r"(?![\w(]|\.\d)")
 NUMBERED_LEMMA_OVERRIDES = "numbered-lemmas.json"
 SOURCE_LOCATION = re.compile(
     r"Jech|Chapters?\s+\d+(?:\s*[–-]\s*\d+)?|(?:pp?\.\s*)?\d+(?:\s*[–-]\s*\d+)?", re.IGNORECASE)
 RESULT_LABEL = re.compile(r"^[ ]{0,3}(?:#{1,6}[ \t]+|\*\*)" + NUMBERED_RESULT.pattern, re.MULTILINE)
-CHAPTER_MANIFEST = re.compile(r"chapter([0-9]+)\.json")
+CHAPTER_MANIFEST = re.compile(r"chapter([0-9]+)([A-Z]?)\.json")
 QUALIFIED_LEAN_NAME = re.compile(r"(?<![\w'.!?])(?:[^\W\d][\w'!?]*\.)+[^\W\d][\w'!?]*")
 
 
@@ -1308,10 +1308,11 @@ class BookRenderer:
             for event in math["events"]:
                 if event["kind"] == "heading":
                     current_heading = event["title"]
-                    exercise = re.match(r"^Exercise\s+(\d+\.\d+(?:\([ivxlcdm]+\))?)(?=[:.\s]|$)",
+                    exercise = re.match(r"^Exercise\s+(\d+[A-Z]?\.\d+(?:\([ivxlcdm]+\))?)(?=[:.\s]|$)",
                                         current_heading, re.IGNORECASE)
                     if exercise:
-                        current_exercise = {"number": exercise.group(1).lower(), "heading": current_heading,
+                        section, item = exercise.group(1).split(".")
+                        current_exercise = {"number": section.upper() + "." + item.lower(), "heading": current_heading,
                                             "id": event["id"], "path": module.path, "visible_statement_count": 0,
                                             "solutions": [], "closed_by_default": True}
                         self.exercises.append(current_exercise)
@@ -1430,7 +1431,7 @@ def load_manifest(path: Path, project_root: Path = PROJECT_ROOT) -> tuple[dict, 
         raise RenderError("Manifest needs an ordered, nonempty modules array")
     expected_exercises = manifest.get("expected_exercises", [])
     if (not isinstance(expected_exercises, list) or
-        any(not isinstance(number, str) or not re.fullmatch(r"\d+\.\d+(?:\([ivxlcdm]+\))?", number) for number in expected_exercises) or
+        any(not isinstance(number, str) or not re.fullmatch(r"\d+[A-Z]?\.\d+(?:\([ivxlcdm]+\))?", number) for number in expected_exercises) or
         len(expected_exercises) != len(set(expected_exercises))):
         raise RenderError("expected_exercises must contain distinct chapter.exercise or chapter.exercise(roman-part) strings")
     modules, seen, names = [], set(), set()
@@ -1457,9 +1458,34 @@ def load_manifest(path: Path, project_root: Path = PROJECT_ROOT) -> tuple[dict, 
     return manifest, modules
 
 
+def chapter_tag(number: int | str) -> str:
+    """Keep chapter URLs stable when adding a detour such as 1A after 1."""
+    match = re.fullmatch(r"([1-9][0-9]*)([A-Z]?)", str(number))
+    if not match:
+        raise RenderError(f"Invalid chapter number {number!r}")
+    return match[1].zfill(2) + match[2]
+
+
+def chapter_manifests(book: Path) -> list[Path]:
+    paths = sorted(book.glob("chapter[0-9]*.json"))
+    last, letter = 0, ""
+    for path in paths:
+        match = CHAPTER_MANIFEST.fullmatch(path.name)
+        if not match or path.name != f"chapter{int(match[1]):02d}{match[2]}.json":
+            raise RenderError(f"Invalid chapter filename {path}")
+        n, suffix = int(match[1]), match[2]
+        if suffix:
+            if n != last or n == 0 or suffix != (chr(ord(letter)+1) if letter else "A"):
+                raise RenderError(f"Expected consecutive lettered chapter at {path}")
+        elif n != last + 1:
+            raise RenderError(f"Expected consecutive chapter {last+1} at {path}")
+        last, letter = n, suffix
+    return paths
+
+
 def chapter_page(path: Path) -> str:
     match = CHAPTER_MANIFEST.fullmatch(path.name)
-    return f"Chapter{int(match[1]):02d}.html" if match else ""
+    return f"Chapter{int(match[1]):02d}{match[2]}.html" if match else ""
 
 
 def dependency_report() -> dict:
@@ -1577,7 +1603,7 @@ def build(manifest_path: Path, output: Path, check: bool = False, strict: bool =
           loaded: tuple[dict, list[ParsedModule]] | None = None, references: ReferenceIndex | None = None) -> dict:
     dependencies = dependency_report()
     manifest, modules = loaded if loaded is not None else load_manifest(manifest_path, project_root)
-    page = f"Chapter{int(manifest['chapter']):02d}.html" if references is not None else chapter_page(manifest_path)
+    page = f"Chapter{chapter_tag(manifest['chapter'])}.html" if references is not None else chapter_page(manifest_path)
     book = project_root / "book"
     if references is None and page and manifest_path.resolve().parent == book.resolve():
         pages = [(chapter_page(path), modules if path.resolve() == manifest_path.resolve()
@@ -1588,7 +1614,7 @@ def build(manifest_path: Path, output: Path, check: bool = False, strict: bool =
             import lean_previews
             references.library = lean_previews.Library(pages)
     renderer = BookRenderer(modules, references, page)
-    renderer.chapter = int(manifest["chapter"])
+    renderer.chapter = manifest["chapter"]
     body = renderer.render_body()
     public = [decl.qualified_name for module in modules for decl in module.declarations if not decl.is_private]
     private = [decl.qualified_name for module in modules for decl in module.declarations if decl.is_private]

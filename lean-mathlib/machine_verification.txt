@@ -1,0 +1,67 @@
+'CollatzAnalysis.Machine.tally_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.tally_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.tally_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.card_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.count32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.tag_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.wt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.code_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.pack_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.Lap.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.Lap.band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.one_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.all_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.small_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.light_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.reciprocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.one_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.across' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.corrected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.Machine.least_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Machine.separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]

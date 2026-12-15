@@ -244,6 +244,38 @@ orbits. The [construction in the note](note:06-chang) realizes any
 finite sequence of the two labels as the entire sample before
 termination, even with the sampled inputs in $S$.
 
+### How many starts still need work at a specified time?
+
+The full-period word count has exponential rate
+$H_2(\log_3 2)\simeq0.9499555$, where $H_2$ is binary
+entropy. [Nashida, Theorems 1.1 and 1.2](cite:nashida2026)
+improves this exponent in part of the range in which
+the parity word is longer than the input. The
+[Lean development](https://github.com/harappa/collatz-terras-bound-improvement)
+uses an explicit logarithm hypothesis of Bugeaud.
+Compare Lemma 17.1 on the possible disagreement between
+coefficient and actual stopping times with our
+[exact count and computable correction](results.html#r-corrected-ranks).
+
+For $N=2^k$, [Weaver and Wren](cite:ww110) report an
+exponent saving of $1/251$ for failure to halve at
+$k+\lfloor k/10\rfloor$ steps. [Jha, Theorem 1](cite:jha2026long)
+reports $O(N^{0.9288})$ and $O(N^{0.9229})$ on any
+interval of length $N$ at $\lfloor1.5k\rfloor$ and
+$\lfloor1.91k\rfloor$ respectively. We regenerated the
+four numerical certificates in Jha's supplement and
+reproduced the checks. The analytic bounds enter our
+[Lean implication](results.html#r-output-cover) as explicit
+hypotheses. Their constants are ineffective.
+
+Jha's Theorem 8 also bounds the number of different
+pairs of state and odd count after $16k$ steps by
+$O(N^{0.923})$. This is relevant to following common
+futures. For [Chapter 51](Chapter51.html), the number of
+**inputs** is what controls the cost of writing the list.
+The modular block sums also occur in Jha's §2. Here we
+order the sums and look for matches in a moving interval.
+
 ## Which steps certify an interval of convergence? {#computation}
 
 [Roosendaal](cite:roosendaalTech) and [Bařina](cite:barina2025)

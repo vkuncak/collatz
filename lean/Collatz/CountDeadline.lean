@@ -47,9 +47,9 @@ Lean proofs. The large computations after time 64 use
 C++ and make no contribution to the proof of the
 [verified convergence interval](Chapter44.html).
 
-**Open question.** Can we also produce the remaining
-starts with little work per output and without keeping
-a list comparable in size to the entire search?
+[Chapter 51](Chapter51.html) shows how to produce the
+remaining starts in a stream, keeping just a short
+interval of the answers in memory.
 -/
 
 namespace Collatz.DropScan

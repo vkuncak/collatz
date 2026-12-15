@@ -303,5 +303,10 @@
     "id":"count-dates","chapter":50,"title":"Counting first drops beyond one period",
     "report":"","guide":"",
     "intro":"Beyond the number of input bits, full periods give the wrong counts. Group the words by their intermediate odd counts and determine whether the sum of their addresses lies in our interval."
+  },
+  {
+    "id":"stream-search","chapter":51,"title":"How much work does a verification need?",
+    "report":"","guide":"",
+    "intro":"How can we check a proposed deadline without first storing an enormous list? Separate counting from reporting. Use a computable threshold to correct the count and an explicit analytic hypothesis only for the bound on the output."
   }
 ]

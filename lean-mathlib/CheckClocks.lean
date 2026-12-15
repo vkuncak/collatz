@@ -256,6 +256,7 @@ import CollatzAnalysis.LongLeads
 import CollatzAnalysis.CycleSpacing
 import CollatzAnalysis.CutoffWidth
 import CollatzAnalysis.RunDensity
+import CollatzAnalysis.StreamBound
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2407,3 +2408,6 @@ import CollatzAnalysis.RunDensity
 #print axioms CollatzAnalysis.Survival.sparse_runs
 #print axioms CollatzAnalysis.Survival.cube_le_binary
 #print axioms CollatzAnalysis.Survival.typical_cutoffs
+#print axioms CollatzAnalysis.StreamBound.cutoff
+#print axioms CollatzAnalysis.StreamBound.small_interval
+#print axioms CollatzAnalysis.StreamBound.verified_count

@@ -15,6 +15,26 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Finding the survivors
+
+Read [Chapter 51](lean/book/Chapter51.html), the
+[algorithm and estimates](research_report/stream_search.md)
+and the [reference program](research_directions/inverse-error-2026-12-15/streams.py).
+The search can now **count** the starts still waiting
+at a chosen time and **report** them with their exact
+states. The [Mathlib proof](lean-mathlib/CollatzAnalysis/StreamBound.lean)
+uses our earlier logarithm bound to control the small
+correction. The estimate from Jha bounds the output and
+is an explicit hypothesis only. Do not infer a sufficient
+drop deadline. The 64-bit prefix still lacks a local proof.
+
+Next compare the cost of producing actual survivors and
+continuing their paths to the earlier modular bitmap on
+the same machine. Consider sharing the extra work across
+reports of a common future. Preserve both the date and
+the height at which each future is reached. No constant
+refinement is active.
+
 ## 15 December 2026 · Counting beyond a period
 
 The [rank identities](research_report/count_dates.md) in

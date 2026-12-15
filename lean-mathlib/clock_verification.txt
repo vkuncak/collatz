@@ -2148,3 +2148,6 @@
 'CollatzAnalysis.Survival.sparse_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAnalysis.Survival.cube_le_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAnalysis.Survival.typical_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamBound.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamBound.small_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamBound.verified_count' depends on axioms: [propext, Classical.choice, Quot.sound]

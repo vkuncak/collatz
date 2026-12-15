@@ -541,5 +541,12 @@
   {"ids":"N536","related":"four-words","lean":"DropScan.four_address DropScan.four_test DropScan.unique_join"},
   {"ids":"N537","related":"drop-ranks","lean":"DropScan.by_offset DropScan.ranked_eq DropScan.joined_nodup DropScan.joined_exact DropScan.drops_by_ranks"},
   {"ids":"N538","related":"zero-wait","lean":"DropScan.next_by_ranks DropScan.all_drop_iff DropScan.eight_by_counts"},
-  {"ids":"N539","related":"beyond-64"}
+  {"ids":"N539","related":"beyond-64"},
+  {"ids":"N540","related":"census-exact","lean":"DropScan.search_iff DropScan.census_exact DropScan.census_deadline DropScan.tail_only"},
+  {"ids":"N541","related":"corrected-ranks","lean":"DropScan.computable_count DropScan.limit_examples DropScan.exact_small DropScan.limit_gap CollatzAnalysis.StreamBound.verified_count CollatzAnalysis.StreamBound.cutoff"},
+  {"ids":"N542","related":"four-lists","lean":"DropScan.four_quota DropScan.cost_split DropScan.split_unique DropScan.pool_size DropScan.step_size DropScan.cost_space DropScan.first_cut_space DropScan.both_pairs"},
+  {"ids":"N543","related":"window-output","lean":"DropScan.state_from_four DropScan.split_output DropScan.one_output DropScan.cut_middle DropScan.suffix_window DropScan.room_for_window"},
+  {"ids":"N544","related":"outer-space","lean":"DropScan.outer_quota DropScan.outer_middle DropScan.smaller_lists"},
+  {"ids":"N545","related":"output-cover","lean":"DropScan.paid_cover DropScan.half_value DropScan.inside_half DropScan.between_counts DropScan.two_deadlines DropScan.remaining_bound"},
+  {"ids":"N546","related":"stream-search"}
 ]

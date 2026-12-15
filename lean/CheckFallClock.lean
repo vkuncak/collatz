@@ -259,6 +259,17 @@ import Collatz.WordGroups
 import Collatz.PairAddress
 import Collatz.CountDates
 import Collatz.CountDeadline
+import Collatz.ScreenCover
+import Collatz.ReplayList
+import Collatz.HalfInput
+import Collatz.ExactWindow
+import Collatz.SmallCorrection
+import Collatz.PieceCost
+import Collatz.CostCuts
+import Collatz.CostPool
+import Collatz.WindowSpace
+import Collatz.OuterPiece
+import Collatz.MeetOutput
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2518,4 +2529,71 @@ import Collatz.CountDeadline
 #print axioms Collatz.DropScan.all_drop_iff
 #print axioms Collatz.DropScan.short_counts
 #print axioms Collatz.DropScan.eight_by_counts
+#print axioms Collatz.DropScan.pays
+#print axioms Collatz.DropScan.paid_half
+#print axioms Collatz.DropScan.paid_cover
+#print axioms Collatz.DropScan.half_cover
+#print axioms Collatz.DropScan.above_cover
+#print axioms Collatz.DropScan.half_value
+#print axioms Collatz.DropScan.above_exact
+#print axioms Collatz.DropScan.search_iff
+#print axioms Collatz.DropScan.census_exact
+#print axioms Collatz.DropScan.census_deadline
+#print axioms Collatz.DropScan.waiting_list
+#print axioms Collatz.DropScan.tail_only
+#print axioms Collatz.DropScan.inside_half
+#print axioms Collatz.DropScan.between_counts
+#print axioms Collatz.DropScan.output_of_half_input
+#print axioms Collatz.DropScan.two_deadlines
+#print axioms Collatz.DropScan.above_half
+#print axioms Collatz.DropScan.passes_wait
+#print axioms Collatz.DropScan.exact_high
+#print axioms Collatz.DropScan.high_cover
+#print axioms Collatz.DropScan.correction_split
+#print axioms Collatz.DropScan.correction_stops
+#print axioms Collatz.DropScan.exact_count
+#print axioms Collatz.DropScan.exact_small
+#print axioms Collatz.DropScan.row_le
+#print axioms Collatz.DropScan.limit_le
+#print axioms Collatz.DropScan.forbids
+#print axioms Collatz.DropScan.limit_cover
+#print axioms Collatz.DropScan.limit_gap
+#print axioms Collatz.DropScan.computable_count
+#print axioms Collatz.DropScan.limit_examples
+#print axioms Collatz.DropScan.cost_eq
+#print axioms Collatz.DropScan.cost_join
+#print axioms Collatz.DropScan.cost_letter
+#print axioms Collatz.DropScan.cost_cons
+#print axioms Collatz.DropScan.line_bound
+#print axioms Collatz.DropScan.cost_line
+#print axioms Collatz.DropScan.quota_pos
+#print axioms Collatz.DropScan.four_quota
+#print axioms Collatz.DropScan.cut_spec
+#print axioms Collatz.DropScan.cut_unique
+#print axioms Collatz.DropScan.cost_split
+#print axioms Collatz.DropScan.split_unique
+#print axioms Collatz.DropScan.pieces_short
+#print axioms Collatz.DropScan.cut_middle
+#print axioms Collatz.DropScan.charge
+#print axioms Collatz.DropScan.pool_iff
+#print axioms Collatz.DropScan.plus_two
+#print axioms Collatz.DropScan.pool_size
+#print axioms Collatz.DropScan.step_size
+#print axioms Collatz.DropScan.size_bound
+#print axioms Collatz.DropScan.piece_capacity
+#print axioms Collatz.DropScan.position_mod
+#print axioms Collatz.DropScan.queue_bound
+#print axioms Collatz.DropScan.suffix_window
+#print axioms Collatz.DropScan.cost_space
+#print axioms Collatz.DropScan.first_cut_space
+#print axioms Collatz.DropScan.both_pairs
+#print axioms Collatz.DropScan.room_for_window
+#print axioms Collatz.DropScan.outer_quota
+#print axioms Collatz.DropScan.outer_middle
+#print axioms Collatz.DropScan.smaller_lists
+#print axioms Collatz.DropScan.at_address
+#print axioms Collatz.DropScan.state_from_four
+#print axioms Collatz.DropScan.split_output
+#print axioms Collatz.DropScan.one_output
+#print axioms Collatz.DropScan.remaining_bound
 #print axioms Collatz.Modification.count_by_weight

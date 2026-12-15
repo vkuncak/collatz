@@ -15,6 +15,8 @@
   checks a whole group of starts by one cyclic lookup.
   [Counting by modular sums](count_dates.md) continues
   past the first 64 parities without enumerating the starts.
+  [Reporting the survivors](stream_search.md) separates the
+  costs of counting, listing and checking a proposed deadline.
 * **A short deadline on a huge interval.** With 64-bit
   inputs, [71 residues and their pairs](peak_interval.md)
   settle the maximum through step 73. The kernel proof

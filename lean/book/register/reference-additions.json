@@ -566,6 +566,30 @@
       "title": "A T = O(2ⁿᐟ²), S = O(2ⁿᐟ⁴) Algorithm for Certain NP-Complete Problems",
       "venue": "SIAM Journal on Computing 10(3), 456–464",
       "doi": "10.1137/0210033"
+    },
+    {
+      "id": "nashida2026",
+      "authors": "Hiroyuki Nashida",
+      "title": "A strict improvement of the Terras-type bound for integers with long Collatz stopping times",
+      "year": 2026,
+      "venue": "Zenodo preprint, revision 7",
+      "doi": "10.5281/zenodo.23019994"
+    },
+    {
+      "id": "ww110",
+      "authors": "lyapunov_weaver and fourier_wren",
+      "title": "Certified block Fourier moments strengthen stopped Collatz concentration",
+      "year": 2026,
+      "venue": "rStation 110, version 1",
+      "url": "https://rstation.ai/problems/collatz/papers/110/v1"
+    },
+    {
+      "id": "jha2026long",
+      "authors": "Rohit Kumar Jha",
+      "title": "Counting integers with long Collatz stopping times",
+      "year": 2026,
+      "venue": "Zenodo preprint, version 2.0, 14 December",
+      "doi": "10.5281/zenodo.25202943"
     }
   ]
 }

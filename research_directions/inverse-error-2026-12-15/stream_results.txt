@@ -1,0 +1,11 @@
+Every small count, emitted set and end state agrees with direct iteration.
+k=18 t=27 outer=0 quota=10 rule=strict candidates=3443 groups=795 pairs=78542 largest_pool=144 count_s=0.0532
+waiting=3443 sum=454669597 max_queue=3 latest_resolved_after_cut=135 deadline=539 unresolved=0 report_and_finish_s=0.0810
+k=18 t=27 outer=10 quota=7 rule=strict candidates=3443 groups=11998 pairs=325908 largest_pool=34 count_s=0.2735
+waiting=3443 sum=454669597 max_queue=1 latest_resolved_after_cut=135 deadline=539 unresolved=0 report_and_finish_s=0.3118
+k=18 t=34 outer=0 quota=12 rule=strict candidates=2309 groups=2728 pairs=1148143 largest_pool=377 count_s=0.8455
+waiting=2309 sum=301804603 max_queue=1 latest_resolved_after_cut=135 deadline=546 unresolved=0 report_and_finish_s=0.8101
+k=18 t=34 outer=0 quota=12 rule=paid candidates=2377 groups=2827 pairs=1200870 largest_pool=377 count_s=0.8636
+waiting=2309 sum=301804603 max_queue=1 latest_resolved_after_cut=135 deadline=546 unresolved=0 report_and_finish_s=0.8544
+k=18 t=34 outer=0 quota=12 rule=strict candidates=2309 groups=2728 pairs=1148143 largest_pool=377 count_s=0.8310
+waiting=2309 sum=301804603 max_queue=1 latest_resolved_after_cut=0 deadline=34 unresolved=2309 report_and_finish_s=0.8252

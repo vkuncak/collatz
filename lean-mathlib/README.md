@@ -1173,6 +1173,20 @@ lake env lean CheckCyclePair.lean | diff -u cycle_pair_verification.txt -
 lake env leanchecker -v CollatzAnalysis.Suffix CollatzAnalysis.Cofactor CollatzAnalysis.CyclePair
 ```
 
+## Counting after the first period
+
+[StreamBound](CollatzAnalysis/StreamBound.lean) bounds the size of the
+direct correction to the [rank count](../research_report/stream_search.md)
+using the existing `Suffix.long_gap`. Its three theorems are included
+in [the clock audit](clock_verification.txt). They have no external
+hypothesis on logarithms or stopping times.
+
+~~~sh
+lake build CollatzAnalysis.StreamBound
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+lake env leanchecker -v CollatzAnalysis.StreamBound
+~~~
+
 ## What is checked
 
 [Forms.lean](CollatzAnalysis/Forms.lean) isolates one external input,

@@ -24,6 +24,10 @@ part of a 64-bit search still needs a size restriction.
 [Two ranks per prefix](count_dates.md) count first drops
 on any partial period. The separate numerical experiment
 continues the 64-bit count through step 73.
+[Streaming the exceptions](stream_search.md) gives an exact
+count with an explicit correction at arbitrary later times.
+It also explains which asymptotic estimates give savings
+for checking a proposed deadline.
 
 ## What a single date tells us about a large interval
 

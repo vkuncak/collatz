@@ -752,3 +752,59 @@ suggests streaming pair sums. The 64-bit maximum through
 73 and the first drops through 73 now describe the same
 starts up to the same step. We need additional control
 of the later trajectory. No cutoff refinement is active.
+
+## 26. Stream the survivors at a longer cutoff
+
+[Chapter 51](../../lean/book/Chapter51.html) ·
+[Guide](../../guide/stream_search.md) ·
+[Argument](../../research_report/stream_search.md) ·
+[Tests](stream_results.txt)
+
+Counting and writing a list have different costs. For
+$N=2^k$ the new implementation generates sorted sums of
+pairs from four short lists, cut at equal budgets of
+one unit per rise and two per fall. The list capacities,
+unique cuts, matching criterion, memory needed for the
+current window and exact output states have Lean proofs.
+The complexity of the heap implementation is a written
+argument. The [correction](../../lean/Collatz/SmallCorrection.lean)
+turns the count into an exact result for actual waiting at
+**every** $t\ge k\ge2$. The [Mathlib argument](../../lean-mathlib/CollatzAnalysis/StreamBound.lean)
+uses the earlier power separation to put this correction
+within the time budget for $t\le2k$. It takes no outside
+logarithm hypothesis.
+
+At $\lfloor1.5k\rfloor$ the counting time and working
+space exponents are $0.7162,0.3581$ or $0.925,0.254$.
+At $\lfloor1.91k\rfloor$ they are $0.912,0.456$.
+Add the output length for a listing, omitting polynomial
+factors throughout. Taking [Jha, Theorem 1](https://doi.org/10.5281/zenodo.25202943)
+as an input gives $0.9288$ or $0.9229$ for checking any
+polynomial deadline at least as long. We independently
+regenerated the four numerical certificates from version
+2 and ran the supplied checks. The analytic estimate
+remains an explicit assumption. See also
+[Nashida §17](https://doi.org/10.5281/zenodo.23019994)
+and the [four-list method](https://doi.org/10.1137/0210033).
+
+Reproduce these small end-to-end runs from this directory
+with Python 3.10 or later. No third-party packages are needed.
+
+~~~sh
+python3 -IB streams.py
+python3 -IB streams.py 18 --rate 150
+python3 -IB streams.py 18 --rate 150 --outer
+python3 -IB streams.py 18
+python3 -IB streams.py 18 --paid
+python3 -IB streams.py 18 --extra 0
+~~~
+
+**Assessment.** The size of an exceptional set is useful
+when we can generate the set in comparable time. The
+earlier height comparison controls where a strict
+parity test might fail. The new search connects these
+two arguments. It does not give practical constants
+at 64 bits. Measure the outputting version against
+the bitmap, including the cost of actually finding
+lower iterates. Keep direct descent and merging with
+a smaller start separate. No constant refinement is active.

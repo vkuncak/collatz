@@ -35,6 +35,11 @@ shortcut cycle of length $t$, bit 31 must be set on at
 least $31t/20852$ inputs. The finite inequality also
 applies to a divergent path.
 
+[Reading one column](bit_readings.md) characterizes eventual
+periodicity from a single bit. It also proves that **every**
+exact start at least $2^{63}$ must eventually show bit 63.
+The argument works even if the trajectory never comes back down.
+
 ## A separate question about overflow
 
 In the [unsigned loop](machine_words.md) a remainder replaces

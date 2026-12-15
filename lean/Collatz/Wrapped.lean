@@ -16,7 +16,10 @@ termination for every unsigned 32-bit input, and see how
 far we can go for 64 bits. The later chapters study exact
 arithmetic again. [Chapter 52](Chapter52.html) uses a finite
 estimate from this machine to prove a theorem about the
-digits on an exact orbit. You may go straight to
+digits on an exact orbit. [Chapter 53](Chapter53.html)
+explains how to reproduce any finite machine trace and
+what that can tell us about exact orbits above $2^{63}$.
+You may go straight to
 [Chapter 2](Chapter02.html) without using any result here.
 -/
 

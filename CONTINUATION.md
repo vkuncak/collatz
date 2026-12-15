@@ -15,6 +15,17 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · One column and the whole trajectory
+
+[The exact bit theorem](research_report/bit_readings.md)
+now uses the 64-bit sign result. Any exact start at least
+$2^{63}$ shows bit 63 eventually. A period in just one
+column detects an actual repeat. See [checkpoint 30](research_directions/inverse-error-2026-12-15/README.md#30-reading-a-single-bit).
+Next ask whether the reciprocal sum can be bounded on
+any simple high exact arc independently of its length
+and maximum, then apply this to the stretches between
+wraps. No sequence of constant refinements is active.
+
 ## 15 December 2026 · Sign of the 64-bit parity multiplier
 
 [The sign proof](research_report/wrap_multiplier.md)

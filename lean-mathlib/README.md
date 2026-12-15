@@ -1330,3 +1330,19 @@ lake build CollatzAnalysis.WrapSeparation
 lake env lean CheckMachine.lean | diff -u machine_verification.txt -
 lake env leanchecker -v CollatzAnalysis.WrapResidues CollatzAnalysis.WrapHarmonic CollatzAnalysis.WrapPacking CollatzAnalysis.WrapRotation CollatzAnalysis.WrapWeights CollatzAnalysis.WrapLog CollatzAnalysis.WrapSeparation
 ```
+
+## Bit 63 of the exact trajectory
+
+[HighDigit](CollatzAnalysis/HighDigit.lean) discharges the
+machine hypothesis in [Chapter 53](../lean/book/Chapter53.html).
+Every exact $x\ge 2^{63}$ eventually shows bit 63. The
+[six checks](high_digit_verification.txt) use only the native
+axiom of `DropScan.checked32` in addition to standard Lean
+axioms. `Machine.with_interval` separately takes a larger
+interval as a parameter.
+
+```sh
+lake build CollatzAnalysis.HighDigit
+lake env lean CheckHighDigit.lean | diff -u high_digit_verification.txt -
+lake env leanchecker -v CollatzAnalysis.HighDigit
+```

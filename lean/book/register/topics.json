@@ -314,5 +314,10 @@
     "id":"digits","chapter":52,"title":"How often must a particular bit be set?",
     "report":"","guide":"",
     "intro":"Observe one fixed binary digit of each input to the exact shortcut. When this digit is zero, its lower neighbors have a deterministic next state. Use a score for these states to count the interruptions needed to avoid a loss of height."
+  },
+  {
+    "id":"bit-readings","chapter":53,"title":"What can one binary digit reveal?",
+    "report":"","guide":"",
+    "intro":"Fix a column in the binary expansion of each exact iterate. Short prescriptions, infinite readings and the visit theorem for column 63 have different quantifiers."
   }
 ]

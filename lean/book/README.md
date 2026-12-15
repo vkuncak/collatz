@@ -77,6 +77,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 50](Chapter50.html) counts first drops by modular addition on a partial period.
 [Chapter 51](Chapter51.html) gives an output-sensitive search and explains the separate costs of counting and continuing the survivors.
 [Chapter 52](Chapter52.html) counts the times bit 31 must be set on a hypothetical counterexample and gives a bounded first-hit search.
+[Chapter 53](Chapter53.html) constructs exact lifts of finite traces, detects repetitions from one column and proves a deadline for bit 63.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -133,6 +134,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [50](Chapter50.html) | Counting first drops beyond one period | [WordAddress](../Collatz/WordAddress.lean), [PieceSum](../Collatz/PieceSum.lean), [WordBarrier](../Collatz/WordBarrier.lean), [CountWindow](../Collatz/CountWindow.lean), [WordGroups](../Collatz/WordGroups.lean), [PairAddress](../Collatz/PairAddress.lean), [CountDates](../Collatz/CountDates.lean), [CountDeadline](../Collatz/CountDeadline.lean) |
 | [51](Chapter51.html) | How much work does a verification need? | [ScreenCover](../Collatz/ScreenCover.lean), [ReplayList](../Collatz/ReplayList.lean), [HalfInput](../Collatz/HalfInput.lean), [ExactWindow](../Collatz/ExactWindow.lean), [SmallCorrection](../Collatz/SmallCorrection.lean), [PieceCost](../Collatz/PieceCost.lean), [CostCuts](../Collatz/CostCuts.lean), [CostPool](../Collatz/CostPool.lean), [WindowSpace](../Collatz/WindowSpace.lean), [OuterPiece](../Collatz/OuterPiece.lean), [MeetOutput](../Collatz/MeetOutput.lean) |
 | [52](Chapter52.html) | How often must a particular bit be set? | [DigitLedger](../Collatz/DigitLedger.lean), [DigitCharge](../Collatz/DigitCharge.lean), [DigitGain](../Collatz/DigitGain.lean), [DigitDensity](../Collatz/DigitDensity.lean), [DigitGate](../Collatz/DigitGate.lean), [DigitScan](../DigitScan.lean), [DigitTests](../Collatz/DigitTests.lean), [DigitCap](../Collatz/DigitCap.lean), [DigitNative](../Collatz/DigitNative.lean) |
+| [53](Chapter53.html) | What can one binary digit reveal? | [DigitReading](../Collatz/DigitReading.lean), [DigitShadow](../Collatz/DigitShadow.lean), [DigitStream](../Collatz/DigitStream.lean), [DigitCycle](../Collatz/DigitCycle.lean), [DigitSpan](../Collatz/DigitSpan.lean), [DigitTrace](../Collatz/DigitTrace.lean), [DigitExamples](../Collatz/DigitExamples.lean) |
 
 ### Reading path for cycle bounds
 

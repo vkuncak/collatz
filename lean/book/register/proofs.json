@@ -565,5 +565,11 @@
   {"ids":"N560","related":"wrap-sign","lean":"Wrap.no_wrap Wrap.true_path Wrap.contracting Wrap.expanding Wrap.sign_transfer CollatzAnalysis.Machine.dichotomy CollatzAnalysis.Machine.separated"},
   {"ids":"N561","related":"wrap-light","lean":"Wrap.early Wrap.light CollatzAnalysis.Machine.tally_next CollatzAnalysis.Machine.count32 CollatzAnalysis.Machine.tag_mod"},
   {"ids":"N562","related":"wrap-reciprocal","lean":"Wrap.light CollatzAnalysis.Machine.harmonic CollatzAnalysis.Machine.pack CollatzAnalysis.Machine.all_weight CollatzAnalysis.Machine.light_weight CollatzAnalysis.Machine.reciprocal"},
-  {"ids":"N563","related":"wrap-factor","lean":"Wrap.up_le CollatzAnalysis.Machine.corrected CollatzAnalysis.Machine.factor"}
+  {"ids":"N563","related":"wrap-factor","lean":"Wrap.up_le CollatzAnalysis.Machine.corrected CollatzAnalysis.Machine.factor"},
+  {"ids":"N564","related":"single-digit","lean":"Digit.lift_bit Digit.encode_lt Digit.encode_iff Digit.same_digits Digit.equal_future"},
+  {"ids":"N565","related":"shadow-word","lean":"Digit.shadow_iff Digit.class_iff Digit.realize Digit.shadow_count Digit.stream_ok Digit.stream_seed Digit.nine_bits Digit.zero_example"},
+  {"ids":"N566","related":"digit-periodic","lean":"Digit.read_forces_repeat Digit.eventually_periodic Digit.aperiodic"},
+  {"ids":"N567","related":"digit-projection","lean":"Digit.ZeroRun.high Digit.small_copy Digit.early_repeat Digit.high_hit Digit.with_bit Digit.delay"},
+  {"ids":"N568","related":"digit-63","lean":"Digit.faithful63 Digit.high_hit Digit.seen_below CollatzAnalysis.Machine.valid63 CollatzAnalysis.Machine.small63 CollatzAnalysis.Machine.visit63 CollatzAnalysis.Machine.sees63 CollatzAnalysis.Machine.tail63"},
+  {"ids":"N569","related":"digit-63-interval","lean":"Digit.seen_below CollatzAnalysis.Machine.with_interval"}
 ]

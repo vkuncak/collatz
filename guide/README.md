@@ -7,6 +7,9 @@ The exact interval and height results below use the full numerator.
 [A bit of the exact walk](digit_frequency.md) uses a
 finite machine as an auxiliary calculation. It bounds
 how often bit 31 must be set on a counterexample.
+[What a single column can tell us](bit_readings.md)
+explains how to reconstruct a start, detect eventual
+periodicity, and force a visit to bit 63.
 
 ## Which comparison do we need?
 

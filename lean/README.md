@@ -1396,3 +1396,22 @@ For the last row take ranks $1,0,2+v_2(x+1)$ respectively. They are at most $4x$
 For every other residue, the 54 parity and residue cases give $w'<2w$ on even steps and $5w'<3w$ on odd steps. Since $T(x)\le5x/3$ for odd $x>1$, the rank drops strictly until a stop. Thus the initial search takes at most $R(x)$ steps and the positive return search at most $1+R(Tx)$. Neither search needs to guess a cutoff.
 
 The rank can increase again when leaving $S$. The construction gives a finite computation for one return. It does not establish convergence of all iterates, decide whether all cycles are trivial, or exclude a divergent orbit.
+
+## Reading a single column
+
+[DigitReading](Collatz/DigitReading.lean) prescribes a bit of
+the exact iterates. [DigitShadow](Collatz/DigitShadow.lean)
+identifies all finite machine lifts. [DigitStream](Collatz/DigitStream.lean)
+builds the class in one pass. [DigitTrace](Collatz/DigitTrace.lean)
+detects eventual periodicity. [DigitCycle](Collatz/DigitCycle.lean)
+and [DigitSpan](Collatz/DigitSpan.lean) prove a deadline assuming
+`Digit.Faithful`. [Examples](Collatz/DigitExamples.lean) include
+a sharp coefficient and two finite lifts. The core
+[36 queries](readings_verification.txt) use no native evaluation.
+The [application at bit 63](../lean-mathlib/CollatzAnalysis/HighDigit.lean)
+uses the compiled exact 32-bit interval check via the sign theorem.
+
+```sh
+lake build Collatz.DigitExamples Collatz.DigitStream
+lake env lean CheckReadings.lean | diff -u readings_verification.txt -
+```

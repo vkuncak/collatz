@@ -921,3 +921,39 @@ within a finite time. The issue is the difference between
 lifting every finite path and lifting the infinite path
 from a fixed positive integer. No constant refinement is
 active.
+
+## 30. Reading a single bit
+
+[Chapter 53](../../lean/book/Chapter53.html) ·
+[Report](../../research_report/bit_readings.md) ·
+[Guide](../../guide/bit_readings.md)
+
+For one fixed bit and fixed lower digits, each reading
+specifies one bit of the exact start. The general finite
+path lifting observation is already in Nashida, Lemma 2.4.
+We give a four-register procedure, prove that a single
+eventually periodic column detects an actual repeat, and
+use checkpoint 29 to prove that bit 63 must be seen on any
+exact path starting at or above $2^{63}$.
+
+```sh
+cd lean
+lake build Collatz.DigitExamples Collatz.DigitStream
+lake env lean CheckReadings.lean | diff -u readings_verification.txt -
+cd ../lean-mathlib
+lake build CollatzAnalysis.HighDigit
+lake env lean CheckHighDigit.lean | diff -u high_digit_verification.txt -
+lake env leanchecker -v CollatzAnalysis.HighDigit
+```
+
+The 36 core results have no native dependency. The six
+Mathlib queries use the native computation at checkpoint 18.
+The module replayed. No scan of the 64-bit state space is
+needed.
+
+**Assessment.** The bit-63 result controls what can happen
+after a large value has been attained. To remove the fixed
+width, try bounding the total correction on a simple exact
+arc, uniformly in its maximum. That would compare every
+wrap with the entire preceding arc. No sequence of constant
+refinements is active.

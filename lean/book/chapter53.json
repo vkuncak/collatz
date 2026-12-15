@@ -1,0 +1,38 @@
+{
+  "chapter": 53,
+  "title": "What can one binary digit reveal?",
+  "subtitle": "Prescribe any finite string. Detect eventual periodicity from one column. See bit 63 on every exact trajectory starting at or above its place value.",
+  "modules": [
+    {
+      "path": "Collatz/DigitReading.lean",
+      "title": "Binary readings select a class"
+    },
+    {
+      "path": "Collatz/DigitShadow.lean",
+      "title": "Reproducing a finite machine path"
+    },
+    {
+      "path": "Collatz/DigitStream.lean",
+      "title": "An algorithm with four registers"
+    },
+    {
+      "path": "Collatz/DigitCycle.lean",
+      "title": "Projecting an exact cycle"
+    },
+    {
+      "path": "Collatz/DigitSpan.lean",
+      "title": "How long can a digit stay clear?"
+    },
+    {
+      "path": "Collatz/DigitTrace.lean",
+      "title": "Eventual periodicity"
+    },
+    {
+      "path": "Collatz/DigitExamples.lean",
+      "title": "Examples and limits on deadlines"
+    }
+  ],
+  "expected_exercises": [
+    "53.1"
+  ]
+}

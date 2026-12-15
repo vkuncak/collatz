@@ -448,10 +448,21 @@ deadline from 189 on.
 a bit vector by multiples of $3^h$. It proves the exact
 [cyclic test and a two-level factorization](results.html#r-modular-batch)
 for first drops. Each undecided position points to a smaller
-cyclic table indexed by the new odd count. We leave out
-internal path mergers, so that no incoming ternary residue
-is needed. The [possible dates](results.html#r-possible-dates)
+cyclic table indexed by the new odd count. Chapter 49 leaves out
+internal path mergers. The [possible dates](results.html#r-possible-dates)
 clarify exactly what is lost by ignoring the higher bits.
+
+[Chapter 56](Chapter56.html) restores internal mergers.
+[Angeltveit, §2.3 and Definition 4.3](cite:angeltveit2026)
+includes a test for one odd predecessor and discusses
+higher powers of three. Here the [ternary table](results.html#r-rival-table)
+maximizes over all arrangements of up to $j$ odd steps.
+Allowing at most as many odd steps as have occurred since
+the cut gives [a binary test](results.html#r-rival-rotation)
+without carrying in a ternary digit. An [example](results.html#r-rival-eight)
+separates seven from eight odd steps on an infinite class.
+For the [64-bit machine](results.html#r-machine-rival) one
+must check that the competing route fits.
 
 What if we want an exact **count** on a short part of a
 period? The classical parity bijection gives a modular

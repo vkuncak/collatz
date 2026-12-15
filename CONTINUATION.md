@@ -15,6 +15,25 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Inverse paths in a binary sieve
+
+[Chapter 56](lean/book/Chapter56.html) and the
+[report](research_report/inverse_sieve.md) prove the
+inverse table, the restriction at a cut and a necessary
+condition on the least nonterminating 64-bit input.
+The timing comparison, including table construction,
+is in [checkpoint 34](research_directions/inverse-error-2026-12-15/README.md#34-many-paths-to-a-single-state).
+No further tuning of the comparison is planned.
+
+Next investigate the high interval $[2^{61},2^{63})$
+for the unsigned 64-bit loop. A preliminary C++ split
+at each overflow found a first drop by 87 and exit from
+the entire interval by 95. Verify independently before
+using these numbers. See whether the proof can use
+a short native check. Record the distinction between
+a high exit and actual program termination. This is
+separate from the paused exact high-path constants.
+
 ## 15 December 2026 · Every column
 
 [Chapter 55](lean/book/Chapter55.html) and the

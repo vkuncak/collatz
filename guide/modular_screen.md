@@ -51,3 +51,7 @@ both outcomes arbitrarily high. To know how many
 **64-bit starts** are still waiting at 73, we have to
 use the actual size restriction. A larger residue
 period includes many starts outside the table.
+
+[A second sieve](inverse_sieve.md) restores some internal
+path mergers within each binary block by limiting how
+many ternary digits may be used on a competing route.

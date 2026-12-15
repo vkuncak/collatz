@@ -101,3 +101,7 @@ With [a second calculation](global_residue.md) the estimate
 per overflow holds for every width. The upper bound for
 the correction then works even if the exact piece visits
 the checked interval.
+
+For a different application see [testing earlier starts](inverse_sieve.md#a-caveat-at-64-bits).
+A bound on the number of even steps in a competing
+route lets us ensure that every intermediate value fits.

@@ -586,5 +586,11 @@
   {"ids":"N581","related":"global-correction","lean":"TwoSided.backward ResidueBound.cost20 ResidueBound.first32 CollatzAnalysis.ScoreBound.whole CollatzAnalysis.ScoreBound.total_log CollatzAnalysis.ScoreBound.whole_factor CollatzAnalysis.ScoreBound.factor CollatzAnalysis.ScoreBound.residue CollatzAnalysis.ScoreBound.uniform"},
   {"ids":"N582","related":"all-widths","lean":"ResidueBound.every Overflow.to_overflow Overflow.lap_gain Overflow.dichotomy CollatzAnalysis.ScoreBound.valid CollatzAnalysis.ScoreBound.segment CollatzAnalysis.ScoreBound.wraps CollatzAnalysis.ScoreBound.faithful"},
   {"ids":"N583","related":"all-columns","lean":"ResidueBound.every Overflow.column Overflow.tail CollatzAnalysis.ScoreBound.deadline CollatzAnalysis.ScoreBound.reading"},
-  {"ids":"N584","related":"allbits","lean":"Overflow.column_spec Overflow.solid ResidueBound.cover ResidueBound.lap_bit ResidueBound.lap CollatzAnalysis.ScoreBound.allbits CollatzAnalysis.ScoreBound.periodic"}
+  {"ids":"N584","related":"allbits","lean":"Overflow.column_spec Overflow.solid ResidueBound.cover ResidueBound.lap_bit ResidueBound.lap CollatzAnalysis.ScoreBound.allbits CollatzAnalysis.ScoreBound.periodic"},
+  {"ids":"N585","related":"rival-table","lean":"Competitor.ceiling Competitor.choice Competitor.periodic Competitor.dominates Competitor.realizes"},
+  {"ids":"N586","related":"rival-profile","lean":"Competitor.compare Competitor.detected Competitor.full Multiplier.strict_iff"},
+  {"ids":"N587","related":"rival-rotation","lean":"Competitor.need Competitor.local_digits Competitor.binary Competitor.rotate Competitor.rotated"},
+  {"ids":"N588","related":"rival-interval","lean":"Competitor.preimage Competitor.smaller Competitor.necessary Competitor.interval Multiplier.least_wins Prefix.reaches22"},
+  {"ids":"N589","related":"rival-eight","lean":"Competitor.at_twenty Competitor.separation Competitor.merger"},
+  {"ids":"N590","related":"machine-rival","lean":"Competitor.exists_least Competitor.Least.minimal Competitor.path_bound Competitor.agrees Competitor.Least.initial Competitor.Least.inequality Competitor.Least.extra Competitor.Least.protect Competitor.Least.eight"}
 ]

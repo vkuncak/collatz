@@ -22,6 +22,11 @@ OR of all values has a one in every position through
 the top bit of the largest value. On a cycle one lap
 suffices.
 
+[Checking several earlier starts at once](inverse_sieve.md)
+uses a small ternary table inside a binary sieve. It
+illustrates how a convergence test can discard additional
+starts and what needs care in unsigned arithmetic.
+
 ## Which comparison do we need?
 
 * **An absolute interval and its all-time peak.** The

@@ -53,6 +53,12 @@ below $e$, including at the first visit to 1 if there
 is one. With this refinement the OR identity below
 covers **every** binary column.
 
+[Competing paths inside a binary lookup](inverse_sieve.md)
+recover the best multiplier by a deadline and compare
+smaller tables in a 32-bit interval experiment. The
+unsigned version puts a constraint on the least
+nonterminating input even after a wrap.
+
 ## A separate question about overflow
 
 In the [unsigned loop](machine_words.md) a remainder replaces

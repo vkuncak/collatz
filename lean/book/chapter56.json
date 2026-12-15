@@ -1,0 +1,34 @@
+{
+  "chapter": 56,
+  "title": "Testing many paths to the same destination",
+  "subtitle": "A small table of ternary residues can remove a whole binary class from a convergence check. See how to use it after a cut without carrying extra digits.",
+  "modules": [
+    {
+      "path": "Collatz/InverseTable.lean",
+      "title": "Why count odd steps on the way back?"
+    },
+    {
+      "path": "Collatz/InverseReal.lean",
+      "title": "Realizing the best score"
+    },
+    {
+      "path": "Collatz/InversePass.lean",
+      "title": "What comparison decides"
+    },
+    {
+      "path": "Collatz/InverseMask.lean",
+      "title": "A rotated binary table"
+    },
+    {
+      "path": "Collatz/InverseCertificate.lean",
+      "title": "A sufficient set for convergence"
+    },
+    {
+      "path": "Collatz/InverseExample.lean",
+      "title": "An infinite family of mergers"
+    }
+  ],
+  "expected_exercises": [
+    "56.1"
+  ]
+}

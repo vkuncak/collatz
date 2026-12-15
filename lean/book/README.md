@@ -80,11 +80,12 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 53](Chapter53.html) constructs exact lifts of finite traces, detects repetitions from one column and proves a deadline for bit 63.
 [Chapter 54](Chapter54.html) charges the correction to a score on binary words and applies it to records from 64-bit starts.
 [Chapter 55](Chapter55.html) removes the size threshold from the correction estimate on distinct inputs above one. The application detects every binary digit.
+[Chapter 56](Chapter56.html) compares many shorter inverse paths by one lookup, with a proof for convergence and a separate application to unsigned arithmetic.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
 | [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean), [FixedTime](../Collatz/FixedTime.lean) |
-| [1A](Chapter01A.html) | What if the machine overflows? | [Wrapped](../Collatz/Wrapped.lean), [WrapZero](../Collatz/WrapZero.lean), [WrapCut](../Collatz/WrapCut.lean), [WrapSign](../Collatz/WrapSign.lean), [OverflowArc](../Collatz/OverflowArc.lean), [OverflowPiece](../Collatz/OverflowPiece.lean), [OverflowJoin](../Collatz/OverflowJoin.lean) |
+| [1A](Chapter01A.html) | What if the machine overflows? | [Wrapped](../Collatz/Wrapped.lean), [WrapZero](../Collatz/WrapZero.lean), [WrapCut](../Collatz/WrapCut.lean), [WrapSign](../Collatz/WrapSign.lean), [OverflowArc](../Collatz/OverflowArc.lean), [OverflowPiece](../Collatz/OverflowPiece.lean), [OverflowJoin](../Collatz/OverflowJoin.lean), [MachineRival](../Collatz/MachineRival.lean), [MachineRaceBase](../Collatz/MachineRaceBase.lean), [MachineExtra](../Collatz/MachineExtra.lean) |
 | [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean), [RationalDigits](../Collatz/RationalDigits.lean) |
 | [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean), [Realize](../Collatz/Realize.lean), [WordGrowth](../Collatz/WordGrowth.lean), [OneFall](../Collatz/OneFall.lean) |
 | [4](Chapter04.html) | Can we certify a maximum over $2^{63}$ starts? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean), [BinaryRoot](../Collatz/BinaryRoot.lean), [SixtyFour](../Collatz/SixtyFour.lean) |
@@ -139,6 +140,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [53](Chapter53.html) | What can one binary digit reveal? | [DigitReading](../Collatz/DigitReading.lean), [DigitShadow](../Collatz/DigitShadow.lean), [DigitStream](../Collatz/DigitStream.lean), [DigitCycle](../Collatz/DigitCycle.lean), [DigitSpan](../Collatz/DigitSpan.lean), [DigitTrace](../Collatz/DigitTrace.lean), [DigitExamples](../Collatz/DigitExamples.lean), [OverflowSign](../Collatz/OverflowSign.lean), [OverflowBits](../Collatz/OverflowBits.lean) |
 | [54](Chapter54.html) | How much can the added ones change a path? | [ScorePrefix](../Collatz/ScorePrefix.lean), [ScoreTree](../Collatz/ScoreTree.lean), [ScoreClocks](../Collatz/ScoreClocks.lean), [ScoreSource](../Collatz/ScoreSource.lean) |
 | [55](Chapter55.html) | From the error before one to every binary digit | [ResidueDrop](../Collatz/ResidueDrop.lean), [ResidueScan](../ResidueScan.lean), [ResidueBase](../Collatz/ResidueBase.lean), [ResidueNative](../Collatz/ResidueNative.lean), [ResidueConsequences](../Collatz/ResidueConsequences.lean) |
+| [56](Chapter56.html) | Testing many paths to the same destination | [InverseTable](../Collatz/InverseTable.lean), [InverseReal](../Collatz/InverseReal.lean), [InversePass](../Collatz/InversePass.lean), [InverseMask](../Collatz/InverseMask.lean), [InverseCertificate](../Collatz/InverseCertificate.lean), [InverseExample](../Collatz/InverseExample.lean) |
 
 ### Reading path for cycle bounds
 

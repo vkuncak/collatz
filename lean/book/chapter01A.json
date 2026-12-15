@@ -66,6 +66,18 @@
     {
       "path": "Collatz/OverflowJoin.lean",
       "title": "A bound for every overflow on a lap"
+    },
+    {
+      "path": "Collatz/MachineRival.lean",
+      "title": "Fitting inverse paths into a machine word"
+    },
+    {
+      "path": "Collatz/MachineRaceBase.lean",
+      "title": "Comparing two routes"
+    },
+    {
+      "path": "Collatz/MachineExtra.lean",
+      "title": "An inequality for a least failure"
     }
   ],
   "expected_exercises": [

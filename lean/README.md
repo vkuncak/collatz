@@ -1466,3 +1466,21 @@ See the [14 core queries](residue_verification.txt).
 lake build Collatz.ResidueDrop Collatz.ResidueNative Collatz.ResidueConsequences
 lake env lean CheckResidue.lean | diff -u residue_verification.txt -
 ```
+
+## Inverse paths in a convergence test
+
+[InverseTable](Collatz/InverseTable.lean) defines the
+score recursion. [InversePass](Collatz/InversePass.lean)
+identifies the profile test. See
+[InverseMask](Collatz/InverseMask.lean) and
+[InverseCertificate](Collatz/InverseCertificate.lean)
+for the interval reduction. [InverseExample](Collatz/InverseExample.lean)
+uses kernel reduction at eight odd steps. The concluding
+machine theorems in [MachineExtra](Collatz/MachineExtra.lean)
+use the existing `DropScan.checked32`. See the
+[43 queries](rivals_verification.txt).
+
+```sh
+lake build Collatz.MachineExtra Collatz.InverseExample
+lake env lean CheckRivals.lean | diff -u rivals_verification.txt -
+```

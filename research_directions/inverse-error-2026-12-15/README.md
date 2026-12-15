@@ -1076,3 +1076,53 @@ the prefix computation with several inverse competitors
 at once. Distinguish candidates that survive a sieve
 from actual runtime including table construction.
 Keep numerical tuning of the score estimates paused.
+
+## 34. Many paths to a single state
+
+[Report](../../research_report/inverse_sieve.md) ·
+[Guide](../../guide/inverse_sieve.md) ·
+[Chapter 56](../../lean/book/Chapter56.html)
+
+A table indexed by the endpoint modulo $3^j$ maximizes
+the integer score for at most $j$ odd steps, regardless
+of time. Limiting the table to the odd count since a
+cut allows just one cyclic lookup. Exact paths and the
+64-bit machine use different hypotheses. In particular
+the unsigned test follows an actual unwrapped rival to
+a possibly wrapped reference path.
+
+```sh
+cd lean
+lake build Collatz.MachineExtra Collatz.InverseExample
+lake env lean CheckRivals.lean | diff -u rivals_verification.txt -
+```
+
+There are 43 queries. The only extra axiom, in six
+machine queries, comes from the native exact interval
+check. From this directory the following reproduce the
+bounded comparison. Use an x86-64 Linux host with
+GCC and Python 3. The timings will vary.
+
+```sh
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -march=native inverse.cpp -o /tmp/inverse
+python3 bench_inverse.py 9 /tmp/inverse
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all inverse.cpp -o /tmp/inverse_check
+python3 check_inverse.py /tmp/inverse_check
+```
+
+All 40 whole-list comparisons against explicit reverse
+enumeration agreed. There are $2,5,15,44,132,394,1174,3522$
+zero entries in the tables through depth eight.
+[Raw medians](inverse_times.txt) include initialization.
+The first comparison holds both the initial mod-9 test
+and the initial $1^k00$ test fixed. The internal comparison
+alone reduced the calls from 7,593,087 to 5,570,347 at
+$j=8$ and cut total time from 221.4 to 174.8 milliseconds.
+
+**Assessment.** The reset resolves a difference in
+information across a cut. The timing gain is limited.
+No further table tuning is planned. For the machine,
+instead of testing a longer list of periods, use
+intervals of starts sharing overflow decisions to ask
+how long **any** trajectory can stay high. This is
+also a question about exact arcs between overflows.

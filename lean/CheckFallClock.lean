@@ -231,6 +231,12 @@ import Collatz.RecordWindow
 import Collatz.RivalRows
 import Collatz.RecordSearch
 import Collatz.RecordExamples
+import Collatz.FallSum
+import Collatz.ResiduePairs
+import Collatz.TwoFallCover
+import Collatz.PeakInterval
+import Collatz.Peak64
+import Collatz.Inverse64
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2341,4 +2347,29 @@ import Collatz.RecordExamples
 #print axioms Collatz.Multiplier.watch32
 #print axioms Collatz.Multiplier.three_fall_tables
 #print axioms Collatz.Multiplier.six_fall_table
+#print axioms Collatz.FallResidue.scaled_word
+#print axioms Collatz.FallResidue.falls_first
+#print axioms Collatz.FallResidue.sum_zero
+#print axioms Collatz.FallResidue.sum_single
+#print axioms Collatz.FallResidue.sum_pair
+#print axioms Collatz.FallResidue.cut_value
+#print axioms Collatz.FallResidue.no_single
+#print axioms Collatz.FallResidue.no_pair
+#print axioms Collatz.FallResidue.falls_mono
+#print axioms Collatz.FallResidue.fewer_cut
+#print axioms Collatz.FallResidue.two_clear
+#print axioms Collatz.FallResidue.two_max
+#print axioms Collatz.FallResidue.enlarge
+#print axioms Collatz.FallResidue.plateau
+#print axioms Collatz.FallResidue.table_to_band
+#print axioms Collatz.FallResidue.residue64
+#print axioms Collatz.FallResidue.hit64
+#print axioms Collatz.FallResidue.top64
+#print axioms Collatz.FallResidue.plateau64
+#print axioms Collatz.FallResidue.maximum64_kernel
+#print axioms Collatz.FallResidue.same_prefix
+#print axioms Collatz.FallResidue.first64
+#print axioms Collatz.FallResidue.rounding64
+#print axioms Collatz.FallResidue.predict64
+#print axioms Collatz.FallResidue.cutoff64
 #print axioms Collatz.Modification.count_by_weight

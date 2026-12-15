@@ -524,8 +524,10 @@ $$
  T^{73}(18045084708591108095)
    =14347569155284272339461489915042.
 $$
-The witness proof uses just the kernel. The upper bound uses
-a short native computation. This is an exact statement about
+In this proof the witness uses kernel reduction and the upper
+bound uses a short native computation. [A second proof](peak_interval.md)
+uses kernel reduction for both. It identifies the whole interval
+of table sizes with the same peak. This is an exact statement about
 iteration height, independent of how long the orbits take
 to reach one. [Reproduce the other examples](../research_directions/fall-clock-2026-12-14/README.md#search-by-deadline).
 

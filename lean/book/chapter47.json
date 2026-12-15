@@ -1,0 +1,35 @@
+{
+  "chapter": 47,
+  "title": "A kernel proof of the 64-bit peak",
+  "subtitle": "How two fall positions determine an exact interval of table sizes",
+  "modules": [
+    {
+      "path": "Collatz/FallSum.lean",
+      "title": "Reading the start from the positions of two falls"
+    },
+    {
+      "path": "Collatz/ResiduePairs.lean",
+      "title": "Testing a square of residues"
+    },
+    {
+      "path": "Collatz/TwoFallCover.lean",
+      "title": "A single cut controls three dates"
+    },
+    {
+      "path": "Collatz/PeakInterval.lean",
+      "title": "Varying the number of starting rows"
+    },
+    {
+      "path": "Collatz/Peak64.lean",
+      "title": "The exact interval around the 64-bit table"
+    },
+    {
+      "path": "Collatz/Inverse64.lean",
+      "title": "The entire winning path and its inverse estimates"
+    }
+  ],
+  "expected_exercises": [
+    "47.1",
+    "47.2"
+  ]
+}

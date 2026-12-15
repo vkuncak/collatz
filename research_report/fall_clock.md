@@ -980,6 +980,10 @@ Every earlier column is strictly smaller.
 [SixtyFour](../lean/Collatz/SixtyFour.lean) proves attainment from
 $18045084708591108095$ by kernel reduction. The upper check
 uses [one separate native axiom](../lean/record64_verification.txt).
+A [second proof](peak_interval.md) compares two cutoffs and
+uses kernel reduction for both computations. It proves
+uniqueness and identifies the exact interval of table sizes
+with this value at and through the deadline.
 The [two Python calculations](../research_directions/fall-clock-2026-12-14/records.py)
 also agree. No part of this proof uses the published verification
 of convergence on an initial interval. This is a different

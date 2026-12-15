@@ -15,6 +15,16 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · A kernel proof at 64 bits
+
+[Chapter 47](lean/book/Chapter47.html) certifies the 64-bit
+maximum through 73 steps by a [pair of residues](research_report/peak_interval.md).
+See [both axiom checks](lean/README.md#checking-the-64-bit-record).
+The new statement includes the full interval of table sizes
+and the inverse estimates along the winner. The convergence
+bound is separate. The [research log](research_directions/inverse-error-2026-12-15/README.md#22-a-kernel-proof-of-the-64-bit-peak-and-both-endpoints)
+explains which kind of compression made this feasible.
+
 ## 15 December 2026 · Three dates per saved fall
 
 [Chapter 46](lean/book/Chapter46.html) proves a [general test](research_report/fall_lag.md)

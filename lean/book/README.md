@@ -69,6 +69,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 44](Chapter44.html) uses first drops to certify convergence, the record height and every late inverse deadline for that record.
 [Chapter 45](Chapter45.html) certifies two-fall records from just three dates on a short list of possible rivals.
 [Chapter 46](Chapter46.html) reduces the search for later missed records to polynomially many starting rows for a fixed fall count.
+[Chapter 47](Chapter47.html) uses a pair of fall positions to certify the 64-bit maximum and all table sizes with the same peak.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -118,6 +119,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [44](Chapter44.html) | How a first drop certifies an all-time record | [DropClock](../Collatz/DropClock.lean), [PrefixScan](../PrefixScan.lean), [DropBlocks](../Collatz/DropBlocks.lean), [DropTree](../Collatz/DropTree.lean), [DropPeak](../Collatz/DropPeak.lean), [DropWitness](../Collatz/DropWitness.lean), [DropInverse](../Collatz/DropInverse.lean), [DropTable](../Collatz/DropTable.lean), [DropOrdinary](../Collatz/DropOrdinary.lean), [DropNative](../Collatz/DropNative.lean) |
 | [45](Chapter45.html) | When can a missed record keep rising? | [OddRecord](../Collatz/OddRecord.lean), [RecordRun](../Collatz/RecordRun.lean), [TwoWait](../Collatz/TwoWait.lean), [ThreeDates](../Collatz/ThreeDates.lean), [SecondTest](../Collatz/SecondTest.lean) |
 | [46](Chapter46.html) | How many columns can a rival give up? | [FallLag](../Collatz/FallLag.lean), [RecordRivals](../Collatz/RecordRivals.lean), [RecordWindow](../Collatz/RecordWindow.lean), [RivalRows](../Collatz/RivalRows.lean), [RecordSearch](../Collatz/RecordSearch.lean), [RecordExamples](../Collatz/RecordExamples.lean) |
+| [47](Chapter47.html) | A kernel proof of the 64-bit peak | [FallSum](../Collatz/FallSum.lean), [ResiduePairs](../Collatz/ResiduePairs.lean), [TwoFallCover](../Collatz/TwoFallCover.lean), [PeakInterval](../Collatz/PeakInterval.lean), [Peak64](../Collatz/Peak64.lean), [Inverse64](../Collatz/Inverse64.lean) |
 
 ### Reading path for cycle bounds
 
@@ -159,6 +161,8 @@ check and what changes with an external delay input.
 [the prefix tests](results.html#r-record-filter) select starts.
 Follow [the resulting list](results.html#r-record-tree) to a
 [64-bit maximum](results.html#r-maximum-64) with an isolated native check.
+Then see [the new kernel proof](Chapter47.html), which determines
+every table size with the same peak.
 The [landing maximum](results.html#r-two-landings) uses the bit length
 of an index and measures a different set of endpoints.
 
@@ -444,6 +448,11 @@ how many falls they save. Under a size condition, testing for
 a missed record with a specified fall count requires only
 polynomially many starting rows in the bit length.
 [Guide](../../guide/fall_lag.md) · [Proofs](../../research_report/fall_lag.md)
+
+[Chapter 47](Chapter47.html) tests one date using 71 residues
+and their pairs. It gives the 64-bit peak, both endpoints of the
+interval of winning table sizes and all 74 inverse estimates.
+[Guide](../../guide/peak_interval.md) · [Proofs](../../research_report/peak_interval.md)
 
 ### Returning to competing starts
 

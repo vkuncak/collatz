@@ -31,7 +31,11 @@ point any of them reaches through step 73, the
 candidates. A [short certificate](results.html#r-maximum-64)
 checks the maximum (`BandRecord.maximum64`). The proof
 separates the single winning trajectory from the native
-computation that checks the upper bound.
+computation that checks the upper bound. In
+[Chapter 47](Chapter47.html) we revisit the same
+example using two fall positions. The new proof
+(`FallResidue.maximum64_kernel`) uses kernel reduction
+for both bounds.
 
 **How far have we verified convergence?**
 

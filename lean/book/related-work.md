@@ -28,6 +28,14 @@ to stabilize at a positive value. For example, the words $1^t$ have least
 representatives $2^t-1$. These approach $-1$ in the 2-adic sense.
 No positive integer realizes the infinite string of ones.
 
+The [pair test for the 64-bit peak](results.html#r-residue-pairs)
+is a finite application of this coding. Shifting the start
+by one makes a word with very few **even** inputs especially
+simple. Each of two falls contributes one power of $2/3$,
+with a factor of two on the second, modulo $2^s$. The
+additional step is to [compare dates of possible rivals](results.html#r-fall-lag)
+so that a test at $s=71$ settles a deadline of 73.
+
 There are two different maps here. The parity code sends $x$ to the
 bits of its trajectory. Applying $T$ deletes the first bit.
 [Bernstein and Lagarias, Theorem 3.1](cite:bernstein1996) study what
@@ -141,6 +149,8 @@ through $2^{d+1}-1$. For late deadlines we prove that the list
 is exactly the set where [the modified map](results.html#r-record-tree)
 changes its rule. One [native verification](results.html#r-maximum-64)
 finds the largest value through step 73 for 64-bit starts.
+A [second proof](results.html#r-plateau64) uses kernel reduction
+and identifies every table size with this same record.
 A convergence check of an initial interval, such as Bařina's,
 has a different stopping rule and a different output.
 

@@ -10,7 +10,7 @@
 |---|---|---|
 | $1\le x\le2^{22}$ | Does every start reach 1? Yes | [Kernel reduction](../lean/Collatz/PrefixMerge.lean) |
 | $1\le x\le2^{32}$ | Does every start reach 1? What is the highest value ever reached? | [Lean with one compiled check](../lean/Collatz/DropNative.lean) |
-| $2^{63}\le x<2^{64}$ | What is the highest value through 73 steps? | [A different Lean certificate](../lean/Collatz/SixtyFour.lean) |
+| $2^{63}\le x<2^{64}$ | What is the highest value through 73 steps? | [Kernel proof and an earlier native proof](peak_interval.md) |
 | $1\le x<2^{71}$ | Does every start reach 1? Yes, as reported by [Bařina](https://doi.org/10.1007/s11227-025-07337-0) | External computation, explicit when assumed |
 
 All times below count the shortcut $T$. One odd step already

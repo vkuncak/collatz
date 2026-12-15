@@ -625,3 +625,27 @@ very near the top can certify a record in a whole range of
 larger tables. Try this for the 64-bit record, which has only
 two falls. Compare the actual cost of kernel reduction for
 the parity list and a sum of residues for the fall positions.
+
+## 22. A kernel proof of the 64-bit peak and both endpoints
+
+[Chapter 47](../../lean/book/Chapter47.html) · [Guide](../../guide/peak_interval.md) ·
+[Proof](../../research_report/peak_interval.md) · [Axioms](../../lean/record64_kernel_verification.txt)
+
+The two-cutoff version of the comparison pays off. Applying
+the low-bit list directly required recomputing many paths.
+A short bounded attempt did not finish. We switched to
+the sum for two fall positions. With shifted input $x+1$ the
+formula is a sum of two residues modulo $2^{71}$. One check
+at 71 rules out all rivals through step 73. The new proof
+uses kernel reduction in place of the original 37,694 native
+suffix checks. It also proves uniqueness throughout the exact
+interval of winning cutoffs and identifies the change of
+inverse estimate at step 22.
+
+**Reassessment.** The relevant parameter is the number of
+exceptions to the most favorable parity. The estimate helps when testing against
+a known high path. A late first drop can have many falls.
+Compare the relevant fall counts for first descent with the
+ones that determine a tight maximum. Check whether the
+same type of search can work without assuming near-maximal
+growth.

@@ -8,6 +8,11 @@
   settle the inverse problem for every deadline from 189
   on. The numerical upper bounds use one native Lean check.
   The same check rules out [cycles with fewer than 33 landings](short_periods.md).
+* **A short deadline on a huge interval.** With 64-bit
+  inputs, [71 residues and their pairs](peak_interval.md)
+  settle the maximum through step 73. The kernel proof
+  also gives every table size with this peak and the
+  entire sequence of inverse estimates on the winning row.
 * **A height at a specified time.** Compare the five-bit
   starts [27 and 31](../lean/book/results.html#r-fixed-time).
   Both reach 242, at times eight and five. Changing the

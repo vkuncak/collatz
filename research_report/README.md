@@ -11,6 +11,15 @@ deadline, allowing even starts beyond the checked range.
 The universal computation has one native-evaluation axiom.
 The same check rules out [cycles with fewer than 33 landings](local_periods.md).
 
+## What a single date tells us about a large interval
+
+[The kernel proof of the 64-bit peak](peak_interval.md) uses
+71 residues and their pairs. The record at step 73 is
+unchanged over 805,017,645,048,700,928 consecutive table
+sizes. The first and last cutoffs are sharp. The inverse estimate
+is exact through step 21 on the winning path and one too large
+from step 22 through 73.
+
 ## What the inverse test can decide
 
 For $T^s(v)=y$ at some $s\le n$, write $h$ for the

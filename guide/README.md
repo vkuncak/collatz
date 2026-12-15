@@ -7,6 +7,7 @@
   $2^{32}$ and the earliest all-time record. Five visits
   settle the inverse problem for every deadline from 189
   on. The numerical upper bounds use one native Lean check.
+  The same check rules out [cycles with fewer than 33 landings](short_periods.md).
 * **A height at a specified time.** Compare the five-bit
   starts [27 and 31](../lean/book/results.html#r-fixed-time).
   Both reach 242, at times eight and five. Changing the

@@ -990,7 +990,14 @@ separate logarithm assumption from the period proofs.
 
 Using our own [interval verification](results.html#r-local-periods)
 through $2^{22}$, Lean proves 17 visits using the standard axioms
-and 23 with one `native_decide` check. At minimum $2^{71}$ we
+and 23 with one `native_decide` check. With the
+[compiled interval proof](results.html#r-drop32) through
+$2^{32}$ we obtain **33 visits** without further tree checks,
+as well as [125,743 shortcut steps](results.html#r-step-counts).
+These counts concern closed paths. They do not bound the
+number of steps until a general trajectory reaches 1.
+
+At minimum $2^{71}$ we
 obtain 90, or 96 with 810 specified tree checks. A different
 [table for 98](statements.html#note-N87) uses a smaller coefficient
 for climbs many visits apart. **External inputs [NoLean].**

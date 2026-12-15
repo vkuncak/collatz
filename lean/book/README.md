@@ -126,7 +126,7 @@ takes just $J$ steps.
 | Question | Where to look |
 | --- | --- |
 | Why must $J$ be positive? | [Forced visits](results.html#r-first-hit) and [return loops](results.html#r-jump-loop) |
-| How large must $J$ be using only local checks? | [17 in the kernel, 23 with native evaluation](results.html#r-local-periods) |
+| How large must $J$ be using only local checks? | [17 in the kernel, 23 with the tree check, 33 with the interval check](results.html#r-local-periods) |
 | What changes with a larger verified interval? | [90, 96 and 98](results.html#r-lap-length) and [the external calculations](statements.html#note-N96) |
 | How can large $P$ and small $J$ conflict? | [The correction per visit](results.html#r-sharp-correction), [the ordered sum](results.html#r-cut-sum) and [the logarithm estimate](results.html#r-period-log) |
 | What would a short cycle look like? | [Many visits](results.html#r-short-lap), [few possible count pairs](results.html#r-cycle-pairs) and [many small odd values](results.html#r-short-values) |

@@ -75,8 +75,15 @@ Chapter 4 together give $P\ge14187$ and $O\ge8951$. Hence a
 nontrivial cycle needs at least **23,138 ordinary steps**.
 The [proof in the optional Mathlib project](results.html#r-step-counts)
 (`CollatzAnalysis.Grid.Local.ordinary_length`) uses only the
-standard Lean axioms. Published results using large external
-verifications give much larger bounds.
+standard Lean axioms.
+
+We can also use the [larger local check](results.html#r-drop32)
+through $2^{32}$. Then $P\ge125743$ and $O\ge79335$,
+hence at least **205,078 ordinary steps**
+(`CollatzAnalysis.FromDrop32.ordinary_length`).
+This version uses the one native evaluation axiom of Chapter 44.
+Published results using large external verifications give
+much larger bounds.
 -/
 
 theorem findOdd {x : Nat} (pos : 0<x) : ∃ i, orbit ordinary i x%2=1 := by

@@ -9,6 +9,7 @@ value first occurs at step 189. Five visits settle the least
 start and best multiplier for that height at every later
 deadline, allowing even starts beyond the checked range.
 The universal computation has one native-evaluation axiom.
+The same check rules out [cycles with fewer than 33 landings](local_periods.md).
 
 ## What the inverse test can decide
 

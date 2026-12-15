@@ -1,0 +1,29 @@
+'CollatzAnalysis.DropLength32.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.DropLength32.at_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.DropLength32.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.DropVisits32.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.DropVisits32.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.DropVisits32.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.DropVisits32.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.DropVisits32.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.DropVisits32.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.FromDrop32.verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.FromDrop32.length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.FromDrop32.ordinary_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.FromDrop32.periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'CollatzAnalysis.FromDrop32.index_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]

@@ -15,6 +15,24 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Consequences of the same check for cycles
+
+The new [period results](research_report/local_periods.md)
+use the very same compiled evaluation. Every nontrivial
+positive cycle has at least 125,743 shortcut steps, 79,335
+odd inputs and 205,078 ordinary steps. Comparing two counts
+of small cuts also gives at least 33 visits to $20\bmod27$
+and the same minimum positive period for $F$. The
+[Mathlib implications](lean-mathlib/README.md#bounds-without-an-external-interval)
+at a minimum of $2^{32}$ use only the standard axioms.
+The stronger external conclusions retain their explicit inputs.
+
+**Reassessment.** Stop tuning the thresholds. The main questions
+are how the growth and first-drop bounds can work together
+on families of starts, and whether we can certify two-fall
+records using only a few dates of the simpler competitors.
+See [the checkpoint](research_directions/inverse-error-2026-12-15/README.md#19-using-the-absolute-interval-twice).
+
 ## 15 December 2026 · An absolute interval and both extremal clocks
 
 The [drop certificate](research_report/drop_scan.md) in

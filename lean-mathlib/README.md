@@ -1066,6 +1066,22 @@ lake env leanchecker -v CollatzAnalysis.GridWeight CollatzAnalysis.LocalLength
 
 ## Bounds without an external interval
 
+[FromDrop32](CollatzAnalysis/FromDrop32.lean) uses one native check,
+[the verified interval through $2^{32}$](../lean/Collatz/DropNative.lean).
+[DropLength32](CollatzAnalysis/DropLength32.lean) gives at least
+125,743 shortcut steps and 79,335 odd inputs, hence 205,078 ordinary
+steps. [DropVisits32](CollatzAnalysis/DropVisits32.lean) gives at least
+33 returns to $20\bmod27$ without additional tree checks.
+The [implications at a minimum](from_drop32_verification.txt)
+use only standard axioms. See the
+[calculations](../research_report/local_periods.md#two-thresholds-for-33-visits).
+
+```sh
+lake build CollatzAnalysis.FromDrop32
+lake env lean CheckFromDrop32.lean | diff -u from_drop32_verification.txt -
+lake env leanchecker -v CollatzAnalysis.SmallGap CollatzAnalysis.DropLength32 CollatzAnalysis.DropVisits32 CollatzAnalysis.FromDrop32
+```
+
 Use [Periods17](CollatzAnalysis/Periods17.lean) for the theorem
 with just the standard axioms and [Periods23](CollatzAnalysis/Periods23.lean)
 for the stronger bound with one native check. Both reuse the

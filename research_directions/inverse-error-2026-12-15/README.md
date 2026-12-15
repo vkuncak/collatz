@@ -558,3 +558,29 @@ raising this number by brute force. Study whether a family of
 returns can be proved without giving all its rows the same drop
 time. The two-fall record question in checkpoint 17 remains live.
 No sequence of constant refinements is in progress.
+
+## 19. Using the absolute interval twice
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/719afc3afcaefaa8050bbaa38cc36544de597959) ·
+[Guards and cycles](../../guide/short_periods.md) ·
+[Comparisons](../../research_report/local_periods.md) ·
+[Mathlib checks](../../lean-mathlib/README.md#bounds-without-an-external-interval)
+
+A cycle minimum is now above $2^{32}$. Two fractions and the suffix
+estimate give at least 125,743 shortcut steps, 79,335 odd inputs
+and 205,078 ordinary steps. On the return clock, two thresholds
+for the cuts give at least 33 visits to $20\bmod27$ and the
+same bound on the length of every positive cycle of $F$. Both
+implications at a minimum use the standard axioms. The
+[unconditional applications](../../lean-mathlib/from_drop32_verification.txt)
+use just the `DropScan.checked32` native-evaluation axiom from
+checkpoint 18. The previous receipts for the earlier alternatives
+also reproduce.
+
+**Reassessment.** This shows two different ways a local interval
+can improve absolute bounds without another orbit scan. Neither
+argument will give a contradiction for all cycle lengths by
+increasing one threshold. Return to the structural question in
+checkpoint 17 about checking a proposed record from its rivals,
+and ask which survivors of a drop test require individual work.
+There is no active sequence of constant improvements.

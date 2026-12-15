@@ -8,7 +8,19 @@ until you next see that residue or reach 1. That is one jump
 (`landing`). A long jump still counts only once. Can two jumps
 bring you back to the start? What about ten?
 
-**At least 17 jumps are needed.** The [Lean proof](../lean-mathlib/CollatzAnalysis/Periods17.lean)
+**The larger local check gives at least 33 jumps.** This applies
+to the positive index map $F$ too. Use the
+[interval through $2^{32}$](drop_scan.md). A cycle cannot
+intersect it. Each return gives a value whose reciprocal
+bounds the effect of the additions. If too few values are
+small, an exceptionally close ratio of powers of 2 and 3 is
+needed to close the path. If many values are small, they
+limit the climbs before the next returns. With only 32
+visits, the two requirements conflict. [The proof](../research_report/local_periods.md#two-thresholds-for-33-visits)
+uses the one compiled interval check and no further native
+calculation.
+
+**Earlier checks through $2^{22}$.** At least 17 jumps are needed. The [Lean proof](../lean-mathlib/CollatzAnalysis/Periods17.lean)
 uses only the standard axioms. **At least 23 are needed** if we
 also use [one short native check](../lean/Collatz/SmallTrees.lean).
 Both statements use the project's own interval proof. Neither
@@ -16,7 +28,13 @@ requires a bound on how long a jump takes.
 
 ## What if we count individual steps?
 
-The same verified interval gives the following bounds with
+The larger [Lean verification](../lean-mathlib/CollatzAnalysis/FromDrop32.lean)
+gives at least 125,743 shortcut steps and 79,335 odd inputs.
+Counting each forced halving separately gives 205,078 ordinary
+steps. The number of jumps remains a different question since
+a single jump may take many steps.
+
+The earlier interval through $2^{22}$ gives the following bounds with
 [just the standard Lean axioms](../lean-mathlib/local_length_verification.txt).
 
 | Map or event | Minimum count on a nontrivial cycle |

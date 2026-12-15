@@ -168,5 +168,20 @@
     "id":"fixedcopies","chapter":23,"title":"First arrivals with fixed low bits",
     "report":"","guide":"",
     "intro":"Keep the same positive $x$ while the number of steps grows. A [single rational cutoff](results.html#r-fixed-cutoff) eventually decides the first arrivals from copies of $x$ for every number of periods. [One failure per pair](results.html#r-one-failure) would prove boundedness. The [plateau for 27](results.html#r-copies-27) shows why finite success alone is inconclusive."
+  },
+  {
+    "id":"rivals","chapter":24,"title":"A finite set of rivals for every deadline",
+    "report":"","guide":"",
+    "intro":"A [first arrival](results.html#r-first-cost) controls the best multiplier even when the original path repeats. The [list of possible maximizers](results.html#r-rival-range) gives a short [word test](results.html#r-small-loss). With two lists we can [check first appearances](results.html#r-test-copy) in very large tables."
+  },
+  {
+    "id":"targetshifts","chapter":25,"title":"Moving the target",
+    "report":"","guide":"",
+    "intro":"Each inverse path moves at its own speed. [One shift](results.html#r-one-shift) makes the least starting value come from a path with the best multiplier. The [largest error](results.html#r-error-period) can be found in the first period of targets. [Moving the start](results.html#r-one-binary) instead identifies the first date with a smaller visitor."
+  },
+  {
+    "id":"oddvisitors","chapter":26,"title":"Unlimited time and a cap on odd steps",
+    "report":"","guide":"",
+    "intro":"The first [positive copy](results.html#r-odd-lift) of a winning word already excludes all smaller visitors with no more odd steps. The [fall count](results.html#r-fall-visitor) restricts where an exception can occur in the first binary period."
   }
 ]

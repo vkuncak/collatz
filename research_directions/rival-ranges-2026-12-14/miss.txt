@@ -1,0 +1,18 @@
+bits, first empty layer, misses by distance of first row from cutoff
+1 2 {}
+2 4 {}
+3 7 {}
+4 6 {}
+5 56 {1: 47}
+6 52 {}
+7 30 {1: 2}
+8 19 {}
+9 27 {1: 4}
+10 80 {}
+11 72 {1: 38}
+12 49 {}
+13 73 {1: 26}
+deadline, height, profile 57 659595565270016 1350851717672992089
+recursive calls 38045
+predicted least start 70368744177664
+visits within the strip [(70368744177659, 57)]

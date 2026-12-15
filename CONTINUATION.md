@@ -15,6 +15,125 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Closing review of PR #74
+
+[Chapters 24–26](lean/book/README.md#one-example-three-questions)
+compare the smallest starting number, the best multiplier
+and the first time a height occurs. The [research log](research_directions/rival-ranges-2026-12-14/README.md#closing-review)
+records checks and assumptions. Use the [guide](guide/README.md#which-comparison-do-we-need)
+for examples and the [report](research_report/README.md#what-the-inverse-test-can-decide)
+for proofs.
+
+### What changes in the research plan
+
+1. **Keep the row and the clock.** [The inverse test](guide/recovery_rows.md)
+   can miss even a unique record. The uniform relative error
+   and the [last four rows](lean/book/results.html#r-last-four)
+   are compatible. The latter example concerns a first date,
+   with no claim of a record. Next, quantify the error in
+   **rows** using the number of falls. Can the same fall budget
+   that controls [peak times](guide/fall_clock.md) also bound
+   the work needed to correct the running maximum?
+2. **Separate two sources of error.** The least start can in
+   principle differ from the least maximizer. Even with the
+   right path, dropping the additions can change a prediction.
+   [Shifting the target](guide/target_shifts.md) isolates the
+   second effect. Look for words whose successive multipliers
+   stay low enough to accumulate large additions and still
+   beat all rivals. A different starting number at each depth
+   is appropriate for a worst-case error bound.
+3. **Return to a single orbit.** For boundedness, keep the
+   same positive $x$ at all depths of [the shifted test](guide/one_binary.md).
+   A uniform list of rivals leaves the time of their meeting
+   uncontrolled. Apply that list to successive first exits
+   from growing intervals within one hypothetical escaping
+   component. Which ranges of starting values must contain
+   a permanent winner? A [small exceptional mass](guide/odd_visitors.md)
+   cannot exclude one. Treat the [cycle problem](guide/README.md#where-to-start)
+   separately.
+
+Keep the [earlier statistical question](#keep-the-three-questions-together)
+open as well. The moments of all discoveries and the single
+largest height ask different things of the same table. A
+useful comparison would make the contribution of the rows
+missed by the inverse test explicit in each. For odd jumps,
+try bounding the source of an exceptional visitor by the cost
+of the additions along its own path, with any logarithm
+estimate stated separately. No series of constant refinements
+is in progress.
+
+## 14 December 2026 · A finite list at all depths
+
+[PR #74](https://github.com/vkuncak/collatz/pull/74) on
+`research/rival-ranges-2026-12-14` now targets `main`.
+[PR #73](https://github.com/vkuncak/collatz/pull/73) merged
+at `c4842e06163e91462bc01ef8a8d407953594d9ff` with the reviewed tree unchanged.
+After [deployment](https://github.com/vkuncak/collatz/actions/runs/49414390061)
+all 31 public files matched the final staged site byte for byte.
+
+The [research log](research_directions/rival-ranges-2026-12-14/README.md) starts at the
+[reviewed head of #73](https://github.com/vkuncak/collatz/commit/c69a04a5efff6ffa0749476e6cf7246d8b73cce3).
+The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49412206825)
+passed. The release fallback has 650 pages and 422 bookmarks.
+Its 8023 pinned line links passed the local source check.
+
+[Chapter 24](lean/book/Chapter24.html) answers the rival
+question from [the review](#what-to-try-on-the-next-branch).
+All starts attaining the best multiplier at $T^n(x)$ by
+time $n$ lie below or at $10\max(x,3\cdot2^{499})/9$.
+This works on every trajectory. The proof looks at a
+**first** arrival from an initial interval to control the
+**best** multiplier. The [generic test for 27](guide/rival_ranges.md)
+uses a smaller bound from the rise count. See [the proof](research_report/rival_ranges.md)
+and the [Lean inventory](lean/README.md).
+
+The [least-start estimate](research_report/recovery_rows.md)
+is now uniform in target and deadline. The same sparse list of
+additional rows corrects every first date and running maximum
+within a binary table. It supplements the inverse test. The
+[46-bit example](guide/recovery_rows.md) proves that even the last
+four rows can be insufficient. The receipts now cover 1,203 core
+and 1,922 analysis queries.
+
+[Chapter 25](lean/book/Chapter25.html) answers the question
+of [moving the target](research_report/target_shifts.md).
+After one ternary period the minimum always attains the
+best multiplier. The additive error is then exactly
+periodic. See [27 at time five](guide/target_shifts.md)
+and the [three-period checks](research_directions/rival-ranges-2026-12-14/shift.txt).
+The core receipt now covers 1,249 queries.
+
+[One binary copy](guide/one_binary.md) suffices for the
+pointwise test. See [the proof and comparison with 207](research_report/one_binary.md).
+The shifted start $x+2^n$ is the least for its endpoint
+by time $n$ exactly when the word of $x$ wins at $n$.
+The [search through $2^{22}$](research_directions/rival-ranges-2026-12-14/minima.txt)
+concerns possible smaller initial representatives and
+is outside Lean. Receipts cover 1,292 core and 1,937
+analysis queries.
+
+## 15 December 2026 · One odd cylinder at a time
+
+In [Chapter 26](lean/book/Chapter26.html), let a visitor
+use as much time as it wants with no more odd inputs.
+[Only the first member](guide/odd_visitors.md) of an
+eventual winning class needs a separate check. The
+[exceptional mass](research_report/odd_visitors.md#the-mass-of-exceptional-cylinders)
+is $o(2^{-h})$ at odd depth $h$. This improves the
+estimate in [167, Proposition 6](https://rstation.ai/problems/collatz/papers/167/v1).
+Lean proves the equivalence with the odd map, the power
+gap, the finite weighted count and its limit. Receipts
+cover 1,352 core and 1,964 Mathlib queries.
+
+**Question at checkpoint 5.** Can we localize the source further by charging
+the correction to the actual winning multiplier? This
+could replace the exponential factor of Proposition 5 by
+a polynomial. Keep explicit any external logarithm bound.
+Then return to a whole escaping component. Which bit
+bands would have to contain a permanent winner? Follow
+the [three questions](#keep-the-three-questions-together)
+separately. No repeated refinement of one constant is in progress.
+
 ## 14 December 2026 · Closing review of PR #73
 
 [PR #73](https://github.com/vkuncak/collatz/pull/73) ends with

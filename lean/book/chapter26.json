@@ -1,0 +1,31 @@
+{
+  "chapter": 26,
+  "title": "Can the first member of a winning class be exceptional?",
+  "subtitle": "Let the visitor take any number of steps. Count only the odd ones, then bound the possible exceptions using the even ones.",
+  "modules": [
+    {
+      "path": "Collatz/OddVisitors.lean",
+      "title": "Which copy of a winning word might fail?"
+    },
+    {
+      "path": "Collatz/FallVisitor.lean",
+      "title": "What does the fall count buy?"
+    },
+    {
+      "path": "Collatz/ExceptionSize.lean",
+      "title": "Counting starts and bounding their clocks"
+    },
+    {
+      "path": "Collatz/SyracuseMinimum.lean",
+      "title": "Why one odd endpoint certifies every prefix"
+    },
+    {
+      "path": "Collatz/OddCylinder.lean",
+      "title": "From valuation words to individual starts"
+    }
+  ],
+  "expected_exercises": [
+    "26.1",
+    "26.2"
+  ]
+}

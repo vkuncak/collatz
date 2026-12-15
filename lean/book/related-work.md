@@ -296,9 +296,22 @@ asymptotic test. Group each rise with the ensuing
 falls and choose an odd terminal value. Winning means
 having the least inverse slope, with ties broken by
 the least intercept. Their strict test of the actual
-starting values on **every** positive lift is stronger.
+starting values on **every** positive lift asks for more.
 The second manuscript obtains a common exponential rate
 for the two families.
+
+[Chapter 26](Chapter26.html) proves that only the
+[least member](results.html#r-odd-strict) of the cylinder
+can still fail. This uses the actual odd map and includes
+the [last-valuation test](results.html#r-syracuse-min) of
+[152](cite:mahler2026ballot). For a word with $e$ falls,
+the threshold $4\cdot 2^e$ suffices. It uses the
+[power gap](results.html#r-power-below) proved using
+[Marshall's formal estimate](sources.html#gelfond-credit).
+At odd depth $h$ the [exceptional mass](results.html#r-odd-mass)
+is $o(2^{-h})$. This improves the upper bound
+$C(h+2)^K(3/4)^h$ of [167, Proposition 6](cite:weaver2026ballot).
+Both bounds concern the difference of the two families.
 
 **Fair bits [NoLean].** [178, Theorem 1](cite:weaver2026meeting)
 gives a sharp order for the density avoiding every smaller
@@ -375,6 +388,50 @@ trajectory. Each has just one possible time offset. This yields
 [simultaneous cutoff](results.html#r-fixed-cutoff) for all
 numbers of periods. The proof works for fixed integers without
 any random-word assumption.
+
+[Chapter 24](Chapter24.html) returns to the same cost
+comparison. Choose a first arrival from an initial interval
+before applying the estimate. The resulting [bound on all
+maximizing sources](results.html#r-rival-range) is independent
+of the deadline, even for orbits that repeat. The [finite
+search](results.html#r-test-copy) does not assume a competitor
+is known in advance. Deciding whether two paths will ever
+meet is still a separate problem.
+
+The [least-start comparison](results.html#r-least-relative)
+is uniform in the target and deadline. Combining it with
+the prefix test of [Terras](cite:terras1976) and
+[the record search](results.html#r-record-tree) gives
+[one list](results.html#r-recovery-list) to correct the
+inverse estimate at all deadlines. This is a bound on the
+number of extra trajectories. The cost of evaluating the
+profile remains a separate question.
+
+[Chapter 25](Chapter25.html) uses the classical
+[affine lift](results.html#r-lift) of a parity word,
+as in [Terras](cite:terras1976). Fix the deadline
+and translate every inverse path by one ternary period.
+[Separation of the strides](results.html#r-stride-gap)
+makes the [least possible starting value](results.html#r-one-shift)
+attain the best multiplier at all sufficiently large targets.
+Even there, discarding additions can produce [a persistent
+error](results.html#r-repeat-five).
+
+[207, §1 and corollary](cite:weaver2026deadline) asks
+whether some smaller start reaches the step-$n$ value
+from $x+2^n$ by the same deadline. Its criterion for
+boundedness is [formalized here](results.html#r-canonical-test).
+Our [pointwise comparison](results.html#r-one-binary)
+identifies this event exactly with rejection of the
+low $n$ bits. A first rejection persists, even though
+[the number of smaller visitors can fall](results.html#r-visitors-fall).
+The [proof of the converse](results.html#r-inverse-gap)
+uses the earlier Farey certificates and Marshall's
+[effective estimate](sources.html#gelfond-credit).
+The [smaller polynomial threshold](results.html#r-small-binary)
+takes [Rhin's estimate](cite:rhin1987) as an explicit
+hypothesis. The growing counts and allowance laws of
+207 remain outside this formalization.
 
 The [discovery limit](results.html#r-discovery-mean) links
 this law to new heights. Weighting by the power $s$ induces

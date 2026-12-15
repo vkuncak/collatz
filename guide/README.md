@@ -1,5 +1,29 @@
 # Collatz research guide
 
+## Which comparison do we need?
+
+* **A height at a specified time.** Compare the five-bit
+  starts [27 and 31](../lean/book/results.html#r-fixed-time).
+  Both reach 242, at times eight and five. Changing the
+  column changes which one wins.
+* **The first visit to a specified height.** For 71 by
+  step five, the [best multiplier](target_shifts.md)
+  belongs to the least start 27. Dividing by that
+  multiplier still gives the wrong starting row. See
+  [how to correct a whole table](recovery_rows.md).
+* **A smaller visitor on one trajectory.** Add $2^n$
+  to a fixed $x$ before running $n$ steps. The
+  [race to 101](one_binary.md) shows how a smaller visitor
+  can win before the larger start ever drops. For the
+  odd map, [compare 7 with 29](odd_visitors.md) and
+  count odd inputs instead of elapsed steps.
+
+The [research plan](../CONTINUATION.md#what-changes-in-the-research-plan)
+explains why an excellent estimate for most entries can
+still leave one record, or one infinite trajectory, unresolved.
+
+## Research overview
+
 Understanding the behavior of the iterates and their bounds is a research goal in its own right, alongside the convergence question. [How high, and after how many steps?](fall_clock.md) compares shortcut time, the number of falls and landing depth. It gives an exact rule for the last two possible peak times and a theorem on reaching a height as early as possible with the fewest falls. The same time table estimates the running maximum at every deadline within a factor of $9/4$ for large starting bands. [One path with both endpoints known](fall_clock.md#why-some-words-reach-a-higher-peak-sooner) gives a complementary peak bound. [The counter](fall_clock.md#can-an-integer-counter-select-the-peak) selects one candidate per row in very long blocks.
 
 [An integer family](fall_clock.md#a-high-count-with-no-rounding-of-the-question) counts the different values at least $27^n$ reached in at most $4n$ steps from starts below $16^n$. The estimate for actual tables is uniform in the height threshold. [Almost all the values carry half the sum](fall_clock.md#almost-all-the-values-carry-half-the-sum) explains why a cutoff of $432^n$ has this property for $256^n$ starts and $8n$ steps. [A second rule](fall_clock.md#write-the-time-on-each-entry) uses the first time each value appears. For $2^t=o(tN)$ its limiting share is one half. Applying both rules to the same list gives [four equal shares](fall_clock.md#two-tests-give-four-equal-shares).
@@ -59,6 +83,16 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 [Adding the discovery layers](discovery_sums.md) A single sequence of finite integral means describes the whole power sum to within a vanishing error on the last column's scale, even when that scale shrinks. Counting by residues gives exactly the same finite sequence. [At power one](discovery_sums.md#a-second-term-for-the-sum-of-the-heights) the constant term is half a first moment. Below one the omitted tail detects the smaller threshold.
 
 [One fixed start across all depths](fixed_copies.md) gives a rational cutoff working simultaneously for every number of binary periods. Every shortcut trajectory is bounded if and only if each pair of fixed low bits and fixed period count has a finite failure. For 27 one rule holds for 51 depths before all copies fail.
+
+[A finite list for every deadline](rival_ranges.md) bounds all maximizing rivals without assuming escape. The executable first-visit test uses two short lists even with $9\cdot2^{58}$ rows.
+
+[One correction list for every deadline](recovery_rows.md) repairs the inverse profile in a binary table and recovers all first dates and running maxima. In a table of $2^{46}$ rows, checking the last four alone misses a height.
+
+[Moving the target](target_shifts.md) makes the best multiplier select the true minimum after just one ternary period. The remaining error repeats. At five steps the path from 27 to 71 has the largest possible error.
+
+[One binary copy](one_binary.md) identifies the exact step when a smaller visitor appears. It connects the winning words with the boundedness criterion in [manuscript 207](https://rstation.ai/problems/collatz/papers/207/v1).
+
+[One member of an odd cylinder](odd_visitors.md) decides whether an eventual winner passes the comparison on every positive start. The total exceptional weight is $o(2^{-h})$ at odd depth $h$, strengthening the estimate in [manuscript 167](https://rstation.ai/problems/collatz/papers/167/v1).
 
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

@@ -1,0 +1,39 @@
+{
+  "chapter": 25,
+  "title": "When does the best multiplier find the least start?",
+  "subtitle": "Move the target, compare the starting values and find a finite test for the largest error.",
+  "modules": [
+    {
+      "path": "Collatz/StrideGap.lean",
+      "title": "Different strides outgrow the error"
+    },
+    {
+      "path": "Collatz/LeastShift.lean",
+      "title": "One period suffices to choose the right start"
+    },
+    {
+      "path": "Collatz/MissIntervals.lean",
+      "title": "Five missed table sizes, infinitely often"
+    },
+    {
+      "path": "Collatz/RowWinner.lean",
+      "title": "Move the start by one binary period"
+    },
+    {
+      "path": "Collatz/GapContest.lean",
+      "title": "Ruling out a first defeat"
+    },
+    {
+      "path": "Collatz/OneBinary.lean",
+      "title": "An escape test with one moving start"
+    },
+    {
+      "path": "Collatz/LaterScore.lean",
+      "title": "What if the least start arrives early?"
+    }
+  ],
+  "expected_exercises": [
+    "25.1",
+    "25.2"
+  ]
+}

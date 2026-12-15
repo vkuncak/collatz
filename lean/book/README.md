@@ -2,7 +2,8 @@
 
 **The HTML book and Lean sources are authoritative.** The
 [PDF](Collatz-in-Lean.pdf) is a conventional fallback for reading and
-printing. It comes from the same generated pages. See
+printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/514440ced497f80f1dfc0f4258d76a52ae157369)
+covers Chapters 1–26. Both editions use the same source. See
 [Print edition](#print-edition) below.
 
 [Read the book online](https://vkuncak.github.io/collatz/) or open
@@ -39,6 +40,9 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 21](Chapter21.html) asks when a winning path first discovers a height in a finite table.
 [Chapter 22](Chapter22.html) sums the powers of new heights at their first visit.
 [Chapter 23](Chapter23.html) returns to one fixed start and gives an equivalent test for boundedness.
+[Chapter 24](Chapter24.html) bounds the starting values of rivals at every deadline.
+[Chapter 25](Chapter25.html) asks when the best multiplier gives the smallest possible start.
+[Chapter 26](Chapter26.html) lets a smaller visitor take as much time as it wants, with a cap on odd steps.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -65,6 +69,9 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [21](Chapter21.html) | When does a winning path discover its height? | [FirstWinner](../Collatz/FirstWinner.lean), [CopyGap](../Collatz/CopyGap.lean), [RisingFloor](../Collatz/RisingFloor.lean), [MarginCode](../Collatz/MarginCode.lean), [PartialPeriod](../Collatz/PartialPeriod.lean), [OnlyVisit](../Collatz/OnlyVisit.lean), [CornerRule](../Collatz/CornerRule.lean) |
 | [22](Chapter22.html) | How much comes from the last column? | [DueCopies](../Collatz/DueCopies.lean), [FirstSquares](../Collatz/FirstSquares.lean), [WholeLayers](../Collatz/WholeLayers.lean), [ProfileSums](../Collatz/ProfileSums.lean), [ThreeSums](../Collatz/ThreeSums.lean) |
 | [23](Chapter23.html) | Can a fixed copy keep making first appearances? | [FixedRivals](../Collatz/FixedRivals.lean), [CopyCutoff](../Collatz/CopyCutoff.lean), [CopyPrefix](../Collatz/CopyPrefix.lean), [ScreenRivals](../Collatz/ScreenRivals.lean) |
+| [24](Chapter24.html) | How many rival starts must we check? | [RivalRange](../Collatz/RivalRange.lean), [SmallRivals](../Collatz/SmallRivals.lean), [TestCopies](../Collatz/TestCopies.lean), [RelativeCost](../Collatz/RelativeCost.lean), [RecoveryRows](../Collatz/RecoveryRows.lean), [ProfileCheck](../Collatz/ProfileCheck.lean) |
+| [25](Chapter25.html) | When does the best multiplier find the least start? | [StrideGap](../Collatz/StrideGap.lean), [LeastShift](../Collatz/LeastShift.lean), [MissIntervals](../Collatz/MissIntervals.lean), [RowWinner](../Collatz/RowWinner.lean), [GapContest](../Collatz/GapContest.lean), [OneBinary](../Collatz/OneBinary.lean), [LaterScore](../Collatz/LaterScore.lean) |
+| [26](Chapter26.html) | Can the first member of a winning class be exceptional? | [OddVisitors](../Collatz/OddVisitors.lean), [FallVisitor](../Collatz/FallVisitor.lean), [ExceptionSize](../Collatz/ExceptionSize.lean), [SyracuseMinimum](../Collatz/SyracuseMinimum.lean), [OddCylinder](../Collatz/OddCylinder.lean) |
 
 ### Reading path for cycle bounds
 
@@ -162,6 +169,33 @@ and [the distribution of their sources](results.html#r-biased-source).
 [Chapter 22](Chapter22.html) gives the formal route from
 [discoveries](results.html#r-discovery-mean) to [the exact profile identity](results.html#r-profile-series).
 
+### One example, three questions
+
+Read the path $27,41,62,31,47,71$ from left to right,
+then try to recover the start from the other end.
+
+1. **Who wins the column?** At time five the largest
+   value on the five-bit band is 242 from 31. At time
+   eight 27 reaches the same maximum. See [the two
+   columns](results.html#r-fixed-time) (`WordGrowth.five_bits`).
+2. **Who reaches 71 by time five?** The least start
+   is 27. Replacing the path by its multiplier gives 28
+   (`Multiplier.error71`). [This one-row error](results.html#r-worst-five)
+   matters at a cutoff of 28. [A correction list](results.html#r-recovery-list)
+   recovers every first date for a dyadic cutoff.
+3. **How long can 27 keep winning?** At each depth $n$,
+   run $27+2^n$ for $n$ steps. The [first smaller visitor](results.html#r-one-binary)
+   occurs at depth 59. A visitor need only arrive by the
+   deadline. [Boundedness](results.html#r-canonical-test)
+   requires one such defeat for **every** fixed positive
+   start. It still allows nontrivial cycles.
+
+For another clock [count only odd inputs](results.html#r-odd-strict).
+See the [guide](../../guide/README.md#which-comparison-do-we-need)
+for the example of 7 and 29, the [report](../../research_report/README.md#what-the-inverse-test-can-decide)
+for the general argument and the [research plan](../../CONTINUATION.md#what-changes-in-the-research-plan)
+for the remaining questions.
+
 ### Reading path from records to discoveries
 
 Start with [a peak near two maxima](results.html#r-wide-peak).
@@ -183,6 +217,26 @@ In [Chapter 23](Chapter23.html), see [a plateau lasting 51 depths](results.html#
 and [the cutoff for all copies](results.html#r-fixed-cutoff).
 Exercise 23.2 returns to [the two five-bit maxima](results.html#r-fixed-time)
 from the opening chapter and identifies the earlier rival explicitly.
+[Chapter 24](Chapter24.html) bounds [every maximizing start](results.html#r-rival-range)
+and [checks both sides of the cutoff](results.html#r-test-copy) without being told to try 31.
+The [correction list](results.html#r-recovery-list) finds a missed
+record at five bits. At 46 bits [the last four rows](results.html#r-last-four)
+are no longer enough to correct all misses.
+In [Chapter 25](Chapter25.html), return to
+[the path from 27 to 71](results.html#r-worst-five) to see why
+[one shift](results.html#r-one-shift) can settle which path
+to choose while [the error persists](results.html#r-repeat-five).
+Then [move the starting value](results.html#r-one-binary)
+and watch a [smaller visitor](results.html#r-canonical-test)
+appear before the first drop of 79.
+
+In [Chapter 26](Chapter26.html), give the visitor unlimited
+time and [count only odd steps](results.html#r-syracuse-min).
+The same two paths from 7 and 29 as in Chapter 18 now
+give different answers for [two infinite classes](results.html#r-odd-strict).
+The [fall cutoff](results.html#r-fall-visitor) and the
+[active list](results.html#r-record-tree) together bound
+[how often eventual success can differ from strict success](results.html#r-odd-mass).
 
 ### Returning to competing starts
 

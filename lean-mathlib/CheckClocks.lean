@@ -231,6 +231,10 @@ import CollatzAnalysis.ColumnIntercept
 import CollatzAnalysis.DiscountTail
 import CollatzAnalysis.BelowOne
 import CollatzAnalysis.RejectionDate
+import CollatzAnalysis.BinaryMinimum
+import CollatzAnalysis.GapBelow
+import CollatzAnalysis.ExceptionMass
+import CollatzAnalysis.OddMass
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2154,3 +2158,45 @@ import CollatzAnalysis.RejectionDate
 #print axioms CollatzAnalysis.Survival.lower_bound
 #print axioms CollatzAnalysis.Survival.retained_area
 #print axioms CollatzAnalysis.Survival.reject_interval
+#print axioms CollatzAnalysis.Survival.short_binary_gap
+#print axioms CollatzAnalysis.Survival.gap_at_binary
+#print axioms CollatzAnalysis.Survival.binary_minimum
+#print axioms CollatzAnalysis.Survival.binary_copy
+#print axioms CollatzAnalysis.Survival.shift_loss_exact
+#print axioms CollatzAnalysis.Survival.shift_loss_later
+#print axioms CollatzAnalysis.Survival.shift_wait
+#print axioms CollatzAnalysis.Survival.start_period
+#print axioms CollatzAnalysis.Survival.all_prefixes
+#print axioms CollatzAnalysis.Survival.polynomial_minimum
+#print axioms CollatzAnalysis.Survival.early_minimum
+#print axioms CollatzAnalysis.Survival.early_polynomial
+#print axioms CollatzAnalysis.Survival.early_first
+#print axioms CollatzAnalysis.Survival.excess_at_large_start
+#print axioms CollatzAnalysis.Survival.check_first_starts
+#print axioms CollatzAnalysis.Survival.upper_certificate
+#print axioms CollatzAnalysis.Survival.upper_pair
+#print axioms CollatzAnalysis.Survival.negative_middle
+#print axioms CollatzAnalysis.Survival.negative_bound
+#print axioms CollatzAnalysis.Survival.reverse_large
+#print axioms CollatzAnalysis.Survival.two_half_three
+#print axioms CollatzAnalysis.Survival.below_small
+#print axioms CollatzAnalysis.Survival.power_below
+#print axioms CollatzAnalysis.Survival.odd_falls
+#print axioms CollatzAnalysis.Survival.mem_exceptions
+#print axioms CollatzAnalysis.Survival.exceptions_count
+#print axioms CollatzAnalysis.Survival.exceptionalWeight_le
+#print axioms CollatzAnalysis.Survival.remaining_nonneg
+#print axioms CollatzAnalysis.Survival.remaining_step
+#print axioms CollatzAnalysis.Survival.exceptions_vanish
+#print axioms CollatzAnalysis.Survival.mass_remainder
+#print axioms CollatzAnalysis.Survival.mass_after
+#print axioms CollatzAnalysis.Survival.mass_bound
+#print axioms CollatzAnalysis.Survival.mass_decay
+#print axioms CollatzAnalysis.Survival.exceptional_nonneg
+#print axioms CollatzAnalysis.Survival.mass_little
+#print axioms CollatzAnalysis.Survival.mem_oddExceptions
+#print axioms CollatzAnalysis.Survival.odd_once
+#print axioms CollatzAnalysis.Survival.odd_mass_le
+#print axioms CollatzAnalysis.Survival.odd_mass_bound
+#print axioms CollatzAnalysis.Survival.odd_mass_decay
+#print axioms CollatzAnalysis.Survival.odd_mass_little

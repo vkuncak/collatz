@@ -15,6 +15,23 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Fourteen values
+
+[Chapter 59](lean/book/Chapter59.html) proves a
+[leading-digit theorem](research_report/top_bits.md)
+on exact trajectories of unrestricted size. Every
+fourteen values cover the top twelve positions of
+their maximum. The [check](research_directions/inverse-error-2026-12-15/README.md#38-fourteen-values)
+uses a graph of possible high digits, without trying
+to recover the low bits. Both constants are sharp.
+
+Return to the machine question. Watch two missing
+digits in exact arithmetic. Keep the upper remainder
+in the graph and determine when every intervening
+bit must clear. Investigate any exceptional paths,
+including the family of seven-step cycles. Tuning of
+the high-path estimates remains paused.
+
 ## 15 December 2026 · Exact height and a missing bit
 
 [Chapter 58](lean/book/Chapter58.html) and the

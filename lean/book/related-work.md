@@ -187,6 +187,23 @@ for the unsigned program. The criterion needs no
 assumption about the convergence of a large exact
 interval.
 
+### How many leading positions must appear?
+
+[Chen, Theorems 1 and 3](cite:chen2013digits) represents
+iterates by local digit updates. The ternary automaton
+follows the shortcut. The binary automaton skips trailing
+zeros. [Galoppo, §3](cite:galoppo2026bits) studies the
+motion of the leading and trailing positions under
+$U(x)=3x+2^{v_2(x)}$ up to arrival at a power of two.
+The two indicator bits there move with the trailing bit.
+
+[Chapter 59](Chapter59.html) keeps the columns fixed
+across the entire window. We allow more than one
+successor to cover all possible carries from discarded
+digits. The resulting graph gives a
+[sharp bound on fourteen consecutive exact values](results.html#r-top-twelve).
+This uses a fixed number of rows for every input size.
+
 [Kiemes, §§3 and 7](cite:kiemes2025) follows the moving
 leading and trailing positions on an odd-step encoding.
 Here we ask about a **fixed** digit on the shortcut clock.

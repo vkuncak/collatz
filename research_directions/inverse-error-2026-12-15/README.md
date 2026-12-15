@@ -1293,3 +1293,42 @@ for 64 bits. Next, exploit **width** as the variable
 instead of the time cutoff. Read simultaneous zero
 digits in the 2-adic lifts. No series of numerical
 threshold improvements is active.
+
+## 38. Fourteen values
+
+[Report](../../research_report/top_bits.md) ·
+[Guide](../../guide/top_bits.md) ·
+[Chapter 59](../../lean/book/Chapter59.html)
+
+For any fourteen consecutive **exact** values the
+bitwise OR has a one in each of the leading twelve
+positions of the maximum. The counterexamples to
+both improvements are kernel calculations. The
+general result uses the compiled check `Gap.checkedTop`.
+
+```sh
+python3 check_top.py
+cd ../../lean
+lake build Collatz.TopTwelve
+lake env lean CheckTopBits.lean | diff -u top_bits_verification.txt -
+```
+
+[The independent script](check_top.py) checks all
+131,072 rows of the large-position graph in both
+directions. At length 12 there are 38 possible
+starts and 89 possible ends. At length 13 neither
+direction finds a path. It checks 126,976 small
+cases, both witnesses and 1,000 additional windows
+on positive starts of up to 4,096 bits. The extra
+counts and samples are diagnostics. See the
+[17 queries](../../lean/top_bits_verification.txt)
+for the Lean results.
+
+**Assessment.** We obtained a short statement about
+ordinary orbits by deliberately retaining multiple
+possible steps. A surviving graph cycle might be
+spurious. Next return to missing columns in a machine
+word. Unlike the case of leading digits, the top
+boundary there admits a wrap. The question is which
+gaps between zeros can actually persist. There is no
+sequence of constant refinements in progress.

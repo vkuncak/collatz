@@ -609,5 +609,8 @@
   {"ids":"N604","related":"quiet-climb","lean":"Quiet.tilt Quiet.steep Quiet.from_lap Quiet.Families.doublings CollatzAnalysis.QuietHeight.exponential"},
   {"ids":"N605","related":"quiet-nine","lean":"Quiet.exact9 Quiet.nine CollatzAnalysis.QuietHeight.nine"},
   {"ids":"N606","related":"quiet-alternatives","lean":"Quiet.failed_loop Quiet.stop_iff Quiet.with_interval CollatzAnalysis.QuietHeight.split CollatzAnalysis.QuietHeight.with_exact_interval"},
-  {"ids":"N607","related":"quiet-drop","lean":"Quiet.demand Quiet.all_test Quiet.test_iff Quiet.small_test Quiet.decision CollatzAnalysis.QuietHeight.deadline CollatzAnalysis.QuietHeight.finite_test CollatzAnalysis.QuietHeight.exact64"}
+  {"ids":"N607","related":"quiet-drop","lean":"Quiet.demand Quiet.all_test Quiet.test_iff Quiet.small_test Quiet.decision CollatzAnalysis.QuietHeight.deadline CollatzAnalysis.QuietHeight.finite_test CollatzAnalysis.QuietHeight.exact64"},
+  {"ids":"N608","related":"top-twelve","lean":"Gap.top_twelve_of Gap.checkedTop Gap.top_twelve Gap.leading_ones"},
+  {"ids":"N609","related":"top-counterexamples","lean":"Gap.thirteen_values Gap.thirteen_bits Gap.sharp_time Gap.sharp_width"},
+  {"ids":"N610","related":"top-grid","lean":"Gap.half Gap.triple Gap.View.correct Gap.coarse Gap.stop_top Gap.checkedTop"}
 ]

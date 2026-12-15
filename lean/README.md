@@ -1547,3 +1547,18 @@ supplies the multiplier hypothesis.
 lake build Collatz.QuietTest
 lake env lean CheckQuiet.lean | diff -u quiet_verification.txt -
 ```
+
+## Leading positions in fourteen values
+
+[BitRows](Collatz/BitRows.lean) bounds the effect of
+discarded binary digits. [BitViews](Collatz/BitViews.lean)
+proves the dynamic program correct. [TopGrid](Collatz/TopGrid.lean)
+and [TopTwelve](Collatz/TopTwelve.lean) reduce the theorem
+to a single compiled check in [TopTest](Collatz/TopTest.lean).
+Both counterexamples are kernel reductions. See the
+[17 queries](top_bits_verification.txt).
+
+```sh
+lake build Collatz.TopTwelve
+lake env lean CheckTopBits.lean | diff -u top_bits_verification.txt -
+```

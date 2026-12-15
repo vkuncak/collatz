@@ -688,6 +688,22 @@
       "title": "AntCollatz: Bounded Collatz Computation with a Single Langton Ant",
       "venue": "Zenodo preprint",
       "doi": "10.5281/zenodo.24939237"
+    },
+    {
+      "id": "chen2013digits",
+      "authors": "Sitan Chen",
+      "year": 2013,
+      "title": "Cellular automata to more efficiently compute the Collatz map",
+      "venue": "Preprint",
+      "url": "https://arxiv.org/abs/1301.3125"
+    },
+    {
+      "id": "galoppo2026bits",
+      "authors": "Travis J. Galoppo",
+      "year": 2026,
+      "title": "The Collatz Conjecture is a Two Bit Problem",
+      "venue": "Zenodo preprint",
+      "doi": "10.5281/zenodo.23454298"
     }
   ]
 }

@@ -14,6 +14,11 @@ how often bit 31 must be set on a counterexample.
 explains how to reconstruct a start, detect eventual
 periodicity, and force a visit to bit 63.
 
+[Fourteen values cover twelve leading positions](top_bits.md).
+Take the bitwise OR of any fourteen consecutive exact values.
+It begins with twelve ones, or consists entirely of ones
+if shorter. Both constants are sharp.
+
 [Counting two columns](machine_criterion.md) gives an
 equivalent formulation of unsigned termination at width
 $b+1$. Ask whether the odd-count excess $5h-3t$ stays

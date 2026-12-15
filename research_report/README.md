@@ -40,6 +40,11 @@ periodicity from a single bit. It also proves that **every**
 exact start at least $2^{63}$ must eventually show bit 63.
 The argument works even if the trajectory never comes back down.
 
+[Fourteen values cover twelve leading positions](top_bits.md).
+Take the bitwise OR of any fourteen consecutive exact values.
+It begins with twelve ones, or consists entirely of ones
+if shorter. Both constants are sharp.
+
 [Counting two columns](machine_criterion.md) gives an
 equivalent formulation of unsigned termination at width
 $b+1$. Ask whether the odd-count excess $5h-3t$ stays

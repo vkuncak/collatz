@@ -1,0 +1,30 @@
+{
+  "chapter": 59,
+  "title": "Fourteen values cover twelve leading positions",
+  "subtitle": "In any window of 14 exact iterates, the bitwise OR has a one at each of the top 12 positions of the maximum. Both constants are sharp.",
+  "modules": [
+    {
+      "path": "Collatz/BitRows.lean",
+      "title": "Which digits can we throw away?"
+    },
+    {
+      "path": "Collatz/BitViews.lean",
+      "title": "A table of possible continuations"
+    },
+    {
+      "path": "Collatz/TopGrid.lean",
+      "title": "Why 17 bits suffice"
+    },
+    {
+      "path": "Collatz/TopTest.lean",
+      "title": "Testing the finite graph"
+    },
+    {
+      "path": "Collatz/TopTwelve.lean",
+      "title": "The theorem and its sharpness"
+    }
+  ],
+  "expected_exercises": [
+    "59.1"
+  ]
+}

@@ -344,5 +344,10 @@
     "id":"quiet-height","chapter":58,"title":"How high can an orbit go while one bit stays clear?",
     "report":"","guide":"",
     "intro":"Keep one bit clear on a segment including its endpoint. The gains on such segments determine whether a machine cycle can overflow. A separate first-drop test accounts for cycles without overflow as well."
+  },
+  {
+    "id":"leading-bits","chapter":59,"title":"Fourteen values cover twelve leading positions",
+    "report":"","guide":"",
+    "intro":"Observe a short window of exact iterates. Measure binary positions from the top of the largest value in that window. Discarding low digits gives a finite test for all starting sizes."
   }
 ]

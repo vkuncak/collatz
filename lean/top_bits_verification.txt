@@ -1,0 +1,23 @@
+'Collatz.Gap.half' depends on axioms: [propext]
+'Collatz.Gap.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.View.valid_of' depends on axioms: [propext]
+'Collatz.Gap.View.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.View.extend' depends on axioms: [propext]
+'Collatz.Gap.row_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.stop_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.checkedTop' depends on axioms: [propext, Collatz.Gap.checkedTop._native.native_decide.ax_1_1]
+'Collatz.Gap.top_twelve_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gap.top_twelve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checkedTop._native.native_decide.ax_1_1]
+'Collatz.Gap.leading_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Gap.checkedTop._native.native_decide.ax_1_1]
+'Collatz.Gap.thirteen_values' depends on axioms: [propext, Classical.choice]
+'Collatz.Gap.thirteen_bits' depends on axioms: [propext, Classical.choice]
+'Collatz.Gap.sharp_time' depends on axioms: [propext, Classical.choice]
+'Collatz.Gap.sharp_width' depends on axioms: [propext, Classical.choice]

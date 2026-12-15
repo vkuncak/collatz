@@ -15,6 +15,35 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · From fall budgets to an exact worst case
+
+[The new log](research_directions/inverse-error-2026-12-15/README.md)
+begins at the [print revision of #74](https://github.com/vkuncak/collatz/commit/6a43562db18058f755ddbf1967f30b4426d0d2d8)
+after the [final Pages check](https://github.com/vkuncak/collatz/actions/runs/49434891833).
+The print snapshot has 687 pages through Chapter 26.
+[Chapter 27](lean/book/Chapter27.html) continues in HTML and Lean.
+
+**Height and time.** For every binary table, the
+[fall clock](guide/fall_charges.md) gives a sufficient
+number of final rows to correct the running maximum.
+The [proof](research_report/fall_charges.md) charges
+additions in two coordinates. At step 51 the worst
+error over all targets is eight. The kernel checks
+the complete argument. The upper bound through
+10,439,860,590 uses an explicit first-drop input.
+Receipts cover 1,422 core and 1,967 Mathlib queries.
+
+**Next.** Test the proposed order against a shortest
+rival. Seek a reason it can keep winning. If the order
+fails, study the nearest alternatives and cumulative
+cost. The [research plan](#what-changes-in-the-research-plan)
+still applies. A different start at each deadline
+can certify the worst error. For boundedness we need
+a defeat for every fixed positive start. Return to
+the finite list of possible winners at successive
+exits of one component. No constant refinement is in
+progress.
+
 ## 15 December 2026 · Closing review of PR #74
 
 [Chapters 24–26](lean/book/README.md#one-example-three-questions)

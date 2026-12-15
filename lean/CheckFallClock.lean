@@ -141,6 +141,12 @@ import Collatz.FallVisitor
 import Collatz.ExceptionSize
 import Collatz.SyracuseMinimum
 import Collatz.OddCylinder
+import Collatz.FallCharge
+import Collatz.ClockError
+import Collatz.ErrorWitness
+import Collatz.LastRise
+import Collatz.ErrorMaximum
+import Collatz.RowReturn
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1493,4 +1499,74 @@ import Collatz.OddCylinder
 #print axioms Collatz.Multiplier.odd_class_examples
 #print axioms Collatz.Multiplier.strict_seven
 #print axioms Collatz.Multiplier.fails_twenty_nine
+#print axioms Collatz.Multiplier.rise_shift
+#print axioms Collatz.Multiplier.charge_start
+#print axioms Collatz.Multiplier.capped_charge
+#print axioms Collatz.Multiplier.extra_falls
+#print axioms Collatz.Multiplier.shifted_charge
+#print axioms Collatz.Multiplier.profile_cap
+#print axioms Collatz.Multiplier.winner_cap
+#print axioms Collatz.Multiplier.by_falls
+#print axioms Collatz.Multiplier.fall_estimate
+#print axioms Collatz.Multiplier.excess_falls
+#print axioms Collatz.Multiplier.excess_quarter
+#print axioms Collatz.Multiplier.patch_sound
+#print axioms Collatz.Multiplier.visit_patch
+#print axioms Collatz.Multiplier.patch_quarter
+#print axioms Collatz.Multiplier.patch_record
+#print axioms Collatz.Multiplier.patch_maximum
+#print axioms Collatz.Multiplier.patch_first
+#print axioms Collatz.Multiplier.estimate_tag
+#print axioms Collatz.Multiplier.tag_lower
+#print axioms Collatz.Multiplier.large_input
+#print axioms Collatz.Multiplier.live_error
+#print axioms Collatz.Multiplier.live_miss
+#print axioms Collatz.Multiplier.live_progression
+#print axioms Collatz.Multiplier.late_error
+#print axioms Collatz.Multiplier.tag_quarter
+#print axioms Collatz.Multiplier.visit51
+#print axioms Collatz.Multiplier.cap51
+#print axioms Collatz.Multiplier.word51
+#print axioms Collatz.Multiplier.prediction51
+#print axioms Collatz.Multiplier.four51
+#print axioms Collatz.Multiplier.least_within
+#print axioms Collatz.Multiplier.least51
+#print axioms Collatz.Multiplier.certified_live
+#print axioms Collatz.Multiplier.live51
+#print axioms Collatz.Multiplier.all_copies
+#print axioms Collatz.Multiplier.eight_rows
+#print axioms Collatz.Multiplier.CostLe.refl
+#print axioms Collatz.Multiplier.CostLe.trans
+#print axioms Collatz.Multiplier.CostLe.round
+#print axioms Collatz.Multiplier.before_rise
+#print axioms Collatz.Multiplier.before_fall
+#print axioms Collatz.Multiplier.CostLe.step
+#print axioms Collatz.Multiplier.above_ballot
+#print axioms Collatz.Multiplier.AboveOne.start
+#print axioms Collatz.Multiplier.above_cons
+#print axioms Collatz.Multiplier.raise_cost
+#print axioms Collatz.Multiplier.move_fall
+#print axioms Collatz.Multiplier.lastRise_ok
+#print axioms Collatz.Multiplier.best_order
+#print axioms Collatz.Multiplier.errorWord_spec
+#print axioms Collatz.Multiplier.max_cost
+#print axioms Collatz.Multiplier.max_tag
+#print axioms Collatz.Multiplier.at_three
+#print axioms Collatz.Multiplier.visit_tag
+#print axioms Collatz.Multiplier.ballot_bound
+#print axioms Collatz.Multiplier.large_error_bound
+#print axioms Collatz.Multiplier.first_minimum
+#print axioms Collatz.Multiplier.OwnRow.above_input
+#print axioms Collatz.Multiplier.own_ballot
+#print axioms Collatz.Multiplier.error_bound_of_return
+#print axioms Collatz.Multiplier.attained_bound
+#print axioms Collatz.Multiplier.exact_large
+#print axioms Collatz.Multiplier.exact_all
+#print axioms Collatz.Multiplier.high51
+#print axioms Collatz.Multiplier.PowerLimit.large
+#print axioms Collatz.Multiplier.test_sound
+#print axioms Collatz.Multiplier.finite_return
+#print axioms Collatz.Multiplier.limit51
+#print axioms Collatz.Multiplier.return51
+#print axioms Collatz.Multiplier.maximum51
 #print axioms Collatz.Modification.count_by_weight

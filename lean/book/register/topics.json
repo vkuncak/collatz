@@ -183,5 +183,10 @@
     "id":"oddvisitors","chapter":26,"title":"Unlimited time and a cap on odd steps",
     "report":"","guide":"",
     "intro":"The first [positive copy](results.html#r-odd-lift) of a winning word already excludes all smaller visitors with no more odd steps. The [fall count](results.html#r-fall-visitor) restricts where an exception can occur in the first binary period."
+  },
+  {
+    "id":"chargefall","chapter":27,"title":"How wrong can the inverse estimate be?",
+    "report":"","guide":"",
+    "intro":"Two counts bound the [number of rows](results.html#r-quarter-error) by which the inverse estimate can miss the least start. The [fall clock](results.html#r-final-rows) gives one small correction for the running maximum. [Winning words](results.html#r-error-witness) turn the effect of additions into actual errors at arbitrarily large targets."
   }
 ]

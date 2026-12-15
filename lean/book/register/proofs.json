@@ -368,5 +368,14 @@
   {"ids":"N363","related":"odd-cylinder","lean":"Multiplier.valuations_class Multiplier.lower_word Multiplier.odd_first_iff Multiplier.odd_first_exists Multiplier.OddFirst.unique"},
   {"ids":"N364","related":"odd-strict","lean":"Multiplier.odd_safe Multiplier.eventual_odd_iff Multiplier.strict_odd_iff Multiplier.odd_class_examples Multiplier.strict_seven Multiplier.fails_twenty_nine"},
   {"ids":"N365","related":"odd-weight","lean":"Multiplier.LiftException.range Multiplier.LiftException.listed Multiplier.small_list CollatzAnalysis.Survival.exceptions_count CollatzAnalysis.Survival.mass_bound CollatzAnalysis.Survival.mass_little"},
-  {"ids":"N366","related":"odd-mass","lean":"Multiplier.exception_iff Multiplier.OddException.falls CollatzAnalysis.Survival.mem_oddExceptions CollatzAnalysis.Survival.odd_once CollatzAnalysis.Survival.odd_mass_bound CollatzAnalysis.Survival.odd_mass_decay CollatzAnalysis.Survival.odd_mass_little"}
+  {"ids":"N366","related":"odd-mass","lean":"Multiplier.exception_iff Multiplier.OddException.falls CollatzAnalysis.Survival.mem_oddExceptions CollatzAnalysis.Survival.odd_once CollatzAnalysis.Survival.odd_mass_bound CollatzAnalysis.Survival.odd_mass_decay CollatzAnalysis.Survival.odd_mass_little"},
+  {"ids":"N367","related":"by-falls","lean":"Multiplier.capped_charge Multiplier.shifted_charge Multiplier.profile_cap Multiplier.winner_cap Multiplier.by_falls Multiplier.fall_estimate Multiplier.excess_falls"},
+  {"ids":"N368","related":"quarter-error","lean":"Multiplier.excess_quarter"},
+  {"ids":"N369","related":"patch-test","lean":"Multiplier.patch_sound Multiplier.visit_patch Multiplier.patch_quarter"},
+  {"ids":"N370","related":"final-rows","lean":"Multiplier.patch_record Multiplier.patch_maximum Multiplier.patch_first"},
+  {"ids":"N371","related":"error-witness","lean":"Multiplier.estimate_tag Multiplier.tag_lower Multiplier.live_error Multiplier.live_miss Multiplier.live_progression Multiplier.late_error Multiplier.tag_quarter"},
+  {"ids":"N372","related":"last-rise","lean":"Multiplier.move_fall Multiplier.best_order Multiplier.errorWord_spec Multiplier.max_cost Multiplier.max_tag"},
+  {"ids":"N373","related":"sharp-word","lean":"Multiplier.visit_tag Multiplier.large_error_bound Multiplier.first_minimum Multiplier.own_ballot Multiplier.error_bound_of_return Multiplier.exact_large Multiplier.exact_all"},
+  {"ids":"N374","related":"worst-51","lean":"Multiplier.word51 Multiplier.cap51 Multiplier.least51 Multiplier.live51 Multiplier.eight_rows Multiplier.finite_return Multiplier.limit51 Multiplier.return51 Multiplier.maximum51"},
+  {"ids":"N375","related":"error-range","lean":"Multiplier.error_bound_of_return CollatzAnalysis.Survival.return_search CollatzAnalysis.Survival.return_range CollatzAnalysis.Survival.error_range"}
 ]

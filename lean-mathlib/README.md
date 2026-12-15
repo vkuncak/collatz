@@ -884,6 +884,22 @@ lake build CollatzAnalysis.GapBelow CollatzAnalysis.ExceptionMass CollatzAnalysi
 lake env leanchecker -v CollatzAnalysis.GapBelow CollatzAnalysis.ExceptionMass CollatzAnalysis.OddMass
 ```
 
+## From first drops to inverse error
+
+[ErrorRange](CollatzAnalysis/ErrorRange.lean) imports the
+[core bound](../lean/Collatz/ErrorMaximum.lean) and the
+coefficient search in [ScoreRanges](CollatzAnalysis/ScoreRanges.lean).
+`CollatzAnalysis.Survival.error_range` bounds the inverse
+error by the tag of the last rise rule through step
+10,439,860,590, assuming `Comparison.SmallStartCST`.
+The [exact maximum at 51](../lean/Collatz/RowReturn.lean)
+is a separate unconditional result in core Lean.
+
+```sh
+lake build CollatzAnalysis.ErrorRange
+lake env leanchecker -v CollatzAnalysis.ErrorRange
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

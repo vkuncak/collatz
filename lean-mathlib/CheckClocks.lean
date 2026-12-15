@@ -235,6 +235,7 @@ import CollatzAnalysis.BinaryMinimum
 import CollatzAnalysis.GapBelow
 import CollatzAnalysis.ExceptionMass
 import CollatzAnalysis.OddMass
+import CollatzAnalysis.ErrorRange
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2200,3 +2201,6 @@ import CollatzAnalysis.OddMass
 #print axioms CollatzAnalysis.Survival.odd_mass_bound
 #print axioms CollatzAnalysis.Survival.odd_mass_decay
 #print axioms CollatzAnalysis.Survival.odd_mass_little
+#print axioms CollatzAnalysis.Survival.return_search
+#print axioms CollatzAnalysis.Survival.return_range
+#print axioms CollatzAnalysis.Survival.error_range

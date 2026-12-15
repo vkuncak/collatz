@@ -866,6 +866,21 @@ We use a different hypothesis, a floor at the outputs of falls,
 to [order all pairs](results.html#r-word-order) in a block and
 compute [band records with a counter](results.html#r-integer-score).
 
+[Chapter 27](Chapter27.html) uses a consequence of agreement
+at the first drop. A shortest visit from the least start
+would contradict an earlier return to or below that start.
+Hence every prefix of this visit must keep its multiplier
+at least one when the two first times agree. The [last rise
+rule](results.html#r-last-rise) optimizes the normalized
+additions under this constraint with a fixed deadline and
+variable rise count. This gives an [inverse error bound](results.html#r-error-range)
+in the same time range, with the input from
+[Rozier and Terracol](cite:rozierterracol2026) explicit.
+For [the exact maximum at time 51](results.html#r-worst-51)
+Lean checks the small starts directly. Turning an upper
+bound into an attained value requires winning the comparison
+at the endpoint as well.
+
 Two further December manuscripts illustrate other parameters.
 [Hikawa](cite:hikawa2026) groups candidate words by their number
 of odd steps, retaining their compatible starting residues.

@@ -1,0 +1,35 @@
+{
+  "chapter": 27,
+  "title": "How wrong can the inverse estimate be?",
+  "subtitle": "The number of falls bounds the error in rows. To seek large errors we return to winning words and the order of their rises.",
+  "modules": [
+    {
+      "path": "Collatz/FallCharge.lean",
+      "title": "Why count the last few falls?"
+    },
+    {
+      "path": "Collatz/ClockError.lean",
+      "title": "How many starting rows must we revisit?"
+    },
+    {
+      "path": "Collatz/ErrorWitness.lean",
+      "title": "Read the error off a winning word"
+    },
+    {
+      "path": "Collatz/LastRise.lean",
+      "title": "Which order maximizes the additions?"
+    },
+    {
+      "path": "Collatz/ErrorMaximum.lean",
+      "title": "When does the word bound apply?"
+    },
+    {
+      "path": "Collatz/RowReturn.lean",
+      "title": "A complete check at 51 steps"
+    }
+  ],
+  "expected_exercises": [
+    "27.1",
+    "27.2"
+  ]
+}

@@ -1962,3 +1962,6 @@
 'CollatzAnalysis.Survival.odd_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAnalysis.Survival.odd_mass_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAnalysis.Survival.odd_mass_little' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Survival.return_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Survival.return_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Survival.error_range' depends on axioms: [propext, Classical.choice, Quot.sound]

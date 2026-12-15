@@ -43,6 +43,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 24](Chapter24.html) bounds the starting values of rivals at every deadline.
 [Chapter 25](Chapter25.html) asks when the best multiplier gives the smallest possible start.
 [Chapter 26](Chapter26.html) lets a smaller visitor take as much time as it wants, with a cap on odd steps.
+[Chapter 27](Chapter27.html) returns to records and the error in estimating the least starting value.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -72,6 +73,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [24](Chapter24.html) | How many rival starts must we check? | [RivalRange](../Collatz/RivalRange.lean), [SmallRivals](../Collatz/SmallRivals.lean), [TestCopies](../Collatz/TestCopies.lean), [RelativeCost](../Collatz/RelativeCost.lean), [RecoveryRows](../Collatz/RecoveryRows.lean), [ProfileCheck](../Collatz/ProfileCheck.lean) |
 | [25](Chapter25.html) | When does the best multiplier find the least start? | [StrideGap](../Collatz/StrideGap.lean), [LeastShift](../Collatz/LeastShift.lean), [MissIntervals](../Collatz/MissIntervals.lean), [RowWinner](../Collatz/RowWinner.lean), [GapContest](../Collatz/GapContest.lean), [OneBinary](../Collatz/OneBinary.lean), [LaterScore](../Collatz/LaterScore.lean) |
 | [26](Chapter26.html) | Can the first member of a winning class be exceptional? | [OddVisitors](../Collatz/OddVisitors.lean), [FallVisitor](../Collatz/FallVisitor.lean), [ExceptionSize](../Collatz/ExceptionSize.lean), [SyracuseMinimum](../Collatz/SyracuseMinimum.lean), [OddCylinder](../Collatz/OddCylinder.lean) |
+| [27](Chapter27.html) | How wrong can the inverse estimate be? | [FallCharge](../Collatz/FallCharge.lean), [ClockError](../Collatz/ClockError.lean), [ErrorWitness](../Collatz/ErrorWitness.lean), [LastRise](../Collatz/LastRise.lean), [ErrorMaximum](../Collatz/ErrorMaximum.lean), [RowReturn](../Collatz/RowReturn.lean) |
 
 ### Reading path for cycle bounds
 
@@ -237,6 +239,18 @@ give different answers for [two infinite classes](results.html#r-odd-strict).
 The [fall cutoff](results.html#r-fall-visitor) and the
 [active list](results.html#r-record-tree) together bound
 [how often eventual success can differ from strict success](results.html#r-odd-mass).
+
+In [Chapter 27](Chapter27.html), the same fall clock
+gives [enough rows to correct a record](results.html#r-final-rows).
+The two paths to compare are the one with the best
+multiplier and the one from the minimum. On
+[the path to 71](results.html#r-worst-five) they agree
+and the estimate is still one too high. Try [choosing
+the order](results.html#r-last-rise) to amplify the additions.
+At [deadline 51](results.html#r-worst-51) this gives an
+eight-row error, the worst possible at that deadline.
+The [first-drop hypothesis](results.html#r-error-range)
+is used only for the separate long-range statement.
 
 ### Returning to competing starts
 

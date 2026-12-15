@@ -823,12 +823,12 @@ Two C++ programs checked both tables. They agree on
 which has 1,175 trees outside the kernel. Applying these three
 bounds to every nontrivial cycle also uses
 <a href="https://doi.org/10.1007/s11227-025-07337-0">Bařina’s published interval</a><sup><a href="#ref-barina2025" title="Improved verification limit for the convergence of the Collatz conjecture">15</a></sup>.</p></section>
-<section class="topic" id="lit-crossing"><h2><a href="#lit-crossing">When does the multiplier predict a drop?</a></h2><p>A word with <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathc97d89f75e6cbde0x0end-ffedfd6418" data-tex="h">h</span> rises in <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathc97d89f75e6cbde0x1end-14f6a7f38d" data-tex="t">t</span> steps has multiplier <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathc97d89f75e6cbde0x2end-a574c9fa0a" data-tex="3^h/2^t">3^h/2^t</span>.
-The added ones contribute a positive correction whenever <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathc97d89f75e6cbde0x3end-c6c2cbd623" data-tex="h&gt;0">h&gt;0</span>.
+<section class="topic" id="lit-crossing"><h2><a href="#lit-crossing">When does the multiplier predict a drop?</a></h2><p>A word with <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath047170862ae59976x0end-0a05901143" data-tex="h">h</span> rises in <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath047170862ae59976x1end-feb8c48cee" data-tex="t">t</span> steps has multiplier <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath047170862ae59976x2end-aecdb16309" data-tex="3^h/2^t">3^h/2^t</span>.
+The added ones contribute a positive correction whenever <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath047170862ae59976x3end-f9e1f7fc2d" data-tex="h&gt;0">h&gt;0</span>.
 <a href="https://arxiv.org/abs/2502.00948v5">Rozier and Terracol</a><sup><a href="#ref-rozierterracol2026" title="Paradoxical behavior in Collatz sequences">135</a></sup> study segments
 whose multiplier is below one but whose endpoint has not dropped.
-Their Theorem 3.2 turns a failure ever to drop below <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathc97d89f75e6cbde0x4end-461ce2d740" data-tex="n\ge2">n\ge2</span> into
-infinitely many such segments starting at numbers of the form <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathc97d89f75e6cbde0x5end-df1674d693" data-tex="2^k n">2^k n</span>.
+Their Theorem 3.2 turns a failure ever to drop below <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath047170862ae59976x4end-02710f4292" data-tex="n\ge2">n\ge2</span> into
+infinitely many such segments starting at numbers of the form <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath047170862ae59976x5end-2c49910bde" data-tex="2^k n">2^k n</span>.
 So finiteness would suffice for Collatz (Corollary 3.3). A count
 over a bounded range leaves that finiteness question open.
 <a href="https://arxiv.org/abs/2605.13886">Niu’s preprint</a><sup><a href="#ref-niu2026withdrawn" title="Parity vectors and paradoxical sequences in the accelerated Collatz map">124</a></sup> was withdrawn.</p>
@@ -836,7 +836,7 @@ over a bounded range leaves that finiteness question open.
 <p><a href="https://doi.org/10.4064/aa-30-3-241-252">Terras</a><sup><a href="#ref-terras1976" title="A stopping time problem on the positive integers">157</a></sup> conjectured that the first contracting
 multiplier predicts the first actual drop below the starting
 number. See also <a href="https://doi.org/10.1090/S0002-9939-1981-0603593-2">Garner</a><sup><a href="#ref-garner1981" title="On the Collatz 3n + 1 algorithm">61</a></sup>. <a href="https://arxiv.org/abs/2502.00948v5">Rozier and Terracol, Corollary 5.4</a><sup><a href="#ref-rozierterracol2026" title="Paradoxical behavior in Collatz sequences">135</a></sup> give agreement
-up to starting value <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathc97d89f75e6cbde0x6end-37f10a3e97" data-tex="2.8\cdot10^{19}">2.8\cdot10^{19}</span>. Combining this with a
+up to starting value <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath047170862ae59976x6end-bea761cc99" data-tex="2.8\cdot10^{19}">2.8\cdot10^{19}</span>. Combining this with a
 pair of neighboring fractions, <a href="https://doi.org/10.5281/zenodo.22022716">Gurwell, Corollary 4.2</a><sup><a href="#ref-gurwell2026" title="An Affine-Remainder Refinement of Coefficient Stopping Time in the Collatz Problem">62</a></sup>
 requires a counterexample to take at least 10,439,860,591 steps.
 Our <a href="results.html#r-first-coefficient">bounded searches</a> recover
@@ -846,6 +846,20 @@ threshold for the next range by summing a rotation sequence.
 We use a different hypothesis, a floor at the outputs of falls,
 to <a href="results.html#r-word-order">order all pairs</a> in a block and
 compute <a href="results.html#r-integer-score">band records with a counter</a>.</p>
+<p><a href="Chapter27.html">Chapter 27</a> uses a consequence of agreement
+at the first drop. A shortest visit from the least start
+would contradict an earlier return to or below that start.
+Hence every prefix of this visit must keep its multiplier
+at least one when the two first times agree. The <a href="results.html#r-last-rise">last rise
+rule</a> optimizes the normalized
+additions under this constraint with a fixed deadline and
+variable rise count. This gives an <a href="results.html#r-error-range">inverse error bound</a>
+in the same time range, with the input from
+<a href="https://arxiv.org/abs/2502.00948v5">Rozier and Terracol</a><sup><a href="#ref-rozierterracol2026" title="Paradoxical behavior in Collatz sequences">135</a></sup> explicit.
+For <a href="results.html#r-worst-51">the exact maximum at time 51</a>
+Lean checks the small starts directly. Turning an upper
+bound into an attained value requires winning the comparison
+at the endpoint as well.</p>
 <p>Two further December manuscripts illustrate other parameters.
 <a href="https://doi.org/10.5281/zenodo.24774800">Hikawa</a><sup><a href="#ref-hikawa2026" title="Research Notes on Terras&#x27; Coefficient Stopping Time Problem II: Construction of Finite Candidate Sets Using Parity Vectors and Number-Theoretic Analysis">67</a></sup> groups candidate words by their number
 of odd steps, retaining their compatible starting residues.

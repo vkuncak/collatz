@@ -237,6 +237,14 @@ import Collatz.TwoFallCover
 import Collatz.PeakInterval
 import Collatz.Peak64
 import Collatz.Inverse64
+import Collatz.Timely
+import Collatz.CutTree
+import Collatz.CheckCut
+import Collatz.WaitCount
+import Collatz.SharpFarey
+import Collatz.ShortRange
+import Collatz.ExtendCounts
+import Collatz.SharpCounter
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2372,4 +2380,50 @@ import Collatz.Inverse64
 #print axioms Collatz.FallResidue.rounding64
 #print axioms Collatz.FallResidue.predict64
 #print axioms Collatz.FallResidue.cutoff64
+#print axioms Collatz.DropScan.timely_search
+#print axioms Collatz.DropScan.high_timely
+#print axioms Collatz.DropScan.Deadline.timely
+#print axioms Collatz.DropScan.Deadline.search_all
+#print axioms Collatz.DropScan.Deadline.exits
+#print axioms Collatz.DropScan.checkedSmall
+#print axioms Collatz.DropScan.TailOrder.done
+#print axioms Collatz.DropScan.TailOrder.stepBack
+#print axioms Collatz.DropScan.strict_sound
+#print axioms Collatz.DropScan.cut_sound
+#print axioms Collatz.DropScan.small_tail
+#print axioms Collatz.DropScan.small_timely
+#print axioms Collatz.DropScan.unequal
+#print axioms Collatz.DropScan.grows_above
+#print axioms Collatz.DropScan.waiting_iff
+#print axioms Collatz.DropScan.waiting_tree
+#print axioms Collatz.DropScan.waiting_count
+#print axioms Collatz.DropScan.count64
+#print axioms Collatz.DropScan.through447
+#print axioms Collatz.DropScan.at16
+#print axioms Collatz.DropScan.local_pair
+#print axioms Collatz.DropScan.through125742
+#print axioms Collatz.DropScan.at32
+#print axioms Collatz.DropScan.local_counter
+#print axioms Collatz.DropScan.same_counter
+#print axioms Collatz.DropScan.score_sign
+#print axioms Collatz.DropScan.score_drop
+#print axioms Collatz.DropScan.score_search
+#print axioms Collatz.DropScan.timely447
+#print axioms Collatz.DropScan.search447
+#print axioms Collatz.DropScan.survivors64
+#print axioms Collatz.DropScan.small_agrees
+#print axioms Collatz.DropScan.return_of_timely
+#print axioms Collatz.DropScan.error447
+#print axioms Collatz.DropScan.Lifted.counts
+#print axioms Collatz.DropScan.Lifted.trans
+#print axioms Collatz.DropScan.extend
+#print axioms Collatz.DropScan.large_drop
+#print axioms Collatz.DropScan.high_word
+#print axioms Collatz.DropScan.high_climb
+#print axioms Collatz.DropScan.climb_then_drop
+#print axioms Collatz.DropScan.zero_matters
+#print axioms Collatz.DropScan.one_too_late
+#print axioms Collatz.DropScan.minimal
+#print axioms Collatz.DropScan.right_signs
+#print axioms Collatz.DropScan.sharp_limit
 #print axioms Collatz.Modification.count_by_weight

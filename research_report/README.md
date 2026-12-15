@@ -11,6 +11,11 @@ deadline, allowing even starts beyond the checked range.
 The universal computation has one native-evaluation axiom.
 The same check rules out [cycles with fewer than 33 landings](local_periods.md).
 
+The [first-drop counter](drop_scores.md) is exact through
+125,742 steps on every start at least two. Its two increments
+are minimal and its time boundary is sharp. A separate
+kernel proof through 447 gives the 64-bit survivor count.
+
 ## What a single date tells us about a large interval
 
 [The kernel proof of the 64-bit peak](peak_interval.md) uses

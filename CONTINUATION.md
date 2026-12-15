@@ -15,6 +15,19 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · First drops from a parity word
+
+[Chapter 48](lean/book/Chapter48.html) gives the
+[exact range of the counter](research_report/drop_scores.md)
+$+27767,-47468$. The rule tests the first nonpositive
+score after time zero. The kernel proof through 447
+gives a 64-bit count. The compiled interval extends
+the range to 125,742 and yields a longer block theorem
+for running maxima on every band. The first date of
+failure and optimal increments have kernel proofs.
+See [the checkpoint](research_directions/inverse-error-2026-12-15/README.md#23-how-much-can-parity-predict-about-first-drops)
+for the plan to screen whole groups by modular arithmetic.
+
 ## 15 December 2026 · A kernel proof at 64 bits
 
 [Chapter 47](lean/book/Chapter47.html) certifies the 64-bit

@@ -649,3 +649,26 @@ Compare the relevant fall counts for first descent with the
 ones that determine a tight maximum. Check whether the
 same type of search can work without assuming near-maximal
 growth.
+
+## 23. How much can parity predict about first drops?
+
+[Chapter 48](../../lean/book/Chapter48.html) · [Guide](../../guide/drop_scores.md) ·
+[Proof](../../research_report/drop_scores.md) · [Axioms](../../lean/drop_scores_verification.txt)
+
+An exact first drop through 447 for every start at least
+two suffices to get agreement of the coefficient search
+on the compiled interval for all budgets. This lets us
+apply a wider gap estimate outside the interval and extend
+the uniform result. The rule with increments $+27767,-47468$
+works exactly through 125,742 steps. The same score now
+covers running maxima on every band with long blocks.
+
+**Reassessment.** This explains both the reach and the
+limit of the method of checkpoint 22. We can size a 64-bit
+sieve entirely in the kernel, but the number of remaining
+starts after 64 steps still exceeds $2.75\cdot10^{16}$.
+Use the additive score to share work **past** the available
+precision. Compare a modular rotation of an entire group
+of starts with the cost of checking each one. Keep the
+convergence-only comparison separate from the deadline
+and maximum in checkpoint 18. No constant refinement is active.

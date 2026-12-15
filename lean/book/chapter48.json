@@ -1,0 +1,47 @@
+{
+  "chapter": 48,
+  "title": "How far can one counter predict first drops?",
+  "subtitle": "A sharp test on parity words and an exact count at 64 bits",
+  "modules": [
+    {
+      "path": "Collatz/Timely.lean",
+      "title": "The first contracting prefix"
+    },
+    {
+      "path": "Collatz/CutTree.lean",
+      "title": "Checking the smallest inputs"
+    },
+    {
+      "path": "Collatz/CheckCut.lean",
+      "title": "From one node to an interval"
+    },
+    {
+      "path": "Collatz/WaitCount.lean",
+      "title": "Reusing the record count"
+    },
+    {
+      "path": "Collatz/SharpFarey.lean",
+      "title": "A pair of fractions for each range"
+    },
+    {
+      "path": "Collatz/ShortRange.lean",
+      "title": "The kernel proof through 447 steps"
+    },
+    {
+      "path": "Collatz/ExtendCounts.lean",
+      "title": "Building test paths"
+    },
+    {
+      "path": "Collatz/SharpCounter.lean",
+      "title": "Why the increments and the deadline are sharp"
+    },
+    {
+      "path": "Collatz/LongRange.lean",
+      "title": "First drops, inverse bounds and band maxima"
+    }
+  ],
+  "expected_exercises": [
+    "48.1",
+    "48.2"
+  ]
+}

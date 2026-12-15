@@ -288,5 +288,10 @@
     "id":"peak-interval","chapter":47,"title":"A kernel proof of the 64-bit peak",
     "report":"","guide":"",
     "intro":"The 64-bit peak through step 73 persists across a whole interval of table sizes. A second proof uses only kernel reduction for the computation."
+  },
+  {
+    "id":"drop-score","chapter":48,"title":"How far can one counter predict first drops?",
+    "report":"","guide":"",
+    "intro":"When can a parity counter replace comparing the actual orbit with its start? Count the waiting rows and locate the exact limit of the integer rule."
   }
 ]

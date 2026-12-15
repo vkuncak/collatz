@@ -8,6 +8,10 @@
   settle the inverse problem for every deadline from 189
   on. The numerical upper bounds use one native Lean check.
   The same check rules out [cycles with fewer than 33 landings](short_periods.md).
+* **A first drop detected by parity.** An [integer counter](drop_scores.md)
+  works through 125,742 steps for all starts at least two.
+  The exact count of starts still waiting after 64 steps
+  uses kernel checks alone.
 * **A short deadline on a huge interval.** With 64-bit
   inputs, [71 residues and their pairs](peak_interval.md)
   settle the maximum through step 73. The kernel proof

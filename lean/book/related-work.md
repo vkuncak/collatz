@@ -1040,6 +1040,13 @@ pair of neighboring fractions, [Gurwell, Corollary 4.2](cite:gurwell2026)
 requires a counterexample to take at least 10,439,860,591 steps.
 Our [bounded searches](results.html#r-first-coefficient) recover
 that time threshold in Lean with the small-start result explicit.
+[Chapter 48](Chapter48.html) supplies a smaller range internally.
+The first test is exact through 447 for every start at least two
+by kernel checks, and through 125,742 using the compiled
+interval. The [optimality and failure examples](results.html#r-sharp-counter)
+concern two fixed integer increments. The exact multiplier
+continues to work on those examples. Compare the shorter score
+in [Angeltveit, §4](cite:angeltveit2026).
 Gurwell's Theorem 6.4 also gives a sharper starting-size
 threshold for the next range by summing a rotation sequence.
 We use a different hypothesis, a floor at the outputs of falls,

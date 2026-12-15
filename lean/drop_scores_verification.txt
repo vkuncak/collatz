@@ -1,0 +1,39 @@
+'Collatz.DropScan.checkedSmall' does not depend on any axioms
+'Collatz.DropScan.small_timely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.local_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.search447' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.survivors64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.error447' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.zero_matters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.one_too_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.bound32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.agrees32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.timely125742' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.exact_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.search125742' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.error125742' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.all_bands' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1,
+ Collatz.WordComparison.checked_scores._native.native_decide.ax_1_1]

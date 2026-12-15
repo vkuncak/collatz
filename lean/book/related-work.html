@@ -984,12 +984,12 @@ Two C++ programs checked both tables. They agree on
 which has 1,175 trees outside the kernel. Applying these three
 bounds to every nontrivial cycle also uses
 <a href="https://doi.org/10.1007/s11227-025-07337-0">Bařina’s published interval</a><sup><a href="#ref-barina2025" title="Improved verification limit for the convergence of the Collatz conjecture">15</a></sup>.</p></section>
-<section class="topic" id="lit-crossing"><h2><a href="#lit-crossing">When does the multiplier predict a drop?</a></h2><p>A word with <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathb7a34310259277b9x0end-39a0676e61" data-tex="h">h</span> rises in <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathb7a34310259277b9x1end-9423f26145" data-tex="t">t</span> steps has multiplier <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathb7a34310259277b9x2end-ae1551daa2" data-tex="3^h/2^t">3^h/2^t</span>.
-The added ones contribute a positive correction whenever <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathb7a34310259277b9x3end-b4fa40be1a" data-tex="h&gt;0">h&gt;0</span>.
+<section class="topic" id="lit-crossing"><h2><a href="#lit-crossing">When does the multiplier predict a drop?</a></h2><p>A word with <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathf46d5480937745c4x0end-cf48b726f0" data-tex="h">h</span> rises in <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathf46d5480937745c4x1end-b2dfc7605c" data-tex="t">t</span> steps has multiplier <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathf46d5480937745c4x2end-dde2ee20ec" data-tex="3^h/2^t">3^h/2^t</span>.
+The added ones contribute a positive correction whenever <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathf46d5480937745c4x3end-9b9296126c" data-tex="h&gt;0">h&gt;0</span>.
 <a href="https://arxiv.org/abs/2502.00948v5">Rozier and Terracol</a><sup><a href="#ref-rozierterracol2026" title="Paradoxical behavior in Collatz sequences">138</a></sup> study segments
 whose multiplier is below one but whose endpoint has not dropped.
-Their Theorem 3.2 turns a failure ever to drop below <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathb7a34310259277b9x4end-81b32f12dd" data-tex="n\ge2">n\ge2</span> into
-infinitely many such segments starting at numbers of the form <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathb7a34310259277b9x5end-bdbf963418" data-tex="2^k n">2^k n</span>.
+Their Theorem 3.2 turns a failure ever to drop below <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathf46d5480937745c4x4end-fc01158b83" data-tex="n\ge2">n\ge2</span> into
+infinitely many such segments starting at numbers of the form <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathf46d5480937745c4x5end-cdb0165b17" data-tex="2^k n">2^k n</span>.
 So finiteness would suffice for Collatz (Corollary 3.3). A count
 over a bounded range leaves that finiteness question open.
 <a href="https://arxiv.org/abs/2605.13886">Niu’s preprint</a><sup><a href="#ref-niu2026withdrawn" title="Parity vectors and paradoxical sequences in the accelerated Collatz map">124</a></sup> was withdrawn.</p>
@@ -997,11 +997,18 @@ over a bounded range leaves that finiteness question open.
 <p><a href="https://doi.org/10.4064/aa-30-3-241-252">Terras</a><sup><a href="#ref-terras1976" title="A stopping time problem on the positive integers">160</a></sup> conjectured that the first contracting
 multiplier predicts the first actual drop below the starting
 number. See also <a href="https://doi.org/10.1090/S0002-9939-1981-0603593-2">Garner</a><sup><a href="#ref-garner1981" title="On the Collatz 3n + 1 algorithm">61</a></sup>. <a href="https://arxiv.org/abs/2502.00948v5">Rozier and Terracol, Corollary 5.4</a><sup><a href="#ref-rozierterracol2026" title="Paradoxical behavior in Collatz sequences">138</a></sup> give agreement
-up to starting value <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathb7a34310259277b9x6end-93cefc6afb" data-tex="2.8\cdot10^{19}">2.8\cdot10^{19}</span>. Combining this with a
+up to starting value <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmathf46d5480937745c4x6end-99b6bd0091" data-tex="2.8\cdot10^{19}">2.8\cdot10^{19}</span>. Combining this with a
 pair of neighboring fractions, <a href="https://doi.org/10.5281/zenodo.22022716">Gurwell, Corollary 4.2</a><sup><a href="#ref-gurwell2026" title="An Affine-Remainder Refinement of Coefficient Stopping Time in the Collatz Problem">62</a></sup>
 requires a counterexample to take at least 10,439,860,591 steps.
 Our <a href="results.html#r-first-coefficient">bounded searches</a> recover
 that time threshold in Lean with the small-start result explicit.
+<a href="Chapter48.html">Chapter 48</a> supplies a smaller range internally.
+The first test is exact through 447 for every start at least two
+by kernel checks, and through 125,742 using the compiled
+interval. The <a href="results.html#r-sharp-counter">optimality and failure examples</a>
+concern two fixed integer increments. The exact multiplier
+continues to work on those examples. Compare the shorter score
+in <a href="https://arxiv.org/abs/2602.10466v1">Angeltveit, §4</a><sup><a href="#ref-angeltveit2026" title="An improved algorithm for checking the Collatz conjecture for all n &lt; 2^N">8</a></sup>.
 Gurwell's Theorem 6.4 also gives a sharper starting-size
 threshold for the next range by summing a rotation sequence.
 We use a different hypothesis, a floor at the outputs of falls,

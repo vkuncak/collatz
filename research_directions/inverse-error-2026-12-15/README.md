@@ -218,3 +218,34 @@ in both directions to compare a deadline, a rise limit
 and winning on one actual row. Then return to one
 escaping component across ranges of starts. No sequence
 of improvements to a constant is under way.
+
+## 7. Testing the original row
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/4e9cd1809741bf1edfab2887ccd956d187eda352) ·
+[Chapter 33](../../lean/book/Chapter33.html) ·
+[Guide](../../guide/clock_agreement.md) ·
+[Proof](../../research_report/clock_agreement.md)
+
+The two possible directions of disagreement both require
+a second start at distance strictly smaller than the fall
+count. A certificate using two pairs of powers bounds
+the search. The [finite input](../../lean/Collatz/VisitorNative.lean)
+gives agreement for all positive starts through 1,024
+steps or 341 falls, and for all times below row $2^{20}$.
+The strict and eventual odd tests agree through depth 646.
+
+The [independent check](check_visits.py) reproduces the
+finite input in [visits.txt](visits.txt). It does not
+participate in the proof. The native axiom is visible in
+[its own receipt](../../lean/visitor_verification.txt).
+The cumulative core and Mathlib checks cover 1,599 and
+2,113 queries, with kernel replay of the new modules.
+
+**Reassessment.** The [equivalence of the binary and
+ternary periods](../../lean/Collatz/PeriodLink.lean)
+uses no finite inputs. Failure in either problem would
+lead to a pair of very close visitors to one target.
+Agreement still permits large errors from additions,
+and tells us nothing about when a winning word must
+end. Return to the [single component question](../../CONTINUATION.md#where-this-leaves-the-three-questions).
+No series of constant refinements is in progress.

@@ -205,6 +205,11 @@ and [OddMass](../lean-mathlib/CollatzAnalysis/OddMass.lean).
 asymptotic statement. The rescaled fractions form a
 summable sequence, and even $h\,2^h E_h$ tends to zero.
 
+The [comparison on the original row](clock_agreement.md)
+excludes every exception through 646 odd steps and,
+at any depth, with at most 341 falls (Lean with one
+native check). This uses a separate argument.
+
 **Open question** Is there any valuation word in the
 difference? The limit forces the fall counts of any such
 examples at unbounded depths to grow. This still permits

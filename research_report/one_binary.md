@@ -177,6 +177,11 @@ See `shift_loss_exact`, `shift_loss_later`, `shift_wait` and
 visitor counts in 207. Its criterion and ours here concern
 boundedness, which still allows nontrivial cycles.
 
+The [comparison on the original row](clock_agreement.md)
+now proves agreement through 1,024 steps for **all** starts
+and at every deadline for $0<x<2^{20}$, with one native
+Lean check. Agreement leaves the first loss time open.
+
 **Open question** Can a word win while its least binary
 representative fails to minimize the start? All larger
 representatives now give the same answer. Compare the

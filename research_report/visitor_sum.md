@@ -186,6 +186,11 @@ the larger count, then `odd_series_total` by restriction.
 The limit says $E_h=o(2^{-h}/h)$. Neither statement
 forces a particular integer to fail the winning test.
 
+The [comparison on the original row](clock_agreement.md)
+excludes every exception through 646 odd steps and,
+at any depth, with at most 341 falls (Lean with one
+native check). This uses a separate argument.
+
 **Open question** Can an exceptional word occur at all?
 Even a positive answer can be compatible with both bounds.
 A component escaping to infinity and the strictness of

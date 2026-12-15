@@ -1,0 +1,6 @@
+starts 1048576
+shortcut steps on those rows 3653720
+longest time to first return, largest start attaining it (183, 1027431)
+endpoints needing nearby checks 6298
+nearby rows queried, without duplicates per endpoint 108362
+matches including the visit itself and repeated arrivals 7509

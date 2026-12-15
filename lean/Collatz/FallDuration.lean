@@ -121,9 +121,13 @@ the rescaled contribution of each column $e$, which
 eventually vanishes. See the [array lemma](results.html#r-column-deadlines)
 and [the two conclusions](results.html#r-odd-total).
 
+[Chapter 33](Chapter33.html) now tests the individual
+rows. The [theorem through 646 jumps](results.html#r-no-646)
+uses a separate native check.
+
 **Open question** Is the exceptional fraction ever
-positive? The estimates allow one small exceptional
-class at every large depth.
+positive beyond that range? These estimates allow one
+small exceptional class at every large depth.
 -/
 
 theorem LiftException.short (p : LiftException h e x) (g : GapBelow) :

@@ -15,6 +15,41 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Compare the same visit three ways
+
+[Chapter 33](lean/book/Chapter33.html) and the
+[guide](guide/clock_agreement.md) return to one row.
+Winning by multiplier and uniqueness by time or rises agree
+through 1,024 steps, or through 341 falls, or on all rows
+$0<x<2^{20}$ for any duration. This excludes an exceptional
+odd word through 646 rises. The [proof](research_report/clock_agreement.md)
+uses one native check for these ranges. The equivalence of
+the two periodicity laws is independent of that check.
+
+### Where this leaves the three questions
+
+1. For the **running maximum**, the [fall budget](guide/fall_charges.md)
+   answers the first part of the [closing plan](#what-changes-in-the-research-plan).
+   In the checked ranges the actual row selected by the best
+   multiplier even recovers the entire set seen by the deadline.
+   Dividing and rounding down still loses rows. For $M(k,t)$
+   we need an extremum **in** column $t$. Can a missed row win
+   a new height record in infinitely many dyadic tables?
+2. For **worst errors** with varying starts, [Chapters 27–31](guide/bounded_winners.md)
+   give linear growth. The lower bound has a written existence
+   proof [NoLean]. This answers the question about additions.
+   Whether the best multiplier ever needs a strictly larger
+   row is open. Study what makes two actual paths meet with
+   almost identical multipliers before enlarging a scan.
+3. For **one starting number**, return to successive exits
+   from larger intervals in the same hypothetical escaping
+   component. Look for permanent winners with a controlled
+   starting range and a common future. Keep the separate
+   cycle question on the [landing map](guide/README.md#where-to-start).
+   Boundedness alone would still allow cycles.
+
+No constant refinement is in progress.
+
 ## 15 December 2026 · Summing over the odd clock
 
 [Chapter 32](lean/book/Chapter32.html) combines the

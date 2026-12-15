@@ -18,6 +18,12 @@
   odd map, [compare 7 with 29](odd_visitors.md) and
   count odd inputs instead of elapsed steps.
 
+[When the clocks agree](clock_agreement.md) relates the
+last two comparisons. At **any** positive start through
+1,024 steps the multiplier test and both uniqueness
+tests give the same answer. This leaves room for a
+large rounding error even on the correct row.
+
 The [research plan](../CONTINUATION.md#what-changes-in-the-research-plan)
 explains why an excellent estimate for most entries can
 still leave one record, or one infinite trajectory, unresolved.
@@ -105,6 +111,13 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 [Winning with a bounded multiplier](bounded_winners.md) gives a written proof [NoLean] that the largest inverse error grows linearly. Lean checks the implication from bounded winners, a winning prefix with no winning child and the arithmetic of skipping or recovering blocks.
 
 [Adding the exceptions](visitor_sum.md) connects a faster fall clock to the odd map. For the exceptional fraction $E_h$ at depth $h$, the series $\sum_h 2^h E_h$ converges and $h\,2^h E_h\to0$. Both results are unconditional in Lean with Mathlib.
+
+[When the clocks agree](clock_agreement.md) explains a
+connection between the two periods. At **every** deadline
+through $N$, first arrival repeats with binary period $2^n$
+if and only if the inverse error repeats with ternary
+period $3^n$. Both hold through $N=1024$. The equivalence
+is in core Lean. The numerical range uses one native check.
 
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

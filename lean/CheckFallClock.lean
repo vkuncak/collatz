@@ -165,6 +165,11 @@ import Collatz.ManyMisses
 import Collatz.ClosedWinner
 import Collatz.VisitorGap
 import Collatz.FallDuration
+import Collatz.LocalVisitors
+import Collatz.TwoPowers
+import Collatz.VisitorScan
+import Collatz.SameSource
+import Collatz.PeriodLink
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1712,12 +1717,56 @@ import Collatz.FallDuration
 #print axioms Collatz.Multiplier.closed_rise
 #print axioms Collatz.Multiplier.closed_branch
 #print axioms Collatz.Multiplier.visitor_strict
+#print axioms Collatz.Multiplier.lower_visit
 #print axioms Collatz.Multiplier.fall_room
 #print axioms Collatz.Multiplier.rise_surplus
+#print axioms Collatz.Multiplier.fall_cover_at
 #print axioms Collatz.Multiplier.fall_cover
 #print axioms Collatz.Multiplier.strict_visitors
 #print axioms Collatz.Multiplier.LiftException.cutoff
 #print axioms Collatz.Multiplier.bits_after_chunk
 #print axioms Collatz.Multiplier.fall_duration
 #print axioms Collatz.Multiplier.LiftException.short
+#print axioms Collatz.Multiplier.winner_fall_cost
+#print axioms Collatz.Multiplier.larger_visit
+#print axioms Collatz.Multiplier.lower_limits
+#print axioms Collatz.Multiplier.larger_limits
+#print axioms Collatz.Multiplier.larger_cover
+#print axioms Collatz.Multiplier.BothMinimum.prefix
+#print axioms Collatz.Multiplier.BothMinimum.higher
+#print axioms Collatz.Multiplier.winner_minimum
+#print axioms Collatz.Multiplier.no_rival
+#print axioms Collatz.Multiplier.tests_at
+#print axioms Collatz.Multiplier.closed_after
+#print axioms Collatz.Multiplier.power_multiple
+#print axioms Collatz.Multiplier.power_pair
+#print axioms Collatz.Multiplier.gap_pair
+#print axioms Collatz.Multiplier.gap_changes
+#print axioms Collatz.Multiplier.times_ok
+#print axioms Collatz.Multiplier.near_ok
+#print axioms Collatz.Multiplier.local_ok
+#print axioms Collatz.Multiplier.row_ok
+#print axioms Collatz.Multiplier.checked_row
+#print axioms Collatz.Multiplier.full_table
+#print axioms Collatz.Multiplier.three_tests
+#print axioms Collatz.Multiplier.AtProfile.comparison
+#print axioms Collatz.Multiplier.AtProfile.of_reverse
+#print axioms Collatz.Multiplier.Preferred.survives
+#print axioms Collatz.Multiplier.winner_preferred
+#print axioms Collatz.Multiplier.cycle_multiplier
+#print axioms Collatz.Multiplier.winner_once
+#print axioms Collatz.Multiplier.preferred_own
+#print axioms Collatz.Multiplier.first_least
+#print axioms Collatz.Multiplier.same_source
+#print axioms Collatz.Multiplier.power_period_iff
+#print axioms Collatz.Multiplier.zero_walk_own
+#print axioms Collatz.Multiplier.equal_if_small
+#print axioms Collatz.Multiplier.AtProfile.estimate
+#print axioms Collatz.Multiplier.preferred_error
+#print axioms Collatz.Multiplier.early_estimate
+#print axioms Collatz.Multiplier.binary_own_iff
+#print axioms Collatz.Multiplier.binary_ternary
+#print axioms Collatz.Multiplier.period_jump
+#print axioms Collatz.Multiplier.breaks_on_row
+#print axioms Collatz.Multiplier.binary_odd_iff
 #print axioms Collatz.Modification.count_by_weight

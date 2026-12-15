@@ -77,18 +77,25 @@ theorem visitor_strict (p : ¬Loss x n) (q : oddCount s v≤oddCount n x)
   exact d ⟨Nat.le_antisymm b (Nat.le_of_not_gt (fun c =>
     p ⟨v,s,l,q,t,Or.inr ⟨w.symm,c⟩⟩)),(tie_counts l w.symm).1⟩
 
-theorem fall_room (p : ¬Loss x n) (q : oddCount s v≤oddCount n x)
-    (t : walk s v=walk n x) (b : v≤x) :
-    (3^oddCount n x*2^s-3^oddCount s v*2^n)*x + 2^s*falls n x ≤
-      3^oddCount n x*2^s*falls n x := by
+theorem lower_visit (p : ¬Loss x n) (q : oddCount s v≤oddCount n x)
+    (t : walk s v=walk n x) :
+    3^oddCount n x*2^s*x + 2^s*falls n x ≤
+      3^oddCount s v*2^n*v + 3^oddCount n x*2^s*falls n x := by
   have u := shifted_charge (winner_cap p t q) (split_count n x) (Nat.le_refl _) (Or.inr q)
   have w := Nat.mul_le_mul_left (2^s) (shifted_lower n x)
   rw [t,Nat.mul_add (3^_*2^_),Nat.mul_one,Nat.mul_comm (2^n) (2^s),
     Nat.mul_comm (2^n) (3^_)] at u
   rw [Nat.mul_add,Nat.mul_left_comm (2^s) (3^_),← Nat.mul_assoc (3^_),
     Nat.mul_add,Nat.mul_one,← Nat.mul_assoc (2^s) (2^n)] at w
-  have c := Nat.mul_le_mul_left (3^oddCount s v*2^n) b
   have r := Nat.mul_le_mul_left (3^oddCount n x*2^s) (Nat.min_le_right (falls s v) (falls n x))
+  omega
+
+theorem fall_room (p : ¬Loss x n) (q : oddCount s v≤oddCount n x)
+    (t : walk s v=walk n x) (b : v≤x) :
+    (3^oddCount n x*2^s-3^oddCount s v*2^n)*x + 2^s*falls n x ≤
+      3^oddCount n x*2^s*falls n x := by
+  have w := lower_visit p q t
+  have c := Nat.mul_le_mul_left (3^oddCount s v*2^n) b
   have z := Nat.mul_le_mul_right x (winner_cap p t q v s (Nat.le_refl _) (Nat.le_refl _) rfl)
   rw [Nat.mul_comm (2^n) (3^_)] at z
   rw [Nat.sub_mul]
@@ -138,7 +145,8 @@ theorem rise_surplus (k e : Nat) (w : 2*(e+1)≤k) : 2*2^(k+e) ≤ 3^k := by
     Nat.pow_add,Nat.pow_mul,Nat.pow_add 3,Nat.pow_mul]
   exact Nat.mul_le_mul (Nat.pow_le_pow_left (by decide) _) (Nat.pow_le_pow_left (by decide) _)
 
-theorem fall_cover (c : CoversGaps (3*e+1) M) (m : 2≤M)
+theorem fall_cover_at {N : Nat} (c : CoversGaps N M) (m : 2≤M)
+    (limit : min n (3*e+1) ≤ N)
     (q : a≤h) (r : h+e=n) (l : a≤s) (t : 3^a*2^n<3^h*2^s) :
     3^h*2^s ≤ M*(3^h*2^s-3^a*2^n) := by
   by_cases f : 2*(3^a*2^n)≤3^h*2^s
@@ -184,6 +192,11 @@ theorem fall_cover (c : CoversGaps (3*e+1) M) (m : 2≤M)
     omega
   rw [← Nat.mul_sub,Nat.mul_left_comm M]
   exact Nat.mul_le_mul_left _ (c.2 _ _ (by omega) (by omega) g (by omega) p)
+
+theorem fall_cover (c : CoversGaps (3*e+1) M) (m : 2≤M)
+    (q : a≤h) (r : h+e=n) (l : a≤s) (t : 3^a*2^n<3^h*2^s) :
+    3^h*2^s ≤ M*(3^h*2^s-3^a*2^n) :=
+  fall_cover_at c m (Nat.min_le_right _ _) q r l t
 
 theorem strict_visitors (p : ¬Loss x n) (pos : 0<x) (r : falls n x=e)
     (c : CoversGaps (3*e+1) M) (m : 2≤M) (z : M*e≤x) :

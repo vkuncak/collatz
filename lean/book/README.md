@@ -49,6 +49,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 30](Chapter30.html) bounds inverse errors for tables whose starting values grow polynomially in the deadline.
 [Chapter 31](Chapter31.html) uses comparisons in both directions to ask for a positive error per step.
 [Chapter 32](Chapter32.html) sums the possible failures at the first start across all odd depths, with exponential weights.
+[Chapter 33](Chapter33.html) checks when the two budgets and the multiplier order agree without changing the start.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -84,6 +85,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [30](Chapter30.html) | How large must the start be? | [DistinctBlocks](../Collatz/DistinctBlocks.lean), [RowMargin](../Collatz/RowMargin.lean) |
 | [31](Chapter31.html) | Can large errors persist? | [BoundedCredit](../Collatz/BoundedCredit.lean), [AgreedBlock](../Collatz/AgreedBlock.lean), [RunOffsets](../Collatz/RunOffsets.lean), [ManyMisses](../Collatz/ManyMisses.lean), [ClosedWinner](../Collatz/ClosedWinner.lean) |
 | [32](Chapter32.html) | Adding the possible exceptions | [VisitorGap](../Collatz/VisitorGap.lean), [FallDuration](../Collatz/FallDuration.lean) |
+| [33](Chapter33.html) | When do three tests agree? | [LocalVisitors](../Collatz/LocalVisitors.lean), [TwoPowers](../Collatz/TwoPowers.lean), [VisitorScan](../Collatz/VisitorScan.lean), [VisitorNative](../Collatz/VisitorNative.lean), [SameSource](../Collatz/SameSource.lean), [PeriodLink](../Collatz/PeriodLink.lean), [WholePeriod](../Collatz/WholePeriod.lean) |
 
 ### Reading path for cycle bounds
 
@@ -299,6 +301,15 @@ The [bound on a second visitor](results.html#r-visitor-range)
 limits the number of starts at each depth.
 The [sum of the rescaled exceptions](results.html#r-odd-total)
 converges. [Proof and scope](../../research_report/visitor_sum.md)
+
+[Chapter 33](Chapter33.html) compares the two clocks
+on the same visit. The [three answers](results.html#r-agree-clocks)
+agree through 1,024 steps, including on the smallest
+representative. The [two periodicity laws](results.html#r-binary-ternary)
+stand or fall together at any horizon. The
+[least row attaining the best multiplier](results.html#r-right-path)
+recovers the entire set seen in time in the checked ranges.
+[Proof and scope](../../research_report/clock_agreement.md)
 
 ### Returning to competing starts
 

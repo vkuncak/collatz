@@ -355,6 +355,11 @@ to zero if $e$ grows with $h$. The limit permits that.
 
 </details>
 
+[Chapter 32](Chapter32.html) proves that the rescaled
+fractions are summable. [Chapter 33](Chapter33.html)
+excludes all exceptions through 646 odd steps using
+one native check, whatever the valuations.
+
 **Open question** Is $E_h$ ever positive? This asks
 whether comparing all sufficiently large starts in an
 odd cylinder can miss a failure at its least member.

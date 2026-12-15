@@ -411,5 +411,14 @@
   {"ids":"N406","related":"slow-visitors","lean":"CollatzAnalysis.Survival.lower_short CollatzAnalysis.Survival.small_negative CollatzAnalysis.Survival.fall_gap_cover CollatzAnalysis.Survival.slow_visitors CollatzAnalysis.Survival.polynomial_visitors CollatzAnalysis.Survival.exception_card"},
   {"ids":"N407","related":"fall-duration","lean":"Multiplier.bits_after_chunk Multiplier.fall_duration Multiplier.LiftException.short"},
   {"ids":"N408","related":"column-deadlines","lean":"CollatzAnalysis.Survival.column_deadlines"},
-  {"ids":"N409","related":"odd-total","lean":"CollatzAnalysis.Survival.eighth_power CollatzAnalysis.Survival.weighted_visitors CollatzAnalysis.Survival.zero_after_last CollatzAnalysis.Survival.lastDepth_bound CollatzAnalysis.Survival.depth_total CollatzAnalysis.Survival.exception_series CollatzAnalysis.Survival.odd_series_total"}
+  {"ids":"N409","related":"odd-total","lean":"CollatzAnalysis.Survival.eighth_power CollatzAnalysis.Survival.weighted_visitors CollatzAnalysis.Survival.zero_after_last CollatzAnalysis.Survival.lastDepth_bound CollatzAnalysis.Survival.depth_total CollatzAnalysis.Survival.exception_series CollatzAnalysis.Survival.odd_series_total"},
+  {"ids":"N410","related":"agree-clocks","lean":"Multiplier.agree_ranges Multiplier.checked_million"},
+  {"ids":"N411","related":"local-agreement","lean":"Multiplier.lower_visit Multiplier.fall_cover_at Multiplier.winner_fall_cost Multiplier.larger_visit Multiplier.lower_limits Multiplier.larger_limits Multiplier.larger_cover Multiplier.BothMinimum.prefix Multiplier.BothMinimum.higher Multiplier.winner_minimum Multiplier.no_rival Multiplier.tests_at Multiplier.closed_after"},
+  {"ids":"N412","related":"power-neighbors","lean":"Multiplier.power_multiple Multiplier.power_pair Multiplier.gap_pair Multiplier.gap_changes"},
+  {"ids":"N413","related":"table-criterion","lean":"Multiplier.times_ok Multiplier.near_ok Multiplier.local_ok Multiplier.row_ok Multiplier.checked_row Multiplier.full_table Multiplier.three_tests"},
+  {"ids":"N414","related":"no-646","lean":"Multiplier.no_exception Multiplier.short_rise_time Multiplier.cylinder_ranges"},
+  {"ids":"N415","related":"profile-dates","lean":"Multiplier.AtProfile.comparison Multiplier.AtProfile.of_reverse Multiplier.Preferred.survives Multiplier.winner_preferred Multiplier.cycle_multiplier Multiplier.winner_once Multiplier.preferred_own Multiplier.first_least Multiplier.same_source"},
+  {"ids":"N416","related":"binary-ternary","lean":"Multiplier.power_period_iff Multiplier.binary_own_iff Multiplier.binary_ternary Multiplier.period_jump Multiplier.breaks_on_row Multiplier.binary_odd_iff"},
+  {"ids":"N417","related":"right-path","lean":"Multiplier.zero_walk_own Multiplier.equal_if_small Multiplier.AtProfile.estimate Multiplier.preferred_error Multiplier.early_estimate Multiplier.test_ranges Multiplier.period1024 Multiplier.binary1024 Multiplier.rise_period1024 Multiplier.always_small Multiplier.right_path Multiplier.true_cost"},
+  {"ids":"N418","related":"preferred-maximum","lean":"Multiplier.preferred_seen Multiplier.preferred_maximum"}
 ]

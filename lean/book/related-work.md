@@ -323,6 +323,16 @@ With the separate two-logarithm hypothesis from
 suffices for strictness. Compare the exponential
 threshold in [167, Proposition 5](cite:weaver2026ballot).
 
+[Chapter 33](Chapter33.html) addresses the pointwise
+question left open in [167](cite:weaver2026ballot).
+The check there through depth twelve tests the trajectory
+conventions. Here a [comparison of visitors](results.html#r-agree-clocks)
+excludes a difference between the strict and eventual
+families for [every valuation word through depth 646](results.html#r-no-646)
+and at arbitrary depth with at most 341 extra divisions.
+The numerical result uses one native Lean check. Equality
+at every depth remains open.
+
 **Fair bits [NoLean].** [178, Theorem 1](cite:weaver2026meeting)
 gives a sharp order for the density avoiding every smaller
 visitor through a given time. This is a lower bound for

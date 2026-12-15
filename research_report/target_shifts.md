@@ -99,7 +99,9 @@ checks three periods for $0\le n\le10$. A maximizing
 source is at most $y$ by the empty path and the
 nonnegative additive term, so starting below $3^{n+1}$
 suffices. There were [no strict decreases](../research_directions/rival-ranges-2026-12-14/shift.txt)
-in that range.
+in that range. The [general comparison](clock_agreement.md)
+now settles every target through deadline 1,024 by a
+different method in Lean, with a separate native check.
 
 ## A family with error five
 
@@ -135,7 +137,14 @@ uniform estimate for additions to compare linear
 multipliers with **actual** least starts at a fixed deadline.
 We do not assert priority.
 
+The [written construction](bounded_winners.md) [NoLean]
+answers the question about additions. Their contribution
+alone can grow at least linearly in the deadline. It
+occurs on arbitrarily large targets with the right row.
+
 **Open question** Can the maximizing path ever require a
 strictly larger start than the minimum? The test is now
-confined to $y<3^n$. Separately, can the error due to
-additions alone grow without bound?
+confined to $y<3^n$ and $n>1024$. The
+[equivalent question on starts](clock_agreement.md#a-general-equivalence-with-periodicity)
+is whether the first-visit test ever changes under a
+shift of the starting value by one binary period.

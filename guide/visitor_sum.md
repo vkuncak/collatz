@@ -79,6 +79,11 @@ takes a two-logarithm estimate from Rhin as an explicit
 premise. It works with $M=2+(3e+1)^{14}$. That premise
 is unnecessary for the theorem about the sum.
 
+The [comparison on the original row](clock_agreement.md)
+excludes every exception through 646 odd steps and,
+at any depth, with at most 341 falls (Lean with one
+native check). This uses a separate argument.
+
 **Open question** Can a least member ever fail after
 a word wins? Convergence of this series is compatible
 with one exceptional class at every large depth.

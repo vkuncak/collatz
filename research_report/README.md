@@ -12,6 +12,10 @@ $$
              D-a=(D-b)+(b-a),\qquad a\le b\le D.
 $$
 
+* [Agreement of the clocks](clock_agreement.md) proves
+  $b=a$ for all targets through deadline 1,024 and at
+  every deadline if $D<2^{20}$. It excludes every odd
+  exception through 646 rises (Lean, one native check).
 * [A first arrival](rival_ranges.md) bounds the starts
   to consider, independently of the deadline for fixed
   initial row. [A fixed correction list](recovery_rows.md)
@@ -118,6 +122,13 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 [Winning with a bounded multiplier](bounded_winners.md) gives a written proof [NoLean] that the largest inverse error grows linearly. Lean checks the implication from bounded winners, a winning prefix with no winning child and the arithmetic of skipping or recovering blocks.
 
 [Adding the exceptions](visitor_sum.md) connects a faster fall clock to the odd map. For the exceptional fraction $E_h$ at depth $h$, the series $\sum_h 2^h E_h$ converges and $h\,2^h E_h\to0$. Both results are unconditional in Lean with Mathlib.
+
+[When the clocks agree](clock_agreement.md) explains a
+connection between the two periods. At **every** deadline
+through $N$, first arrival repeats with binary period $2^n$
+if and only if the inverse error repeats with ternary
+period $3^n$. Both hold through $N=1024$. The equivalence
+is in core Lean. The numerical range uses one native check.
 
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

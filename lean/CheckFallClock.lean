@@ -156,6 +156,8 @@ import Collatz.BracketTime
 import Collatz.QuarterStep
 import Collatz.WorstRow
 import Collatz.TightWord
+import Collatz.DistinctBlocks
+import Collatz.RowMargin
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1650,4 +1652,21 @@ import Collatz.TightWord
 #print axioms Collatz.Multiplier.low_narrow
 #print axioms Collatz.Multiplier.any_low
 #print axioms Collatz.Multiplier.tight_words
+#print axioms Collatz.Multiplier.identify_block
+#print axioms Collatz.Multiplier.prefix_rises
+#print axioms Collatz.Multiplier.read_count
+#print axioms Collatz.Multiplier.suffix_lower
+#print axioms Collatz.Multiplier.CoversMargin.visits
+#print axioms Collatz.Multiplier.CoversMargin.recovers
+#print axioms Collatz.Multiplier.clipped_margin
+#print axioms Collatz.Multiplier.row_spec
+#print axioms Collatz.Multiplier.margin_spec
+#print axioms Collatz.Multiplier.row_le
+#print axioms Collatz.Multiplier.margin_needed
+#print axioms Collatz.Multiplier.reduce_error
+#print axioms Collatz.Multiplier.through_error
+#print axioms Collatz.Multiplier.through_exact
+#print axioms Collatz.Multiplier.margin_equiv
+#print axioms Collatz.Multiplier.finite_margin
+#print axioms Collatz.Multiplier.check_five
 #print axioms Collatz.Modification.count_by_weight

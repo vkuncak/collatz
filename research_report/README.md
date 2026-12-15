@@ -113,6 +113,8 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [An unconditional upper rate](error_law.md) bounds the maximum error divided by the deadline by $1/(6\ln3)+o(1)$. [Chapter 29](../lean/book/Chapter29.html) describes near equality using the number of rises along one path. The greedy word cost has this exact rate. Attainment by real targets at unbounded deadlines remains open.
 
+[How large must the start be?](table_margin.md) For tables of polynomial size the inverse error per step stays strictly below the upper rate. One finite test gives the exact margin for locating all missed visits across table sizes and deadlines.
+
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).

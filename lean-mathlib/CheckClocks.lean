@@ -243,6 +243,12 @@ import CollatzAnalysis.TurnGap
 import CollatzAnalysis.ErrorLaw
 import CollatzAnalysis.ErrorShape
 import CollatzAnalysis.WorstGrowth
+import CollatzAnalysis.CutRank
+import CollatzAnalysis.BlockEdits
+import CollatzAnalysis.EditWeights
+import CollatzAnalysis.BlockStates
+import CollatzAnalysis.TableSize
+import CollatzAnalysis.FiniteMargin
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2285,3 +2291,55 @@ import CollatzAnalysis.WorstGrowth
 #print axioms CollatzAnalysis.Survival.tight_along
 #print axioms CollatzAnalysis.Survival.linear_needs_rows
 #print axioms CollatzAnalysis.Survival.along_row
+#print axioms CollatzAnalysis.Survival.slack_range
+#print axioms CollatzAnalysis.Survival.stair_diff
+#print axioms CollatzAnalysis.Survival.stair_options
+#print axioms CollatzAnalysis.Survival.rank_le
+#print axioms CollatzAnalysis.Survival.cuts_nested
+#print axioms CollatzAnalysis.Survival.cuts_equal
+#print axioms CollatzAnalysis.Survival.rank_diff
+#print axioms CollatzAnalysis.Survival.rank_recovers
+#print axioms CollatzAnalysis.Survival.starts_lower
+#print axioms CollatzAnalysis.Survival.add_shift_bound
+#print axioms CollatzAnalysis.Survival.charge_edit
+#print axioms CollatzAnalysis.Survival.edit_budget
+#print axioms CollatzAnalysis.Survival.edit_inj
+#print axioms CollatzAnalysis.Survival.weight_codes
+#print axioms CollatzAnalysis.Survival.weight_edits
+#print axioms CollatzAnalysis.Survival.cost_free
+#print axioms CollatzAnalysis.Survival.tangent_bound
+#print axioms CollatzAnalysis.Survival.edit_tangent
+#print axioms CollatzAnalysis.Survival.edit_dichotomy
+#print axioms CollatzAnalysis.Survival.edit_one
+#print axioms CollatzAnalysis.Survival.edit_size
+#print axioms CollatzAnalysis.Survival.state_distinct
+#print axioms CollatzAnalysis.Survival.suffix_state
+#print axioms CollatzAnalysis.Survival.rounded_upper
+#print axioms CollatzAnalysis.Survival.good_state
+#print axioms CollatzAnalysis.Survival.good_iff
+#print axioms CollatzAnalysis.Survival.departures_eq
+#print axioms CollatzAnalysis.Survival.invert_blocks
+#print axioms CollatzAnalysis.Survival.no_departures
+#print axioms CollatzAnalysis.Survival.length_edits
+#print axioms CollatzAnalysis.Survival.short_witness
+#print axioms CollatzAnalysis.Survival.penalty_time
+#print axioms CollatzAnalysis.Survival.time_by_bits
+#print axioms CollatzAnalysis.Survival.small_remainder
+#print axioms CollatzAnalysis.Survival.poly_bits
+#print axioms CollatzAnalysis.Survival.tableScale_pos
+#print axioms CollatzAnalysis.Survival.bits_sqrt
+#print axioms CollatzAnalysis.Survival.remainder_eventually
+#print axioms CollatzAnalysis.Survival.high_penalty
+#print axioms CollatzAnalysis.Survival.tableGap_pos
+#print axioms CollatzAnalysis.Survival.gap_from_penalty
+#print axioms CollatzAnalysis.Survival.polynomial_error
+#print axioms CollatzAnalysis.Survival.polynomial_table
+#print axioms CollatzAnalysis.Survival.needs_large_inputs
+#print axioms CollatzAnalysis.Survival.above_period
+#print axioms CollatzAnalysis.Survival.all_margins
+#print axioms CollatzAnalysis.Survival.full_margin
+#print axioms CollatzAnalysis.Survival.largest_through
+#print axioms CollatzAnalysis.Survival.shortfall_bounds
+#print axioms CollatzAnalysis.Survival.rows_le
+#print axioms CollatzAnalysis.Survival.polynomial_margins
+#print axioms CollatzAnalysis.Survival.polynomial_patch

@@ -1,0 +1,19 @@
+{
+  "chapter": 30,
+  "title": "How large must the start be?",
+  "subtitle": "Distinct states and the information in a parity block.",
+  "modules": [
+    {
+      "path": "Collatz/DistinctBlocks.lean",
+      "title": "Recover a state from its next few steps"
+    },
+    {
+      "path": "Collatz/RowMargin.lean",
+      "title": "Why the table size matters"
+    }
+  ],
+  "expected_exercises": [
+    "30.1",
+    "30.2"
+  ]
+}

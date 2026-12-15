@@ -121,3 +121,33 @@ gives a small density of edits. A long word from a
 small start has to supply many distinct local factors.
 Use the arithmetic of a first visit before considering
 any more finite checks. No constant refinement is active.
+
+## 4. Which tables could approach the upper rate?
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/d6a944b476f1b91b65b5b2751bd5a7f4085e8d2c) ·
+[Chapter 30](../../lean/book/Chapter30.html) ·
+[Guide](../../guide/table_margin.md) · [Proofs](../../research_report/table_margin.md)
+
+If the inverse error per step approaches $1/(6\ln 3)$, the
+least possible inputs eventually exceed every fixed power
+of the deadline. A [count of changes](../../lean-mathlib/CollatzAnalysis/EditWeights.lean)
+from the mechanical line controls the number of distinct
+local factors. A first visit needs a different factor at
+each good position. The single-deadline bound extends to a
+[single set of extra rows](../../lean-mathlib/CollatzAnalysis/FiniteMargin.lean)
+for all earlier times. The separate [finite search](../../lean/Collatz/RowMargin.lean)
+for the running worst error needs just the first binary
+period at each time. This uses the binary minimum theorem
+from the previous branch. Kernel replay passed for all
+eight new modules. Receipts now include 1,511 core and
+2,093 Mathlib queries, no new native checks.
+
+**Reassessment.** The gap on polynomial tables does not
+bound the height of a fixed orbit. For the worst case,
+we now know where to seek witnesses and why a search
+through small starts alone might miss them. Try many
+infinite strings of winning prefixes with slow growth
+of the multiplier. Even a construction on one such
+string gives a sequence of finite problems with changing
+inputs. For one positive integer the relevant test
+remains eventual defeat. No constant tuning is active.

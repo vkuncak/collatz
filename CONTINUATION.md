@@ -15,6 +15,30 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · How large must the start be?
+
+[Chapter 30](lean/book/Chapter30.html) brings three older
+ideas together. Near equality in the rotation bound
+forces nearly mechanical rise counts. At matching times
+the states are small, so their next few parities determine
+them. A first visit needs distinct states. The [result](guide/table_margin.md)
+is a strict gap below the upper rate for every polynomial
+table size. The [finite search](research_report/table_margin.md#an-exact-finite-test-for-all-missing-rows)
+computes the running worst error over **all** table sizes
+from the first binary period at each time. The [log](research_directions/inverse-error-2026-12-15/README.md)
+separates this from an estimate at a single deadline.
+
+**Next.** Look for a lower bound attained by actual
+winners as the deadline grows. Vary the order of near-critical
+segments, using the [first-meeting argument](research_report/late_rivals.md).
+Check the behaviour of **all prefixes** at the interfaces
+between segments. Distinguish an infinite parity sequence
+from a single ordinary integer. Alongside this, ask what
+the results on [fixed competitors](research_report/rival_ranges.md)
+force for an escaping component across successively
+larger tables. Return to the [overall plan](#what-changes-in-the-research-plan)
+before pursuing better constants. No refinement clock is running.
+
 ## 15 December 2026 · One weight per step
 
 The [new upper bound](research_report/error_law.md)

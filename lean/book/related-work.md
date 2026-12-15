@@ -331,6 +331,21 @@ At probability $9/10$ this answers a question about
 [the sum of squares](results.html#r-winning-squares) over an
 entire column.
 
+The [rank argument](results.html#r-mechanical-rank) in
+[Chapter 30](Chapter30.html) is the elementary upper bound
+on factor complexity from the theory of mechanical words.
+See [Morse and Hedlund](cite:morsehedlund1940) and
+[Lothaire, Chapter 2](cite:lothaire2002sturmian).
+[Weaver 84](cite:rstationmechanical2026) treats exact
+mechanical agreement, including the case of repeated states.
+[Weaver 173](cite:rstationcomplexity2026) forces descent
+from low local complexity. For the inverse problem the
+first visit already rules out repeated states. We allow
+mistakes in the mechanical pattern and [count their
+locations](results.html#r-edit-weight). This gives a
+[strict gap](results.html#r-table-gap) on every polynomial
+table without assuming either manuscript.
+
 The [first-meeting estimate](results.html#r-first-meet-exp)
 uses aligned clocks and the prediction of agreement as in
 [187](cite:weaver2026saved). It fixes both remaining rise

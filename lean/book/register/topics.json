@@ -198,5 +198,10 @@
     "id":"rotateerror","chapter":29,"title":"How fast can the error grow?",
     "report":"","guide":"",
     "intro":"Replace the two charges of Chapter 27 by a single charge at each time. A rotation gives the exact leading coefficient for the cost of the extremal order and an upper bound for the actual error."
+  },
+  {
+    "id":"block-size","chapter":30,"title":"How large must the start be?",
+    "report":"","guide":"",
+    "intro":"Start with a first visit. The weights from Chapter 29 constrain how many parity blocks can appear among its distinct states."
   }
 ]

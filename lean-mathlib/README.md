@@ -925,6 +925,29 @@ lake build CollatzAnalysis.WorstGrowth
 lake env leanchecker -v CollatzAnalysis.NearTurns CollatzAnalysis.TurnMean CollatzAnalysis.WholeWeights CollatzAnalysis.TurnGap CollatzAnalysis.ErrorLaw CollatzAnalysis.ErrorShape CollatzAnalysis.WorstGrowth
 ```
 
+## Starting size and inverse errors
+
+[Chapter 30](../lean/book/Chapter30.html) and
+[the report](../research_report/table_margin.md) compare
+polynomial tables with the worst error over all sizes.
+[CutRank](CollatzAnalysis/CutRank.lean) recovers mechanical
+blocks by their rank. [BlockEdits](CollatzAnalysis/BlockEdits.lean)
+and [EditWeights](CollatzAnalysis/EditWeights.lean) give the
+general `edit_size` bound on sequences near a rounded affine
+line. [BlockStates](CollatzAnalysis/BlockStates.lean) applies
+it to a first visit from the least start. [TableSize](CollatzAnalysis/TableSize.lean)
+gives `polynomial_table` and `needs_large_inputs`.
+[FiniteMargin](CollatzAnalysis/FiniteMargin.lean) uses
+[BinaryMinimum](CollatzAnalysis/BinaryMinimum.lean) to prove
+`all_margins` and `largest_through` without external inputs.
+The correction rows in `polynomial_patch` are fixed through
+the final deadline. Use the pinned toolchain from this directory.
+
+```sh
+lake build CollatzAnalysis.FiniteMargin
+lake env leanchecker -v CollatzAnalysis.CutRank CollatzAnalysis.BlockEdits CollatzAnalysis.EditWeights CollatzAnalysis.BlockStates CollatzAnalysis.TableSize CollatzAnalysis.FiniteMargin
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

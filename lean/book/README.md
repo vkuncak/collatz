@@ -52,6 +52,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 33](Chapter33.html) checks when the two budgets and the multiplier order agree without changing the start.
 [Chapter 34](Chapter34.html) follows one hypothetical escaping component through every sufficiently large range of starts.
 [Chapter 35](Chapter35.html) asks how many pairs of rows could disagree and how much earlier one would have to arrive.
+[Chapter 36](Chapter36.html) compares the zeroes of the inverse error with convergence, using both height and cycle estimates.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -90,6 +91,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [33](Chapter33.html) | When do three tests agree? | [LocalVisitors](../Collatz/LocalVisitors.lean), [TwoPowers](../Collatz/TwoPowers.lean), [VisitorScan](../Collatz/VisitorScan.lean), [VisitorNative](../Collatz/VisitorNative.lean), [SameSource](../Collatz/SameSource.lean), [PeriodLink](../Collatz/PeriodLink.lean), [WholePeriod](../Collatz/WholePeriod.lean) |
 | [34](Chapter34.html) | One escaping component in every large band | [VisitWindow](../Collatz/VisitWindow.lean), [WindowTest](../Collatz/WindowTest.lean), [WindowHeights](../Collatz/WindowHeights.lean), [WindowPair](../Collatz/WindowPair.lean), [WindowCount](../Collatz/WindowCount.lean) |
 | [35](Chapter35.html) | Agreement or many reversals | [CloseLead](../Collatz/CloseLead.lean), [PairedRows](../Collatz/PairedRows.lean), [SlidingEdge](../Collatz/SlidingEdge.lean), [SharedDates](../Collatz/SharedDates.lean) |
+| [36](Chapter36.html) | Can an exact inverse detect convergence? | [RoundingRoom](../Collatz/RoundingRoom.lean), [ExactHeights](../Collatz/ExactHeights.lean), [ExactTail](../Collatz/ExactTail.lean), [ExactBlocks](../Collatz/ExactBlocks.lean), [RowBudget](../Collatz/RowBudget.lean), [MovingRow](../Collatz/MovingRow.lean) |
 
 ### Reading path for cycle bounds
 
@@ -207,6 +209,13 @@ then try to recover the start from the other end.
    deadline. [Boundedness](results.html#r-canonical-test)
    requires one such defeat for **every** fixed positive
    start. It still allows nontrivial cycles.
+
+Keep 27 fixed as the target moves. Its first five
+inverse estimates are right. At date five, the last
+step of $11011$ violates [the two exact patterns](results.html#r-exact-shape).
+For **any** positive start $x$ a run of $5x+1$ correct
+estimates [forces a visit to one inside that run](results.html#r-exact-window).
+The starting date of such a run is unknown in general.
 
 For another clock [count only odd inputs](results.html#r-odd-strict).
 See the [guide](../../guide/README.md#which-comparison-do-we-need)
@@ -331,6 +340,16 @@ would be needed in every large band. At a common target
 the pairs [give different deadlines](results.html#r-shared-dates)
 which break the ternary period.
 [Proof and scope](../../research_report/shared_dates.md)
+
+[Chapter 36](Chapter36.html) asks when rounding
+the inverse gives the actual least source. Its
+[sharp height limit](results.html#r-exact-height)
+connects the first climb to every later deadline.
+A [comparison of cycles with bit length](results.html#r-exact-spacing)
+and a [binary digit identity](results.html#r-exact-cost)
+give [a count on any interval](results.html#r-exact-count).
+A single run of known length detects convergence.
+[Proof and scope](../../research_report/exact_inverse.md)
 
 ### Returning to competing starts
 

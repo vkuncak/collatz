@@ -12,6 +12,12 @@ $$
              D-a=(D-b)+(b-a),\qquad a\le b\le D.
 $$
 
+* [A finite run of correct estimates](exact_inverse.md)
+  detects convergence. At the moving target $T^n(x)$
+  with deadline $n$, any $L$ consecutive dates avoiding
+  one satisfy $10Z\le L+45x$, where $Z$ counts the
+  dates with $D=a$. One run of $5x+1$
+  correct estimates forces a visit to one in that run.
 * [Agreement of the clocks](clock_agreement.md) proves
   $b=a$ for all targets through deadline 1,024 and at
   every deadline if $D<2^{20}$. It excludes every odd
@@ -147,6 +153,10 @@ joint winner many pairs of competing rows would have
 to exhibit a different winner by time and by multiplier.
 Their arrival times interleave. They give many distinct
 deadlines breaking the ternary period at one target.
+
+[The largest height with zero error](exact_inverse.md#the-largest-height-with-zero-error)
+for a table of starts below $2^k$ is $3^k-1$ at deadline $k$.
+This remains the limit even if we allow the deadline to vary.
 
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

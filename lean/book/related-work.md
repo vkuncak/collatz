@@ -511,6 +511,18 @@ uses the good lengths proved for the earlier record
 problem. An estimate from [Rhin](cite:rhin1987) is
 the explicit hypothesis of the [version at every scale](results.html#r-rhin-leads).
 
+[Chapter 36](Chapter36.html) keeps the ordinary positive
+start fixed throughout. In contrast to the lifted
+competition of [207](cite:weaver2026deadline), the event
+counted here is equality of an integer estimate with the
+least source. [The two parity patterns](results.html#r-exact-shape)
+follow from the familiar affine recursion. The
+[period comparison](results.html#r-exact-spacing) uses
+[Marshall's estimate](sources.html#gelfond-credit) with
+the kernel prefix through $2^{20}$. Together they give
+[a prescribed window length](results.html#r-exact-window)
+for a convergence criterion covering both escape and cycles.
+
 The [discovery limit](results.html#r-discovery-mean) links
 the multiplier comparison to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

@@ -1,0 +1,35 @@
+{
+  "chapter": 36,
+  "title": "Can an exact inverse detect convergence?",
+  "subtitle": "The two parity patterns that cost no whole starting row and what their frequency says about a fixed trajectory",
+  "modules": [
+    {
+      "path": "Collatz/RoundingRoom.lean",
+      "title": "Which visits round to the right row?"
+    },
+    {
+      "path": "Collatz/ExactHeights.lean",
+      "title": "A sharp height bound at every deadline"
+    },
+    {
+      "path": "Collatz/ExactTail.lean",
+      "title": "The least row settles on every trajectory"
+    },
+    {
+      "path": "Collatz/ExactBlocks.lean",
+      "title": "Counting exact estimates in a block of dates"
+    },
+    {
+      "path": "Collatz/RowBudget.lean",
+      "title": "Adding one pays for changes of least row"
+    },
+    {
+      "path": "Collatz/MovingRow.lean",
+      "title": "A linear bound valid in every window"
+    }
+  ],
+  "expected_exercises": [
+    "36.1",
+    "36.2"
+  ]
+}

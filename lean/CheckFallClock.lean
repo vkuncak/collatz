@@ -179,6 +179,12 @@ import Collatz.CloseLead
 import Collatz.PairedRows
 import Collatz.SlidingEdge
 import Collatz.SharedDates
+import Collatz.RoundingRoom
+import Collatz.ExactHeights
+import Collatz.ExactTail
+import Collatz.ExactBlocks
+import Collatz.RowBudget
+import Collatz.MovingRow
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1852,4 +1858,74 @@ import Collatz.SharedDates
 #print axioms Collatz.Multiplier.OrderedDates.breaks
 #print axioms Collatz.Multiplier.ManyBreaks.fewer
 #print axioms Collatz.Multiplier.few_breaks_force_joint
+#print axioms Collatz.Multiplier.exact_iff
+#print axioms Collatz.Multiplier.count_next
+#print axioms Collatz.Multiplier.room_start
+#print axioms Collatz.Multiplier.room_fall
+#print axioms Collatz.Multiplier.room_rise
+#print axioms Collatz.Multiplier.ExactVisit.prev
+#print axioms Collatz.Multiplier.room_upper
+#print axioms Collatz.Multiplier.room_quarter
+#print axioms Collatz.Multiplier.after_run
+#print axioms Collatz.Multiplier.ExactVisit.no_more
+#print axioms Collatz.Multiplier.exact_shape
+#print axioms Collatz.Multiplier.ExactVisit.upper
+#print axioms Collatz.Multiplier.zero_iff_exact
+#print axioms Collatz.Multiplier.zero_iff_shape
+#print axioms Collatz.Multiplier.initial_bits
+#print axioms Collatz.Multiplier.ShortShape.rises
+#print axioms Collatz.Multiplier.half_scale
+#print axioms Collatz.Multiplier.ExactVisit.height
+#print axioms Collatz.Multiplier.zero_height
+#print axioms Collatz.Multiplier.high_error
+#print axioms Collatz.Multiplier.sharp_zero
+#print axioms Collatz.Multiplier.least_positive
+#print axioms Collatz.Multiplier.ExactVisit.duration
+#print axioms Collatz.Multiplier.zero_short
+#print axioms Collatz.Multiplier.row_at_bounds
+#print axioms Collatz.Multiplier.row_later
+#print axioms Collatz.Multiplier.value_minimum
+#print axioms Collatz.Multiplier.settled_row
+#print axioms Collatz.Multiplier.escape_errors
+#print axioms Collatz.Multiplier.small_exact
+#print axioms Collatz.Multiplier.one_cycle
+#print axioms Collatz.Multiplier.reached_exact
+#print axioms Collatz.Multiplier.mem_zeroTimes
+#print axioms Collatz.Multiplier.count_images
+#print axioms Collatz.Multiplier.exact_count
+#print axioms Collatz.Multiplier.repeat_in_lap
+#print axioms Collatz.Multiplier.LongLaps.distinct
+#print axioms Collatz.Multiplier.LongLaps.block
+#print axioms Collatz.Multiplier.full_block
+#print axioms Collatz.Multiplier.LongLaps.flat
+#print axioms Collatz.Multiplier.LongLaps.sparse
+#print axioms Collatz.Multiplier.EventuallyExact.runs
+#print axioms Collatz.Multiplier.ExactRuns.frequent
+#print axioms Collatz.Multiplier.LongLaps.of_runs
+#print axioms Collatz.Multiplier.flat_of_reaches
+#print axioms Collatz.Multiplier.LongLaps.of_flat
+#print axioms Collatz.Multiplier.final_even
+#print axioms Collatz.Multiplier.final_odd
+#print axioms Collatz.Multiplier.final_iff
+#print axioms Collatz.Multiplier.digit_even
+#print axioms Collatz.Multiplier.digit_odd
+#print axioms Collatz.Multiplier.digit_balance
+#print axioms Collatz.Multiplier.digit_pos
+#print axioms Collatz.Multiplier.budget_sum
+#print axioms Collatz.Multiplier.budget_bound
+#print axioms Collatz.Multiplier.budget_mono
+#print axioms Collatz.Multiplier.budget_drop
+#print axioms Collatz.Multiplier.rowCost_bound
+#print axioms Collatz.Multiplier.ExactVisit.row_cost
+#print axioms Collatz.Multiplier.LongLaps.cost
+#print axioms Collatz.Multiplier.constant_piece
+#print axioms Collatz.Multiplier.zero_split
+#print axioms Collatz.Multiplier.zero_le
+#print axioms Collatz.Multiplier.LongLaps.moving_bound
+#print axioms Collatz.Multiplier.LongLaps.linear_bound
+#print axioms Collatz.Multiplier.table27
+#print axioms Collatz.Multiplier.table11
+#print axioms Collatz.Multiplier.LongLaps.visit_of_count
+#print axioms Collatz.Multiplier.LongLaps.known_window
+#print axioms Collatz.Multiplier.LongLaps.one_window
 #print axioms Collatz.Modification.count_by_weight

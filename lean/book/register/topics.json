@@ -228,5 +228,10 @@
     "id":"close-leads","chapter":35,"title":"Agreement or many reversals",
     "report":"","guide":"",
     "intro":"Fix one component and slide the table cutoff. Either one row wins both contests forever, or many pairs of different rows have to reverse the order."
+  },
+  {
+    "id":"exact-inverse","chapter":36,"title":"Can an exact inverse detect convergence?",
+    "report":"","guide":"",
+    "intro":"Follow the inverse estimate along a single trajectory. Exactness restricts its possible heights, and a short repeat would contradict the known separation of powers."
   }
 ]

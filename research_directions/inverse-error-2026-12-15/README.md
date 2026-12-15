@@ -307,3 +307,31 @@ The inverse error itself is the next object to study.
 Test whether being exactly right on one fixed path
 can force small height or a short cycle. No constant
 refinement is active.
+
+## 10. A finite run detects convergence
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/8de04f4b343baee1740b3421b90a70c81bf2a6d8) ·
+[Chapter 36](../../lean/book/Chapter36.html) ·
+[Guide](../../guide/exact_inverse.md) · [Proof](../../research_report/exact_inverse.md)
+
+Only two parity patterns admit an exact inverse on the
+least row. This puts a sharp upper limit of $3^k-1$ on
+the corresponding heights from rows below $2^k$, over
+all deadlines. Count the correct estimates in a window.
+The least row only falls. A binary digit sum bounds the
+sum of the cost of each fall. The earlier cycle estimates
+give enough distinct heights per piece. The result is a
+criterion for convergence from **one** run of $5x+1$
+correct estimates, with its starting date still unknown.
+
+All six elementary modules and [CycleSpacing](../../lean-mathlib/CollatzAnalysis/CycleSpacing.lean)
+passed kernel replay. The cumulative checks cover 1,743
+core and 2,132 Mathlib queries. The cycle argument uses
+the kernel prefix through $2^{20}$ and no external premise.
+
+**Reassessment.** The new height bound rules out an exact
+estimate for every new record after the first $k$ steps.
+It leaves open whether a record is missed by the table.
+For a fixed trajectory, study stability of the error itself
+before returning to that question. No constant refinement
+is in progress.

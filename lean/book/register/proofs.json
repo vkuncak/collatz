@@ -437,5 +437,16 @@
   {"ids":"N432","related":"shared-dates","lean":"Multiplier.before_leads Multiplier.Reversal.leads Multiplier.Reversal.after Multiplier.Reversals.dates Multiplier.OrderedDates.breaks"},
   {"ids":"N433","related":"few-dates","lean":"Multiplier.few_breaks_force_joint"},
   {"ids":"N434","related":"large-leads","lean":"Multiplier.joint_or_many Multiplier.Reversals.dates CollatzAnalysis.Survival.common_reversals CollatzAnalysis.Survival.uniform_leads CollatzAnalysis.Survival.large_leads"},
-  {"ids":"N435","related":"rhin-leads","lean":"Multiplier.joint_or_many CollatzAnalysis.Survival.rhin_leads"}
+  {"ids":"N435","related":"rhin-leads","lean":"Multiplier.joint_or_many CollatzAnalysis.Survival.rhin_leads"},
+  {"ids":"N436","related":"exact-shape","lean":"Multiplier.exact_shape Multiplier.zero_iff_shape"},
+  {"ids":"N437","related":"exact-tables","lean":"Multiplier.table27 Multiplier.table11"},
+  {"ids":"N438","related":"exact-height","lean":"Multiplier.zero_height Multiplier.high_error Multiplier.sharp_zero"},
+  {"ids":"N439","related":"exact-short","lean":"Multiplier.ExactVisit.duration Multiplier.zero_short"},
+  {"ids":"N440","related":"exact-row","lean":"Multiplier.row_later Multiplier.settled_row Multiplier.escape_errors Multiplier.reached_exact"},
+  {"ids":"N441","related":"exact-spacing","lean":"Multiplier.LongLaps.distinct CollatzAnalysis.Survival.lap_price CollatzAnalysis.Survival.lap_scale CollatzAnalysis.Survival.long_laps"},
+  {"ids":"N442","related":"exact-fixed","lean":"Multiplier.exact_count Multiplier.LongLaps.flat CollatzAnalysis.Survival.block_before_one CollatzAnalysis.Survival.convergence_iff_flat CollatzAnalysis.Survival.long_laps"},
+  {"ids":"N443","related":"exact-cost","lean":"Multiplier.final_iff Multiplier.digit_balance Multiplier.ExactVisit.row_cost Multiplier.budget_sum Multiplier.budget_bound"},
+  {"ids":"N444","related":"exact-count","lean":"Multiplier.constant_piece Multiplier.LongLaps.moving_bound CollatzAnalysis.Survival.window_bound CollatzAnalysis.Survival.linear_window"},
+  {"ids":"N445","related":"exact-convergence","lean":"Multiplier.reached_exact Multiplier.LongLaps.sparse CollatzAnalysis.Survival.convergence_iff_runs CollatzAnalysis.Survival.convergence_iff_exact CollatzAnalysis.Survival.nonconvergence_iff_sparse CollatzAnalysis.Survival.runs_collatz CollatzAnalysis.Survival.inverse_collatz"},
+  {"ids":"N446","related":"exact-window","lean":"Multiplier.LongLaps.known_window CollatzAnalysis.Survival.known_window CollatzAnalysis.Survival.convergence_iff_window CollatzAnalysis.Survival.window_collatz"}
 ]

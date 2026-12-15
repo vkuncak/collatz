@@ -994,6 +994,22 @@ lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 lake env leanchecker -v CollatzAnalysis.LongLeads
 ```
 
+## Detecting convergence from inverse estimates
+
+[CycleSpacing](CollatzAnalysis/CycleSpacing.lean) combines
+the [core count](../lean/Collatz/MovingRow.lean) with
+`CyclePair.price`, `Cofactor.distance` and the kernel prefix
+through $2^{20}$. Any period avoiding one with every value
+at least $2^k$ exceeds $10(2k+5)$. This is enough to prove
+that $5x+1$ consecutive exact estimates on a trajectory
+from $x>0$ force a visit to one in that interval. See
+[the proof](../research_report/exact_inverse.md).
+
+```sh
+lake build CollatzAnalysis.CycleSpacing
+lake env leanchecker -v CollatzAnalysis.CycleSpacing
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

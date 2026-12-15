@@ -15,6 +15,34 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · When a correct estimate detects convergence
+
+[Chapter 36](lean/book/Chapter36.html) joins the
+[height and convergence questions](#where-this-leaves-the-three-questions).
+The [least source](guide/exact_inverse.md) of $T^n(x)$
+by time $n$ is nonincreasing. If it is below $2^k$,
+an exact estimate forces the height below $3^k$,
+at every deadline. Bounds on nontrivial cycles and a
+count of trailing binary ones give [a theorem for every
+block](research_report/exact_inverse.md#paying-for-a-change-of-row).
+On a path from $x>0$, a run of $5x+1$ exact estimates
+contains a visit to one. The [Lean equivalence](lean-mathlib/CollatzAnalysis/CycleSpacing.lean)
+also works with arbitrarily long runs or eventual exactness.
+There is no bound on when such a run starts. Computing
+the inverse is expensive.
+
+**Reassessment.** An error of one suffices to defeat
+exactness but may leave the prediction within the
+original table. Keep those questions apart. Next study
+the **entire error sequence** on a fixed path. On a
+hypothetical escape the least row settles. Does the best
+multiplier eventually come from a fixed row too? If so,
+follow its actual visits and bound the resulting estimate.
+On a cycle, vary the deadline at each fixed height. Compare
+the result with the [linear worst case across different
+starts](guide/bounded_winners.md). No constant refinement
+is in progress.
+
 ## 15 December 2026 · Different deadlines at one height
 
 [Chapter 35](lean/book/Chapter35.html) addresses the

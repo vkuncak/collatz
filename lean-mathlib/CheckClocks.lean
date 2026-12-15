@@ -253,6 +253,7 @@ import CollatzAnalysis.PredictableFlips
 import CollatzAnalysis.VisitorSize
 import CollatzAnalysis.VisitorSeries
 import CollatzAnalysis.LongLeads
+import CollatzAnalysis.CycleSpacing
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2371,3 +2372,18 @@ import CollatzAnalysis.LongLeads
 #print axioms CollatzAnalysis.Survival.uniform_leads
 #print axioms CollatzAnalysis.Survival.large_leads
 #print axioms CollatzAnalysis.Survival.rhin_leads
+#print axioms CollatzAnalysis.Survival.lap_price
+#print axioms CollatzAnalysis.Survival.lap_scale
+#print axioms CollatzAnalysis.Survival.long_laps
+#print axioms CollatzAnalysis.Survival.block_before_one
+#print axioms CollatzAnalysis.Survival.convergence_iff_runs
+#print axioms CollatzAnalysis.Survival.convergence_iff_exact
+#print axioms CollatzAnalysis.Survival.convergence_iff_flat
+#print axioms CollatzAnalysis.Survival.nonconvergence_iff_sparse
+#print axioms CollatzAnalysis.Survival.inverse_collatz
+#print axioms CollatzAnalysis.Survival.runs_collatz
+#print axioms CollatzAnalysis.Survival.window_bound
+#print axioms CollatzAnalysis.Survival.linear_window
+#print axioms CollatzAnalysis.Survival.known_window
+#print axioms CollatzAnalysis.Survival.convergence_iff_window
+#print axioms CollatzAnalysis.Survival.window_collatz

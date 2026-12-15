@@ -8,6 +8,22 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## Optional unsigned arithmetic
+
+[Chapter 1A](book/Chapter01A.html) has a separate namespace
+`Collatz.Wrap` and a distinct map. Check the unsigned 32-bit
+loop, the zero basins, an infinite family of cycles and the
+64-bit restrictions with
+
+```sh
+lake build Collatz.WrapFamily Collatz.WrapZero Collatz.WrapNative Collatz.WrapBudget Collatz.WrapCut
+lake env lean CheckWrap.lean
+```
+
+[Dependencies](wrap_verification.txt) separate the native
+`Wrap.checked32` from the exact-orbit check `DropScan.checked32`.
+The C++ period scan has a [separate scope](../research_report/machine_words.md).
+
 ## Height and time on three clocks
 
 [FallClock](Collatz/FallClock.lean) implements a shortcut through a

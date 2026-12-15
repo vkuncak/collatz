@@ -22,7 +22,9 @@ Start with a positive integer and follow the arrows. All arithmetic
 notation, the two clocks and the meaning of convergence are introduced
 in Chapter 1. The [fixed-time maximum](../Collatz/FixedTime.lean) appears
 there too, with a [comparison to maximum excursion](../../research_directions/word-growth-2026-12-13/LITERATURE.md).
-The first four chapters form a short course. The remaining
+Chapters 1–4 form a short course. [Chapter 1A](Chapter01A.html)
+is an optional detour. Only that chapter replaces exact arithmetic
+with unsigned words and wraparound. The remaining
 chapters are a guided tour of the research, with links to the actual
 definitions and theorems. The conjecture is open.
 
@@ -78,6 +80,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
 | [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean), [FixedTime](../Collatz/FixedTime.lean) |
+| [1A](Chapter01A.html) | What if the machine overflows? | [Wrapped](../Collatz/Wrapped.lean), [WrapZero](../Collatz/WrapZero.lean), [WrapCut](../Collatz/WrapCut.lean) |
 | [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean), [RationalDigits](../Collatz/RationalDigits.lean) |
 | [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean), [Realize](../Collatz/Realize.lean), [WordGrowth](../Collatz/WordGrowth.lean), [OneFall](../Collatz/OneFall.lean) |
 | [4](Chapter04.html) | Can we certify a maximum over $2^{63}$ starts? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean), [BinaryRoot](../Collatz/BinaryRoot.lean), [SixtyFour](../Collatz/SixtyFour.lean) |
@@ -800,6 +803,10 @@ network access.
    `<details class="proof" markdown="1">` block with `<summary>Solution</summary>`.
    Add the number to `expected_exercises` in the corresponding
    [chapter manifest](chapter01.json). Include a new module exactly once.
+   Optional detours use a letter after the number, as in
+   [chapter01A.json](chapter01A.json) with number `"1A"`.
+   Add them in reading order in the statement register too.
+   This preserves existing chapter numbers and URLs.
 5. Build changed Lean modules, regenerate the book, run both checks, and
    commit the comments, manifests, pages and summary together.
 

@@ -15,6 +15,21 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Separate detour on unsigned words
+
+[Chapter 1A](lean/book/Chapter01A.html) and the
+[report](research_report/machine_words.md) concern wraparound
+**before** division. The 32-bit check proves termination at
+0 or 1. A complete answer at 64 bits is still missing.
+[Reproduction](research_directions/inverse-error-2026-12-15/README.md#27-unsigned-arithmetic)
+separates the search by period from the Lean statements.
+Do not transfer a machine trajectory to exact arithmetic without
+a proof. In the other direction a bounded height avoids overflow.
+For a possible link to the main project, a run with one fixed
+digit absent can be projected onto a smaller machine graph.
+Test quantitative restrictions on that digit. This does not
+change the priorities for ordinary maps below.
+
 ## 15 December 2026 · Finding the survivors
 
 Read [Chapter 51](lean/book/Chapter51.html), the

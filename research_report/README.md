@@ -29,6 +29,15 @@ count with an explicit correction at arbitrary later times.
 It also explains which asymptotic estimates give savings
 for checking a proposed deadline.
 
+## A separate question about overflow
+
+In the [unsigned loop](machine_words.md) a remainder replaces
+the full numerator before division. We prove termination for
+32-bit words, construct seven-step cycles for infinitely many
+widths, count both zero basins at 32 and 64 bits and search
+for short cycles at 64 bits. This finite recurrence has its
+own [chapter](../lean/book/Chapter01A.html).
+
 ## What a single date tells us about a large interval
 
 [The kernel proof of the 64-bit peak](peak_interval.md) uses

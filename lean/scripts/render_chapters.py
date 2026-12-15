@@ -29,7 +29,7 @@ ARCHIVE = ROOT / ".lake" / "Collatz-in-Lean.zip"
 
 def write_lemma_index(progress: dict, references: reader.ReferenceIndex, output: Path) -> None:
     esc = html.escape
-    chapters = {f"Chapter{row['chapter']:02d}.html": f"{row['chapter']}. {row['title']}"
+    chapters = {f"Chapter{reader.chapter_tag(row['chapter'])}.html": f"{row['chapter']}. {row['title']}"
                 for row in progress["chapters"] if row["status"] != "pending"}
     # Keep the old file name and all theorem anchors stable for external links.
     # The same data supply the hover help and the searchable statements.
@@ -159,8 +159,8 @@ def contents(chapters: list[dict]) -> str:
         n = manifest["chapter"]
         if n in parts:
             rows.append(f'<h2>{parts[n]}</h2>')
-        rows.append(f'<a class="chapter" href="Chapter{n:02d}.html">'
-                    f'<span>{n:02d}</span><div><strong>{html.escape(manifest["title"])}</strong>'
+        rows.append(f'<a class="chapter" href="Chapter{reader.chapter_tag(n)}.html">'
+                    f'<span>{reader.chapter_tag(n)}</span><div><strong>{html.escape(manifest["title"])}</strong>'
                     f'<p>{html.escape(manifest["subtitle"])}</p></div><span aria-hidden="true">→</span></a>')
     template = (Path(__file__).parent / "contents.html").read_text(encoding="utf-8")
     quick_links = [("results.html", "Results"), ("lemma-index.html", "Search Lean"),
@@ -173,15 +173,16 @@ def contents(chapters: list[dict]) -> str:
 
 
 def render(dest: Path) -> None:
-    paths = sorted(BOOK.glob("chapter[0-9][0-9].json"))
+    paths = reader.chapter_manifests(BOOK)
     loaded = [reader.load_manifest(path, ROOT) for path in paths]
     chapters = [manifest for manifest, _ in loaded]
-    for i, (path, manifest) in enumerate(zip(paths, chapters), 1):
-        if path.name != f"chapter{i:02d}.json" or manifest["chapter"] != i:
-            raise reader.RenderError(f"Expected consecutive chapter {i} at {path}")
+    for path, manifest in zip(paths, chapters):
+        if path.name != f"chapter{reader.chapter_tag(manifest['chapter'])}.json":
+            raise reader.RenderError(f"Chapter number does not match {path}")
     modules = [module for _, group in loaded for module in group]
     expected = Counter(p.relative_to(ROOT).as_posix() for p in (ROOT / "Collatz").rglob("*.lean"))
-    expected["PrefixScan.lean"] = 1  # Standalone precompiled library in lakefile.toml.
+    # Standalone precompiled libraries in lakefile.toml.
+    expected.update(["PrefixScan.lean", "WrapScan.lean"])
     actual = Counter(m.path for m in modules)
     if not chapters or expected != actual:
         raise reader.RenderError(f"Module coverage mismatch. Missing {expected-actual}, excess {actual-expected}")

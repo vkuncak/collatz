@@ -131,8 +131,8 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
         raise reader.RenderError("The results index must cover every chapter")
     options = "".join(f'<option value="{c}">{c}. {escape(labels[c])}</option>' for c in labels)
     blocks = "".join(
-        f'<section data-chapter="{c}" id="chapter-{c}"><h2><a href="Chapter{c:02d}.html">'
-        f'{c:02d} &nbsp; {escape(labels[c])}</a></h2>{"".join(sections[c])}</section>' for c in labels)
+        f'<section data-chapter="{c}" id="chapter-{c}"><h2><a href="Chapter{reader.chapter_tag(c)}.html">'
+        f'{reader.chapter_tag(c)} &nbsp; {escape(labels[c])}</a></h2>{"".join(sections[c])}</section>' for c in labels)
     picks = [link for c in labels for link in tour[c]]
     if not picks:
         raise reader.RenderError("The results index needs a starting selection")

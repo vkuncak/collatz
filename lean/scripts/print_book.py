@@ -113,7 +113,7 @@ class Edition:
 
     def read_chapter(self, path):
         root = page(path.name)
-        num = int(path.stem[-2:])
+        num = path.stem.removeprefix("Chapter").lstrip("0")
         key = f"ch-{num}"
         self.destinations[path.name] = key
         title = one(root, "//h1[@class='book-title']")
@@ -146,7 +146,7 @@ class Edition:
             pieces.append("</div>")
             self.sections += 1
         pieces.append("</div>")
-        self.chapters.append((key, str(num).zfill(2), title, "".join(pieces)))
+        self.chapters.append((key, reader.chapter_tag(num), title, "".join(pieces)))
 
     def questions(self):
         self.bookmarks.append((1, "Results by question", "questions"))
@@ -251,8 +251,8 @@ class Edition:
     def document(self):
         self.bookmarks = [(1, self.book_title, "cover"), (1, "Contents", "contents"),
                           (1, "Reading paths", "paths")]
-        for path in sorted(BOOK.glob("Chapter??.html")):
-            self.read_chapter(path)
+        for manifest in reader.chapter_manifests(BOOK):
+            self.read_chapter(BOOK / reader.chapter_page(manifest))
         sources = page("sources.html")
         references = self.literature(sources)
         results = self.questions()

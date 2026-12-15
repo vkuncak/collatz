@@ -1,5 +1,9 @@
 # Collatz research guide
 
+An optional [machine arithmetic detour](machine_words.md)
+asks what changes when a numerator **wraps before division**.
+The exact interval and height results below use the full numerator.
+
 ## Which comparison do we need?
 
 * **An absolute interval and its all-time peak.** The

@@ -150,7 +150,7 @@ def main():
     parser.add_argument("--core", action="store_true",
                         help="Read only the fast project's .ilean files and preserve unchanged Mathlib rows")
     args = parser.parse_args()
-    paths = sorted((ROOT / "book").glob("chapter??.json"))
+    paths = reader.chapter_manifests(ROOT / "book")
     modules = [m for p in paths for m in reader.load_manifest(p, ROOT)[1]] + list(analysis_modules())
     names = targets(modules)
     prior = json.loads(INDEX.read_text()) if args.core else {}

@@ -548,5 +548,12 @@
   {"ids":"N543","related":"window-output","lean":"DropScan.state_from_four DropScan.split_output DropScan.one_output DropScan.cut_middle DropScan.suffix_window DropScan.room_for_window"},
   {"ids":"N544","related":"outer-space","lean":"DropScan.outer_quota DropScan.outer_middle DropScan.smaller_lists"},
   {"ids":"N545","related":"output-cover","lean":"DropScan.paid_cover DropScan.half_value DropScan.inside_half DropScan.between_counts DropScan.two_deadlines DropScan.remaining_bound"},
-  {"ids":"N546","related":"stream-search"}
+  {"ids":"N546","related":"stream-search"},
+  {"ids":"N547","related":"wrap-step","lean":"Wrap.numerator Wrap.lower Wrap.step64_eq Wrap.step32_eq Wrap.loop9"},
+  {"ids":"N548","related":"wrap-family","lean":"Wrap.six_odd Wrap.widths Wrap.family"},
+  {"ids":"N549","related":"wrap-zeros","lean":"Wrap.exact_basin Wrap.zeros32 Wrap.zeros64 Wrap.count64"},
+  {"ids":"N550","related":"wrap-termination","lean":"Wrap.late32 Wrap.scan_sound Wrap.descent32 Wrap.checked32 Wrap.terminates32 Wrap.deadline32"},
+  {"ids":"N551","related":"wrap-wide","lean":"Wrap.same64 Wrap.reaches64 Wrap.lower_limit Wrap.profitable Wrap.cycle_count"},
+  {"ids":"N552","related":"wrap-words","lean":"Wrap.affine Wrap.reconstruct Wrap.rotate Wrap.lift_at_cut"},
+  {"ids":"N553","related":"wrap-search","partial":"Wrap.cycle_count Wrap.rotate Wrap.lift_at_cut","open":"Can a longer cycle occur?"}
 ]

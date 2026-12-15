@@ -590,6 +590,64 @@
       "year": 2026,
       "venue": "Zenodo preprint, version 2.0, 14 December",
       "doi": "10.5281/zenodo.25202943"
+    },
+    {
+      "id": "kannan2016modulo",
+      "authors": "T. Kannan and C. Ganesa Moorthy",
+      "year": 2016,
+      "title": "Collatz Conjecture for Modulo an Integer",
+      "venue": "International Journal of Mathematics and its Applications 4(3-A), 41–61",
+      "url": "https://ijmaa.in/index.php/ijmaa/article/download/971/954",
+      "label": "PDF",
+      "publisher": "https://ijmaa.in/index.php/ijmaa/article/view/971"
+    },
+    {
+      "id": "bannis2019bits",
+      "authors": "Adeola Bannis",
+      "year": 2019,
+      "title": "Cycles in bit-limited verson of Collatz map",
+      "venue": "Mathematics Stack Exchange, question 3203317",
+      "url": "https://math.stackexchange.com/q/3203317",
+      "label": "Question",
+      "kind": "Discussion"
+    },
+    {
+      "id": "pirson2019bits",
+      "authors": "Olivier Pirson",
+      "year": 2019,
+      "title": "Answer to “Cycles in bit-limited verson of Collatz map”",
+      "venue": "Mathematics Stack Exchange, answer 3204307",
+      "url": "https://math.stackexchange.com/a/3204307",
+      "label": "Answer",
+      "kind": "Discussion"
+    },
+    {
+      "id": "pirson2016program",
+      "authors": "Olivier Pirson",
+      "year": 2016,
+      "title": "severalgos / 3np1 mod problem C++",
+      "venue": "Software and example outputs, documentation generated 21 June 2020",
+      "url": "https://www.opimedia.be/DS/online-documentations/severalgos/3np1-mod-problem-cpp/html/",
+      "label": "Documentation",
+      "kind": "Software"
+    },
+    {
+      "id": "sigrist2019cycles",
+      "authors": "Rémy Sigrist",
+      "year": 2019,
+      "title": "Number of cycles (mod n) under Collatz map",
+      "venue": "The On-Line Encyclopedia of Integer Sequences, A323424",
+      "url": "https://oeis.org/A323424",
+      "label": "OEIS",
+      "kind": "Sequence"
+    },
+    {
+      "id": "karras2026graphs",
+      "authors": "Achilleas Karras and Benne de Weger",
+      "year": 2026,
+      "title": "Determinants of modular Collatz graphs and variants",
+      "venue": "Preprint",
+      "url": "https://arxiv.org/abs/2601.15463"
     }
   ]
 }

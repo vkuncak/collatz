@@ -1,0 +1,50 @@
+{
+  "chapter": "1A",
+  "title": "What if the machine overflows?",
+  "subtitle": "Optional detour into unsigned arithmetic. Every 32-bit input exits. Other widths can create new cycles. What is known for 64 bits?",
+  "modules": [
+    {
+      "path": "Collatz/Wrapped.lean",
+      "title": "Why a finite loop might never exit"
+    },
+    {
+      "path": "Collatz/WrapFamily.lean",
+      "title": "A seven-step cycle for infinitely many widths"
+    },
+    {
+      "path": "Collatz/WrapZero.lean",
+      "title": "Finding every input that exits at zero"
+    },
+    {
+      "path": "WrapScan.lean",
+      "title": "The compiled unsigned loop"
+    },
+    {
+      "path": "Collatz/WrapDrop.lean",
+      "title": "Proving the search sufficient"
+    },
+    {
+      "path": "Collatz/WrapNative.lean",
+      "title": "Every unsigned 32-bit input exits"
+    },
+    {
+      "path": "Collatz/WrapWide.lean",
+      "title": "The 64-bit inputs covered by a height bound"
+    },
+    {
+      "path": "Collatz/WrapWord.lean",
+      "title": "One candidate for a proposed sequence of parities"
+    },
+    {
+      "path": "Collatz/WrapBudget.lean",
+      "title": "Counting the odd steps that actually grow"
+    },
+    {
+      "path": "Collatz/WrapCut.lean",
+      "title": "Searching by period in two pieces"
+    }
+  ],
+  "expected_exercises": [
+    "1A.1"
+  ]
+}

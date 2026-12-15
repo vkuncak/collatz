@@ -1,0 +1,72 @@
+'Collatz.Wrap.lower' does not depend on any axioms
+'Collatz.Wrap.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.step64_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.safe' depends on axioms: [propext]
+'Collatz.Wrap.loop9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.one_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.six_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.parent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.basin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.exact_basin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.zeros32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.zeros64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.count64' does not depend on any axioms
+'Collatz.Wrap.step32_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.drops_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.scan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.descent32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.terminates32_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.no_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.late32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.checked32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Wrap.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.terminates32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Wrap.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.deadline32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Wrap.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.letters' depends on axioms: [propext]
+'Collatz.Wrap.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.same64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.reaches64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.lower_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.up_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.local_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.expense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.profitable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.cycle_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Wrap.parities_add' depends on axioms: [propext]
+'Collatz.Wrap.odds_add' depends on axioms: [propext]
+'Collatz.Wrap.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.extra_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Wrap.lift_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]

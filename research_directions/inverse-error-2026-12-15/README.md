@@ -808,3 +808,46 @@ at 64 bits. Measure the outputting version against
 the bitmap, including the cost of actually finding
 lower iterates. Keep direct descent and merging with
 a smaller start separate. No constant refinement is active.
+
+## 27. Unsigned arithmetic
+
+[Chapter 1A](../../lean/book/Chapter01A.html) ·
+[Report](../../research_report/machine_words.md) ·
+[Guide](../../guide/machine_words.md)
+
+We study a different loop in which the odd numerator is
+reduced modulo $2^w$ before division. It has a complete
+32-bit termination check, a seven-step cycle in infinitely
+many widths and two exact zero basins. The 64-bit period
+search is an experiment with proved filters. It gives no
+all-input answer for that width.
+
+From this directory, on a 64-bit Linux host with GCC and OpenMP,
+run the following. Keep assertions on. The log is independent of
+thread scheduling when no witness occurs. Use one worker for
+a lower peak memory footprint.
+
+```sh
+g++ -O2 -std=c++17 -Wall -Wextra -fopenmp -fsanitize=undefined -fno-sanitize-recover=all cyclic.cpp -o /tmp/test-cyclic
+python3 check_cyclic.py /tmp/test-cyclic
+g++ -O3 -march=native -std=c++17 -Wall -Wextra -fopenmp cyclic.cpp -o /tmp/cyclic
+OMP_NUM_THREADS=3 /tmp/cyclic 64 2 64 > /tmp/cyclic.log
+cmp /tmp/cyclic.log checked64.txt
+cd ../../lean
+lake build Collatz.WrapFamily Collatz.WrapZero Collatz.WrapNative Collatz.WrapBudget Collatz.WrapCut
+lake env lean CheckWrap.lean > /tmp/word-check.txt
+cmp /tmp/word-check.txt wrap_verification.txt
+```
+
+The small regression checked 18 functional graphs and 382
+replay counts. The full search took approximately 132 seconds
+here with three workers. Period one fails the proved odd-count
+condition. For periods 2 through 64 there were no hits.
+The 45 Lean dependency queries distinguish the two native checks.
+The existing checks on exact orbits do not import this detour.
+
+The fresh idea is to view the lower-half machine as the graph
+left after forbidding one bit of an exact trajectory. This
+suggests a test of the frequency of that bit on **ordinary**
+paths. The literature comparison is in the
+[report](../../research_report/machine_words.md#literature-and-the-choice-of-representatives).

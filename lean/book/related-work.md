@@ -43,6 +43,48 @@ happens when we instead **iterate the inverse coding permutation**
 modulo $2^n$. Their theorem about cycles doubling in length concerns
 that permutation. Its doubling conclusion cannot be applied directly to a cycle of $T$.
 
+## What happens if the numerator overflows? {#machine}
+
+[Chapter 1A](Chapter01A.html) studies unsigned $w$-bit
+arithmetic (`Wrap.step`). Its first division puts the state
+below $L=2^{w-1}$, where the rule is $x\mapsto T(x)\bmod L$
+using the least **nonnegative** remainder.
+
+* [Bannis](cite:bannis2019bits) asked this question in 2019
+  with the odd operation and its halving written separately.
+  She reported cycles at 9 and 11 bits. The odd result is even
+  after reduction, so combining the steps preserves these
+  nontrivial cycles. [Sigrist's A323424](cite:sigrist2019cycles)
+  also counts cycles for the separate-step convention across
+  general moduli, including the cycles at 0 and 1 when present.
+* [Pirson](cite:pirson2019bits) gives the odd starts reaching
+  zero for 8, 16, 24 and 32 bits. The
+  [program documentation](cite:pirson2016program) and our
+  32-bit list agree. The [source](https://bitbucket.org/OPiMedia/severalgos/src/709487efa915622d52b8f3d88556887de968cbfb/3np1_mod_problem/Cpp/lib_3np1_mod/lib_3np1_mod.cpp)
+  includes a 64-bit routine. A first return to its starting
+  odd number can leave the search before a repeat is detected.
+  The Lean proof checks a **strict** drop (`Wrap.descent32`).
+* [Kannan and Ganesa Moorthy](cite:kannan2016modulo) use
+  $1,\ldots,m$ and study short parity patterns giving returns
+  (Theorems 2.15 and 3.9). For $m=L$ their transitions agree
+  with ours up to the first zero remainder, which they represent
+  by $m$. This distinction matters for exits.
+* [Laarhoven and de Weger, Theorem 2.1](cite:laarhovendew2013)
+  identify the graph on residues modulo $2^w$ with a binary
+  de Bruijn graph. [Karras and de Weger, Definition 2](cite:karras2026graphs)
+  use the same convention for general moduli. A transition
+  is allowed if **some** representative takes it. At a power
+  of two the two successors differ by $L$. Keeping just the
+  lower-half vertices selects the unsigned loop after its first
+  step. This also connects the problem to the graph criteria
+  of [Monks et al., §6](cite:Monks2012).
+
+The [results for unsigned words](results.html#chapter-1A)
+separate a complete 32-bit test, an infinite family of widths
+with cycles and a search by **period** at 64 bits. We did not
+find a published classification of all 64-bit starts for
+this rule.
+
 ## Which maximum are we trying to improve? {#growth}
 
 [Oliveira e Silva](cite:oliveira1999) studies record holders.

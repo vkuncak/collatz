@@ -1366,3 +1366,16 @@ lake build CollatzAnalysis.ScoreEscape
 lake env lean CheckHighPaths.lean | diff -u high_paths_verification.txt -
 lake env leanchecker -v CollatzAnalysis.ScoreMass CollatzAnalysis.ScoreBand CollatzAnalysis.ScorePack CollatzAnalysis.ScorePotential CollatzAnalysis.ScorePay CollatzAnalysis.ScoreTail CollatzAnalysis.ScoreCharge CollatzAnalysis.ScoreLog CollatzAnalysis.ScoreRecords CollatzAnalysis.ScoreEscape
 ```
+
+## A cost per overflow
+
+[WideSign](CollatzAnalysis/WideSign.lean) applies the exact
+segment bound from [ScoreRecords](CollatzAnalysis/ScoreRecords.lean)
+at every word width of at least 63. [Six checks](wide_sign_verification.txt)
+use the native height result from `DropScan.checked32`.
+
+```sh
+lake build CollatzAnalysis.WideSign
+lake env lean CheckWideSign.lean | diff -u wide_sign_verification.txt -
+lake env leanchecker -v CollatzAnalysis.WideSign
+```

@@ -15,6 +15,17 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · One loss per overflow
+
+[The count theorem](research_report/overflow_count.md)
+uses the previous error bound for widths at least 63.
+The [exact application](guide/bit_readings.md#combining-the-columns)
+is a gap-free bitwise OR above position 61. Next try
+to remove the high floor completely for simple paths
+before their first visit to 1. See [checkpoint 32](research_directions/inverse-error-2026-12-15/README.md#32-each-overflow).
+This asks a different question from improving a floor.
+Keep the numerical tuning paused.
+
 ## 15 December 2026 · A whole path between wraps
 
 [Chapter 54](lean/book/Chapter54.html) and the

@@ -54,6 +54,18 @@
     {
       "path": "Collatz/WrapDigit.lean",
       "title": "A restriction on bit 31 in any 64-bit loop"
+    },
+    {
+      "path": "Collatz/OverflowArc.lean",
+      "title": "Why each exact piece is simple"
+    },
+    {
+      "path": "Collatz/OverflowPiece.lean",
+      "title": "The last step of a piece"
+    },
+    {
+      "path": "Collatz/OverflowJoin.lean",
+      "title": "A bound for every overflow on a lap"
     }
   ],
   "expected_exercises": [

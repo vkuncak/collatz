@@ -672,6 +672,22 @@
       "title": "Bit-Position Dynamics and a Lower Bound for Collatz Cycle Length",
       "venue": "OSF preprint, version 1",
       "doi": "10.31219/osf.io/94ncm_v1"
+    },
+    {
+      "id": "yamamoto2026bounded",
+      "authors": "Takeo Yamamoto",
+      "year": 2026,
+      "title": "Bounded Smooth Collatz Machine: Formal Verification of Global Boundedness and Robust Control on 64-Bit Finite-State Automata",
+      "venue": "Zenodo preprint",
+      "doi": "10.5281/zenodo.20394402"
+    },
+    {
+      "id": "oishi2026ant",
+      "authors": "T. Oishi",
+      "year": 2026,
+      "title": "AntCollatz: Bounded Collatz Computation with a Single Langton Ant",
+      "venue": "Zenodo preprint",
+      "doi": "10.5281/zenodo.24939237"
     }
   ]
 }

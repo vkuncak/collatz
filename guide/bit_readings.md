@@ -48,3 +48,19 @@ independent of word width? A uniform bound on the error
 in the parity multiplier along **arbitrary simple exact paths**
 could be applied between successive wraps, even on a very
 large machine.
+
+## Combining the columns
+
+For every $b\ge62$, the [per-wrap bound](machine_words.md#counting-every-overflow)
+gives the same test for bit $b$ as for bit 63 above.
+There is a consequence for the running maximum. Take the
+bitwise OR of all **exact** values through time $n\ge x$
+from a positive start $x$. It has no gaps from bit 62
+up to the leading bit of the largest value.
+
+A higher column than the leading one of $x$ will be set
+on the first crossing of its place value, if this happens.
+For a lower column, if $x>2^{b+1}$ use $k=x-2^{b+1}$
+in the deadline. This gives a visit by step $x$.
+The [formal proof](../lean/Collatz/OverflowBits.lean)
+also handles equality and the bit already set at time zero.

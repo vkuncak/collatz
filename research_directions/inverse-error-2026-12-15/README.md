@@ -998,3 +998,38 @@ Then return to the fixed-bit result. The choice of
 four upper bits and three example floors took less than
 20 minutes of the two-hour budget. Pause further numerical
 refinement to pursue these consequences.
+
+## 32. Each overflow
+
+[Report](../../research_report/overflow_count.md) ·
+[Guide](../../guide/machine_words.md#counting-every-overflow)
+
+At widths $w\ge63$ a lap with $q>0$ overflows has
+multiplier above $(11/10)^q$. The exact pieces are
+automatically simple before the crossing. This gives
+a bitwise OR result from column 62 upward on exact orbits.
+
+```sh
+cd lean
+lake build Collatz.OverflowBits
+lake env lean CheckOverflow.lean | diff -u overflow_verification.txt -
+cd ../lean-mathlib
+lake build CollatzAnalysis.WideSign
+lake env lean CheckWideSign.lean | diff -u wide_sign_verification.txt -
+lake env leanchecker -v CollatzAnalysis.WideSign
+```
+
+There are 28 core queries and six Mathlib queries.
+The only native input is the earlier exact height result.
+The Mathlib module replayed.
+
+**Assessment.** To reach all word widths, ask whether
+the correction stays below 3 on **any** simple segment
+before 1. Split at the first entrance to the checked
+interval. Noninitial odd inputs are units modulo 3.
+This reduces the exceptional reciprocal sum. Inside
+the interval, combine the 447-step first drop with its
+power gap, leaving a small finite table. This would also
+give a bound for the residue on a whole terminating path.
+The size thresholds in the previous checkpoint are
+unchanged.

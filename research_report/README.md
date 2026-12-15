@@ -58,6 +58,9 @@ own [chapter](../lean/book/Chapter01A.html).
 [An all-period sign test](wrap_multiplier.md) separates
 cycles with a wrap from exact cycles by the ratio
 $3^h/2^t$, using two rotations of a reciprocal sum.
+[A loss for every overflow](overflow_count.md) follows from
+the score proof. It gives a statement about the bitwise OR
+of exact trajectories.
 
 ## What a single date tells us about a large interval
 

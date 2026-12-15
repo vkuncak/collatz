@@ -1433,3 +1433,18 @@ and [the escape corollaries](../lean-mathlib/CollatzAnalysis/ScoreEscape.lean).
 lake build Collatz.ScoreSource
 lake env lean CheckScore.lean | diff -u score_verification.txt -
 ```
+
+## A cost per overflow
+
+[OverflowArc](Collatz/OverflowArc.lean) reduces the proof to
+one exact path. [OverflowPiece](Collatz/OverflowPiece.lean)
+includes the wrap. [OverflowJoin](Collatz/OverflowJoin.lean)
+multiplies the inequalities. [OverflowSign](Collatz/OverflowSign.lean)
+and [OverflowBits](Collatz/OverflowBits.lean) apply the result
+to the exact orbit. Of [28 core queries](overflow_verification.txt)
+only `Overflow.calibrated` uses the compiled exact height check.
+
+```sh
+lake build Collatz.OverflowBits
+lake env lean CheckOverflow.lean | diff -u overflow_verification.txt -
+```

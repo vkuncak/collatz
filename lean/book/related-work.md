@@ -85,6 +85,17 @@ with cycles and a search by **period** at 64 bits. We did not
 find a published classification of all 64-bit starts for
 this rule.
 
+Two other finite implementations address different questions.
+[Yamamoto, §2.2](cite:yamamoto2026bounded) studies a 64-bit
+control system. On inputs congruent to 3 modulo 4 its core
+takes the bitwise complement. Range preservation for that
+rule does not settle termination for the unsigned loop here.
+[Oishi, §6](cite:oishi2026ant) realizes the shortcut on a
+17-bit circuit for 200 rounds on inputs through 1023.
+Each final carry is checked to be zero. Keeping that
+carry as an extra observable is useful when testing an
+implementation against exact arithmetic.
+
 ### From a machine back to an exact orbit
 
 If we remove every vertex with bit $b$ set from the exact
@@ -123,6 +134,13 @@ the sign test also gives [a deadline](results.html#r-digit-63)
 for **exact** starts above the 63rd place value, including
 the endpoint $2^{63}$. This application uses no unproved
 bound on the length of a cycle.
+
+The [estimate per overflow](results.html#r-overflow-count)
+uses the [score estimate](results.html#r-score-arc) once
+between consecutive wraps. It implies a
+[bitwise OR constraint](results.html#r-wide-solid) on
+exact trajectories. No classification of the possible
+machine periods enters either result.
 
 [Kiemes, §§3 and 7](cite:kiemes2025) follows the moving
 leading and trailing positions on an odd-step encoding.
@@ -269,7 +287,12 @@ on terminating trajectories also follows by summing the
 inverse potential in a [binary count](statements.html#note-N102)
 on the shortcut clock. Combined with the reported delay record,
 it gives [a residue below four thirds](statements.html#note-N101).
-This threshold also occurs in his Theorem 4.3. The stronger
+This threshold also occurs in his Theorem 4.3.
+His Theorem 6.5 and Table 1 give separate estimates on
+distinct odd Syracuse inputs above six floors from
+$2^{60}$ through $2^{71}$. In particular his table
+gives a factor at most $1.05693302$ above $2^{64}$.
+We do not use the numerical table in the Lean proof. The stronger
 claim that the largest residue occurs at 993 remains open here.
 
 [Chapter 54](Chapter54.html) uses the same idea of paying

@@ -75,3 +75,24 @@ This test holds at every period. It classifies a
 **given** cycle. Existence at 64 bits remains open here.
 [The Lean proof](../lean-mathlib/CollatzAnalysis/WrapSeparation.lean)
 uses Mathlib and the earlier exact height check.
+
+## Counting every overflow
+
+Start in the lower half of a word with $w\ge63$ bits
+and end just after an overflow. Count $q$ overflows and
+$h$ odd inputs in $t$ steps. Multiply the starting value
+by $3^h/2^t$. The endpoint is less than $(10/11)^q$
+times this prediction. Consequently a lap with an overflow
+has $3^h/2^t>(11/10)^q$. Read the lap starting just
+after one of the overflows.
+
+Why can we charge every wrap? The exact trajectory leading
+to the next one cannot repeat. If it ever dropped to
+$2^{32}$ or below, our verified height bound would
+prevent it reaching the machine boundary. This is exactly
+where the [error bound on a simple path](score_paths.md)
+applies. It gives a factor below $30/11$. The last step
+has factor below $1/3$ relative to the odd multiplier.
+Their product is below $10/11$. See the
+[proof](../research_report/overflow_count.md) and
+[what it says about exact bits](bit_readings.md#combining-the-columns).

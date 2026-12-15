@@ -30,6 +30,14 @@
     {
       "path": "Collatz/DigitExamples.lean",
       "title": "Examples and limits on deadlines"
+    },
+    {
+      "path": "Collatz/OverflowSign.lean",
+      "title": "From the number of overflows to a visit"
+    },
+    {
+      "path": "Collatz/OverflowBits.lean",
+      "title": "Recover the leading position with bitwise OR"
     }
   ],
   "expected_exercises": [

@@ -1138,8 +1138,31 @@ lake env lean CheckTransitions.lean
 
 ## Absolute initial interval
 
+For the largest interval in this project see
+[Chapter 44](book/Chapter44.html). Both maps reach 1 from every
+positive start through $2^{32}$. The latest first drops are
+447 shortcut and 729 ordinary steps. The all-time peak on
+the shortcut clock is $M(32,189)$, and the [inverse problem](Collatz/DropTable.lean)
+for that height reduces to five visits.
+
+```sh
+lake build Collatz.DropNative
+lake env lean CheckDrop32.lean
+```
+
+[DropNative](Collatz/DropNative.lean) contains `DropScan.reaches32`,
+`ordinary32`, `deadline32`, `record32`, `gate32`, `least32` and
+their ordinary-clock counterparts. See the [axiom receipt](drop32_verification.txt).
+One `native_decide` axiom supplies `DropScan.checked32`.
+[DropClock](Collatz/DropClock.lean), [DropBlocks](Collatz/DropBlocks.lean),
+[DropTree](Collatz/DropTree.lean), [DropPeak](Collatz/DropPeak.lean),
+[DropWitness](Collatz/DropWitness.lean), [DropInverse](Collatz/DropInverse.lean),
+[DropTable](Collatz/DropTable.lean) and [DropOrdinary](Collatz/DropOrdinary.lean)
+are independent of it. Use the Lake build above so the small
+[checker library](PrefixScan.lean) is compiled and loaded.
+
 Import [`Collatz.PrefixMerge`](Collatz/PrefixMerge.lean) for the
-current theorems `Collatz.Prefix.reaches22` and `Collatz.Prefix.ordinary22`
+kernel-only theorems `Collatz.Prefix.reaches22` and `Collatz.Prefix.ordinary22`
 on all positive inputs through $2^{22}$. [The comparison with Barina](../research_directions/certified-prefix-2026-12-12/BARINA.md)
 includes [the replay](prefix_merge_verification.txt) and a separate
 [unequal-time lifting rule](Collatz/PrefixLift.lean).

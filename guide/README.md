@@ -2,6 +2,11 @@
 
 ## Which comparison do we need?
 
+* **An absolute interval and its all-time peak.** The
+  [same proof](drop_scan.md) gives convergence through
+  $2^{32}$ and the earliest all-time record. Five visits
+  settle the inverse problem for every deadline from 189
+  on. The numerical upper bounds use one native Lean check.
 * **A height at a specified time.** Compare the five-bit
   starts [27 and 31](../lean/book/results.html#r-fixed-time).
   Both reach 242, at times eight and five. Changing the

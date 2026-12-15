@@ -268,5 +268,10 @@
     "id":"outside-cost","chapter":43,"title":"Which rows can rescue a missed height?",
     "report":"","guide":"",
     "intro":"Compare the cost of a short list of forward paths with the error in estimating a starting number. The table includes zero and both clocks count inputs to the shortcut."
+  },
+  {
+    "id":"drop-scan","chapter":44,"title":"How a first drop certifies an all-time record",
+    "report":"","guide":"",
+    "intro":"A row can be finished once it falls below itself. The same check controls every later height, including the ties at a record. The numerical bounds use a compiled check with its own Lean axiom."
   }
 ]

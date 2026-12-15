@@ -66,6 +66,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 41](Chapter41.html) starts at the first possible missed record. One halving between two climbs gives as many consecutive missed records as we ask for.
 [Chapter 42](Chapter42.html) finds a single possible miss and uses it to identify the least period of the all-heights test at every horizon.
 [Chapter 43](Chapter43.html) uses the last exit to cut the list of extra rows and identify record misses after two falls.
+[Chapter 44](Chapter44.html) uses first drops to certify convergence, the record height and every late inverse deadline for that record.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -112,6 +113,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [41](Chapter41.html) | Can the estimate miss record after record? | [OneFallEstimate](../Collatz/OneFallEstimate.lean), [SingleVisit](../Collatz/SingleVisit.lean), [RecordEdge](../Collatz/RecordEdge.lean), [FirstRun](../Collatz/FirstRun.lean), [RunFrequency](../Collatz/RunFrequency.lean), [RunWindow](../Collatz/RunWindow.lean), [RunSearch](../Collatz/RunSearch.lean) |
 | [42](Chapter42.html) | How large a period does one yes or no answer need? | [LastThree](../Collatz/LastThree.lean), [SingleCutoff](../Collatz/SingleCutoff.lean), [EveryPeriod](../Collatz/EveryPeriod.lean) |
 | [43](Chapter43.html) | Which rows can rescue a missed height? | [OutsideCost](../Collatz/OutsideCost.lean), [LastExit](../Collatz/LastExit.lean), [SparseRepair](../Collatz/SparseRepair.lean), [ShortWinner](../Collatz/ShortWinner.lean), [FewRecords](../Collatz/FewRecords.lean) |
+| [44](Chapter44.html) | How a first drop certifies an all-time record | [DropClock](../Collatz/DropClock.lean), [PrefixScan](../PrefixScan.lean), [DropBlocks](../Collatz/DropBlocks.lean), [DropTree](../Collatz/DropTree.lean), [DropPeak](../Collatz/DropPeak.lean), [DropWitness](../Collatz/DropWitness.lean), [DropInverse](../Collatz/DropInverse.lean), [DropTable](../Collatz/DropTable.lean), [DropOrdinary](../Collatz/DropOrdinary.lean), [DropNative](../Collatz/DropNative.lean) |
 
 ### Reading path for cycle bounds
 
@@ -422,6 +424,12 @@ maximum. A first visit with one or two falls always attains the
 best multiplier, including when the estimate misses a record.
 [Guide](../../guide/outside_cost.md) · [Proofs](../../research_report/outside_cost.md)
 
+[Chapter 44](Chapter44.html) turns first drops into a certificate
+for **every** future height. One compiled computation gives
+convergence through $2^{32}$, two extremal times and a five-row
+solution to the inverse problem.
+[Guide](../../guide/drop_scan.md) · [Proofs](../../research_report/drop_scan.md)
+
 ### Returning to competing starts
 
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)
@@ -702,7 +710,8 @@ uses theorem previews on prose links. Here the previews also cover
 definitions, unopened declarations, links in code and the indexes.
 
 The [axiom receipt](../lessons_verification.txt) covers the 19 theorems in
-the three lessons. The module inventory includes all of `lean/Collatz/`.
+the three lessons. The module inventory includes all of `lean/Collatz/` and the
+precompiled checker `lean/PrefixScan.lean`.
 The import-only root, the standalone `Check*.lean` drivers and the historical
 projects under `collatz_ordinal/` remain separate.
 

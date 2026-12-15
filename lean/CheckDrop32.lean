@@ -1,0 +1,31 @@
+import Collatz.DropNative
+
+#print axioms Collatz.DropScan.check_sound
+#print axioms Collatz.DropScan.Deadline.reaches
+#print axioms Collatz.DropScan.Returns.stable
+#print axioms Collatz.DropScan.Certified.all_time
+#print axioms Collatz.DropScan.Certified.record
+#print axioms Collatz.DropScan.last32
+#print axioms Collatz.DropScan.peak32
+#print axioms Collatz.DropScan.necessary32
+#print axioms Collatz.DropScan.checked32
+#print axioms Collatz.DropScan.reaches32
+#print axioms Collatz.DropScan.ordinary32
+#print axioms Collatz.DropScan.deadline32
+#print axioms Collatz.DropScan.closed32
+#print axioms Collatz.DropScan.all_time32
+#print axioms Collatz.DropScan.record32
+#print axioms Collatz.DropScan.Certified.visit
+#print axioms Collatz.DropScan.no_drop
+#print axioms Collatz.DropScan.Certified.inverse
+#print axioms Collatz.DropScan.finite32
+#print axioms Collatz.DropScan.Certified.table
+#print axioms Collatz.DropScan.Certified.gate
+#print axioms Collatz.DropScan.least32
+#print axioms Collatz.DropScan.gate32
+#print axioms Collatz.DropScan.ordinary_last32
+#print axioms Collatz.DropScan.ordinary_witness32
+#print axioms Collatz.DropScan.Certified.glide
+#print axioms Collatz.DropScan.Certified.ordinary_peak
+#print axioms Collatz.DropScan.glide32
+#print axioms Collatz.DropScan.ordinary_peak32

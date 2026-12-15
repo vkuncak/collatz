@@ -498,3 +498,63 @@ input. Look for a way to check this assumption from
 one-fall competitors. A long list of constant refinements
 would be secondary to such a change in the search.
 No constant refinement is active.
+
+## 18. A drop deadline and an all-time record
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/3a8eeffc45d3acb3a9e262f04e3c9c2561019467) ·
+[Chapter 44](../../lean/book/Chapter44.html) ·
+[Guide](../../guide/drop_scan.md) · [Proofs and attribution](../../research_report/drop_scan.md)
+
+After the merge of [#74](https://github.com/vkuncak/collatz/pull/74),
+the [Pages run](https://github.com/vkuncak/collatz/actions/runs/49478582812)
+published the 26-chapter edition. All 34 deployed files matched the
+locally staged copies byte for byte.
+
+Use the shifted growth bound inside a block and the first-arrival
+rule across blocks. One successful search through $2^{32}$ proves
+convergence, sharp first-drop deadlines 447 and 729, and the peak
+on both clocks. This is a factor of 1,024 in interval size relative
+to the kernel-only computation through $2^{22}$.
+On the shortcut clock $H=M(32,189)$ is final for the running
+maximum. Every trajectory from this interval that reaches $H$
+shares a final 189-step path. The five eligible visits before
+a drop also suffice to minimize the source and maximize the
+multiplier for every deadline at least 189, without a size
+restriction on rivals.
+
+From `lean/` with Lean 4.37.0-rc1 run the following.
+
+```sh
+lake build Collatz.DropNative
+lake env lean CheckDrop32.lean | diff -u drop32_verification.txt -
+lake env leanchecker -v PrefixScan Collatz.DropClock Collatz.DropBlocks Collatz.DropTree Collatz.DropPeak Collatz.DropWitness Collatz.DropInverse Collatz.DropTable Collatz.DropOrdinary Collatz.DropNative
+```
+
+Lake precompiles the standalone `PrefixScan` library when it builds
+a client. In a run here the `Collatz.DropNative` module took 3.1 s
+with dependencies present. Times depend on the machine. Only the
+single `native_decide` equality and its consequences in
+[the axiom receipt](../../lean/drop32_verification.txt) require
+trust in compiled evaluation. Replaying proofs with `leanchecker`
+does not remove that assumption.
+
+The independent [discovery scan](drop32.cpp) uses fixed low
+representatives through bit 23, then a single-step tail and
+replay from a potential record holder. It gives
+[these witnesses](drop32.txt). Lean does not read the results.
+From this directory run the following to compare.
+
+```sh
+g++ -O3 -std=c++17 -Wall -Wextra drop32.cpp -o /tmp/collatz-drop32
+/tmp/collatz-drop32 | diff -u drop32.txt -
+```
+
+**Reassessment.** This uses the early height bound as a guard,
+the drop bound to stop the table, and the multiplier estimate
+to exclude starts beyond it. The distinct measures now interact
+in one argument. A much larger cutoff still needs coverage of
+every surviving high-bit lift. Do not spend the next checkpoint
+raising this number by brute force. Study whether a family of
+returns can be proved without giving all its rows the same drop
+time. The two-fall record question in checkpoint 17 remains live.
+No sequence of constant refinements is in progress.

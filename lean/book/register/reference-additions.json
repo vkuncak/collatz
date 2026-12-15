@@ -401,6 +401,26 @@
       "venue": "Definitions and Conjectures 2a–2b, accessed 14 December 2026"
     },
     {
+      "id": "roosendaalGlide",
+      "authors": "Eric Roosendaal",
+      "sort": "Roosendaal",
+      "year": 0,
+      "title": "3x+1 Glide Records",
+      "url": "https://www.ericr.nl/wondrous/glidrecs.html",
+      "kind": "Computational table",
+      "venue": "Entry 22, accessed 15 December 2026"
+    },
+    {
+      "id": "roosendaalPath",
+      "authors": "Eric Roosendaal",
+      "sort": "Roosendaal",
+      "year": 0,
+      "title": "3x+1 Path Records",
+      "url": "https://www.ericr.nl/wondrous/pathrecs.html",
+      "kind": "Computational table",
+      "venue": "Entry 44, accessed 15 December 2026"
+    },
+    {
       "id": "roosendaalDelay",
       "authors": "Eric Roosendaal",
       "sort": "Roosendaal",

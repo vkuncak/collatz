@@ -181,6 +181,7 @@ def render(dest: Path) -> None:
             raise reader.RenderError(f"Expected consecutive chapter {i} at {path}")
     modules = [module for _, group in loaded for module in group]
     expected = Counter(p.relative_to(ROOT).as_posix() for p in (ROOT / "Collatz").rglob("*.lean"))
+    expected["PrefixScan.lean"] = 1  # Standalone precompiled library in lakefile.toml.
     actual = Counter(m.path for m in modules)
     if not chapters or expected != actual:
         raise reader.RenderError(f"Module coverage mismatch. Missing {expected-actual}, excess {actual-expected}")

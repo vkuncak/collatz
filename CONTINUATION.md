@@ -15,6 +15,29 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · An absolute interval and both extremal clocks
+
+The [drop certificate](research_report/drop_scan.md) in
+[Chapter 44](lean/book/Chapter44.html) proves convergence through
+$2^{32}$ using one native evaluation axiom. The kernel-only
+interval remains $2^{22}$. The 64-bit result is about heights
+through step 73. The $2^{71}$ interval is external.
+
+On the shortcut clock the last first drop takes 447 steps, but
+the peak is $M(32,189)$. Five visits before a drop determine the
+least source and best multiplier of that peak at every deadline
+from 189 onwards. All successful starts through $2^{32}$ share
+the last 189 steps. The [ordinary-clock translation](guide/drop_scan.md)
+gives 729 and 326. See [reproduction and priorities](research_directions/inverse-error-2026-12-15/README.md#18-a-drop-deadline-and-an-all-time-record).
+
+**Reassessment.** The useful change is to certify a row only to
+its first drop, bound skipped peaks by a shifted growth inequality,
+then use the same certificate to solve an unrestricted inverse
+problem. Average descent alone can leave one exception. Seek
+family certificates for the rows that survive a binary sieve
+and separate mere return from strict descent. Keep the unresolved
+two-fall record question below. No constant refinement is active.
+
 ## 15 December 2026 · First visits charge half a row per fall
 
 [Chapter 43](lean/book/Chapter43.html) combines

@@ -249,10 +249,21 @@ and the author's [correction](https://github.com/vigleik0/collatz/commit/414cf39
 A separate equality for pairs of ternary digits in Lemma 3.1 fails at
 [the integer 27](statements.html#note-N14). The induction itself remains valid.
 
-Our [Lean certificate](results.html#r-verify) reaches $2^{22}$
-inclusively. Rechecking one finite Boolean computation quickly
-with `native_decide` helps with execution cost. The number of
-residual cases still matters. The [two-path sieve](results.html#r-merge)
+Our [kernel calculation](results.html#r-verify) reaches $2^{22}$.
+A [second Lean proof](results.html#r-drop32) reaches $2^{32}$
+inclusively with one compiled check. The latter also proves the
+latest first drop and the all-time peak on both clocks. Compare
+[Roosendaal’s glide record 22](cite:roosendaalGlide),
+729 ordinary steps at $2\,788\,008\,987$, and
+[path record 44](cite:roosendaalPath) at $1\,410\,123\,943$.
+[Kontorovich and Lagarias, Table 3](cite:arxiv0910.1944)
+give the same shortcut peak against that smaller start.
+The first arrival allowed by the larger starting interval takes
+189 steps, eight fewer. The [five-way comparison](results.html#r-five-drop-rows)
+gives the least start and best multiplier for this peak at every
+deadline from 189 on.
+
+For convergence alone we have more ways to save work. The [two-path sieve](results.html#r-merge)
 uses meetings with smaller starts even when the two paths take
 different numbers of steps. Bařina’s larger bound is an external
 input wherever a written argument invokes it. Compare

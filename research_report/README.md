@@ -1,5 +1,15 @@
 # Collatz reduction certificates and rational coverage
 
+## How long must we search to bound every future height?
+
+[One drop certificate](drop_scan.md) proves convergence through
+$2^{32}$ and certifies the all-time peak of that interval.
+The latest first drop needs 447 shortcut steps. The highest
+value first occurs at step 189. Five visits settle the least
+start and best multiplier for that height at every later
+deadline, allowing even starts beyond the checked range.
+The universal computation has one native-evaluation axiom.
+
 ## What the inverse test can decide
 
 For $T^s(v)=y$ at some $s\le n$, write $h$ for the

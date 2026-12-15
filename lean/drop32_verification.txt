@@ -1,0 +1,59 @@
+'Collatz.DropScan.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.Deadline.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.Returns.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.Certified.all_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.Certified.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.last32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.peak32' does not depend on any axioms
+'Collatz.DropScan.necessary32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.checked32' depends on axioms: [propext, Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.reaches32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.ordinary32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.deadline32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.closed32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.all_time32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.record32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.Certified.visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.no_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.Certified.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.finite32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.Certified.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.Certified.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.least32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.gate32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.ordinary_last32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.ordinary_witness32' does not depend on any axioms
+'Collatz.DropScan.Certified.glide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.Certified.ordinary_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DropScan.glide32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.DropScan.ordinary_peak32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]

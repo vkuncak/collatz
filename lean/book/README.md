@@ -54,6 +54,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 35](Chapter35.html) asks how many pairs of rows could disagree and how much earlier one would have to arrive.
 [Chapter 36](Chapter36.html) compares the zeroes of the inverse error with convergence, using both height and cycle estimates.
 [Chapter 37](Chapter37.html) tracks the moving target from one start and proves eventual periodicity of the errors.
+[Chapter 38](Chapter38.html) follows each new discovery past its first date and gives the eventual rate of missed heights.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -94,6 +95,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [35](Chapter35.html) | Agreement or many reversals | [CloseLead](../Collatz/CloseLead.lean), [PairedRows](../Collatz/PairedRows.lean), [SlidingEdge](../Collatz/SlidingEdge.lean), [SharedDates](../Collatz/SharedDates.lean) |
 | [36](Chapter36.html) | Can an exact inverse detect convergence? | [RoundingRoom](../Collatz/RoundingRoom.lean), [ExactHeights](../Collatz/ExactHeights.lean), [ExactTail](../Collatz/ExactTail.lean), [ExactBlocks](../Collatz/ExactBlocks.lean), [RowBudget](../Collatz/RowBudget.lean), [MovingRow](../Collatz/MovingRow.lean) |
 | [37](Chapter37.html) | Must the inverse error eventually repeat? | [ReadyRows](../Collatz/ReadyRows.lean), [SteadyEstimate](../Collatz/SteadyEstimate.lean), [FixedTarget](../Collatz/FixedTarget.lean), [DiscoveryErrors](../Collatz/DiscoveryErrors.lean) |
+| [38](Chapter38.html) | A fixed delay or a permanent miss? | [DatedPrediction](../Collatz/DatedPrediction.lean), [MissSchedule](../Collatz/MissSchedule.lean), [ThreeLater](../Collatz/ThreeLater.lean), [MissGrowth](../Collatz/MissGrowth.lean), [TwoTables](../Collatz/TwoTables.lean) |
 
 ### Reading path for cycle bounds
 
@@ -218,6 +220,13 @@ step of $11011$ violates [the two exact patterns](results.html#r-exact-shape).
 For **any** positive start $x$ a run of $5x+1$ correct
 estimates [forces a visit to one inside that run](results.html#r-exact-window).
 The starting date of such a run is unknown in general.
+
+Both paths also reach 4,616. For starts below 28 the
+first date is 45 and the inverse estimate **never**
+detects the peak. For starts below 32 the new maximum
+appears at 42 from 31. [It is predicted at 45](results.html#r-peak-later)
+using 27. The [two tables](results.html#r-two-tables)
+give the count of missing heights at every date.
 
 For another clock [count only odd inputs](results.html#r-odd-strict).
 See the [guide](../../guide/README.md#which-comparison-do-we-need)
@@ -359,6 +368,13 @@ with [eventual periodicity for all starts](results.html#r-periodic-errors).
 [An entire list of discovery errors](results.html#r-discovery-errors)
 settles at each fixed table size.
 [Proof and scope](../../research_report/repeating_error.md)
+
+[Chapter 38](Chapter38.html) allows extra time after the
+first arrival. [One eventual delay per component](results.html#r-delay-law)
+gives [the rate of growth of outstanding misses](results.html#r-miss-rates).
+Read [the same 47 heights in two tables](results.html#r-same-forty-seven)
+for a finite example.
+[Proof and scope](../../research_report/miss_schedule.md)
 
 ### Returning to competing starts
 

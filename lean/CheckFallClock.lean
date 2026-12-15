@@ -189,6 +189,11 @@ import Collatz.ReadyRows
 import Collatz.SteadyEstimate
 import Collatz.FixedTarget
 import Collatz.DiscoveryErrors
+import Collatz.DatedPrediction
+import Collatz.MissSchedule
+import Collatz.ThreeLater
+import Collatz.MissGrowth
+import Collatz.TwoTables
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1977,4 +1982,57 @@ import Collatz.DiscoveryErrors
 #print axioms Collatz.Multiplier.empty_list_iff
 #print axioms Collatz.Multiplier.reading_miss
 #print axioms Collatz.Multiplier.reading_winner
+#print axioms Collatz.Multiplier.prediction_path
+#print axioms Collatz.Multiplier.retirements
+#print axioms Collatz.Multiplier.earliest
+#print axioms Collatz.Multiplier.active_prediction
+#print axioms Collatz.Multiplier.least_nat
+#print axioms Collatz.Multiplier.delay_exists
+#print axioms Collatz.Multiplier.CanDelay.after
+#print axioms Collatz.Multiplier.delay_law
+#print axioms Collatz.Multiplier.no_delay
+#print axioms Collatz.Multiplier.delay_first
+#print axioms Collatz.Multiplier.late_prediction
+#print axioms Collatz.Multiplier.mem_waiting
+#print axioms Collatz.Multiplier.mem_unseen
+#print axioms Collatz.Multiplier.unseen_nodup
+#print axioms Collatz.Multiplier.waiting_map
+#print axioms Collatz.Multiplier.waiting_range
+#print axioms Collatz.Multiplier.add_column
+#print axioms Collatz.Multiplier.in_step
+#print axioms Collatz.Multiplier.InStep.shift
+#print axioms Collatz.Multiplier.InStep.translated
+#print axioms Collatz.Multiplier.final_on
+#print axioms Collatz.Multiplier.FinalOn.later
+#print axioms Collatz.Multiplier.FinalOn.same
+#print axioms Collatz.Multiplier.InStep.waiting
+#print axioms Collatz.Multiplier.join31
+#print axioms Collatz.Multiplier.two_visits31
+#print axioms Collatz.Multiplier.first31
+#print axioms Collatz.Multiplier.three_later
+#print axioms Collatz.Multiplier.same47
+#print axioms Collatz.Multiplier.peak_three_later
+#print axioms Collatz.Multiplier.InStep.diagonal
+#print axioms Collatz.Multiplier.miss_rate_exists
+#print axioms Collatz.Multiplier.MissRate.unique
+#print axioms Collatz.Multiplier.miss_rate_iff
+#print axioms Collatz.Multiplier.MissRate.le
+#print axioms Collatz.Multiplier.miss_rate_zero
+#print axioms Collatz.Multiplier.MissRate.affine
+#print axioms Collatz.Multiplier.mem_detected
+#print axioms Collatz.Multiplier.detected_nodup
+#print axioms Collatz.Multiplier.parts_sum
+#print axioms Collatz.Multiplier.detected_rate
+#print axioms Collatz.Multiplier.two_rates
+#print axioms Collatz.Multiplier.trap_ready
+#print axioms Collatz.Multiplier.four_small
+#print axioms Collatz.Multiplier.path_open
+#print axioms Collatz.Multiplier.past27
+#print axioms Collatz.Multiplier.missed28
+#print axioms Collatz.Multiplier.enlarge28
+#print axioms Collatz.Multiplier.small32
+#print axioms Collatz.Multiplier.missed32
+#print axioms Collatz.Multiplier.interval_misses
+#print axioms Collatz.Multiplier.count28
+#print axioms Collatz.Multiplier.count32
 #print axioms Collatz.Modification.count_by_weight

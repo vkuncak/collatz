@@ -15,6 +15,32 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · How long can a miss last?
+
+[Chapter 38](lean/book/Chapter38.html) separates late
+predictions from permanent misses. At fixed cutoff $N$,
+the [number of outstanding misses](research_report/miss_schedule.md)
+eventually grows by one per escaping component in the
+table without an active row. An active row is one whose
+height divided by its path multiplier stays below $N$.
+If such a row is present in the component there is one
+fixed delay on all sufficiently late discoveries.
+[The two small tables](guide/miss_schedule.md) have the
+same eventual rate of zero, yet leave respectively
+54 and zero heights undetected.
+
+**Reassessment.** Ask how the rate changes with the
+cutoff. The [absolute best representative](lean/Collatz/BestSource.lean)
+of an escaping component competes even with later
+arrivals. Connect its eventual estimate to the
+**least table size** at which its component is visible.
+Start at the opposite end with the least escaping
+row, if there is one. Its component must appear in
+the true table before the inverse calculation can
+detect arbitrarily large heights. This returns to
+[boundedness and actual records](#where-this-leaves-the-three-questions).
+No constant refinement is in progress.
+
 ## 15 December 2026 · Fixed starts and changing targets
 
 [Chapter 37](lean/book/Chapter37.html) proves [eventual

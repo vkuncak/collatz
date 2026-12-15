@@ -357,3 +357,27 @@ one eventual delay to first prediction or misses all late
 discoveries permanently. A rate for the cumulative count of
 distinct missed heights would distinguish these cases.
 No constant refinement is in progress.
+
+## 12. A fixed delay or no prediction
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/88957ecc07d7d226b971bd53fe64e4191fca09cd) ·
+[Chapter 38](../../lean/book/Chapter38.html) ·
+[Guide](../../guide/miss_schedule.md) · [Proof](../../research_report/miss_schedule.md)
+
+For a fixed table, count distinct heights seen but still
+missing from the prediction. This count eventually grows
+by one per escaping component with no active row. All
+sufficiently late discoveries in each visible escaping
+component have the same finite delay. No conjectural
+premise enters these conditional statements. Cutoffs
+28 and 32 illustrate the distinction on a finite path.
+We know the complete counts for both at every deadline,
+including the fate of the five-bit peak. The five core
+modules passed kernel replay. The cumulative receipts
+cover 1,841 core and 2,132 Mathlib queries.
+
+**Reassessment.** Count components as $N$ varies.
+The question now is why each component has two
+different thresholds and what this means for
+boundedness. Try the absolute best source and the
+least escaping row. No constant refinement is active.

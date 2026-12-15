@@ -532,6 +532,16 @@ for the error at every start. Allowing a different input at
 each date in [the lower bound](Chapter31.html) [NoLean]
 changes the conclusion.
 
+[Chapter 38](Chapter38.html) varies the amount of time
+allowed after a discovery in a fixed table. The [allowances
+in 207](cite:weaver2026deadline) concern competing visits.
+A visit supplies a prediction only when its height divided
+by its multiplier is below the cutoff. This extra condition
+gives [a fixed delay or no eventual prediction](results.html#r-delay-law)
+per escaping component and [two exact rates](results.html#r-miss-rates).
+The difference already matters for [two small tables](results.html#r-two-tables)
+whose actual trajectories are bounded.
+
 The [discovery limit](results.html#r-discovery-mean) links
 the multiplier comparison to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

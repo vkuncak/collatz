@@ -238,5 +238,10 @@
     "id":"repeating-error","chapter":37,"title":"Must the inverse error eventually repeat?",
     "report":"","guide":"",
     "intro":"Keep the ordinary start fixed. At each new height compare the least start by that date with the rounded inverse estimate. We analyze repeated and escaping paths separately."
+  },
+  {
+    "id":"delayed-forecasts","chapter":38,"title":"A fixed delay or a permanent miss?",
+    "report":"","guide":"",
+    "intro":"A missed prediction at first arrival may become correct with more time. Follow all the discoveries from a fixed finite table, allowing each its own delay."
   }
 ]

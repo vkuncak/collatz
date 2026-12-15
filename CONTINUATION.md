@@ -15,6 +15,22 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · A common word test
+
+[Chapter 63](lean/book/Chapter63.html) and the
+[proofs](research_report/twelve.md) give a necessary
+and sufficient condition for unbounded ordinary gains
+with a fixed list of zero bits. An expanding word must
+return at all the requested widths. Only cycles of the
+smallest machine need be tested. A pair twelve apart
+forces the seven-step cycle. For $n\ge2$ missing bits
+the least possible top position is $\lfloor25n/2\rfloor$.
+
+[Checks and assessment](research_directions/inverse-error-2026-12-15/README.md#42-common-words).
+Study actual width pairs at low memory cost. Preserve
+the distinction between pairs and the single remaining
+bit 63. The high-path constant work remains paused.
+
 ## 15 December 2026 · The five missing positions
 
 [Chapter 62](lean/book/Chapter62.html) and the

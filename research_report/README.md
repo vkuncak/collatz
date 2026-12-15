@@ -40,6 +40,12 @@ periodicity from a single bit. It also proves that **every**
 exact start at least $2^{63}$ must eventually show bit 63.
 The argument works even if the trajectory never comes back down.
 
+[Testing many zero positions](twelve.md) reduces unbounded
+exact gain to one expanding word common to the requested
+widths. Begin with the smallest machine. For $n\ge2$
+omissions, the sharp lower bound on the highest
+position is $\lfloor25n/2\rfloor$.
+
 [Five missing positions](five.md). When an ordinary
 trajectory gains a factor above $2^{128}$, its OR has
 at least 59 of the low 64 bits set. The only extremal

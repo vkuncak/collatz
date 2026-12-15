@@ -21,9 +21,11 @@ same expanding word differ by at least twelve**
 finite check from that chapter. The example
 at widths 26 and 38 attains the bound.
 
-**Open question.** For a given finite set of
-positions, how much can the exact trajectory grow
-while all of them stay clear?
+[Chapter 63](Chapter63.html) gives a finite test for
+unbounded gains when several positions stay clear.
+
+**Open question.** In the bounded case, how can we
+find the largest relative gain efficiently?
 -/
 
 namespace Collatz.Width

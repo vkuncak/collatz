@@ -278,6 +278,21 @@ preserves overflow and every return time. A 64-bit
 lap with overflow therefore has to show
 [at least 60 positions](results.html#r-lap-sixty).
 
+### Can several positions stay clear through arbitrarily large gains?
+
+The same rational orbit can meet the lower-half condition
+at several widths. [Chapter 63](Chapter63.html) turns
+the lifting and periodicity arguments above into a
+[finite test at the smallest width](results.html#r-twelve-mask).
+For the necessity direction, stopping at the first
+sufficiently high value forces an expanding lap. The
+proof needs no convergence interval. A separate
+[finite graph calculation](results.html#r-twelve-rigid)
+classifies equality at separation twelve and leads
+to a [sharp count for every number of positions](results.html#r-twelve-rank).
+We have not located these particular statements
+in the papers above.
+
 ## Which maximum are we trying to improve? {#growth}
 
 [Oliveira e Silva](cite:oliveira1999) studies record holders.

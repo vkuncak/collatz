@@ -26,6 +26,21 @@ lake env lean CheckWrap.lean
 uses Mathlib and the earlier exact height check.
 The C++ period scan has a [separate scope](../research_report/machine_words.md).
 
+## Several missing positions at once
+
+[Chapter 63](book/Chapter63.html) asks when ordinary
+gains are unbounded with a list of bits held at zero.
+`Twelve.criterion` reduces this to common expanding
+cycles of length bounded by the smallest machine.
+Its [proof](Collatz/TwelveMask.lean) uses no compiled
+check. `Twelve.capacity` uses finite calculations from
+Chapters 60, 62 and 63. See the [proof dependencies](twelve_verification.txt).
+
+```sh
+lake build Collatz.TwelveRank
+lake env lean CheckTwelve.lean | diff -u twelve_verification.txt -
+```
+
 ## An individual bit of the exact shortcut
 
 [Chapter 52](book/Chapter52.html) proves a quantitative

@@ -364,5 +364,10 @@
     "id":"five","chapter":62,"title":"How many of the low 64 bits can stay zero?",
     "report":"","guide":"",
     "intro":"Long exact climbs and hypothetical machine cycles have different digit constraints. The sharp example in this chapter concerns the ordinary shortcut."
+  },
+  {
+    "id":"twelve","chapter":63,"title":"Which bits can stay zero as the gain grows?",
+    "report":"","guide":"",
+    "intro":"For arbitrarily large exact gains, test simultaneous zeros by one expanding word at several machine widths."
   }
 ]

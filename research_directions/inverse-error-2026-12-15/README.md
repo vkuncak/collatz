@@ -1448,3 +1448,44 @@ Which periodic paths can keep two bits twelve
 apart clear? Does this determine the density of
 missing bits on larger exact trajectories? Keep
 the original height refinements paused.
+
+## 42. Common words
+
+[Report](../../research_report/twelve.md) ·
+[Guide](../../guide/twelve.md) ·
+[Chapter 63](../../lean/book/Chapter63.html)
+
+Arbitrarily large exact gains missing any prescribed
+finite list of positions are decidable from the
+smallest machine. Test its expanding laps on the other
+widths. At distance twelve the only possible pattern
+is six odd inputs and one even, up to phase and
+repetition. The least maximum position allowing
+$n\ge2$ omissions is $\lfloor25n/2\rfloor$. On a
+64-bit lap with overflow every two missing positions
+must now be at least thirteen apart.
+
+```sh
+python3 check_twelve.py
+cd ../../lean
+lake build Collatz.TwelveRank
+lake env lean CheckTwelve.lean | diff -u twelve_verification.txt -
+```
+
+The [48 queries](../../lean/twelve_verification.txt)
+show that the general test needs no compiled decision
+axiom. The sharp count uses three. The independent
+[script](check_twelve.py) verifies both finite graph
+properties, the small cycles through width 18, the
+corresponding admissions through width 256 and 99
+exact examples through the hundredth missing bit.
+
+**Assessment.** The common word test isolates a
+case in which the computation can genuinely start small.
+With only bit 63 prescribed we do not have that advantage.
+Test the method on real width pairs with a streaming
+search. Can we classify the possible higher partners
+of a fixed small position for all widths at once?
+Do not interpret repeated improvements to a width
+cutoff as a solution of the 64-bit problem. The
+earlier high-path constant work remains paused.

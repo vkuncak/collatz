@@ -14,6 +14,12 @@ how often bit 31 must be set on a counterexample.
 explains how to reconstruct a start, detect eventual
 periodicity, and force a visit to bit 63.
 
+[Testing many zero positions](twelve.md) reduces unbounded
+exact gain to one expanding word common to the requested
+widths. Begin with the smallest machine. For $n\ge2$
+omissions, the sharp lower bound on the highest
+position is $\lfloor25n/2\rfloor$.
+
 [Five missing positions](five.md). When an ordinary
 trajectory gains a factor above $2^{128}$, its OR has
 at least 59 of the low 64 bits set. The only extremal

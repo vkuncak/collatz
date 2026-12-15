@@ -23,6 +23,10 @@ Consequently at least **60 of the 63 usable
 positions** appear on a 64-bit lap with a wrap
 (`Five.sixty`). The top bit is always zero.
 
+[Chapter 63](Chapter63.html) narrows the interval
+to 16 through 50 and increases the separation to
+thirteen by classifying the equality case.
+
 **Open question.** Does any such lap exist?
 -/
 

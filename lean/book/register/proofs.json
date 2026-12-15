@@ -627,5 +627,11 @@
   {"ids":"N622","related":"five-search","lean":"Five.samples Five.transfer Five.arrives Five.checked Five.never_low Five.small_column"},
   {"ids":"N623","related":"five-late","lean":"Five.little Five.isolated Five.before Five.window Five.example64"},
   {"ids":"N624","related":"lap-times","lean":"Five.projected Five.comparison Five.projects_wrap Five.same_word Five.returns Five.required"},
-  {"ids":"N625","related":"lap-sixty","lean":"Five.far Five.apart Five.middle Five.sixty"}
+  {"ids":"N625","related":"lap-sixty","lean":"Five.far Five.apart Five.middle Five.sixty"},
+  {"ids":"N626","related":"twelve-mask","lean":"Twelve.crossing Twelve.extract Twelve.duplicate Twelve.exchange Twelve.shorten Twelve.realize Twelve.criterion"},
+  {"ids":"N627","related":"twelve-rigid","lean":"Twelve.checked Twelve.enter Twelve.edge Twelve.no_seven Twelve.seven Twelve.rigid Twelve.pairs"},
+  {"ids":"N628","related":"twelve-density","lean":"Twelve.support Twelve.three Twelve.occurs Twelve.two_in_each"},
+  {"ids":"N629","related":"twelve-exact","lean":"Twelve.at_twelve Twelve.pair_exact Twelve.every_limit Twelve.interval"},
+  {"ids":"N630","related":"twelve-sixty-four","lean":"Twelve.sixty_four Twelve.margin"},
+  {"ids":"N631","related":"twelve-rank","lean":"Twelve.second Twelve.rank Twelve.every_limit Twelve.capacity"}
 ]

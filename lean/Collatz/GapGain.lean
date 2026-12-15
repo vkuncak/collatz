@@ -44,8 +44,8 @@ growth of the machine values themselves.
 
 </details>
 
-**Open question.** Which pairs at distance twelve
-allow unbounded relative gain?
+[Chapter 63](Chapter63.html) determines all pairs
+at distance twelve that allow unbounded relative gain.
 -/
 
 namespace Collatz.Gap

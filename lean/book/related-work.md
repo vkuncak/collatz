@@ -212,6 +212,22 @@ In its equations (26)–(28) the approximation of a power
 of two by $3^i$ would need a one-sided bound to justify
 the next inequality.
 
+### What if two columns are absent?
+
+[Chapter 60](Chapter60.html) makes two deletions in
+a modular graph in the sense of [Monks et al.](cite:Monks2012).
+Small residues can still lie on cycles. Requiring a
+large final residue instead makes the remaining path
+lengths tractable at short separations. A seven-step
+lap at width 38 and the finite lifting principle of
+[Nashida](cite:nashida2026finite) show that
+[twelve is the first separation](results.html#r-gap-twelve)
+allowing unbounded exact gain. At separation six
+the [waiting time](results.html#r-gap-six) grows with
+the digit position. The same computation checks
+[eleven bits before overflow](results.html#r-gap-overflow)
+at width 64.
+
 ## Which maximum are we trying to improve? {#growth}
 
 [Oliveira e Silva](cite:oliveira1999) studies record holders.

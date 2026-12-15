@@ -349,5 +349,10 @@
     "id":"leading-bits","chapter":59,"title":"Fourteen values cover twelve leading positions",
     "report":"","guide":"",
     "intro":"Observe a short window of exact iterates. Measure binary positions from the top of the largest value in that window. Discarding low digits gives a finite test for all starting sizes."
+  },
+  {
+    "id":"two-missing","chapter":60,"title":"Two missing bits and a threshold for growth",
+    "report":"","guide":"",
+    "intro":"Two digits that stay clear can limit growth on the exact path. The first possible exception has separation twelve. The proof also gives a local check just before a 64-bit overflow."
   }
 ]

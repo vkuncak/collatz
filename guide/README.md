@@ -19,6 +19,12 @@ Take the bitwise OR of any fourteen consecutive exact values.
 It begins with twelve ones, or consists entirely of ones
 if shorter. Both constants are sharp.
 
+[Two missing bits limit growth](two_missing.md).
+Twelve is the first separation where two fixed
+positions can stay clear during arbitrarily large
+relative gains. Every 64-bit lap with an overflow
+has to show bits 52 through 62.
+
 [Counting two columns](machine_criterion.md) gives an
 equivalent formulation of unsigned termination at width
 $b+1$. Ask whether the odd-count excess $5h-3t$ stays

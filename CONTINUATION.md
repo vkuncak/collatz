@@ -15,6 +15,22 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Two missing bits
+
+[Chapter 60](lean/book/Chapter60.html) and the
+[proofs](research_report/two_missing.md) give a
+sharp separation threshold of twelve for two
+missing bits to permit unbounded growth. The
+[calculation](research_directions/inverse-error-2026-12-15/README.md#39-two-missing-bits)
+also forces eleven positions before 64-bit overflow.
+
+Study the periodic point of the seven-step word
+and classify its widths. Look for a general
+criterion for expanding words. Keep the question
+of all 64-bit starts separate. Tuning higher
+thresholds on the main height problem remains
+paused.
+
 ## 15 December 2026 · Fourteen values
 
 [Chapter 59](lean/book/Chapter59.html) proves a

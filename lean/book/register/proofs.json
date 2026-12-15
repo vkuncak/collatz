@@ -612,5 +612,9 @@
   {"ids":"N607","related":"quiet-drop","lean":"Quiet.demand Quiet.all_test Quiet.test_iff Quiet.small_test Quiet.decision CollatzAnalysis.QuietHeight.deadline CollatzAnalysis.QuietHeight.finite_test CollatzAnalysis.QuietHeight.exact64"},
   {"ids":"N608","related":"top-twelve","lean":"Gap.top_twelve_of Gap.checkedTop Gap.top_twelve Gap.leading_ones"},
   {"ids":"N609","related":"top-counterexamples","lean":"Gap.thirteen_values Gap.thirteen_bits Gap.sharp_time Gap.sharp_width"},
-  {"ids":"N610","related":"top-grid","lean":"Gap.half Gap.triple Gap.View.correct Gap.coarse Gap.stop_top Gap.checkedTop"}
+  {"ids":"N610","related":"top-grid","lean":"Gap.half Gap.triple Gap.View.correct Gap.coarse Gap.stop_top Gap.checkedTop"},
+  {"ids":"N611","related":"gap-twelve","lean":"Gap.bound_gain Gap.max_delay Gap.no_large_gain Gap.twelve_gain Gap.unbounded"},
+  {"ids":"N612","related":"gap-interval","lean":"Gap.checked Gap.deadline Gap.exact_low Gap.fill Gap.closes Gap.seven_steps Gap.separated"},
+  {"ids":"N613","related":"gap-six","lean":"Gap.centers_ok Gap.time_limit Gap.necessary Gap.six Gap.possible"},
+  {"ids":"N614","related":"gap-overflow","lean":"Gap.six57 Gap.window64 Gap.periodic_hit Gap.wrapped Gap.lap64"}
 ]

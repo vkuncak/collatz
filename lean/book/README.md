@@ -84,6 +84,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 57](Chapter57.html) turns the termination question into a uniform inequality on two columns of exact orbits.
 [Chapter 58](Chapter58.html) uses gains and first drops of exact trajectories to detect unsigned cycles.
 [Chapter 59](Chapter59.html) finds twelve leading ones in the bitwise OR of fourteen consecutive exact values.
+[Chapter 60](Chapter60.html) shows that twelve is the minimum separation of two fixed zero bits permitting unbounded exact gain.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -147,6 +148,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [57](Chapter57.html) | Can two bits decide unsigned termination? | [ExactCharges](../Collatz/ExactCharges.lean), [StoppedScore](../Collatz/StoppedScore.lean), [LeastScore](../Collatz/LeastScore.lean), [ScoreBridge](../Collatz/ScoreBridge.lean), [ExactCharges32](../Collatz/ExactCharges32.lean), [ExactCharges64](../Collatz/ExactCharges64.lean) |
 | [58](Chapter58.html) | How high can an orbit go while one bit stays clear? | [QuietBound](../Collatz/QuietBound.lean), [QuietPeak](../Collatz/QuietPeak.lean), [QuietRise](../Collatz/QuietRise.lean), [QuietPower](../Collatz/QuietPower.lean), [QuietCriterion](../Collatz/QuietCriterion.lean), [QuietStops](../Collatz/QuietStops.lean), [QuietDrop](../Collatz/QuietDrop.lean), [QuietTest](../Collatz/QuietTest.lean) |
 | [59](Chapter59.html) | Fourteen values cover twelve leading positions | [BitRows](../Collatz/BitRows.lean), [BitViews](../Collatz/BitViews.lean), [TopGrid](../Collatz/TopGrid.lean), [TopTest](../Collatz/TopTest.lean), [TopTwelve](../Collatz/TopTwelve.lean) |
+| [60](Chapter60.html) | Two missing bits and a threshold for growth | [GapGraph](../Collatz/GapGraph.lean), [GapWindow](../Collatz/GapWindow.lean), [GapOdd](../Collatz/GapOdd.lean), [GapSmall](../Collatz/GapSmall.lean), [GapSolid](../Collatz/GapSolid.lean), [GapTest](../Collatz/GapTest.lean), [GapPhase](../Collatz/GapPhase.lean), [GapTime](../Collatz/GapTime.lean), [GapSix](../Collatz/GapSix.lean), [GapMiddle](../Collatz/GapMiddle.lean), [GapSixBound](../Collatz/GapSixBound.lean), [GapNearby](../Collatz/GapNearby.lean), [GapExample](../Collatz/GapExample.lean), [GapGain](../Collatz/GapGain.lean) |
 
 ### Reading path for cycle bounds
 

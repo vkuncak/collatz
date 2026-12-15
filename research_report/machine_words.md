@@ -277,3 +277,6 @@ a visit below $2^{61}$ from $[2^{61},2^{63})$.
 It does not assume a cycle or a period bound. The
 95-step witness gives a unique extremal class of
 exact starts for three bit positions.
+
+See also the [eleven necessary positions](two_missing.md#just-before-an-overflow)
+for laps with an overflow at width 64.

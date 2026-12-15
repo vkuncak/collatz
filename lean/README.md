@@ -1562,3 +1562,19 @@ Both counterexamples are kernel reductions. See the
 lake build Collatz.TopTwelve
 lake env lean CheckTopBits.lean | diff -u top_bits_verification.txt -
 ```
+
+## Which pairs of zero bits limit growth?
+
+[GapGraph](Collatz/GapGraph.lean) through [GapGain](Collatz/GapGain.lean)
+prove the least separation of two fixed clear bits permitting
+unbounded exact gain. The 64-bit consequence is in
+[GapNearby](Collatz/GapNearby.lean). One compiled check
+[GapTest](Collatz/GapTest.lean) enters the upper bounds.
+The examples at separations six and twelve and the small
+table of centers use kernel proofs. See the
+[60 queries](gap_verification.txt).
+
+```sh
+lake build Collatz.GapGain
+lake env lean CheckGap.lean | diff -u gap_verification.txt -
+```

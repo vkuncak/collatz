@@ -1,0 +1,66 @@
+{
+  "chapter": 60,
+  "title": "Two missing bits and a threshold for growth",
+  "subtitle": "When does a long absence of two binary digits force the whole interval between them to clear?",
+  "modules": [
+    {
+      "path": "Collatz/GapGraph.lean",
+      "title": "Keeping the remainder"
+    },
+    {
+      "path": "Collatz/GapWindow.lean",
+      "title": "From a machine trajectory to a graph walk"
+    },
+    {
+      "path": "Collatz/GapOdd.lean",
+      "title": "The graph that refuses to empty"
+    },
+    {
+      "path": "Collatz/GapSmall.lean",
+      "title": "The three low positions"
+    },
+    {
+      "path": "Collatz/GapSolid.lean",
+      "title": "Why the last value matters"
+    },
+    {
+      "path": "Collatz/GapTest.lean",
+      "title": "What the computation certifies"
+    },
+    {
+      "path": "Collatz/GapPhase.lean",
+      "title": "Three fractions hidden in the rows"
+    },
+    {
+      "path": "Collatz/GapTime.lean",
+      "title": "The error must contain a large power of three"
+    },
+    {
+      "path": "Collatz/GapSix.lean",
+      "title": "Building paths near those same fractions"
+    },
+    {
+      "path": "Collatz/GapMiddle.lean",
+      "title": "Exact paths attaining the fastest possible growth"
+    },
+    {
+      "path": "Collatz/GapSixBound.lean",
+      "title": "The right time scale"
+    },
+    {
+      "path": "Collatz/GapNearby.lean",
+      "title": "Application to the unsigned 64-bit loop"
+    },
+    {
+      "path": "Collatz/GapExample.lean",
+      "title": "At distance twelve the implication fails"
+    },
+    {
+      "path": "Collatz/GapGain.lean",
+      "title": "A threshold for exact growth"
+    }
+  ],
+  "expected_exercises": [
+    "60.1"
+  ]
+}

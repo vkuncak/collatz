@@ -113,3 +113,8 @@ explains why every 64-bit start visits $[0,2^{61})$
 within 96 steps, where a least failing start could
 still lie and how the high search gives a sharp
 95-value record for bits of exact orbits.
+
+[Two missing bits](two_missing.md) describes what an
+overflowing 64-bit input must show together with its
+45 predecessors in the lower half. Their bitwise OR
+has every bit from 52 through 62 set.

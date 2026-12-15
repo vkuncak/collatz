@@ -1332,3 +1332,40 @@ word. Unlike the case of leading digits, the top
 boundary there admits a wrap. The question is which
 gaps between zeros can actually persist. There is no
 sequence of constant refinements in progress.
+
+## 39. Two missing bits
+
+[Report](../../research_report/two_missing.md) ·
+[Guide](../../guide/two_missing.md) ·
+[Chapter 60](../../lean/book/Chapter60.html)
+
+At gaps 1 through 11 the final remainder is forced
+below the lower threshold after a wait bounded in
+terms of the lower position. Only gap six needs
+that dependence. The pair 25 and 37 permits
+arbitrarily large **relative** gain. Also a
+wrapping 64-bit lap has all bits 52 through 62
+set in its OR.
+
+```sh
+python3 check_gap.py
+cd ../../lean
+lake build Collatz.GapGain
+lake env lean CheckGap.lean | diff -u gap_verification.txt -
+```
+
+The [60 queries](../../lean/gap_verification.txt)
+distinguish a single compiled check from the kernel
+proofs of the examples. The [script](check_gap.py)
+independently checks the graphs, the 28,658 direct
+cases and the gap-six centers. It constructs exact
+trajectories through 200 steps for the gap-six
+lower bound and copies up to 100 laps at gap twelve.
+
+**Assessment.** The obstruction at twelve comes from
+a real cycle with six odd inputs in seven, already
+familiar from the width family in Chapter 1A.
+The next question is about all widths at once.
+Use the 2-adic periodic point of this word to decide
+when it fits and what that means for an exact lift.
+The numerical refinements remain paused.

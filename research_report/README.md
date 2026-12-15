@@ -40,6 +40,13 @@ periodicity from a single bit. It also proves that **every**
 exact start at least $2^{63}$ must eventually show bit 63.
 The argument works even if the trajectory never comes back down.
 
+[The score proof](score_paths.md) controls the full
+effect of the added ones on any high path of distinct
+inputs. The multiplier is accurate within factors $e$,
+$4/3$ and $10/9$ at floors $2^{32}$, $2^{63}$ and
+$2^{96}$ respectively. At all budgets the two running
+maxima agree for $k\ge64$ at the corresponding deadlines.
+
 ## A separate question about overflow
 
 In the [unsigned loop](machine_words.md) a remainder replaces

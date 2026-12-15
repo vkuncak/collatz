@@ -957,3 +957,44 @@ width, try bounding the total correction on a simple exact
 arc, uniformly in its maximum. That would compare every
 wrap with the entire preceding arc. No sequence of constant
 refinements is active.
+
+## 31. Error on a simple exact path
+
+[Chapter 54](../../lean/book/Chapter54.html) ·
+[Report](../../research_report/score_paths.md) ·
+[Guide](../../guide/score_paths.md)
+
+The score of Chapter 11 and Nadir's inverse potential can
+be used together. Counting by depth and score gives a bound
+on all later depths. No ceiling, expected behavior or interval
+verification enters the high-segment proof. It gives a factor
+below $e$ above $2^{32}$, below $4/3$ above $2^{63}$ and
+below $10/9$ above $2^{96}$, including the floor in each case.
+The second gives simultaneous minima at all budgets for
+$k\ge64$ and the third gives two possible times for a new
+peak for $k\ge96$. With checkpoint 18, the first bounds
+all rivals of an escaping trajectory relative to its
+initial value.
+
+```sh
+cd lean
+lake build Collatz.ScoreSource
+lake env lean CheckScore.lean | diff -u score_verification.txt -
+cd ../lean-mathlib
+lake build CollatzAnalysis.ScoreEscape
+lake env lean CheckHighPaths.lean | diff -u high_paths_verification.txt -
+lake env leanchecker -v CollatzAnalysis.ScoreMass CollatzAnalysis.ScoreBand CollatzAnalysis.ScorePack CollatzAnalysis.ScorePotential CollatzAnalysis.ScorePay CollatzAnalysis.ScoreTail CollatzAnalysis.ScoreCharge CollatzAnalysis.ScoreLog CollatzAnalysis.ScoreRecords CollatzAnalysis.ScoreEscape
+```
+
+There are 23 core and 56 Mathlib queries. All ten
+Mathlib modules replayed. Only the last three queries
+need `DropScan.checked32`.
+
+**Assessment.** A width-independent estimate on a simple
+arc is the structural change here. Apply the first row
+between wraps. A wrap loses a factor of at least three
+and an exact piece can compensate by less than $e$.
+Then return to the fixed-bit result. The choice of
+four upper bits and three example floors took less than
+20 minutes of the two-hour budget. Pause further numerical
+refinement to pursue these consequences.

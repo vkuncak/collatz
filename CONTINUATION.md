@@ -15,6 +15,21 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · A whole path between wraps
+
+[Chapter 54](lean/book/Chapter54.html) and the
+[score proof](research_report/score_paths.md) give a
+correction below $e$ on every simple exact segment with
+inputs at least $2^{32}$. This is independent of length
+and maximum. The other two rows give record results for
+$k\ge64$ and $k\ge96$. Next use the first row on the
+exact pieces between wraps for any width at least 64,
+then revisit the digit argument. Keep the [initial
+interval agenda](#15-december-2026--finding-the-survivors)
+distinct. The choice of test depth and floors took less
+than 20 minutes. Further refinement of the numerical
+constants is paused.
+
 ## 15 December 2026 · One column and the whole trajectory
 
 [The exact bit theorem](research_report/bit_readings.md)

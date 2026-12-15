@@ -571,5 +571,10 @@
   {"ids":"N566","related":"digit-periodic","lean":"Digit.read_forces_repeat Digit.eventually_periodic Digit.aperiodic"},
   {"ids":"N567","related":"digit-projection","lean":"Digit.ZeroRun.high Digit.small_copy Digit.early_repeat Digit.high_hit Digit.with_bit Digit.delay"},
   {"ids":"N568","related":"digit-63","lean":"Digit.faithful63 Digit.high_hit Digit.seen_below CollatzAnalysis.Machine.valid63 CollatzAnalysis.Machine.small63 CollatzAnalysis.Machine.visit63 CollatzAnalysis.Machine.sees63 CollatzAnalysis.Machine.tail63"},
-  {"ids":"N569","related":"digit-63-interval","lean":"Digit.seen_below CollatzAnalysis.Machine.with_interval"}
+  {"ids":"N569","related":"digit-63-interval","lean":"Digit.seen_below CollatzAnalysis.Machine.with_interval"},
+  {"ids":"N570","related":"score-tree","lean":"Score.lifts Score.balance Score.tree28 Score.tree59 Score.tree92 CollatzAnalysis.ScoreBound.total_tree CollatzAnalysis.ScoreBound.next CollatzAnalysis.ScoreBound.future CollatzAnalysis.ScoreBound.harm CollatzAnalysis.ScoreBound.pack"},
+  {"ids":"N571","related":"score-arc","lean":"TwoSided.backward Score.marked CollatzAnalysis.ScoreBound.payment CollatzAnalysis.ScoreBound.unfinished CollatzAnalysis.ScoreBound.cost CollatzAnalysis.ScoreBound.arc_log CollatzAnalysis.ScoreBound.high32 CollatzAnalysis.ScoreBound.high63 CollatzAnalysis.ScoreBound.high96"},
+  {"ids":"N572","related":"score-clocks","lean":"Score.ceiling Score.least_falls Score.align Score.within_two BandRecord.Aligned.simultaneous CollatzAnalysis.ScoreBound.limit63 CollatzAnalysis.ScoreBound.aligned64 CollatzAnalysis.ScoreBound.running64 CollatzAnalysis.ScoreBound.three_times"},
+  {"ids":"N573","related":"score-two","lean":"BandRecord.first_peak BandRecord.time_upper CollatzAnalysis.ScoreBound.limit96 CollatzAnalysis.ScoreBound.record96 CollatzAnalysis.ScoreBound.two_times CollatzAnalysis.ScoreBound.envelope"},
+  {"ids":"N574","related":"score-escape","lean":"Score.source Score.escape_band Score.bounded_rival Score.representative Multiplier.best_source CollatzAnalysis.ScoreBound.factor32 CollatzAnalysis.ScoreBound.escape32 CollatzAnalysis.ScoreBound.rivals32 CollatzAnalysis.ScoreBound.best32"}
 ]

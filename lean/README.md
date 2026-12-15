@@ -1415,3 +1415,21 @@ uses the compiled exact 32-bit interval check via the sign theorem.
 lake build Collatz.DigitExamples Collatz.DigitStream
 lake env lean CheckReadings.lean | diff -u readings_verification.txt -
 ```
+
+## The error on a high simple path
+
+[ScorePrefix](Collatz/ScorePrefix.lean) tests a prefix score
+and [ScoreTree](Collatz/ScoreTree.lean) evaluates the
+weights by recursion on depth and score. [ScoreClocks](Collatz/ScoreClocks.lean)
+assumes a correction below $4/3$ to locate records.
+[ScoreSource](Collatz/ScoreSource.lean) assumes a correction
+below $30/11$ and a finite interval to bound the size
+of rivals. [The 23 checks](score_verification.txt) have
+no native dependency. For the discharges see
+[the Mathlib proof](../lean-mathlib/CollatzAnalysis/ScoreRecords.lean)
+and [the escape corollaries](../lean-mathlib/CollatzAnalysis/ScoreEscape.lean).
+
+```sh
+lake build Collatz.ScoreSource
+lake env lean CheckScore.lean | diff -u score_verification.txt -
+```

@@ -180,7 +180,12 @@ impossible since $x<2z$ for any two starts in the band.
 See [HighArc](../lean/Collatz/HighArc.lean), including the
 explicit hypothesis `BandRecord.ArcBound`.
 
-**Two ways to discharge the hypothesis.**
+**Three ways to discharge the hypothesis.**
+
+* The [score proof](score_paths.md) now discharges it at
+  $2^{96}$ with Mathlib. It also proves minimum falls at
+  every record from $k=64$, with three possible times for
+  a new peak in the intermediate range.
 
 * For $X=2^{500}$ the integer proof below is
   [checked in Lean](../lean/Collatz/ArcBudget.lean). It needs

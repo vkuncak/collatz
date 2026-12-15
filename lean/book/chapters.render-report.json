@@ -1,5 +1,5 @@
 {
-  "code_references": 71072,
+  "code_references": 71778,
   "previews": {
     "Chapter01.html": {
       "elements": 351,
@@ -10,8 +10,8 @@
       "distinct": 109
     },
     "Chapter02.html": {
-      "elements": 3980,
-      "distinct": 411
+      "elements": 3981,
+      "distinct": 412
     },
     "Chapter03.html": {
       "elements": 4656,
@@ -217,39 +217,43 @@
       "elements": 547,
       "distinct": 68
     },
+    "Chapter54.html": {
+      "elements": 345,
+      "distinct": 76
+    },
     "lemma-index.html": {
-      "elements": 8836,
-      "distinct": 8836
+      "elements": 8938,
+      "distinct": 8938
     },
     "results.html": {
-      "elements": 15642,
-      "distinct": 5523
+      "elements": 15926,
+      "distinct": 5602
     },
     "related-work.html": {
       "elements": 6,
       "distinct": 6
     },
     "statements.html": {
-      "elements": 2353,
-      "distinct": 2227
+      "elements": 2396,
+      "distinct": 2268
     },
     "sources.html": {
-      "elements": 39332,
-      "distinct": 9889
+      "elements": 39988,
+      "distinct": 9993
     }
   },
   "results": {
-    "entries": 643,
+    "entries": 648,
     "tour": 16,
-    "highlights": 138,
+    "highlights": 140,
     "proofs": {
-      "lean": 364,
-      "analysis": 239,
+      "lean": 363,
+      "analysis": 245,
       "written": 35,
       "mixed": 5
     },
-    "linked_lemmas": 1940,
-    "linked_definitions": 921,
+    "linked_lemmas": 1956,
+    "linked_definitions": 928,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
@@ -263,24 +267,24 @@
       "Spread.equality_family",
       "Spread.same_visits"
     ],
-    "expressions": 3962
+    "expressions": 4013
   },
   "register": {
     "guide": 135,
     "report": 544,
-    "notes": 569,
-    "topics": 65,
+    "notes": 574,
+    "topics": 66,
     "labels": {
-      "lean": 528,
+      "lean": 533,
       "partial": 42,
       "written": 670,
       "history": 8
     },
-    "expressions": 8367
+    "expressions": 8413
   },
   "sources": {
-    "core": 5444,
-    "mathlib": 3469,
+    "core": 5479,
+    "mathlib": 3538,
     "private": 512,
     "earlier": 464,
     "research": 535,
@@ -306,11 +310,11 @@
       "09-ramzy",
       "10-formalizations"
     ],
-    "expressions": 194
+    "expressions": 198
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 514,
-  "public_declarations": 5444,
+  "modules": 518,
+  "public_declarations": 5479,
   "chapters": [
     {
       "module_count": 4,
@@ -320,7 +324,7 @@
       "proof_disclosure_count": 4,
       "solution_disclosure_count": 1,
       "manifest_sha256": "c76c22486d446e508854cdcd181d0bfadd2ad036f449970a2f10acfd9afe49b8",
-      "html_sha256": "b823cc9d29d6724fd36986dc36a58d5cb8a6e72796f1480864527a44033e800c",
+      "html_sha256": "43bb70c613f25d1ebc4567c4e53df4e3c4821f0afa90d129978361b2dbfc7be5",
       "page": "Chapter01.html",
       "expressions": 115,
       "exercises": [
@@ -350,7 +354,7 @@
       "proof_disclosure_count": 3,
       "solution_disclosure_count": 1,
       "manifest_sha256": "0241c1d0fefea69c071b690ba7cacb05aa6fa629262559f16453b154046efcd9",
-      "html_sha256": "77bd0a09f84f4ad824073486a40e77bd5847a5b4e46ee0a79bfd1c473fec374f",
+      "html_sha256": "66184df7896324d71b1b8760976286cfe0348adb045ab86d736ac0461becd83b",
       "page": "Chapter02.html",
       "expressions": 416,
       "exercises": [
@@ -365,7 +369,7 @@
       "proof_disclosure_count": 4,
       "solution_disclosure_count": 1,
       "manifest_sha256": "0456827bf97f7d573ff1afb687d0cc033824c6b24256f5535425b682c65f9d5a",
-      "html_sha256": "9787ac13f0bc0d54d0e70b5e2612e27bb2a4a8db07376e2de7cc1b6288fcc9c5",
+      "html_sha256": "ca36b8eb805d6e5091da1ed749996e7a73ed6defdc74f09ba639e9496474d345",
       "page": "Chapter03.html",
       "expressions": 905,
       "exercises": [
@@ -425,7 +429,7 @@
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
       "manifest_sha256": "8509854c9e705125c0f6422bd39278b834d3f03d116fce8b16ae1a2a7394ce71",
-      "html_sha256": "8027656715438d8a89d530962d801cc6d949e8a5b26170ec3be920c24e453a28",
+      "html_sha256": "ecd9edfdcadc37478cc2a0c3f249190797bd8ece34b10922714879a634ac9e8d",
       "page": "Chapter07.html",
       "expressions": 110,
       "exercises": [
@@ -455,7 +459,7 @@
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
       "manifest_sha256": "ffb8f197345eb0f8276e6a2ac6dceb0f98d5f67d9d8a55589b4ea0cde6c69545",
-      "html_sha256": "5e853f3df53ef871a71b83c9d8a58423f3a072b6d128e57b228e1a844d72eaf9",
+      "html_sha256": "5f1979f99a215cf593ab1a3b6711b43e8507d88db70de28bda030d9c3dc85b26",
       "page": "Chapter09.html",
       "expressions": 128,
       "exercises": [
@@ -470,7 +474,7 @@
       "proof_disclosure_count": 2,
       "solution_disclosure_count": 1,
       "manifest_sha256": "d5b90e6fbd949676e813828f34da424fafa58b09c2526641e7f37597c7ac14d9",
-      "html_sha256": "e8bfec0fcf40d2b9d3a31b3577001088e2ad1823055f8bfd6b757b8fe40ca135",
+      "html_sha256": "5669df24d590bc4818db34194945a146acedeb74d5ae85061cbfd61d8e42fb82",
       "page": "Chapter10.html",
       "expressions": 78,
       "exercises": [
@@ -515,7 +519,7 @@
       "proof_disclosure_count": 2,
       "solution_disclosure_count": 2,
       "manifest_sha256": "bea0df40a7b92b065cb47673d22fe273a7b231cc0777198543a1d3e5d49187ad",
-      "html_sha256": "4a03e4608a17288c4384aea1121d53571629e164f41fb5b5f6fa1fadce27bef5",
+      "html_sha256": "2f5e1af2597adbb05917430668ffdce02d2bbb8fe68ad71e6b57d5771874d3d7",
       "page": "Chapter13.html",
       "expressions": 415,
       "exercises": [
@@ -622,7 +626,7 @@
       "proof_disclosure_count": 9,
       "solution_disclosure_count": 9,
       "manifest_sha256": "433c0d3619f57fde1a594ade7bc73731206702cce75272025b90733dec39bae1",
-      "html_sha256": "d54c324ac5f4629b43b6de56b305fc3bfe6a44cc6f8b9226b9367817b573a929",
+      "html_sha256": "435bae61d70230a38fc9ebf1ce9116c099b9a9409943cbc3d75dde0060c1c126",
       "page": "Chapter19.html",
       "expressions": 234,
       "exercises": [
@@ -1030,7 +1034,7 @@
       "proof_disclosure_count": 2,
       "solution_disclosure_count": 2,
       "manifest_sha256": "1bab5ac6bbf7a6891c9d9d59cbd919ba8a01efc6e0a64e565078baefcbb22985",
-      "html_sha256": "e1dc4b7d2b8b8630d5bf17772334e4497713383d623e55e72ff6dfadbd40c28e",
+      "html_sha256": "11b101d04845c8f02ca0c9136f59a71a73134091c9e45e0ecd2ca5cf5f5d6faf",
       "page": "Chapter44.html",
       "expressions": 112,
       "exercises": [
@@ -1168,20 +1172,35 @@
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
       "manifest_sha256": "8ce99146c0d2645f44454b5e81fa7702b0e6083b9f617e0c39a290793fcf6517",
-      "html_sha256": "de60d8b76d51117d9d7b4f425bfa71aaffe3c6bb52c6eeed817081a61b4dc88f",
+      "html_sha256": "0c976f79a4e7db215deffc1a5281d0ce7c2deb224b7297de637dead7fa60684a",
       "page": "Chapter53.html",
       "expressions": 84,
       "exercises": [
         "53.1"
       ]
+    },
+    {
+      "module_count": 4,
+      "public_declaration_count": 35,
+      "source_coverage_exact": true,
+      "narrative_word_count": 1044,
+      "proof_disclosure_count": 1,
+      "solution_disclosure_count": 1,
+      "manifest_sha256": "900b60cf31370bacf2097dc4de10965fdb80e9f513962c4c2180ca50a738dbe3",
+      "html_sha256": "181d9394d38e30ae9a13125780e9ff13d1fe5560f511fc396f629eecde9b4734",
+      "page": "Chapter54.html",
+      "expressions": 111,
+      "exercises": [
+        "54.1"
+      ]
     }
   ],
   "index_sha256": {
-    "index.html": "dc7b266da14ffe0c1bc213c248df79d52221a1d228ec9582bfe2b75d9aee41f3",
-    "lemma-index.html": "ed1706d8a701387185f89c486d825a3f9378ab635b1f9e46389e3f24c671104d",
-    "results.html": "9c3e70f26daac17f46052ccfcfca085abff8ebd239f81bdde3b32a0b3f7ce88c",
-    "related-work.html": "69eb8c5fa23a1e175e51b0cfd9cb380c2c8a61753af176268229458664014fa2",
-    "statements.html": "fdf04c61b43fda02db9993a18319fa02a74025fbb3712e27304ea04ef5554b41",
-    "sources.html": "ee48d3ce02d731a6b409aa76c98ac62957706f07ba04cafea1326577cbd99ec2"
+    "index.html": "bf891d491e8c3401300851530b835cf1a9cb22698338ef9073c62d5b8c9df3c3",
+    "lemma-index.html": "e69f5f46359bb312cb9c0b47a62f9737cf7d7c3434baf6d2070305d4842c0455",
+    "results.html": "1a423c0096e6359446e8635164ba82a01edb2d75834b26565f3b8030d55fcbee",
+    "related-work.html": "83dc7630f06554e39e72898a5215ffc560d6fe95da6bd05351f66a53a619cbed",
+    "statements.html": "86764b19395265c1d920e279faed7f56dee9b5a77f1b7da718f8f9cddbad4a0b",
+    "sources.html": "6b63ff9ed332875ea944110eaf43b657ae5c79c4924de54d8bf6222e6f63392d"
   }
 }

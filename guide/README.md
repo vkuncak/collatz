@@ -11,6 +11,11 @@ how often bit 31 must be set on a counterexample.
 explains how to reconstruct a start, detect eventual
 periodicity, and force a visit to bit 63.
 
+[The error in a parity prediction](score_paths.md) can
+be bounded independently of time on any high path without
+repeated inputs. This gives minimum fall count at every
+record from $k=64$ and bounds on possible rival starts.
+
 ## Which comparison do we need?
 
 * **An absolute interval and its all-time peak.** The

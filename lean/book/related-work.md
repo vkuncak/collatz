@@ -272,6 +272,18 @@ it gives [a residue below four thirds](statements.html#note-N101).
 This threshold also occurs in his Theorem 4.3. The stronger
 claim that the largest residue occurs at 993 remains open here.
 
+[Chapter 54](Chapter54.html) uses the same idea of paying
+for blocks from an inverse potential. The exceptional words
+are now counted by the score $5h-3t$ on their prefixes.
+A [single recursion](results.html#r-score-tree) bounds the
+cost at all later depths. On exact paths of distinct inputs
+the [resulting estimates](results.html#r-score-arc) start
+at $2^{32}$. The factor $4/3$ in this calculation applies
+above $2^{63}$ and makes no assertion about the remaining
+path below that floor. It gives a
+[comparison of records and fall counts](results.html#r-score-clocks)
+for the entire band of 64-bit starts at every time.
+
 Our [ordering theorem](results.html#r-terminal-order) takes the
 four-thirds bound as a premise. It recovers the longest stopping
 time from the latest time two entries before the first compressed

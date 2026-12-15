@@ -319,5 +319,10 @@
     "id":"bit-readings","chapter":53,"title":"What can one binary digit reveal?",
     "report":"","guide":"",
     "intro":"Fix a column in the binary expansion of each exact iterate. Short prescriptions, infinite readings and the visit theorem for column 63 have different quantifiers."
+  },
+  {
+    "id":"score-path","chapter":54,"title":"How much can the added ones change a path?",
+    "report":"","guide":"",
+    "intro":"The exact trajectory follows a parity word. We bound the error of keeping only its multiplier, then apply the bound to records and to rival starts."
   }
 ]

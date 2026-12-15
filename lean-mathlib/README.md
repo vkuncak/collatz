@@ -1346,3 +1346,23 @@ lake build CollatzAnalysis.HighDigit
 lake env lean CheckHighDigit.lean | diff -u high_digit_verification.txt -
 lake env leanchecker -v CollatzAnalysis.HighDigit
 ```
+
+## Correction bounds from a prefix score
+
+[ScoreMass](CollatzAnalysis/ScoreMass.lean), [ScoreBand](CollatzAnalysis/ScoreBand.lean)
+and [ScorePack](CollatzAnalysis/ScorePack.lean) bound the total
+weight of all flagged inputs. [ScorePotential](CollatzAnalysis/ScorePotential.lean),
+[ScorePay](CollatzAnalysis/ScorePay.lean), [ScoreTail](CollatzAnalysis/ScoreTail.lean)
+and [ScoreCharge](CollatzAnalysis/ScoreCharge.lean) bound the
+reciprocal sum on one segment. [ScoreLog](CollatzAnalysis/ScoreLog.lean)
+and [ScoreRecords](CollatzAnalysis/ScoreRecords.lean) give the
+correction inequalities and the record-time consequences.
+Among [56 queries](high_paths_verification.txt) only the
+three [ScoreEscape](CollatzAnalysis/ScoreEscape.lean) corollaries
+use native evaluation, via `DropScan.checked32`.
+
+```sh
+lake build CollatzAnalysis.ScoreEscape
+lake env lean CheckHighPaths.lean | diff -u high_paths_verification.txt -
+lake env leanchecker -v CollatzAnalysis.ScoreMass CollatzAnalysis.ScoreBand CollatzAnalysis.ScorePack CollatzAnalysis.ScorePotential CollatzAnalysis.ScorePay CollatzAnalysis.ScoreTail CollatzAnalysis.ScoreCharge CollatzAnalysis.ScoreLog CollatzAnalysis.ScoreRecords CollatzAnalysis.ScoreEscape
+```

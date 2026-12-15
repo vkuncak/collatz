@@ -891,6 +891,15 @@ Lean checks the small starts directly. Turning an upper
 bound into an attained value requires winning the comparison
 at the endpoint as well.
 
+The [rotation in Chapter 29](results.html#r-turn-mean)
+is related to [Gurwell's sum](cite:gurwell2026) and
+the [cycle estimate](results.html#r-lap-length).
+A phase depending on the best rival now keeps every
+suffix weight at most one. This removes the return
+hypothesis for [the asymptotic error bound](results.html#r-error-slope).
+It also gives [a converse](results.html#r-error-shape)
+in terms of cumulative rise counts.
+
 Two further December manuscripts illustrate other parameters.
 [Hikawa](cite:hikawa2026) groups candidate words by their number
 of odd steps, retaining their compatible starting residues.
@@ -977,6 +986,12 @@ holomorphic extensions. These maps agree with the shortcut at integer
 inputs. They can have very different behaviour away from the integers.
 The guide’s [H1](statements.html#guide-H1) and [H2](statements.html#guide-H2)
 compare the derivatives and the basin formulations.
+
+The factorization of the trigonometric extension also
+appears on the integers in [Chapter 29](Chapter29.html).
+In the coordinate $4x+1$ each step [adds one before
+multiplying](results.html#r-quarter-step). Its use here
+only requires integer orbits.
 
 Try the [complex explorer](../../complex-explorer/index.html).
 Select **Basin boundary**, then switch between $F$ and $G$ without

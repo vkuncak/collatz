@@ -153,6 +153,9 @@ import Collatz.CutLabels
 import Collatz.GapStep
 import Collatz.AllCuts
 import Collatz.BracketTime
+import Collatz.QuarterStep
+import Collatz.WorstRow
+import Collatz.TightWord
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1628,4 +1631,23 @@ import Collatz.BracketTime
 #print axioms Collatz.Multiplier.boundAt_eq
 #print axioms Collatz.Multiplier.checked_max
 #print axioms Collatz.Multiplier.two_or_three
+#print axioms Collatz.Multiplier.quarter_step
+#print axioms Collatz.Multiplier.whole_eq
+#print axioms Collatz.Multiplier.whole_path
+#print axioms Collatz.Multiplier.tail_bound
+#print axioms Collatz.Multiplier.scale_bound
+#print axioms Collatz.Multiplier.cost27
+#print axioms Collatz.Multiplier.worst_spec
+#print axioms Collatz.Multiplier.worst_five_eq
+#print axioms Collatz.Multiplier.worst_upper
+#print axioms Collatz.Multiplier.tag_le_worst
+#print axioms Collatz.Multiplier.cap_prediction
+#print axioms Collatz.Multiplier.cap_error
+#print axioms Collatz.Multiplier.error_source
+#print axioms Collatz.Multiplier.Narrow.prefix
+#print axioms Collatz.Multiplier.Narrow.end_lt
+#print axioms Collatz.Multiplier.tight_low
+#print axioms Collatz.Multiplier.low_narrow
+#print axioms Collatz.Multiplier.any_low
+#print axioms Collatz.Multiplier.tight_words
 #print axioms Collatz.Modification.count_by_weight

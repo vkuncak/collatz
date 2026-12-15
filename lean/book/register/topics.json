@@ -193,5 +193,10 @@
     "id":"short-rival","chapter":28,"title":"Testing the worst order",
     "report":"","guide":"",
     "intro":"Do the words with the largest additions actually win? Compare a shortest challenger with the end of a path and keep just the difference of two aligned inputs."
+  },
+  {
+    "id":"rotateerror","chapter":29,"title":"How fast can the error grow?",
+    "report":"","guide":"",
+    "intro":"Replace the two charges of Chapter 27 by a single charge at each time. A rotation gives the exact leading coefficient for the cost of the extremal order and an upper bound for the actual error."
   }
 ]

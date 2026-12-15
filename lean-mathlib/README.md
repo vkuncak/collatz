@@ -900,6 +900,31 @@ lake build CollatzAnalysis.ErrorRange
 lake env leanchecker -v CollatzAnalysis.ErrorRange
 ```
 
+## The rotation bound for inverse errors
+
+[Chapter 29](../lean/book/Chapter29.html) and the
+[report](../research_report/error_law.md) describe the bound.
+[NearTurns](CollatzAnalysis/NearTurns.lean) and
+[TurnMean](CollatzAnalysis/TurnMean.lean) prove the rotation
+estimate uniformly over all phases. [WholeWeights](CollatzAnalysis/WholeWeights.lean)
+and [TurnGap](CollatzAnalysis/TurnGap.lean) compare each
+suffix multiplier with the best one. [ErrorLaw](CollatzAnalysis/ErrorLaw.lean)
+proves `uniform_inverse_error` with no return hypothesis,
+and `last_limit` and `low_limit` for the two word costs.
+[ErrorShape](CollatzAnalysis/ErrorShape.lean) proves
+`shape_iff` for any sequence of visits from the minimum.
+[WorstGrowth](CollatzAnalysis/WorstGrowth.lean) gives
+`worst_rate`, `linear_needs_rows` and the matching limit
+`tight_along` on any sequence of winning deadlines.
+The last statement assumes such a sequence is supplied.
+The other results above are unconditional. None of these
+modules imports the separate native check.
+
+```sh
+lake build CollatzAnalysis.WorstGrowth
+lake env leanchecker -v CollatzAnalysis.NearTurns CollatzAnalysis.TurnMean CollatzAnalysis.WholeWeights CollatzAnalysis.TurnGap CollatzAnalysis.ErrorLaw CollatzAnalysis.ErrorShape CollatzAnalysis.WorstGrowth
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

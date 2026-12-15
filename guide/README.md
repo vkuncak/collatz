@@ -98,6 +98,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [The exact worst error](error_sweep.md) is now known for every deadline through 8,192. A shortest rival can be followed using two integers. [Chapter 28](../lean/book/Chapter28.html) includes a kernel example at 19 and native checks for the full range. At 8,192 the estimate can be 1,243 rows too high.
 
+[An unconditional upper rate](error_law.md) bounds the maximum error divided by the deadline by $1/(6\ln3)+o(1)$. [Chapter 29](../lean/book/Chapter29.html) describes near equality using the number of rises along one path. The greedy word cost has this exact rate. Attainment by real targets at unbounded deadlines remains open.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

@@ -88,3 +88,36 @@ bound, consider many near-minimal orders, allowing some
 extra rises to keep other visitors away. Keep the question
 of the winning prefixes of an ordinary integer separate.
 No series of constant refinements is in progress.
+
+## 3. A universal upper rate
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/794464847dd36a9d379c66a5f90ef5889a4bddac) ·
+[Chapter 29](../../lean/book/Chapter29.html) ·
+[Guide](../../guide/error_law.md) · [Proofs](../../research_report/error_law.md)
+
+Use $4x+1$, as in the [complex extension](../../research_report/sections/complex_extensions.tex),
+to add one before multiplying on either branch.
+The ratio of the actual multiplier to the best one
+shifts the phase in an irrational rotation. Its average
+gives an unconditional upper rate $1/(6\ln3)$ for
+the error and the exact limit for the two word costs.
+The two-sided proof characterizes near equality. A
+fixed starting value can only give bounded errors.
+
+[Core Lean](../../lean/Collatz/WorstRow.lean) proves the
+integer results. [Mathlib](../../lean-mathlib/README.md#the-rotation-bound-for-inverse-errors)
+proves the rotation estimate directly. The cumulative
+receipts cover 1,494 core and 2,041 Mathlib checks.
+These arguments use no native computation and no
+external mathematical assumptions.
+
+**Reassessment.** A first-return theorem is no longer
+needed for this upper rate. The central lower-bound
+issue is constructing winning words, even when the
+start can change with the deadline. In the other
+direction the mechanical-word line suggests an
+additional restriction on starting size. Near equality
+gives a small density of edits. A long word from a
+small start has to supply many distinct local factors.
+Use the arithmetic of a first visit before considering
+any more finite checks. No constant refinement is active.

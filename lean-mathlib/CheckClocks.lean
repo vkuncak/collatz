@@ -236,6 +236,13 @@ import CollatzAnalysis.GapBelow
 import CollatzAnalysis.ExceptionMass
 import CollatzAnalysis.OddMass
 import CollatzAnalysis.ErrorRange
+import CollatzAnalysis.NearTurns
+import CollatzAnalysis.TurnMean
+import CollatzAnalysis.WholeWeights
+import CollatzAnalysis.TurnGap
+import CollatzAnalysis.ErrorLaw
+import CollatzAnalysis.ErrorShape
+import CollatzAnalysis.WorstGrowth
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2204,3 +2211,77 @@ import CollatzAnalysis.ErrorRange
 #print axioms CollatzAnalysis.Survival.return_search
 #print axioms CollatzAnalysis.Survival.return_range
 #print axioms CollatzAnalysis.Survival.error_range
+#print axioms CollatzAnalysis.Survival.log3_pos
+#print axioms CollatzAnalysis.Survival.alpha_times
+#print axioms CollatzAnalysis.Survival.two_exp
+#print axioms CollatzAnalysis.Survival.not_period
+#print axioms CollatzAnalysis.Survival.turn_injective
+#print axioms CollatzAnalysis.Survival.turn_pair
+#print axioms CollatzAnalysis.Survival.weight3_anti
+#print axioms CollatzAnalysis.Survival.weight3_at_one
+#print axioms CollatzAnalysis.Survival.wave_bounds
+#print axioms CollatzAnalysis.Survival.turn_change
+#print axioms CollatzAnalysis.Survival.wrap_weight
+#print axioms CollatzAnalysis.Survival.pair_sum
+#print axioms CollatzAnalysis.Survival.shift_bound
+#print axioms CollatzAnalysis.Survival.approx_turns
+#print axioms CollatzAnalysis.Survival.mean3_pos
+#print axioms CollatzAnalysis.Survival.log3_lo
+#print axioms CollatzAnalysis.Survival.mean3_scale
+#print axioms CollatzAnalysis.Survival.turns_bounds
+#print axioms CollatzAnalysis.Survival.exp_sandwich
+#print axioms CollatzAnalysis.Survival.finite_turns
+#print axioms CollatzAnalysis.Survival.turns_uniform
+#print axioms CollatzAnalysis.Survival.affine_limit
+#print axioms CollatzAnalysis.Survival.turn_limit
+#print axioms CollatzAnalysis.Survival.prefix_pos
+#print axioms CollatzAnalysis.Survival.pay_cons
+#print axioms CollatzAnalysis.Survival.paid_total
+#print axioms CollatzAnalysis.Survival.all_pay_cost
+#print axioms CollatzAnalysis.Survival.tag_cost
+#print axioms CollatzAnalysis.Survival.pos_profile
+#print axioms CollatzAnalysis.Survival.payRatio_pos
+#print axioms CollatzAnalysis.Survival.pay_cap
+#print axioms CollatzAnalysis.Survival.ratio_le
+#print axioms CollatzAnalysis.Survival.ratio_endpoint
+#print axioms CollatzAnalysis.Survival.error_le_unrounded
+#print axioms CollatzAnalysis.Survival.paid_error
+#print axioms CollatzAnalysis.Survival.phase3_weight
+#print axioms CollatzAnalysis.Survival.pay_turn
+#print axioms CollatzAnalysis.Survival.unit_weight
+#print axioms CollatzAnalysis.Survival.third_weight
+#print axioms CollatzAnalysis.Survival.whole_loss
+#print axioms CollatzAnalysis.Survival.pay_exact
+#print axioms CollatzAnalysis.Survival.pay_short
+#print axioms CollatzAnalysis.Survival.tight_count
+#print axioms CollatzAnalysis.Survival.thin_pay
+#print axioms CollatzAnalysis.Survival.full_pay
+#print axioms CollatzAnalysis.Survival.turn_extend
+#print axioms CollatzAnalysis.Survival.penalty_nonneg
+#print axioms CollatzAnalysis.Survival.error_wave
+#print axioms CollatzAnalysis.Survival.slope3_eq
+#print axioms CollatzAnalysis.Survival.slope3_pos
+#print axioms CollatzAnalysis.Survival.charged_law
+#print axioms CollatzAnalysis.Survival.inverse_law
+#print axioms CollatzAnalysis.Survival.uniform_inverse_error
+#print axioms CollatzAnalysis.Survival.greedy_pay
+#print axioms CollatzAnalysis.Survival.greedy_ends
+#print axioms CollatzAnalysis.Survival.greedy_plain
+#print axioms CollatzAnalysis.Survival.turn_tag
+#print axioms CollatzAnalysis.Survival.low_ballot
+#print axioms CollatzAnalysis.Survival.tag_law
+#print axioms CollatzAnalysis.Survival.last_limit
+#print axioms CollatzAnalysis.Survival.low_limit
+#print axioms CollatzAnalysis.Survival.large_rate
+#print axioms CollatzAnalysis.Survival.pay_lower
+#print axioms CollatzAnalysis.Survival.turn_lower
+#print axioms CollatzAnalysis.Survival.turn_upper
+#print axioms CollatzAnalysis.Survival.error_round
+#print axioms CollatzAnalysis.Survival.lower_paid
+#print axioms CollatzAnalysis.Survival.wave_error
+#print axioms CollatzAnalysis.Survival.turns_along
+#print axioms CollatzAnalysis.Survival.shape_iff
+#print axioms CollatzAnalysis.Survival.worst_rate
+#print axioms CollatzAnalysis.Survival.tight_along
+#print axioms CollatzAnalysis.Survival.linear_needs_rows
+#print axioms CollatzAnalysis.Survival.along_row

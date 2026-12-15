@@ -15,6 +15,34 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · One weight per step
+
+The [new upper bound](research_report/error_law.md)
+is uniform over targets. Normalize the multiplier of
+each remaining part of a visit from the minimum by
+the best multiplier for that target. The coordinate
+$4x+1$ gives the same addition at every step and an
+irrational rotation bounds the total weight.
+[Chapter 29](lean/book/Chapter29.html) proves that the
+largest inverse error has upper rate $1/(6\ln3)$ per
+step with no first-return hypothesis. [Near equality](guide/error_law.md)
+is characterized by unused time, the cost of taking a
+weaker multiplier, and deviations from the lowest
+allowable prefix count. The [log](research_directions/inverse-error-2026-12-15/README.md)
+records the proof boundary.
+
+**Next.** Connect this last count to
+[mechanical words](research_report/sections/background_words.tex).
+A first visit has distinct states. Near-optimal prefix
+counts leave few local parity patterns. Combine those
+facts with the size of the input to bound the error when
+the minimum grows only polynomially in the deadline.
+In the opposite direction try constructing many winning
+words near the threshold. Keep [the broader plan](#what-changes-in-the-research-plan)
+in view. A best possible inverse error for changing targets
+and a test that defeats each permanent winner are distinct
+questions. No constant refinement is in progress.
+
 ## 15 December 2026 · Exact inverse errors through step 8,192
 
 [PR #75](https://github.com/vkuncak/collatz/pull/75) is the

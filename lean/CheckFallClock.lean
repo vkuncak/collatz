@@ -212,6 +212,9 @@ import Collatz.FirstRun
 import Collatz.RunFrequency
 import Collatz.RunWindow
 import Collatz.RunSearch
+import Collatz.LastThree
+import Collatz.SingleCutoff
+import Collatz.EveryPeriod
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2233,4 +2236,21 @@ import Collatz.RunSearch
 #print axioms Collatz.Multiplier.maximum23
 #print axioms Collatz.Multiplier.near_cutoff
 #print axioms Collatz.Multiplier.empty_bands
+#print axioms Collatz.Multiplier.last_digits
+#print axioms Collatz.Multiplier.short_failure
+#print axioms Collatz.Multiplier.full_blocks
+#print axioms Collatz.Multiplier.late_suffix
+#print axioms Collatz.Multiplier.three_only
+#print axioms Collatz.Multiplier.two_more
+#print axioms Collatz.Multiplier.eight_residue
+#print axioms Collatz.Multiplier.eight_path
+#print axioms Collatz.Multiplier.eight_smaller
+#print axioms Collatz.Multiplier.eight_miss
+#print axioms Collatz.Multiplier.eight_exists
+#print axioms Collatz.Multiplier.eight_cost
+#print axioms Collatz.Multiplier.opposite_costs
+#print axioms Collatz.Multiplier.zero_allowance_period
+#print axioms Collatz.Multiplier.every_period
+#print axioms Collatz.Multiplier.first_four
+#print axioms Collatz.Multiplier.six_steps
 #print axioms Collatz.Modification.count_by_weight

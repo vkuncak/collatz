@@ -258,5 +258,10 @@
     "id":"missed-runs","chapter":41,"title":"Can the estimate miss record after record?",
     "report":"","guide":"",
     "intro":"We follow the final row through two climbs and a single fall. The small inverse error has a large effect on which records the table can see."
+  },
+  {
+    "id":"full-period","chapter":42,"title":"How large a period does one yes or no answer need?",
+    "report":"","guide":"",
+    "intro":"Hold the horizon fixed and vary the upper bound on the starting number. Can we predict every visit by its own date?"
   }
 ]

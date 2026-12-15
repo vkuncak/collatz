@@ -15,6 +15,24 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · The least period is settled for all horizons
+
+[Chapter 42](lean/book/Chapter42.html) uses the one-fall
+inverse again, now on **all** heights. For $N=2^r m$,
+$r\ge2$, no visit through $r+2$ is missed. In one further
+step only $8y=3^{r+2}m+1$ can be missed and this happens
+exactly when $3^r m\equiv7\bmod8$. The [least eventual
+period](research_report/discovery_period.md) in $N$ of
+the cost and even of its positivity is exactly $2^n$
+at every $n\ge5$. [Guide example](guide/discovery_period.md).
+
+**Reassessment.** This closes the zero-allowance problem.
+Higher allowances are a distinct question. The priority
+remains height versus time and the transition from
+one-fall record runs to later records. Full periods
+do not prove that search is expensive or that an
+individual trajectory grows. No constant refinement is active.
+
 ## 15 December 2026 · The fixed-time maximum detects missed records
 
 [Chapter 41](lean/book/Chapter41.html) answers the question

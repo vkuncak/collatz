@@ -452,3 +452,23 @@ in the run, when the earlier record may no longer
 exclude two-fall paths. Revisit the all-heights period
 question using the very same inverse formula first.
 No constant refinement is active.
+
+## 16. One bit of information needs the full period
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/b7aa4a011c74325f166627e7a561c7a374fd20b1) ·
+[Chapter 42](../../lean/book/Chapter42.html) ·
+[Guide](../../guide/discovery_period.md) · [Proof](../../research_report/discovery_period.md)
+
+The final three steps in a complete-block table give one
+possible miss. Its one-fall witness forces the full period
+$2^n$ even for the test that any extra row is needed at
+all. This holds at every horizon from five on. It answers
+the earlier question between successive first failures.
+Both the exact exception and the period use core Lean.
+Receipts cover 2,038 core and 2,150 Mathlib queries.
+
+**Reassessment.** Stop the period calculation here. The
+connection between fixed-time growth and the first run
+of missed records is stronger for the original dynamics.
+Revisit what happens when the second fall becomes competitive.
+No constant refinement is active.

@@ -89,3 +89,7 @@ still needs a way to certify an unlimited future.
 **Next.** [What if the record itself is missed?](missed_runs.md)
 Starting at the very first possible date, this can happen
 for an arbitrarily long run of consecutive dates.
+
+[The least period at every deadline](discovery_period.md)
+answers the same question for zero extra rows even after
+the first failure.

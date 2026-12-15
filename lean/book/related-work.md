@@ -577,6 +577,14 @@ uses the supply of [one-fall starts](results.html#r-near)
 near the top of the band. It gives no estimate of how
 often an individual trajectory escapes.
 
+With zero extra rows the [full period](results.html#r-every-period)
+is required at **every** horizon from five onward.
+For a cutoff divisible by $2^{n-3}$, the parity comparison
+reduces the last three steps to eight cases. A [shorter
+witness](results.html#r-three-steps) can rescue a target
+missed by its own path. After this comparison only one
+possible exception remains.
+
 The [discovery limit](results.html#r-discovery-mean) links
 the multiplier comparison to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

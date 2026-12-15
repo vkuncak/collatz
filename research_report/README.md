@@ -22,7 +22,10 @@ $$
 * [An exact maximum and the cost in extra rows](extra_rows.md)
   evaluate every early column, including partial blocks.
   A fixed horizon $n$ gives a period $2^n$ in table size
-  for the cost of covering all first dates.
+  for the cost of covering all first dates. The
+  [least period](discovery_period.md) is exactly
+  $2^n$ for $n\ge5$, even for the binary test of
+  whether any extra row is needed.
 * [Two cutoffs for each escaping component](component_thresholds.md)
   give a boundedness criterion using only new running
   records. At the same deadline [one extra bit](component_thresholds.md#a-certificate-for-every-future-height)
@@ -197,6 +200,8 @@ would be equivalent to boundedness of every trajectory.
 [The least period at the first failure](extra_rows.md#the-first-failure-of-an-allowance) uses the change of parity on the last step. The test for seven extra rows first fails arbitrarily far out at time 51.
 
 [Searching millions of cutoffs](missed_runs.md#a-search-with-one-candidate-per-fall-position) gives $M(23,26)=96499056779$ from 24 candidate positions.
+
+[Three further steps after complete blocks](discovery_period.md#complete-blocks-and-three-further-steps) identify the single possible missed height and its only visitor.
 
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

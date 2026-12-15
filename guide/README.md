@@ -36,7 +36,9 @@
   observation can then bound every future height.
   We can also [price each extra row](extra_rows.md).
   Some tables need eight through step 51 even with
-  all the records right.
+  all the records right. For the question whether
+  **any** allowance is needed, the [full period](discovery_period.md)
+  is necessary at every deadline from five on.
 
 [When the clocks agree](clock_agreement.md) relates the
 second and third comparisons. At **any** positive start through
@@ -181,6 +183,8 @@ lose every sufficiently high record.
 [Exact maxima between powers of two](extra_rows.md) explains why all the records can be right while the prediction misses other heights.
 
 [One high endpoint and a whole run of records](missed_runs.md) gives an exact test and a search over fall positions. The cutoffs are sparse. Almost every bit length has examples.
+
+[When can we trust every prediction?](discovery_period.md) uses two routes to 71 to explain why the shortest useful path can change the answer.
 
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

@@ -174,3 +174,8 @@ records starting at the first possible date $k+2$ for
 $2^k\le N<2^{k+1}$. A single high endpoint test on
 the final row detects the whole run for lengths of
 three or more.
+
+**Further result.** [Every deadline from five on](discovery_period.md)
+requires its full period for the cost and for the zero allowance.
+The first failure argument above remains useful for the positive
+allowances.

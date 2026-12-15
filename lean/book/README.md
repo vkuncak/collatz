@@ -58,6 +58,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 39](Chapter39.html) locates every cutoff where an escaping component would add a permanent miss per step.
 [Chapter 40](Chapter40.html) compares the cost of predicting the running records with that of covering every discovery.
 [Chapter 41](Chapter41.html) starts at the first possible missed record. One halving between two climbs gives as many consecutive missed records as we ask for.
+[Chapter 42](Chapter42.html) finds a single possible miss and uses it to identify the least period of the all-heights test at every horizon.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -102,6 +103,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [39](Chapter39.html) | Two thresholds for each escaping component | [ComponentCost](../Collatz/ComponentCost.lean), [EntryCutoffs](../Collatz/EntryCutoffs.lean), [GlobalCutoff](../Collatz/GlobalCutoff.lean), [RecordMisses](../Collatz/RecordMisses.lean), [LargerTables](../Collatz/LargerTables.lean), [PeakCertificate](../Collatz/PeakCertificate.lean) |
 | [40](Chapter40.html) | Can all the records be right while many heights are missed? | [CompleteClimbs](../Collatz/CompleteClimbs.lean), [ExtraRows](../Collatz/ExtraRows.lean), [CutoffPeriod](../Collatz/CutoffPeriod.lean), [LeastCostPeriod](../Collatz/LeastCostPeriod.lean), [CostLevels](../Collatz/CostLevels.lean), [CostNative](../Collatz/CostNative.lean) |
 | [41](Chapter41.html) | Can the estimate miss record after record? | [OneFallEstimate](../Collatz/OneFallEstimate.lean), [SingleVisit](../Collatz/SingleVisit.lean), [RecordEdge](../Collatz/RecordEdge.lean), [FirstRun](../Collatz/FirstRun.lean), [RunFrequency](../Collatz/RunFrequency.lean), [RunWindow](../Collatz/RunWindow.lean), [RunSearch](../Collatz/RunSearch.lean) |
+| [42](Chapter42.html) | How large a period does one yes or no answer need? | [LastThree](../Collatz/LastThree.lean), [SingleCutoff](../Collatz/SingleCutoff.lean), [EveryPeriod](../Collatz/EveryPeriod.lean) |
 
 ### Reading path for cycle bounds
 
@@ -400,6 +402,11 @@ fixed-time maximum to consecutive missed records. A short search
 gives $M(23,26)$ and two density theorems explain the difference
 between counting table sizes and counting bit lengths.
 [Guide](../../guide/missed_runs.md) · [Proofs](../../research_report/missed_runs.md)
+
+[Chapter 42](Chapter42.html) considers all discoveries. The least
+period in the cutoff is exactly $2^n$ for each $n\ge5$ even when
+we ask only whether any extra row is needed.
+[Guide](../../guide/discovery_period.md) · [Proofs](../../research_report/discovery_period.md)
 
 ### Returning to competing starts
 

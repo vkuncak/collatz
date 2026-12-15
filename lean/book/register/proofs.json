@@ -499,5 +499,10 @@
   {"ids":"N494","related":"maximum-23","lean":"Multiplier.cutoffs22 Multiplier.cutoffs_winner Multiplier.maximum23"},
   {"ids":"N495","related":"empty-bands","lean":"Multiplier.near_cutoff Multiplier.empty_bands"},
   {"ids":"N496","related":"run-density","lean":"CollatzAnalysis.Survival.RunBand CollatzAnalysis.Survival.typical_of_blocks CollatzAnalysis.Survival.sparse_runs CollatzAnalysis.Survival.typical_cutoffs CollatzAnalysis.Survival.typical_runs CollatzAnalysis.Survival.typical_maximum"},
-  {"ids":"N497","related":"runs-growing"}
+  {"ids":"N497","related":"runs-growing"},
+  {"ids":"N498","related":"two-more","lean":"Multiplier.last_digits Multiplier.short_failure Multiplier.full_blocks Multiplier.three_only Multiplier.two_more"},
+  {"ids":"N499","related":"three-steps","lean":"Multiplier.eight_smaller Multiplier.eight_path Multiplier.eight_miss"},
+  {"ids":"N500","related":"eight-cost-test","lean":"Multiplier.eight_exists Multiplier.eight_cost"},
+  {"ids":"N501","related":"every-period","lean":"Multiplier.first_four Multiplier.zero_allowance_period Multiplier.every_period"},
+  {"ids":"N502","related":"opposite-costs","lean":"Multiplier.opposite_costs Multiplier.six_steps"}
 ]

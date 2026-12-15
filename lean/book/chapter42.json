@@ -1,0 +1,23 @@
+{
+  "chapter": 42,
+  "title": "How large a period does one yes or no answer need?",
+  "subtitle": "Which tables miss a discovery, and why all the low bits can matter",
+  "modules": [
+    {
+      "path": "Collatz/LastThree.lean",
+      "title": "The last three steps of a visit"
+    },
+    {
+      "path": "Collatz/SingleCutoff.lean",
+      "title": "The one possible missed height"
+    },
+    {
+      "path": "Collatz/EveryPeriod.lean",
+      "title": "The least period at every horizon"
+    }
+  ],
+  "expected_exercises": [
+    "42.1",
+    "42.2"
+  ]
+}

@@ -24,13 +24,14 @@ The counting result at 8,192 reuses two
 `native_decide` checks. The result at 8,190 reuses
 the order check and adds one numerical check.
 Neither proof needs the earlier computations about
-returns of small starts. The count is a lower bound.
-Other horizons could also require their whole period.
+returns of small starts. These are 1,243
+different **allowances** with different first failures.
 
-**Open question** Is the least eventual period of
-$Q_n$ equal to $2^n$ at every large $n$? A date
-when the largest tag increases forces this. The
-argument here leaves the intervening dates open.
+**Answered in [Chapter 42](results.html#r-every-period).**
+The cost $Q_n$ itself has least eventual period $2^n$
+at every $n\ge5$, including the intervening dates.
+That proof needs only the zero allowance and no
+native calculation.
 -/
 
 namespace Collatz.Multiplier

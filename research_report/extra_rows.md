@@ -168,6 +168,9 @@ allowance covering an entire table by the original
 dates and which of its periods are necessary. It does
 not imply a lower bound on evaluation time.
 
-**Open question** How soon after the last complete
-block can the inverse test miss a strict running
-record, and can that happen for many consecutive dates?
+**Answered in [the next chapter](missed_runs.md).** The
+inverse test can miss arbitrarily many consecutive
+records starting at the first possible date $k+2$ for
+$2^k\le N<2^{k+1}$. A single high endpoint test on
+the final row detects the whole run for lengths of
+three or more.

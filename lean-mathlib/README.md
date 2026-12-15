@@ -1022,6 +1022,19 @@ lake build CollatzAnalysis.CutoffWidth
 lake env leanchecker -v CollatzAnalysis.CutoffWidth
 ```
 
+[RunDensity](CollatzAnalysis/RunDensity.lean) turns uniform
+block counts into natural density one (`typical_of_blocks`).
+For runs of any fixed length of at least three starting at the
+first possible missed record, almost all cutoffs have no such
+run. Almost all bit lengths have some such cutoff. Both limits
+use `Typical` from [Density](CollatzAnalysis/Density.lean).
+[Chapter 41](../lean/book/Chapter41.html) · [Report](../research_report/missed_runs.md)
+
+```sh
+lake build CollatzAnalysis.RunDensity
+lake env leanchecker -v CollatzAnalysis.RunDensity
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

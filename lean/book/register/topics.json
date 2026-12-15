@@ -253,5 +253,10 @@
     "id":"partial-blocks","chapter":40,"title":"Can all the records be right while many heights are missed?",
     "report":"","guide":"",
     "intro":"Use all starts below an arbitrary cutoff. Compare the largest height with the other arrivals, keeping the same deadline."
+  },
+  {
+    "id":"missed-runs","chapter":41,"title":"Can the estimate miss record after record?",
+    "report":"","guide":"",
+    "intro":"We follow the final row through two climbs and a single fall. The small inverse error has a large effect on which records the table can see."
   }
 ]

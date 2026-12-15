@@ -5,7 +5,9 @@
 * **A height at a specified time.** Compare the five-bit
   starts [27 and 31](../lean/book/results.html#r-fixed-time).
   Both reach 242, at times eight and five. Changing the
-  column changes which one wins.
+  column changes which one wins. Now [end the table
+  at 27](missed_runs.md). Its endpoint at time eight
+  detects three missed running records in a row.
 * **The first visit to a specified height.** For 71 by
   step five, the [best multiplier](target_shifts.md)
   belongs to the least start 27. Dividing by that
@@ -177,6 +179,8 @@ A table ending with the least escaping start would
 lose every sufficiently high record.
 
 [Exact maxima between powers of two](extra_rows.md) explains why all the records can be right while the prediction misses other heights.
+
+[One high endpoint and a whole run of records](missed_runs.md) gives an exact test and a search over fall positions. The cutoffs are sparse. Almost every bit length has examples.
 
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

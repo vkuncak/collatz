@@ -565,6 +565,18 @@ horizon where arbitrarily large tables exceed a given
 allowance, even its [yes or no test](results.html#r-allowance-period)
 requires the whole binary period.
 
+The [run test](results.html#r-peak-run) changes both the
+question and the counting variable. One high endpoint
+characterizes a sequence of missed records when the
+table stops at that row. [Inselmann](cite:Inselmann2024)
+studies typical starting values. Counting cutoffs at which
+the inverse estimate misses this run gives density zero.
+Counting bit lengths with **some** such cutoff gives
+[density one](results.html#r-run-density). The second count
+uses the supply of [one-fall starts](results.html#r-near)
+near the top of the band. It gives no estimate of how
+often an individual trajectory escapes.
+
 The [discovery limit](results.html#r-discovery-mean) links
 the multiplier comparison to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

@@ -487,5 +487,17 @@
   {"ids":"N482","related":"eight-cost","lean":"Multiplier.eight_no_records_lost Multiplier.eight_upper Multiplier.period_eight"},
   {"ids":"N483","related":"cap-cost","lean":"Multiplier.capped_separation Multiplier.capped_first Multiplier.cap_many_periods"},
   {"ids":"N484","related":"cost-count","lean":"Multiplier.many_periods Multiplier.eight_periods"},
-  {"ids":"N485","related":"cost-8190","lean":"Multiplier.periods8192 Multiplier.last_pair Multiplier.first1243 Multiplier.period8190"}
+  {"ids":"N485","related":"cost-8190","lean":"Multiplier.periods8192 Multiplier.last_pair Multiplier.first1243 Multiplier.period8190"},
+  {"ids":"N486","related":"peak-run","lean":"Multiplier.run_test Multiplier.run_record Multiplier.beats_old_peak"},
+  {"ids":"N487","related":"single-miss","lean":"Multiplier.single_profile Multiplier.single_estimate Multiplier.single_miss Multiplier.single_visit Multiplier.single_least"},
+  {"ids":"N488","related":"edge-visit","lean":"Multiplier.first_ceiling Multiplier.edge_visit Multiplier.next_ceiling Multiplier.run_edge"},
+  {"ids":"N489","related":"run-frequency","lean":"Multiplier.run_eligible Multiplier.run_spacing Multiplier.run_frequency Multiplier.run_ends"},
+  {"ids":"N490","related":"seven-runs","lean":"Multiplier.seven_runs Multiplier.seven_test Multiplier.seven_examples Multiplier.no_first_dyadic"},
+  {"ids":"N491","related":"run-height","lean":"Multiplier.window_size Multiplier.window_run"},
+  {"ids":"N492","related":"maximum-run","lean":"Multiplier.maximum_run"},
+  {"ids":"N493","related":"cutoff-search","lean":"Multiplier.cutoffs_length Multiplier.cutoffs_iff Multiplier.cutoffs_high Multiplier.cutoffs_winner"},
+  {"ids":"N494","related":"maximum-23","lean":"Multiplier.cutoffs22 Multiplier.cutoffs_winner Multiplier.maximum23"},
+  {"ids":"N495","related":"empty-bands","lean":"Multiplier.near_cutoff Multiplier.empty_bands"},
+  {"ids":"N496","related":"run-density","lean":"CollatzAnalysis.Survival.RunBand CollatzAnalysis.Survival.typical_of_blocks CollatzAnalysis.Survival.sparse_runs CollatzAnalysis.Survival.typical_cutoffs CollatzAnalysis.Survival.typical_runs CollatzAnalysis.Survival.typical_maximum"},
+  {"ids":"N497","related":"runs-growing"}
 ]

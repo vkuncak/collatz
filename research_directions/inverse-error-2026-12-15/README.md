@@ -424,3 +424,31 @@ be much worse than on records. Look for consecutive
 missed records and for a structural reason a period must
 be large even after the first failure. No constant
 refinement is active.
+
+## 15. A run of records on the last row
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/5f7783377f80e4a424afc553379877eabef8865c) ·
+[Chapter 41](../../lean/book/Chapter41.html) ·
+[Guide](../../guide/missed_runs.md) · [Proof](../../research_report/missed_runs.md)
+
+The first possible record miss is at step $k+2$ for a
+table with $2^k\le N<2^{k+1}$. The exact test prescribes
+runs of any length there. From three dates on, a single
+column test on the last row detects the entire run.
+Taking the maximum recovers an equivalence for $M$.
+Both fixed-length densities are formalized in Mathlib.
+Receipts cover 2,021 core and 2,150 Mathlib queries.
+The growing-length deduction still uses a written bound.
+
+Run `python3 check_runs.py` here for [the independent
+checks](runs.txt). These cover the record comparison
+for 32,766 cutoffs, 393,192 single-column tests and the
+two successful cutoffs for 23-bit starts at time 26.
+The large example is separately checked by the Lean kernel.
+
+**Reassessment.** The connection to $M$ changes the
+question. The main limitation is now the first break
+in the run, when the earlier record may no longer
+exclude two-fall paths. Revisit the all-heights period
+question using the very same inverse formula first.
+No constant refinement is active.

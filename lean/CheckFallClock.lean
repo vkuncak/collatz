@@ -205,6 +205,13 @@ import Collatz.ExtraRows
 import Collatz.CutoffPeriod
 import Collatz.LeastCostPeriod
 import Collatz.CostLevels
+import Collatz.OneFallEstimate
+import Collatz.SingleVisit
+import Collatz.RecordEdge
+import Collatz.FirstRun
+import Collatz.RunFrequency
+import Collatz.RunWindow
+import Collatz.RunSearch
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2175,4 +2182,55 @@ import Collatz.CostLevels
 #print axioms Collatz.Multiplier.many_periods
 #print axioms Collatz.Multiplier.cap_many_periods
 #print axioms Collatz.Multiplier.eight_periods
+#print axioms Collatz.Multiplier.profile_one_fall
+#print axioms Collatz.Multiplier.single_short
+#print axioms Collatz.Multiplier.single_profile
+#print axioms Collatz.Multiplier.last_rises
+#print axioms Collatz.Multiplier.single_scaled
+#print axioms Collatz.Multiplier.single_estimate
+#print axioms Collatz.Multiplier.single_miss
+#print axioms Collatz.Multiplier.earlier_paid
+#print axioms Collatz.Multiplier.much_earlier
+#print axioms Collatz.Multiplier.one_visit
+#print axioms Collatz.Multiplier.single_visit
+#print axioms Collatz.Multiplier.single_least
+#print axioms Collatz.Multiplier.first_ceiling
+#print axioms Collatz.Multiplier.next_ceiling
+#print axioms Collatz.Multiplier.edge_fall
+#print axioms Collatz.Multiplier.edge_visit
+#print axioms Collatz.Multiplier.run_edge
+#print axioms Collatz.Multiplier.edge_record
+#print axioms Collatz.Multiplier.band_rows
+#print axioms Collatz.Multiplier.early_return
+#print axioms Collatz.Multiplier.beats_old_peak
+#print axioms Collatz.Multiplier.tail_fall
+#print axioms Collatz.Multiplier.run_necessary
+#print axioms Collatz.Multiplier.run_record
+#print axioms Collatz.Multiplier.run_test
+#print axioms Collatz.Multiplier.three_eight
+#print axioms Collatz.Multiplier.run_eligible
+#print axioms Collatz.Multiplier.run_digit
+#print axioms Collatz.Multiplier.run_spacing
+#print axioms Collatz.Multiplier.run_frequency
+#print axioms Collatz.Multiplier.run_ends
+#print axioms Collatz.Multiplier.seven_runs
+#print axioms Collatz.Multiplier.seven_test
+#print axioms Collatz.Multiplier.seven_examples
+#print axioms Collatz.Multiplier.no_first_dyadic
+#print axioms Collatz.Multiplier.high_fall
+#print axioms Collatz.Multiplier.top_two_falls
+#print axioms Collatz.Multiplier.cutoff_factor
+#print axioms Collatz.Multiplier.two_initial
+#print axioms Collatz.Multiplier.pushed_height
+#print axioms Collatz.Multiplier.window_size
+#print axioms Collatz.Multiplier.window_run
+#print axioms Collatz.Multiplier.maximum_run
+#print axioms Collatz.Multiplier.cutoffs_length
+#print axioms Collatz.Multiplier.cutoffs_high
+#print axioms Collatz.Multiplier.cutoffs_iff
+#print axioms Collatz.Multiplier.cutoffs_winner
+#print axioms Collatz.Multiplier.cutoffs22
+#print axioms Collatz.Multiplier.maximum23
+#print axioms Collatz.Multiplier.near_cutoff
+#print axioms Collatz.Multiplier.empty_bands
 #print axioms Collatz.Modification.count_by_weight

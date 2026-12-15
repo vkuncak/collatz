@@ -15,6 +15,34 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · The fixed-time maximum detects missed records
+
+[Chapter 41](lean/book/Chapter41.html) answers the question
+about 27 in the previous checkpoint. With $2^k\le N<2^{k+1}$
+the earliest possible record miss is at $k+2$. For $k\ge1$
+and $L\ge2$, some such table misses consecutive strict
+records through $k+2+L$ starting at that first date iff
+$$
+       2^L(M(k+1,k+2+L)+1)>3^{k+L}.
+$$
+There are [arbitrarily long runs](guide/missed_runs.md).
+The last row is the only visitor by each date and its
+estimate is one too high. [The search](lean/Collatz/RunSearch.lean)
+gives $M(23,26)=96499056779$. The cutoffs have density zero
+but the bit lengths with a qualifying cutoff have density one
+for fixed $L\ge2$. See [both Mathlib proofs](lean-mathlib/CollatzAnalysis/RunDensity.lean).
+The [growing range](research_report/missed_runs.md#growing-lengths-nolean)
+uses a written result.
+
+**Reassessment.** This links a fixed-time extremum to
+first visits, without identifying a changed table with a
+single orbit. The argument uses the upper bound for paths
+with two falls. Ask what happens after that comparison
+expires. Keep the original cutoff for any claim about
+permanent misses. Before extending the search, settle
+how the same one-fall comparison affects the period
+question from Chapter 40. No constant refinement is active.
+
 ## 15 December 2026 · All discoveries versus running records
 
 At time $t$ with $2^t\le N$ the column and running

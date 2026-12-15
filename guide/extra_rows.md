@@ -85,3 +85,7 @@ no lower bound on the time to decide a single case.
 The argument concerns how to find heights by a deadline.
 The [boundedness criterion](component_thresholds.md)
 still needs a way to certify an unlimited future.
+
+**Next.** [What if the record itself is missed?](missed_runs.md)
+Starting at the very first possible date, this can happen
+for an arbitrarily long run of consecutive dates.

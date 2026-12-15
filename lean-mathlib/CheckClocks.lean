@@ -255,6 +255,7 @@ import CollatzAnalysis.VisitorSeries
 import CollatzAnalysis.LongLeads
 import CollatzAnalysis.CycleSpacing
 import CollatzAnalysis.CutoffWidth
+import CollatzAnalysis.RunDensity
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2397,3 +2398,12 @@ import CollatzAnalysis.CutoffWidth
 #print axioms CollatzAnalysis.Survival.second_block
 #print axioms CollatzAnalysis.Survival.finite_level
 #print axioms CollatzAnalysis.Survival.zero_shift
+#print axioms CollatzAnalysis.Survival.typical_of_blocks
+#print axioms CollatzAnalysis.Survival.block_decay
+#print axioms CollatzAnalysis.Survival.block_rounds
+#print axioms CollatzAnalysis.Survival.band_list
+#print axioms CollatzAnalysis.Survival.typical_runs
+#print axioms CollatzAnalysis.Survival.typical_maximum
+#print axioms CollatzAnalysis.Survival.sparse_runs
+#print axioms CollatzAnalysis.Survival.cube_le_binary
+#print axioms CollatzAnalysis.Survival.typical_cutoffs

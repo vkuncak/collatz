@@ -57,6 +57,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 38](Chapter38.html) follows each new discovery past its first date and gives the eventual rate of missed heights.
 [Chapter 39](Chapter39.html) locates every cutoff where an escaping component would add a permanent miss per step.
 [Chapter 40](Chapter40.html) compares the cost of predicting the running records with that of covering every discovery.
+[Chapter 41](Chapter41.html) starts at the first possible missed record. One halving between two climbs gives as many consecutive missed records as we ask for.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -100,6 +101,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [38](Chapter38.html) | A fixed delay or a permanent miss? | [DatedPrediction](../Collatz/DatedPrediction.lean), [MissSchedule](../Collatz/MissSchedule.lean), [ThreeLater](../Collatz/ThreeLater.lean), [MissGrowth](../Collatz/MissGrowth.lean), [TwoTables](../Collatz/TwoTables.lean) |
 | [39](Chapter39.html) | Two thresholds for each escaping component | [ComponentCost](../Collatz/ComponentCost.lean), [EntryCutoffs](../Collatz/EntryCutoffs.lean), [GlobalCutoff](../Collatz/GlobalCutoff.lean), [RecordMisses](../Collatz/RecordMisses.lean), [LargerTables](../Collatz/LargerTables.lean), [PeakCertificate](../Collatz/PeakCertificate.lean) |
 | [40](Chapter40.html) | Can all the records be right while many heights are missed? | [CompleteClimbs](../Collatz/CompleteClimbs.lean), [ExtraRows](../Collatz/ExtraRows.lean), [CutoffPeriod](../Collatz/CutoffPeriod.lean), [LeastCostPeriod](../Collatz/LeastCostPeriod.lean), [CostLevels](../Collatz/CostLevels.lean), [CostNative](../Collatz/CostNative.lean) |
+| [41](Chapter41.html) | Can the estimate miss record after record? | [OneFallEstimate](../Collatz/OneFallEstimate.lean), [SingleVisit](../Collatz/SingleVisit.lean), [RecordEdge](../Collatz/RecordEdge.lean), [FirstRun](../Collatz/FirstRun.lean), [RunFrequency](../Collatz/RunFrequency.lean), [RunWindow](../Collatz/RunWindow.lean), [RunSearch](../Collatz/RunSearch.lean) |
 
 ### Reading path for cycle bounds
 
@@ -392,6 +394,12 @@ between powers of two. The least extra allowance to predict
 all discoveries by their original dates can require an
 entire binary period even with the records all correct.
 [Guide](../../guide/extra_rows.md) · [Proofs](../../research_report/extra_rows.md)
+
+[Chapter 41](Chapter41.html) returns to 27 and 31. It connects a
+fixed-time maximum to consecutive missed records. A short search
+gives $M(23,26)$ and two density theorems explain the difference
+between counting table sizes and counting bit lengths.
+[Guide](../../guide/missed_runs.md) · [Proofs](../../research_report/missed_runs.md)
 
 ### Returning to competing starts
 

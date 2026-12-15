@@ -354,5 +354,10 @@
     "id":"two-missing","chapter":60,"title":"Two missing bits and a threshold for growth",
     "report":"","guide":"",
     "intro":"Two digits that stay clear can limit growth on the exact path. The first possible exception has separation twelve. The proof also gives a local check just before a 64-bit overflow."
+  },
+  {
+    "id":"widths","chapter":61,"title":"Which word widths admit a given loop?",
+    "report":"","guide":"",
+    "intro":"A repeating parity pattern determines a rational cycle. Look at one binary column over that cycle to decide which unsigned machines admit the pattern."
   }
 ]

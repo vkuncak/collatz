@@ -47,8 +47,9 @@ $729a-1$. Subtracting $L=601a+1$ gives $128a-2$, twice
 the start. The displayed seven entries are distinct and all
 exceed 1. [WrapFamily](../lean/Collatz/WrapFamily.lean)
 proves the positive-width family, return and nontermination
-by kernel-checked arithmetic. The sufficient congruence on the
-width gives no decision at 64.
+by kernel-checked arithmetic. The [complete width test](widths.md#the-word-with-six-odd-inputs)
+adds the widths $w\equiv13\bmod25$ and excludes
+all others for this pattern, including 64.
 
 ## Reversing the exit at zero
 
@@ -277,6 +278,28 @@ a visit below $2^{61}$ from $[2^{61},2^{63})$.
 It does not assume a cycle or a period bound. The
 95-step witness gives a unique extremal class of
 exact starts for three bit positions.
+
+## Three meanings of overflow in the literature
+
+The calculation being certified matters even when two
+implementations use a 64-bit register.
+
+* [Ito and Nakano (2009), abstract](https://doi.org/10.1109/ISPA.2009.35)
+  describe returning overflows from the FPGA to a host for
+  arbitrary-precision verification. The target is the ordinary
+  Collatz problem.
+* [Georgoulopoulos (2026), §§IV–VI](https://doi.org/10.1109/ACCESS.2026.3749972)
+  computes the numerator in a widened datapath and signals
+  overflow. Section VI explicitly separates the exhaustive
+  single-step test below $2^{20}$ from the extra boundary
+  tests and assertions in simulation. Section V suggests a
+  useful way to measure a [memory trade-off](modular_screen.md#the-cost-of-the-survivors).
+* [Zhou and Zhou (2026), §3.1 and Appendix B.4](https://doi.org/10.5281/zenodo.21844847)
+  focus on saturation. The sensitivity check labeled modular
+  wrap-around uses $(3x+1)/2\bmod(2^b-1)$ on an overflowing
+  odd input. At $b=12$, $x=1365$, this gives 2048 since the
+  unbounded numerator is 4096. Here $W_{12}(1365)=0$.
+  In particular their component counts are for another map.
 
 See also the [eleven necessary positions](two_missing.md#just-before-an-overflow)
 for laps with an overflow at width 64.

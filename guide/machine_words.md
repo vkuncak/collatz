@@ -118,3 +118,16 @@ still lie and how the high search gives a sharp
 overflowing 64-bit input must show together with its
 45 predecessors in the lower half. Their bitwise OR
 has every bit from 52 through 62 set.
+
+For hardware using a different overflow policy see
+[host replay, guard bits and saturation](../research_report/machine_words.md#three-meanings-of-overflow-in-the-literature).
+In a residue sieve it is worth measuring the
+[steps left after sieving](../research_report/modular_screen.md#the-cost-of-the-survivors)
+as well as the number of starts left.
+
+[Which widths admit a given loop?](widths.md)
+classifies all widths for the seven-step word.
+The pattern works at 63 bits and fails at 64.
+The same calculation gives ordinary trajectories
+growing with many particular columns always zero
+for the length chosen in advance.

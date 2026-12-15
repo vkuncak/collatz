@@ -85,6 +85,26 @@ with cycles and a search by **period** at 64 bits. We did not
 find a published classification of all 64-bit starts for
 this rule.
 
+### How is overflow handled?
+
+[Ito and Nakano](cite:itonakano2009) send overflows
+back to the host to repeat the computation with
+unlimited precision. [Georgoulopoulos, §§IV and VI](cite:georgoulopoulos2026)
+uses extra guard bits and flags overflow in hardware.
+The reported exhaustive datapath test covers inputs
+below $2^{20}$. Boundary tests and assertions on every
+simulated step give additional checks at 64 bits. Our question concerns
+the trajectory obtained by **keeping** the low bits
+after an overflow.
+
+[Zhou and Zhou, §3.1](cite:zhou2026network) study
+saturation. Even the alternative called modular
+wrap-around in Appendix B.4, sensitivity 2, takes
+a remainder modulo $2^b-1$ **after** division.
+For instance on the odd 12-bit input 1365 that
+alternative gives 2048. Our numerator is 4096
+and the unsigned program exits at zero.
+
 Two other finite implementations address different questions.
 [Yamamoto, §2.2](cite:yamamoto2026bounded) studies a 64-bit
 control system. On inputs congruent to 3 modulo 4 its core
@@ -227,6 +247,24 @@ the [waiting time](results.html#r-gap-six) grows with
 the digit position. The same computation checks
 [eleven bits before overflow](results.html#r-gap-overflow)
 at width 64.
+
+### Fix the parity word and vary the width
+
+[Lagarias, Theorem 2.1](cite:lagarias1990cycles)
+gives the rational orbit for a repeating word.
+[Nashida, Lemma 2.4](cite:nashida2026finite)
+links a periodic graph path to its rational point.
+In [Chapter 61](Chapter61.html) we check
+[one bit of every phase](results.html#r-width-test).
+Admission by the unsigned loop is
+[eventually periodic in the width](results.html#r-width-period).
+For $1111110$ we get
+[exactly two progressions](results.html#r-width-seven).
+For an expanding word, any two admitting widths
+[differ by at least twelve](results.html#r-width-distance).
+The same periodic point also gives
+[simultaneously missing digits](results.html#r-width-many)
+on growing paths for ordinary $T$.
 
 ## Which maximum are we trying to improve? {#growth}
 
@@ -503,6 +541,15 @@ and the author's [correction](https://github.com/vigleik0/collatz/commit/414cf39
 [Ansari](cite:ansari2025) uses induction on smaller sources.
 A separate equality for pairs of ternary digits in Lemma 3.1 fails at
 [the integer 27](statements.html#note-N14). The induction itself remains valid.
+
+[Georgoulopoulos, Algorithm 1 and §V](cite:georgoulopoulos2026)
+compares two different savings for an exact first-drop
+sieve. With depth eight, about 85% of the odd starts
+are skipped in the reported samples, but those starts
+cost only about half the steps. The relevant statistic
+is the **sum of the first-drop times** in the surviving
+tail. A table of depth $K$ costs $2^K$ bits just for the
+skip decisions. Compare our [two levels of tables](results.html#r-modular-batch).
 
 Our [kernel calculation](results.html#r-verify) reaches $2^{22}$.
 A [second Lean proof](results.html#r-drop32) reaches $2^{32}$

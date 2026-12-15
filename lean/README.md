@@ -1578,3 +1578,19 @@ table of centers use kernel proofs. See the
 lake build Collatz.GapGain
 lake env lean CheckGap.lean | diff -u gap_verification.txt -
 ```
+
+## Parity words across machine widths
+
+[WidthDigits](Collatz/WidthDigits.lean) through [WidthTable](Collatz/WidthTable.lean)
+give a test by rotation and a period bound for both signs
+of the multiplier. [WidthSeven](Collatz/WidthSeven.lean)
+through [WidthMany](Collatz/WidthMany.lean) classify the
+seven-step family and prove the growth and digit formulas
+on exact inputs. Only the spacing corollary in
+[WidthCompare](Collatz/WidthCompare.lean) uses the compiled
+check from Chapter 60. See the [65 queries](width_verification.txt).
+
+```sh
+lake build Collatz.WidthMany Collatz.WidthCompare
+lake env lean CheckWidth.lean | diff -u width_verification.txt -
+```

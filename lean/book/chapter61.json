@@ -1,0 +1,50 @@
+{
+  "chapter": 61,
+  "title": "Which word widths admit a given loop?",
+  "subtitle": "One binary column of a rational cycle decides the width. Its repetition gives a test at infinitely many widths and an exact family with many zero bits.",
+  "modules": [
+    {
+      "path": "Collatz/WidthDigits.lean",
+      "title": "Computing one digit of a fraction"
+    },
+    {
+      "path": "Collatz/WidthPeriod.lean",
+      "title": "Why these digits repeat"
+    },
+    {
+      "path": "Collatz/WidthCongruence.lean",
+      "title": "One condition at each starting point"
+    },
+    {
+      "path": "Collatz/WidthStep.lean",
+      "title": "One correct transition"
+    },
+    {
+      "path": "Collatz/WidthLaps.lean",
+      "title": "All rotations suffice"
+    },
+    {
+      "path": "Collatz/WidthTable.lean",
+      "title": "A test independent of the number of states"
+    },
+    {
+      "path": "Collatz/WidthSeven.lean",
+      "title": "Six odd inputs and one even input"
+    },
+    {
+      "path": "Collatz/WidthExact.lean",
+      "title": "Turning the fraction into an exact climb"
+    },
+    {
+      "path": "Collatz/WidthMany.lean",
+      "title": "Many zero columns at once"
+    },
+    {
+      "path": "Collatz/WidthCompare.lean",
+      "title": "How widely spaced must the widths be?"
+    }
+  ],
+  "expected_exercises": [
+    "61.1"
+  ]
+}

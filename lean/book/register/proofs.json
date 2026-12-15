@@ -616,5 +616,10 @@
   {"ids":"N611","related":"gap-twelve","lean":"Gap.bound_gain Gap.max_delay Gap.no_large_gain Gap.twelve_gain Gap.unbounded"},
   {"ids":"N612","related":"gap-interval","lean":"Gap.checked Gap.deadline Gap.exact_low Gap.fill Gap.closes Gap.seven_steps Gap.separated"},
   {"ids":"N613","related":"gap-six","lean":"Gap.centers_ok Gap.time_limit Gap.necessary Gap.six Gap.possible"},
-  {"ids":"N614","related":"gap-overflow","lean":"Gap.six57 Gap.window64 Gap.periodic_hit Gap.wrapped Gap.lap64"}
+  {"ids":"N614","related":"gap-overflow","lean":"Gap.six57 Gap.window64 Gap.periodic_hit Gap.wrapped Gap.lap64"},
+  {"ids":"N615","related":"width-test","lean":"Width.reads Width.fits_plus Width.fits_minus Width.machine_shift Width.lap_iff Width.works"},
+  {"ids":"N616","related":"width-period","lean":"Width.period Width.carry_repeat Width.cost_bound Width.repeats Width.eventually_periodic"},
+  {"ids":"N617","related":"width-seven","lean":"Width.data Width.small_seven Width.widths Width.boundary Width.seven_above Width.fails"},
+  {"ids":"N618","related":"width-many","lean":"Width.through Width.record Width.gain Width.exactly Width.family Width.many"},
+  {"ids":"N619","related":"width-distance","lean":"Width.compare Width.spacing Width.widths Gap.wrapped"}
 ]

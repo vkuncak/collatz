@@ -15,6 +15,23 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Widths for a fixed word
+
+[Chapter 61](lean/book/Chapter61.html) and the
+[proofs](research_report/widths.md) give a test
+by rotations and an eventual period. Six odd
+inputs then an even one work at widths congruent
+to 1 or 13 modulo 25, starting at 13. There is
+a corresponding exact growth family with five
+specific zero positions below 64.
+
+[Checks and assessment](research_directions/inverse-error-2026-12-15/README.md#40-widths-of-a-given-word).
+Try to classify simultaneous absences under large
+gain using the smallest position and the spacing
+bound. This concerns exact growth, not an exhaustive
+64-bit computation. Tuning of high-path constants
+remains paused.
+
 ## 15 December 2026 · Two missing bits
 
 [Chapter 60](lean/book/Chapter60.html) and the

@@ -704,6 +704,30 @@
       "title": "The Collatz Conjecture is a Two Bit Problem",
       "venue": "Zenodo preprint",
       "doi": "10.5281/zenodo.23454298"
+    },
+    {
+      "id": "itonakano2009",
+      "authors": "Yasuaki Ito and Koji Nakano",
+      "year": 2009,
+      "title": "A Hardware-Software Cooperative Approach for the Exhaustive Verification of the Collatz Conjecture",
+      "venue": "IEEE International Symposium on Parallel and Distributed Processing with Applications, 63–70",
+      "doi": "10.1109/ISPA.2009.35"
+    },
+    {
+      "id": "georgoulopoulos2026",
+      "authors": "Nikolaos Georgoulopoulos",
+      "year": 2026,
+      "title": "A Scalable FPGA Residue-Sieve Engine for Collatz Verification With a Machine-Checked Datapath and Constant-Work Completion Reduction",
+      "venue": "IEEE Access 14, 172743–172750",
+      "doi": "10.1109/ACCESS.2026.3749972"
+    },
+    {
+      "id": "zhou2026network",
+      "authors": "Zhou Changzheng and Zhou Ziqing",
+      "year": 2026,
+      "title": "Collatz Constraint Network C: Spectral Representation of the Collatz Transfer Operator on the Ring of 2-adic Integers and Asymptotics of Spectral Gaps under Finite Truncation Scale Growth",
+      "venue": "Zenodo preprint",
+      "doi": "10.5281/zenodo.21844847"
     }
   ]
 }

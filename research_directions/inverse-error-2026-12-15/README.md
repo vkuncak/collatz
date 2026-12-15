@@ -1369,3 +1369,43 @@ The next question is about all widths at once.
 Use the 2-adic periodic point of this word to decide
 when it fits and what that means for an exact lift.
 The numerical refinements remain paused.
+
+## 40. Widths of a given word
+
+[Report](../../research_report/widths.md) ·
+[Guide](../../guide/widths.md) ·
+[Chapter 61](../../lean/book/Chapter61.html)
+
+Each fixed parity word has an eventually periodic set
+of machine widths. The seven-step family gives two
+progressions. Its exact copies can have many zero
+bits simultaneously, including five below position
+64. Admissible widths of any fixed expanding word
+are at least twelve apart.
+
+```sh
+python3 check_width.py
+cd ../../lean
+lake build Collatz.WidthMany Collatz.WidthCompare
+lake env lean CheckWidth.lean | diff -u width_verification.txt -
+```
+
+The [65 queries](../../lean/width_verification.txt) use
+no compiled decision axiom except for the spacing
+corollary. The [independent script](check_width.py)
+compares 8,190 words with full state enumeration at
+widths 2–16 and replay at width 64. It checks the
+seven-step answer through width 1,000 and 40 exact
+starts up to 1,006 steps. The general proofs do not
+use the script. The [literature updates](../../research_report/machine_words.md#three-meanings-of-overflow-in-the-literature)
+also distinguish hardware overflow guards, saturation
+and host recomputation.
+
+**Assessment.** Varying the width produces an exact
+example simultaneously missing bits 12, 25, 37, 50
+and 62 with large gain. Are five best possible among
+the low 64, and is that set unique? A set of five
+separated by twelve has a member below 16. Classify
+the possible low traces there and use extra readings
+of the low bit to determine the other positions.
+There is no ongoing series of constant refinements.

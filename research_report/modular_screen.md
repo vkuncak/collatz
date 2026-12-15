@@ -180,3 +180,31 @@ There is no justified extrapolation of these timings to a Lean
 proof through $2^{64}$. For fixed block sizes the change is
 a constant-factor saving. A different algorithm is needed
 to avoid producing one bit for each surviving start.
+
+## The cost of the survivors
+
+[Georgoulopoulos (2026), Algorithm 1 and §V](https://doi.org/10.1109/ACCESS.2026.3749972)
+uses both the slope and the value at the smallest positive
+quotient to test a residue $r$ of $x=2^K q+r$ for $q\ge1$.
+A strict drop at a fixed step for every such $q$ requires
+slope at most $2^K$ and a strict inequality at $q=1$.
+Equality of slopes is impossible at positive time.
+The first block $q=0$ needs separate justification. Our
+[coefficient comparison](drop_scores.md) covers it for
+$x\ge2$ and the deadlines used here.
+
+For a finite sample of odd starts with finite first-drop
+times $g(x)$, the fraction of single steps still needed
+when skipping exactly the starts dropping within $K$ is
+$$
+ \frac{\sum_{g(x)>K}g(x)}{\sum_x g(x)} .
+$$
+This assumes the survivors restart at the original input.
+For a jump that already did the first $K$ steps, use
+$g(x)-K$ in the numerator and include the cost of the
+jump separately. This distinction matters for a memory
+budget. In the reported samples at $K=8$ the table
+removes about 85 percent of odd starts while saving
+only about half of the steps. Such empirical ratios
+need not transfer to a different starting band or to
+the [wrapping loop](machine_words.md).

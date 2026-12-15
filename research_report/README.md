@@ -51,6 +51,12 @@ positions can stay clear during arbitrarily large
 relative gains. Every 64-bit lap with an overflow
 has to show bits 52 through 62.
 
+[Widths supporting one pattern](widths.md) eventually
+repeat. Six odd inputs and one even input give a loop
+precisely at widths $w\ge2$ congruent to 1 or 13
+modulo 25. The same calculation yields exact paths
+missing many digits while growing exponentially.
+
 [Counting two columns](machine_criterion.md) gives an
 equivalent formulation of unsigned termination at width
 $b+1$. Ask whether the odd-count excess $5h-3t$ stays

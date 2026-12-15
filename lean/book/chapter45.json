@@ -1,0 +1,30 @@
+{
+  "chapter": 45,
+  "title": "When can a missed record keep rising?",
+  "subtitle": "A test on three dates and the exact length of a run",
+  "modules": [
+    {
+      "path": "Collatz/OddRecord.lean",
+      "title": "A rise from the top"
+    },
+    {
+      "path": "Collatz/RecordRun.lean",
+      "title": "How long the same row wins"
+    },
+    {
+      "path": "Collatz/TwoWait.lean",
+      "title": "The first possible date"
+    },
+    {
+      "path": "Collatz/ThreeDates.lean",
+      "title": "One root per possible fall"
+    },
+    {
+      "path": "Collatz/SecondTest.lean",
+      "title": "An executable test for the whole run"
+    }
+  ],
+  "expected_exercises": [
+    "45.1"
+  ]
+}

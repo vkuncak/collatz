@@ -15,6 +15,16 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · A later run of records
+
+[Chapter 45](lean/book/Chapter45.html) gives an exact
+[three-column test](research_report/record_window.md) for
+two-fall records at any date. It works after a break in
+the first run. The number of further misses is exactly $\nu_2(y+1)$.
+Try to remove the restriction to two falls. Compare rival
+dates before enumerating rival starts. See
+[the research log](research_directions/inverse-error-2026-12-15/README.md#20-from-a-two-fall-record-to-an-exact-run-length).
+
 ## 15 December 2026 · Consequences of the same check for cycles
 
 The new [period results](research_report/local_periods.md)

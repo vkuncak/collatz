@@ -67,6 +67,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 42](Chapter42.html) finds a single possible miss and uses it to identify the least period of the all-heights test at every horizon.
 [Chapter 43](Chapter43.html) uses the last exit to cut the list of extra rows and identify record misses after two falls.
 [Chapter 44](Chapter44.html) uses first drops to certify convergence, the record height and every late inverse deadline for that record.
+[Chapter 45](Chapter45.html) certifies two-fall records from just three dates on a short list of possible rivals.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -114,6 +115,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [42](Chapter42.html) | How large a period does one yes or no answer need? | [LastThree](../Collatz/LastThree.lean), [SingleCutoff](../Collatz/SingleCutoff.lean), [EveryPeriod](../Collatz/EveryPeriod.lean) |
 | [43](Chapter43.html) | Which rows can rescue a missed height? | [OutsideCost](../Collatz/OutsideCost.lean), [LastExit](../Collatz/LastExit.lean), [SparseRepair](../Collatz/SparseRepair.lean), [ShortWinner](../Collatz/ShortWinner.lean), [FewRecords](../Collatz/FewRecords.lean) |
 | [44](Chapter44.html) | How a first drop certifies an all-time record | [DropClock](../Collatz/DropClock.lean), [PrefixScan](../PrefixScan.lean), [DropBlocks](../Collatz/DropBlocks.lean), [DropTree](../Collatz/DropTree.lean), [DropPeak](../Collatz/DropPeak.lean), [DropWitness](../Collatz/DropWitness.lean), [DropInverse](../Collatz/DropInverse.lean), [DropTable](../Collatz/DropTable.lean), [DropOrdinary](../Collatz/DropOrdinary.lean), [DropNative](../Collatz/DropNative.lean) |
+| [45](Chapter45.html) | When can a missed record keep rising? | [OddRecord](../Collatz/OddRecord.lean), [RecordRun](../Collatz/RecordRun.lean), [TwoWait](../Collatz/TwoWait.lean), [ThreeDates](../Collatz/ThreeDates.lean), [SecondTest](../Collatz/SecondTest.lean) |
 
 ### Reading path for cycle bounds
 
@@ -429,6 +431,11 @@ for **every** future height. One compiled computation gives
 convergence through $2^{32}$, two extremal times and a five-row
 solution to the inverse problem.
 [Guide](../../guide/drop_scan.md) · [Proofs](../../research_report/drop_scan.md)
+
+[Chapter 45](Chapter45.html) recognizes later runs of records
+after two falls. Three dates and a modular root for each
+possible position of one fall suffice to test the rivals.
+[Guide](../../guide/record_window.md) · [Proofs](../../research_report/record_window.md)
 
 ### Returning to competing starts
 

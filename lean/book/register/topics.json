@@ -273,5 +273,10 @@
     "id":"drop-scan","chapter":44,"title":"How a first drop certifies an all-time record",
     "report":"","guide":"",
     "intro":"A row can be finished once it falls below itself. The same check controls every later height, including the ties at a record. The numerical bounds use a compiled check with its own Lean axiom."
+  },
+  {
+    "id":"record-window","chapter":45,"title":"When can a missed record keep rising?",
+    "report":"","guide":"",
+    "intro":"Test a strict record after two falls using three dates of one-fall rivals. Read the length of a consecutive run from the height alone."
   }
 ]

@@ -23,6 +23,10 @@ $$
              D-a=(D-b)+(b-a),\qquad a\le b\le D.
 $$
 
+* [A record after two falls](record_window.md) can be
+  tested at any proposed date by inspecting three columns
+  on at most $k+2$ rivals for $2^k\le N<2^{k+1}$.
+  The height alone then gives the exact length of the run.
 * [Last exits and sparse corrections](outside_cost.md)
   reduce the additional forward search to at most
   $\lceil b/8\rceil$ rows for the running maximum through

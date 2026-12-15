@@ -584,3 +584,24 @@ increasing one threshold. Return to the structural question in
 checkpoint 17 about checking a proposed record from its rivals,
 and ask which survivors of a drop test require individual work.
 There is no active sequence of constant improvements.
+
+## 20. From a two-fall record to an exact run length
+
+[Chapter 45](../../lean/book/Chapter45.html) ·
+[Guide](../../guide/record_window.md) · [Proof](../../research_report/record_window.md)
+
+At a missed record, all later rises give further missed
+records. With at most two falls on the first path the
+converse holds. Preventing a switch of rows was essential.
+For two falls, we can check the premise itself at any date
+using three columns of at most $k+2$ one-fall rivals.
+In the 112-row example, none of them even belongs to the table.
+The proof and example use only core Lean with kernel reduction.
+
+**Reassessment.** The invariant is the cost of a rival with
+fewer falls, measured in columns it can give up. One saved
+fall buys less than three columns for a sufficiently large
+table. Look for a test for arbitrary fall counts with a
+shared list of starts. Such an estimate would accelerate
+a height calculation. An absolute convergence proof still
+needs a descent argument on the other rows.

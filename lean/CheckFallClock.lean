@@ -220,6 +220,11 @@ import Collatz.LastExit
 import Collatz.SparseRepair
 import Collatz.ShortWinner
 import Collatz.FewRecords
+import Collatz.OddRecord
+import Collatz.RecordRun
+import Collatz.TwoWait
+import Collatz.ThreeDates
+import Collatz.SecondTest
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2283,4 +2288,23 @@ import Collatz.FewRecords
 #print axioms Collatz.Multiplier.three_below
 #print axioms Collatz.Multiplier.few_unique
 #print axioms Collatz.Multiplier.short_record
+#print axioms Collatz.Multiplier.TableRecord.before
+#print axioms Collatz.Multiplier.TableRecord.rise
+#print axioms Collatz.Multiplier.TableRecord.later_miss
+#print axioms Collatz.Multiplier.odd_extension
+#print axioms Collatz.Multiplier.odd_run
+#print axioms Collatz.Multiplier.few_size
+#print axioms Collatz.Multiplier.few_next
+#print axioms Collatz.Multiplier.few_run
+#print axioms Collatz.Multiplier.advance_ceiling
+#print axioms Collatz.Multiplier.early_one
+#print axioms Collatz.Multiplier.early_two
+#print axioms Collatz.Multiplier.two_floor
+#print axioms Collatz.Multiplier.two_wait
+#print axioms Collatz.Multiplier.clear_one
+#print axioms Collatz.Multiplier.two_previous
+#print axioms Collatz.Multiplier.record_last_pair
+#print axioms Collatz.Multiplier.two_record
+#print axioms Collatz.Multiplier.second_test
+#print axioms Collatz.Multiplier.four_misses
 #print axioms Collatz.Modification.count_by_weight

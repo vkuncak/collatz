@@ -108,6 +108,13 @@ the full numerator before division. We prove termination for
 widths, count both zero basins at 32 and 64 bits and search
 for short cycles at 64 bits. This finite recurrence has its
 own [chapter](../lean/book/Chapter01A.html).
+Keeping $k$ bits after exact division defines $R_k=W_{k+1}$.
+The [modular comparison](machine_words.md#exact-agreement-across-a-starting-band)
+uses $M$ to give the sharp deadline for agreement on an
+entire band of starts. A cycle of $R_k$ with $3^h>2^p$ for
+its $h$ odd steps out of $p$ characterizes unbounded gains
+on exact segments missing bit $k$.
+
 [An all-period sign test](wrap_multiplier.md) separates
 cycles with a wrap from exact cycles by the ratio
 $3^h/2^t$, using two rotations of a reciprocal sum.

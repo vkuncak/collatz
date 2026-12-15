@@ -25,10 +25,9 @@ zero entries gives the three ternary conditions
 Checking the remaining inputs would suffice
 (`Band.candidate_reduction`).
 
-**Open question.** Does every unsigned 64-bit input
-stop? A proof of the exact Collatz conjecture
-would still have to be related to the altered
-arrows to answer this question.
+This reduces a 64-bit search. A convergence proof for
+exact integers would still have to address the
+altered arrows to decide the unsigned question.
 -/
 
 namespace Collatz.Band

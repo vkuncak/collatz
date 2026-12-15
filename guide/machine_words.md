@@ -4,9 +4,8 @@
 [Proofs and related work](../research_report/machine_words.md) ·
 [Verification commands](../research_directions/inverse-error-2026-12-15/README.md#27-unsigned-arithmetic)
 
-Everywhere else in the book, computing a remainder normally
-tells us **about** a trajectory. Here the remainder **becomes**
-the next input. Test the following unsigned program.
+We often use a remainder to learn about an ordinary trajectory.
+Here the remainder **becomes** the next input. Test the following unsigned program.
 
 ```
 while x > 1:
@@ -17,8 +16,9 @@ while x > 1:
 If the odd numerator wraps at $2^w$ before division, then
 $W_w(x)=T(x)\bmod 2^{w-1}$. At nine bits $233$ goes to
 $(700\bmod512)/2=94$, then to 47. Starting from 47 gives a
-14-step cycle. In fact every width $26,51,76,\ldots$ has a
-seven-step loop. Neither result concerns a cycle of $T$.
+14-step cycle. The [six-odd, one-even pattern](widths.md)
+gives a loop at exactly the widths $13,26,38,51,63,76,\ldots$.
+Both are statements about the finite machine.
 
 | Input question | Answer | Evidence |
 |---|---|---|
@@ -32,6 +32,35 @@ questions. [Chapter 44](drop_scan.md) allows arbitrarily large
 intermediate values. On that clock the latest first drop
 through $2^{32}$ takes 447 steps. The machine calculation
 only stores unsigned words and uses its own compiled check.
+
+## Which power of two?
+
+If the program computes the shortcut in exact integers
+and then keeps $k$ bits, write $R_k(r)=T(r)\bmod 2^k$.
+Use the least nonnegative representative each time.
+This gives the same step as a $(k+1)$-bit numerator.
+In particular the original unsigned 64-bit program uses
+$R_{63}$. What if we use $R_{64}$? For
+$x=6148914691236517205$ the unsigned numerator becomes
+zero and the program stops. Exact division first gives
+$2^{63}$, followed by 63 halvings to one.
+
+A positive representative can go directly to zero only
+if $3x+1=2^{k+1}$. The right side must be 1 modulo 3.
+So this is possible precisely for odd $k$. Of the 52
+unsigned 64-bit inputs reaching zero, just **26** are
+representatives for $R_{63}$, including zero. For
+$R_{64}$ every positive start stays positive.
+[The Lean proof](../lean/Collatz/WrapMod.lean) treats
+the map even when the program would already have stopped.
+
+Comparing every row starting with $n$ bits, the first
+loss of agreement is the first **positive** date $i$
+at which $M(n,i)\ge2^k$. For example, all 40-bit
+starts give correct results through step 39 in the
+64-bit program. The largest 40-bit start loses $2^{63}$
+at step 40. [The proof](../lean/Collatz/WrapMaximum.lean)
+uses the sharp initial formula for $M$.
 
 ## Related work
 
@@ -52,6 +81,14 @@ trajectory. On a run of zero digits in position 31, the
 31 low bits follow the 32-bit machine. Counting interruptions
 gives a restriction on hypothetical exact cycles as well as
 a separate gap bound for the 64-bit program.
+
+For a single bit $k$, the [gain before that bit appears](missing_height.md)
+can be arbitrarily large precisely when $R_k$ has an
+expanding cycle. For bit 8 this follows from the example
+at 47. For bit 31 all cycles through positive states are
+nonexpanding. For bit 63 the question remains open here.
+[Several simultaneous zeros](twelve.md) can be tested on
+the smallest machine among them.
 
 ## What the parities can tell us
 

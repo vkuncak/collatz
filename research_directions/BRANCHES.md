@@ -14,8 +14,9 @@ at `c69a04a5efff6ffa0749476e6cf7246d8b73cce3`.
 [PR #74](https://github.com/vkuncak/collatz/pull/74),
 `research/rival-ranges-2026-12-14`, started at that reviewed
 head. Its [closing review](rival-ranges-2026-12-14/README.md#closing-review)
-and print edition are ready for the user to merge into main.
-The reviewed head is `6a43562db18058f755ddbf1967f30b4426d0d2d8`.
+and print edition were merged by the user at
+`f3d8995a464222764714f3f74123f040a14944d9`. The merged
+tree matches the reviewed head `6a43562db18058f755ddbf1967f30b4426d0d2d8`.
 
 At the user's request the single active research branch
 is now `research/inverse-error-2026-12-15`, based on that
@@ -24,8 +25,11 @@ opened at `738d38e44441e2dad582db5406947f8a49574b00`
 against the frozen review branch. The lead owns the
 [log](inverse-error-2026-12-15/README.md), Lean proofs,
 experiments, report, guide and book. No other work was
-imported. After #74 merges check the merged tree and
-the base of #75. See the [handoff](../CONTINUATION.md).
+imported. After #74 merged, #75 was retargeted to `main`.
+The [closing review](inverse-error-2026-12-15/README.md#43-edition-for-review)
+includes Chapter 1A and the book through Chapter 63.
+Leave subsequent research for another PR. See the
+[handoff](../CONTINUATION.md).
 
 ## 14 December 2026 · Distinct isolated heights
 

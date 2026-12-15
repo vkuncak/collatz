@@ -74,8 +74,13 @@ The identity $2^{25}=601\cdot55\,831+1$ gives one example.
 Taking powers preserves remainder 1 modulo 601. Thus every
 width $w=25j+1$ with $j\ge1$ works (`Wrap.family`).
 The first example has width 26 and starts at $3\,573\,183$.
-The next widths are 51 and 76. This is a sufficient condition.
-It says nothing either way about width 64.
+The next widths in this construction are 51 and 76.
+[Chapter 61](Chapter61.html) finds every width for
+this pattern (`Width.widths`). From width two on, the
+answer is $w\equiv1$ or $13\bmod25$. Equivalently
+$R_k$ admits this word exactly at positive positions
+$k\equiv0$ or $12\bmod25$. Width 64 is excluded for
+this particular word.
 -/
 
 theorem widths (k : Nat) :

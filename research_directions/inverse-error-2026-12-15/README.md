@@ -8,11 +8,12 @@
 This branch starts at [the reviewed head](https://github.com/vkuncak/collatz/commit/6a43562db18058f755ddbf1967f30b4426d0d2d8)
 of [PR #74](https://github.com/vkuncak/collatz/pull/74).
 The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49434891833)
-passed. The print fallback covers Chapters 1–26 from
+passed. At that point the print fallback covered Chapters 1–26 from
 [the reviewed HTML](https://github.com/vkuncak/collatz/commit/514440ced497f80f1dfc0f4258d76a52ae157369).
-It has 687 pages and 449 bookmarks. All 8,823 pinned
+It had 687 pages and 449 bookmarks. All 8,823 pinned
 line links passed the source check. The HTML and Lean
-sources remain authoritative during this draft.
+sources remain authoritative. For the current edition see
+[the closing review](#43-edition-for-review).
 
 ## 1. From a fall budget to an exact worst case
 
@@ -1489,3 +1490,50 @@ of a fixed small position for all widths at once?
 Do not interpret repeated improvements to a width
 cutoff as a solution of the 64-bit problem. The
 earlier high-path constant work remains paused.
+
+## 43. Edition for review
+
+[Chapter 1A](../../lean/book/Chapter01A.html) ·
+[Comparison](../../research_report/machine_words.md) ·
+[Examples](../../guide/machine_words.md) ·
+[Continued goals](../../CONTINUATION.md)
+
+Taking the least representative after exact division gives
+$R_k=W_{k+1}$. All-input termination is equivalent across
+the two domains. The zero count depends on which inputs we
+allow. There are 52 for the unsigned 64-bit program, 26 for
+$R_{63}$, and only zero itself for $R_{64}$. More generally
+even $k$ preserves positivity, while odd $k$ admits a
+positive preimage of zero.
+
+* For the first disagreement use the [ordinary maximum](../../lean/Collatz/WrapMaximum.lean).
+  On an unsigned 64-bit machine every 40-bit input gives
+  exact outputs through step 39. The largest first differs
+  at step 40.
+* In the other direction an [expanding return](../../lean/Collatz/WrapConnection.lean)
+  is equivalent to unbounded exact gains with a specified
+  bit clear. The nine-bit lap from 47 is the short example.
+  This leads into Chapters 52–53 and 58–63.
+
+```sh
+cd ../../lean
+lake build Collatz.WrapConnection
+lake env lean CheckWrapMod.lean | diff -u wrap_mod_verification.txt -
+```
+
+All [17 queries](../../lean/wrap_mod_verification.txt)
+for this comparison are free of native computation axioms.
+For this edition we built both Lean projects at 4.37.0-rc1.
+All 22 changed core check files and eight changed Mathlib
+check files reproduced their recorded outputs, with
+3,064 and 2,312 axiom queries respectively. The earlier
+compiled scans and written arguments retain their stated
+dependencies.
+
+**Assessment.** The two directions answer different questions.
+The maximum controls how long one can trust an entire table
+of machine results. The repeating word gives exact examples
+whose starts vary with the desired gain. Neither proves that
+all 64-bit inputs exit. The next investigations belong to
+separate PRs. Keep the search for witnesses and dates of
+exact peaks separate from the finite machine experiment.

@@ -2,6 +2,11 @@
 
 An optional [machine arithmetic detour](machine_words.md)
 asks what changes when a numerator **wraps before division**.
+The same step results from keeping $w-1$ bits **after**
+the exact shortcut. [Chapter 1A](../lean/book/Chapter01A.html)
+uses $M$ to locate the first possible disagreement and
+a machine cycle to construct large exact gains.
+
 [Three bits and a sharp deadline](high_band.md) shows how
 a 64-bit search also bounds runs of patterns on **exact**
 orbits of arbitrary size. A longest run has 95 values.

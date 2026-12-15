@@ -31,6 +31,81 @@ contains neither exit. The example is also in the discussion
 by [Bannis](https://math.stackexchange.com/q/3203317) with the
 two operations counted separately.
 
+## Iterating the shortcut modulo a power of two
+
+For $0\le r<2^k$, let $R_k(r)$ be the least nonnegative
+remainder of the exact shortcut $T(r)$ modulo $2^k$.
+Use this new representative as the next input. For $k>0$,
+$T$ on the residue class alone would be ambiguous. The
+inputs 0 and $2^k$ agree modulo $2^k$, yet their successors
+differ by $2^{k-1}$.
+
+**Theorem.** The formula $R_k(r)=T(r)\bmod 2^k$ on
+arbitrary inputs is exactly $W_{k+1}$. Termination for
+every representative below $2^k$ is equivalent to
+termination for every machine word below $2^{k+1}$.
+The only extra step needed for the latter implication
+is the first one, whose output lies below $2^k$.
+The counts of inputs in the two domains differ.
+
+Thus the original 64-bit program corresponds to $R_{63}$.
+Halving in widened arithmetic and then keeping 64 bits
+would give $R_{64}$. From $6148914691236517205$ the former
+reaches zero in one step and the latter reaches $2^{63}$,
+then one after 63 more steps.
+
+**Precision.** For $i+j\le k+1$,
+$$
+                   R_k^i(x)\equiv T^i(x)\pmod {2^j}.
+$$
+Induct on $i$. Each application needs only one extra
+input bit because the numerator is even. Full $k$-bit
+agreement can already fail at step two. For $k=3$,
+$x=5$, the reduced result is zero and the exact result
+is four. See [WrapMod](../lean/Collatz/WrapMod.lean).
+
+## How many representatives reach zero?
+
+**Theorem.** For positive $x<2^k$ a direct step
+to zero is equivalent to $3x+1=2^{k+1}$. Indeed
+$0<T(x)<2\cdot 2^k$, so the only possible multiple
+is $2^k$. An even input cannot attain it. Reduction
+modulo 3 then shows that there is a solution exactly
+for odd $k$. It is $(2^{k+1}-1)/3$. For $k=1$ this
+gives 1, which the guarded loop would already have
+accepted. For even $k$ the entire positive part of
+the state space is invariant.
+
+Thus $R_{64}$ has just one representative reaching zero,
+namely zero itself. For $R_{63}$ intersect the 52 inputs
+in the 64-bit reverse tree below with $[0,2^{63})$.
+Exactly 26 remain, including zero. Lean checks both
+the intersection and its size in
+[WrapMod](../lean/Collatz/WrapMod.lean)
+(`Wrap.representatives63`). This gives no termination
+claim for the other representatives.
+
+## Exact agreement across a starting band
+
+Let $M(n,i)$ be the maximum at time $i$ among starts
+$2^{n-1}\le x<2^n$, $n>0$. As usual continue the maps
+through an exit. For the unsigned interpretation take
+$n\le k+1$ so that the starts fit in the input domain.
+
+**Theorem.** All rows of $R_k$ equal their ordinary rows
+through step $t$ if and only if $M(n,i)<2^k$ for all
+$1\le i\le t$. Necessity follows by attainment of each
+maximum. For sufficiency, induct through those columns.
+Under agreement the two maxima at time $t$ also agree.
+
+For $1\le t\le n$, the [sharp maximum formula](../lean/Collatz/WordGrowth.lean)
+$M(n,i)+1=3^i2^{n-i}$ reduces the test to
+$3^t2^{n-t}\le2^k$. For a 64-bit numerator the entire
+40-bit band is safe through step 39. At step 40,
+$2^{40}-1$ reaches $3^{40}-1$ in exact arithmetic
+and $3^{40}-1-2^{63}$ in the program. See
+[WrapMaximum](../lean/Collatz/WrapMaximum.lean).
+
 ## A family of seven-step loops
 
 For any $j\ge1$ set $w=25j+1$ and $a=(2^{25j}-1)/601$.
@@ -261,6 +336,31 @@ the exact shortcut using a second 32-bit computation.
 It also gives a necessary condition on a nonterminating
 64-bit loop. Every block of 1306 states after its first
 step has to include one with bit 31 set.
+
+## One bit and an expanding return
+
+**Theorem.** Exact gains $T^t(x)/x$ are unbounded over
+positive starts and finite runs missing bit $k$ throughout
+if and only if an $R_k$ lap of some length $1\le p\le2^k$
+has $3^h>2^p$, where $h$ counts its odd inputs.
+This is the single-position version of the
+[common word criterion](twelve.md). Stopping at the first
+high value and copying finitely many laps avoid any
+analytic hypothesis in this formulation.
+
+For $k=8$ the fourteen-step return from 47 has ten odd
+inputs. A single exact copy goes from $6291503$ to
+$22674991$ with both ends congruent to 47 modulo 512.
+The gain can be arbitrarily large as the starting value
+varies. For $k=31$ unbounded gain is impossible, since
+an expanding lap must overflow, and any lap with overflow
+prevents all-input termination. Applying this implication
+uses the earlier compiled 32-bit test. See
+[WrapConnection](../lean/Collatz/WrapConnection.lean)
+and the [new proof dependencies](../lean/wrap_mod_verification.txt).
+A small exact cycle, if one existed, would be a separate
+obstruction to unsigned termination, as explained in
+[the full criterion](missing_height.md).
 
 ## A restriction at arbitrary period
 

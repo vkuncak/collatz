@@ -14,7 +14,7 @@
     "report":"48","guide":"H1-H2",
     "intro":"These two functions of a complex variable agree with the shortcut on the integers. Try the [complex explorer](../../complex-explorer/index.html). The basin of a cycle consists of starting points approaching it. Comparing derivatives explains why two formulas agreeing at every integer can give very different pictures around the integers. Here $F$ and $G$ name the functions in H1."
   },
-  {"id":"machine","chapter":"1A","title":"Unsigned arithmetic with overflow","report":"","guide":"","intro":"Only this detour changes the dynamics. The unsigned machine (`Wrap.step`) reduces the numerator **before** halving. Exiting at 0 counts as termination (`Wrap.Stops`). The ordinary shortcut (`T`) in the rest of the book uses exact arithmetic."},
+  {"id":"machine","chapter":"1A","title":"Unsigned arithmetic with overflow","report":"","guide":"","intro":"The unsigned machine (`Wrap.step`) wraps the numerator before halving. Its formula at width $w$ is the modular shortcut (`Wrap.reduced`) keeping $w-1$ bits after division. The program exits at 0 or 1 (`Wrap.Stops`). Chapters 52–63 relate machine paths to digits and heights of ordinary trajectories. The map $T$ always uses exact arithmetic."},
   {
     "id":"section","chapter":2,"title":"Visits to 20 modulo 27",
     "report":"64-65","guide":"S1-S3,S30-S31",

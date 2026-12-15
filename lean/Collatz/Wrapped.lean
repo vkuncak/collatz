@@ -5,24 +5,37 @@ import Collatz.Basic
 
 **Optional detour.** What happens if a program runs the shortcut
 loop from [Chapter 1](Chapter01.html) in a fixed number of bits?
-This chapter alone replaces the exact shortcut (`T`) with a
-wrapping step (`Wrap.step`). The question is whether the program
-exits (`Wrap.Stops`), possibly with **zero** in place of one.
-A finite state space guarantees a repeat if the program keeps
-running. The repeated states might all be above 1.
+We compare three rules. The ordinary shortcut (`T`)
+has no size bound. The unsigned machine (`Wrap.step`)
+wraps the numerator before division. The modular
+variant (`Wrap.reduced`) keeps a specified number
+of bits after division. One extra bit in the
+numerator makes the last two rules agree.
 
-We will find loops for infinitely many word widths, prove
-termination for every unsigned 32-bit input, and see how
-far we can go for 64 bits. In particular every 64-bit
-word reaches a value below $2^{61}$ within 96 steps
-(`Band.sharp96`). It could then rise again. The later chapters study exact
-arithmetic again. [Chapter 52](Chapter52.html) uses a finite
-estimate from this machine to prove a theorem about the
-digits on an exact orbit. [Chapter 53](Chapter53.html)
-explains how to reproduce any finite machine trace and
-what that can tell us about exact orbits above $2^{63}$.
-You may go straight to
-[Chapter 2](Chapter02.html) without using any result here.
+The program exits at **zero or one** (`Wrap.Stops`).
+Finiteness guarantees repetition if execution continues.
+A repeated cycle can lie entirely above 1.
+
+* **At 32 bits** every unsigned word exits
+  (`Wrap.terminates32`). Four words exit at zero.
+* **At 64 bits** exactly 52 inputs reach zero.
+  Every word visits a value below $2^{61}$ within
+  96 steps (`Band.sharp96`). It can rise again.
+* **For exact integers** a finite machine cycle can
+  explain large gains without a particular binary
+  digit ever appearing during the climb. We will
+  return to this connection in the last section.
+
+**Open question.** Does every unsigned 64-bit
+word exit?
+
+For a short route read through the first seven-step
+example, then the 32-bit answer and the last section.
+[Related work](related-work.html#lit-machine) compares
+other conventions. The ordinary results in the book
+use exact $T$ unless a machine is explicitly named.
+You can continue to [Chapter 2](Chapter02.html)
+independently.
 -/
 
 /-!

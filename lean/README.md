@@ -11,13 +11,22 @@ stays independent of Mathlib.
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace
-`Collatz.Wrap` and a distinct map. Check the unsigned 32-bit
-loop, the zero basins, an infinite family of cycles and the
-64-bit restrictions with
+`Collatz.Wrap`. Its modular shortcut `Wrap.reduced k` keeps $k$
+bits after division. The same step occurs in a machine with
+a $(k+1)$-bit numerator. [WrapMod](Collatz/WrapMod.lean)
+classifies reachability of zero by the parity of $k$.
+[WrapMaximum](Collatz/WrapMaximum.lean)
+uses $M$ to predict when all intermediate results fit.
+[WrapConnection](Collatz/WrapConnection.lean) relates an
+expanding machine lap to large exact gains missing a digit.
+Check these [seventeen theorems](wrap_mod_verification.txt)
+and the original unsigned results with
 
 ```sh
 lake build Collatz.WrapFamily Collatz.WrapZero Collatz.WrapNative Collatz.WrapBudget Collatz.WrapCut Collatz.WrapSign
 lake env lean CheckWrap.lean
+lake build Collatz.WrapConnection
+lake env lean CheckWrapMod.lean | diff -u wrap_mod_verification.txt -
 ```
 
 [Dependencies](wrap_verification.txt) separate the native

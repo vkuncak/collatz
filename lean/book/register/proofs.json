@@ -633,5 +633,10 @@
   {"ids":"N628","related":"twelve-density","lean":"Twelve.support Twelve.three Twelve.occurs Twelve.two_in_each"},
   {"ids":"N629","related":"twelve-exact","lean":"Twelve.at_twelve Twelve.pair_exact Twelve.every_limit Twelve.interval"},
   {"ids":"N630","related":"twelve-sixty-four","lean":"Twelve.sixty_four Twelve.margin"},
-  {"ids":"N631","related":"twelve-rank","lean":"Twelve.second Twelve.rank Twelve.every_limit Twelve.capacity"}
+  {"ids":"N631","related":"twelve-rank","lean":"Twelve.second Twelve.rank Twelve.every_limit Twelve.capacity"},
+  {"ids":"N632","related":"wrap-reduced","lean":"Wrap.reduced_eq Wrap.all_exit Wrap.representatives Wrap.two_widths"},
+  {"ids":"N633","related":"wrap-low","lean":"Wrap.low_agreement Wrap.two_steps"},
+  {"ids":"N634","related":"wrap-board","lean":"Wrap.via_maximum Wrap.same_maximum Wrap.first_steps Wrap.forty"},
+  {"ids":"N635","related":"wrap-exact","lean":"Wrap.expansion_iff Wrap.from47 Quiet.exact9 Wrap.blocked"},
+  {"ids":"N636","related":"wrap-positive","lean":"Wrap.direct_zero Wrap.even_positive Wrap.odd_zero Wrap.representatives63 Wrap.count64"}
 ]

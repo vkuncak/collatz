@@ -15,6 +15,43 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Closing review of PR #75
+
+[PR #75](https://github.com/vkuncak/collatz/pull/75) on
+`research/inverse-error-2026-12-15` targets `main` at
+`f3d8995a464222764714f3f74123f040a14944d9`. The tree
+matches our base, the reviewed head of #74 at
+`6a43562db18058f755ddbf1967f30b4426d0d2d8`.
+The lead owns the proofs and publication. There were
+no other imports. See the [branch registry](research_directions/BRANCHES.md).
+
+[Chapter 1A](lean/book/Chapter01A.html) is optional. Keeping
+$k$ bits after exact division gives the same step as wrapping
+the numerator at $k+1$ bits. The starting domains differ.
+The [comparison with exact arithmetic](research_report/machine_words.md)
+uses $M(n,i)$ for the first possible overflow and gives a
+criterion for arbitrarily large exact gains with bit $k$
+missing. The starting integer can depend on the requested
+gain. The 64-bit termination question remains open.
+[Checks and reading paths](research_directions/inverse-error-2026-12-15/README.md#43-edition-for-review).
+
+**Use a fresh PR for subsequent work.** Keep the primary
+questions about exact trajectories visible. Can a few
+first-drop dates certify whole families of peaks? When
+does the [inverse estimate](research_report/exact_inverse.md)
+become accurate on the same trajectory that sets a record?
+Record the start and the clock, including the time cost
+whenever a segment is compressed.
+
+For a separate machine follow-up, test whether a 64-bit
+cycle with overflow must use every bit below position 63.
+Combine the [smaller machine test](research_report/twelve.md)
+with a search on leading bits that preserves every possible
+cycle. Distinguish a wrapping cycle, a cycle already present
+in exact arithmetic and a computation covering only bounded
+periods. Keep the earlier high-path constant work paused.
+No new sequence of constant refinements is in progress.
+
 ## 15 December 2026 · A common word test
 
 [Chapter 63](lean/book/Chapter63.html) and the
@@ -794,10 +831,10 @@ questions. No constant refinement is in progress.
 
 ## 15 December 2026 · Exact inverse errors through step 8,192
 
-[PR #75](https://github.com/vkuncak/collatz/pull/75) is the
-active draft. [PR #74](https://github.com/vkuncak/collatz/pull/74)
-is ready for review at `6a43562db18058f755ddbf1967f30b4426d0d2d8`.
-The draft targets that reviewed branch while it awaits merge.
+[PR #75](https://github.com/vkuncak/collatz/pull/75) opened as
+a draft while [PR #74](https://github.com/vkuncak/collatz/pull/74)
+was ready for review at `6a43562db18058f755ddbf1967f30b4426d0d2d8`.
+The draft initially targeted that reviewed branch.
 The [registry](research_directions/BRANCHES.md) records both bases.
 
 **What changed.** [Chapter 28](lean/book/Chapter28.html)

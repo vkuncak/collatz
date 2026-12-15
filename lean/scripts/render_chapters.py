@@ -153,6 +153,11 @@ def contents(chapters: list[dict]) -> str:
         32: "Comparing clocks and sources",
         36: "Convergence and boundedness",
         40: "Records and table size",
+        44: "First drops and exact peaks",
+        48: "Computing first drops",
+        52: "Binary digits and exact growth",
+        57: "Unsigned termination and height",
+        60: "Missing bits and machine cycles",
     }
     rows = []
     for manifest in chapters:

@@ -48,7 +48,13 @@ that permutation. Its doubling conclusion cannot be applied directly to a cycle 
 [Chapter 1A](Chapter01A.html) studies unsigned $w$-bit
 arithmetic (`Wrap.step`). Its first division puts the state
 below $L=2^{w-1}$, where the rule is $x\mapsto T(x)\bmod L$
-using the least **nonnegative** remainder.
+using the least **nonnegative** remainder. In the
+[modulo $2^k$ version](results.html#r-wrap-reduced)
+(`Wrap.reduced`) we keep $k=w-1$ bits **after**
+performing the exact shortcut. The input representative
+matters because division by two cannot be inverted
+modulo $2^k$. The [finite agreement test](results.html#r-wrap-board)
+uses the same maximum $M$ as Chapter 1.
 
 * [Bannis](cite:bannis2019bits) asked this question in 2019
   with the odd operation and its halving written separately.

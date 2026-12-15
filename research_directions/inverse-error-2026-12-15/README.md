@@ -1514,6 +1514,9 @@ positive preimage of zero.
   is equivalent to unbounded exact gains with a specified
   bit clear. The nine-bit lap from 47 is the short example.
   This leads into Chapters 52–53 and 58–63.
+* For a limit on this reasoning see [703](../../lean/Collatz/WrapMod.lean).
+  It reaches 20 modulo 27 after eight exact steps. The cycle
+  from the same start under $R_{12}$ never visits this class.
 
 ```sh
 cd ../../lean
@@ -1521,12 +1524,12 @@ lake build Collatz.WrapConnection
 lake env lean CheckWrapMod.lean | diff -u wrap_mod_verification.txt -
 ```
 
-All [17 queries](../../lean/wrap_mod_verification.txt)
+All [18 queries](../../lean/wrap_mod_verification.txt)
 for this comparison are free of native computation axioms.
 For this edition we built both Lean projects at 4.37.0-rc1.
 All 22 changed core check files and eight changed Mathlib
 check files reproduced their recorded outputs, with
-3,064 and 2,312 axiom queries respectively. The earlier
+3,065 and 2,312 axiom queries respectively. The earlier
 compiled scans and written arguments retain their stated
 dependencies.
 

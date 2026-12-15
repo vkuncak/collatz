@@ -189,4 +189,46 @@ theorem representatives63 :
   exact ⟨fun ⟨a,b⟩ => ⟨b,(zeros64 (by omega : x<2^64)).mpr a⟩,
     fun ⟨b,a⟩ => ⟨(zeros64 (by omega : x<2^64)).mp a,b⟩⟩
 
+/-!
+## What happens to the mark at 20 modulo 27?
+
+[Chapter 2](Chapter02.html) marks the numbers congruent to
+20 modulo 27 (`InS`). Every positive **exact** trajectory
+reaches 1 or a mark. Can we use the same stopping test here?
+
+Start at 703. The first four steps agree. At 3563 the
+exact shortcut gives 5345, while $R_{12}$ keeps only
+$5345-4096=1249$. From here the two paths separate.
+
+| Rule | Values at steps 5 through 9 |
+|---|---|
+| Exact $T$ | $5345,8018,4009,6014,3007$ |
+| $R_{12}$ | $1249,1874,937,1406,703$ |
+
+At step 8 the exact value $6014=27\cdot222+20$ is marked.
+The modular path returns to 703 in nine steps and **never**
+visits a mark or either exit (`Wrap.skips_section`).
+Consequently a search for the next mark could run forever
+if we changed the arithmetic. Chapter 2 uses exact division
+and keeps the full result.
+-/
+
+theorem skips_section :
+    walk 8 703 = 6014 ∧ InS 6014 ∧
+    orbit (reduced 12) 9 703 = 703 ∧
+    ∀ i, 1 < orbit (reduced 12) i 703 ∧ ¬ InS (orbit (reduced 12) i 703) := by
+  have lap : orbit (reduced 12) 9 703 = 703 := by decide +kernel
+  refine ⟨by decide, by decide, lap, ?_⟩
+  have first : ∀ i : Fin 9,
+      1 < orbit (reduced 12) i.val 703 ∧ ¬ InS (orbit (reduced 12) i.val 703) := by
+    unfold InS
+    decide +kernel
+  intro i
+  induction i using Nat.strongRecOn with
+  | ind i ih =>
+    by_cases l : i < 9
+    · exact first ⟨i,l⟩
+    rw [show i=9+(i-9) by omega, orbit_add, lap]
+    exact ih (i-9) (by omega)
+
 end Collatz.Wrap

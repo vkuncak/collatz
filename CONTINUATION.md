@@ -32,7 +32,10 @@ The [comparison with exact arithmetic](research_report/machine_words.md)
 uses $M(n,i)$ for the first possible overflow and gives a
 criterion for arbitrarily large exact gains with bit $k$
 missing. The starting integer can depend on the requested
-gain. The 64-bit termination question remains open.
+gain. The reduced map modulo $2^{12}$ cycles from 703
+without ever visiting 20 modulo 27. Keep the exact
+arithmetic assumption in Chapter 2. The 64-bit termination
+question remains open.
 [Checks and reading paths](research_directions/inverse-error-2026-12-15/README.md#43-edition-for-review).
 
 **Use a fresh PR for subsequent work.** Keep the primary

@@ -14,12 +14,13 @@ stays independent of Mathlib.
 `Collatz.Wrap`. Its modular shortcut `Wrap.reduced k` keeps $k$
 bits after division. The same step occurs in a machine with
 a $(k+1)$-bit numerator. [WrapMod](Collatz/WrapMod.lean)
-classifies reachability of zero by the parity of $k$.
+classifies reachability of zero by the parity of $k$ and
+exhibits a cycle of the reduced map missing 20 modulo 27.
 [WrapMaximum](Collatz/WrapMaximum.lean)
 uses $M$ to predict when all intermediate results fit.
 [WrapConnection](Collatz/WrapConnection.lean) relates an
 expanding machine lap to large exact gains missing a digit.
-Check these [seventeen theorems](wrap_mod_verification.txt)
+Check these [eighteen theorems](wrap_mod_verification.txt)
 and the original unsigned results with
 
 ```sh

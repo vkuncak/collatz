@@ -62,6 +62,14 @@ starts give correct results through step 39 in the
 at step 40. [The proof](../lean/Collatz/WrapMaximum.lean)
 uses the sharp initial formula for $M$.
 
+What about the [landing search](../lean/book/Chapter02.html)?
+The exact orbit of 703 reaches the marked class of 20 modulo
+27 after eight steps, at 6014. The modular map $R_{12}$
+instead sends 3563 to 1249 and returns to 703 after nine
+steps in total. No value on the cycle is marked.
+[This counterexample](../lean/book/results.html#r-wrap-section)
+explains why we keep the full integer for the landing map.
+
 ## Related work
 
 [Bannis](https://math.stackexchange.com/q/3203317) and

@@ -85,6 +85,26 @@ the intersection and its size in
 (`Wrap.representatives63`). This gives no termination
 claim for the other representatives.
 
+## Why the return argument needs exact arithmetic
+
+For ordinary $T$, the [hitting theorem](../lean/Collatz/Hit.lean)
+guarantees a visit to 1 or to $20\bmod 27$. For $R_{12}$
+the nine-step loop
+$$
+\begin{aligned}
+703&\to1055\to1583\to2375\to3563\\
+   &\to1249\to1874\to937\to1406\to703
+\end{aligned}
+$$
+avoids both exits and the entire marked class. The
+difference starts when $T(3563)=5345$ becomes 1249.
+On exact integers $T^8(703)=6014=27\cdot222+20$.
+[Wrap.skips_section](../lean/Collatz/WrapMod.lean)
+checks one period and uses the return to cover every
+time. Thus replacing $T$ by $R_k$ in the search for
+the next marked value would invalidate its termination
+argument.
+
 ## Exact agreement across a starting band
 
 Let $M(n,i)$ be the maximum at time $i$ among starts

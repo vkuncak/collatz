@@ -12,6 +12,7 @@ import Collatz.WrapConnection
 #print axioms Collatz.Wrap.even_positive
 #print axioms Collatz.Wrap.odd_zero
 #print axioms Collatz.Wrap.representatives63
+#print axioms Collatz.Wrap.skips_section
 #print axioms Collatz.Wrap.via_maximum
 #print axioms Collatz.Wrap.same_maximum
 #print axioms Collatz.Wrap.first_steps

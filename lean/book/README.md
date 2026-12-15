@@ -169,6 +169,8 @@ ordinary integers, follow [the first overflow](results.html#r-wrap-board)
 from 40-bit starts and [the cycle from 47](results.html#r-wrap-exact).
 The latter leads to [Chapter 63](Chapter63.html), which tests
 for large exact gains with several prescribed zero bits.
+In the other direction, [the cycle from 703](results.html#r-wrap-section)
+shows why the search for 20 modulo 27 needs exact arithmetic.
 
 ### Reading path for cycle bounds
 

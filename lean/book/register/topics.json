@@ -218,5 +218,10 @@
     "id":"clock-agreement","chapter":33,"title":"When do three tests agree?",
     "report":"","guide":"",
     "intro":"How do we tell which row won a race to a given height? Both sides of a possible disagreement can be tested in a small interval of starts."
+  },
+  {
+    "id":"escape-windows","chapter":34,"title":"One escaping component in every large band",
+    "report":"","guide":"",
+    "intro":"Keep one starting value fixed as the cutoff increases. A visit from a winning row can replace it, and the two paths must meet."
   }
 ]

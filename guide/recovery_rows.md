@@ -82,3 +82,9 @@ odd steps cannot improve the proposed multiplier. The
 in 38,045 calls, followed by $19\cdot58$ forward visits.
 The example concerns one missing height. We do not need
 it to be the maximum.
+
+The [worst error in rows](bounded_winners.md) is
+unbounded as the deadline increases [NoLean]. The
+relative estimate is still useful. It controls how far
+apart [two permanent winners](escape_windows.md)
+in one escaping component could be at a table cutoff.

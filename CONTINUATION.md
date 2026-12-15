@@ -15,6 +15,38 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · One escaping component across intervals
+
+[Chapter 34](lean/book/Chapter34.html) takes up the
+[third question](#where-this-leaves-the-three-questions).
+A single escaping component needs five permanent multiplier
+winners in every sufficiently large block of three bit lengths.
+The [guide](guide/escape_windows.md) distinguishes these rows
+from a single best source in the unrestricted comparison.
+The [proof](research_report/escape_windows.md) is entirely
+in core Lean. The interval test is a structural criterion,
+with no feasible new computation of a convergence limit.
+
+**Height and time.** The finite version applies to any
+path. Count $D$ winning cells in one interval before
+a common loss date. Then the [last new value](research_report/escape_windows.md#bounds-on-height-and-discovery-time)
+in a possibly much larger lower table of $N$ rows appears
+by step $D$. Each individual row repeats by $N+D$. The
+height bound uses a running maximum because replacement
+can change both the row and the time.
+
+**Next.** Compare the two permanent winners as the
+cutoff moves. A different pair must straddle the cutoff
+inside the [error interval](research_report/rival_ranges.md).
+Can the same pair do so for many cutoffs? Look for a
+dichotomy between a row satisfying **both** tests and
+many distinct conflicts on the same component. Compare
+the time leads as well as the gaps between sources.
+Avoid treating shared portions of two orbits as disjoint
+when counting additions. Keep [the fixed-time record
+question](#where-this-leaves-the-three-questions) open.
+No constant tuning is active.
+
 ## 15 December 2026 · Compare the same visit three ways
 
 [Chapter 33](lean/book/Chapter33.html) and the

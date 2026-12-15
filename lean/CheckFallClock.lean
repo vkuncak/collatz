@@ -170,6 +170,11 @@ import Collatz.TwoPowers
 import Collatz.VisitorScan
 import Collatz.SameSource
 import Collatz.PeriodLink
+import Collatz.VisitWindow
+import Collatz.WindowTest
+import Collatz.WindowHeights
+import Collatz.WindowPair
+import Collatz.WindowCount
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1769,4 +1774,44 @@ import Collatz.PeriodLink
 #print axioms Collatz.Multiplier.period_jump
 #print axioms Collatz.Multiplier.breaks_on_row
 #print axioms Collatz.Multiplier.binary_odd_iff
+#print axioms Collatz.Multiplier.first_leaves
+#print axioms Collatz.Multiplier.first_lower
+#print axioms Collatz.Multiplier.first_bounds
+#print axioms Collatz.Multiplier.window_bounds
+#print axioms Collatz.Multiplier.window_visit
+#print axioms Collatz.Multiplier.equal_date
+#print axioms Collatz.Multiplier.same_or_above
+#print axioms Collatz.Multiplier.Loss.later_date
+#print axioms Collatz.Multiplier.winners_settle
+#print axioms Collatz.Multiplier.large_winners
+#print axioms Collatz.Multiplier.window_escape
+#print axioms Collatz.Multiplier.window_loss_iff
+#print axioms Collatz.Multiplier.window_bounded
+#print axioms Collatz.Multiplier.all_lengths
+#print axioms Collatz.Multiplier.sparse_lengths
+#print axioms Collatz.Multiplier.window_wait
+#print axioms Collatz.Multiplier.in_window_rows
+#print axioms Collatz.Multiplier.in_window_heights
+#print axioms Collatz.Multiplier.short_table
+#print axioms Collatz.Multiplier.window_volume
+#print axioms Collatz.Multiplier.window_length
+#print axioms Collatz.Multiplier.window_zero
+#print axioms Collatz.Multiplier.last_window_date
+#print axioms Collatz.Multiplier.window_max
+#print axioms Collatz.Multiplier.repeat_from_volume
+#print axioms Collatz.Multiplier.window_repeat
+#print axioms Collatz.Multiplier.WindowPair.common
+#print axioms Collatz.Multiplier.WindowPair.split
+#print axioms Collatz.Multiplier.window_pair
+#print axioms Collatz.Multiplier.first_least_at
+#print axioms Collatz.Multiplier.close_pair
+#print axioms Collatz.Multiplier.pair_fraction
+#print axioms Collatz.Multiplier.in_every_interval
+#print axioms Collatz.Multiplier.geometric_rows
+#print axioms Collatz.Multiplier.many_winners
+#print axioms Collatz.Multiplier.own_interval
+#print axioms Collatz.Multiplier.five_winners
+#print axioms Collatz.Multiplier.band_mem
+#print axioms Collatz.Multiplier.five_survive
+#print axioms Collatz.Multiplier.four_left
 #print axioms Collatz.Modification.count_by_weight

@@ -1,0 +1,30 @@
+{
+  "chapter": 34,
+  "title": "One escaping component in every large band",
+  "subtitle": "What a finite range of winning rows says about all future heights from a larger table",
+  "modules": [
+    {
+      "path": "Collatz/VisitWindow.lean",
+      "title": "All high visits from one interval"
+    },
+    {
+      "path": "Collatz/WindowTest.lean",
+      "title": "A boundedness test at sparse bit lengths"
+    },
+    {
+      "path": "Collatz/WindowHeights.lean",
+      "title": "How many heights and how many steps?"
+    },
+    {
+      "path": "Collatz/WindowPair.lean",
+      "title": "Two permanent winners at the same edge"
+    },
+    {
+      "path": "Collatz/WindowCount.lean",
+      "title": "Five permanent winners in three bit lengths"
+    }
+  ],
+  "expected_exercises": [
+    "34.1"
+  ]
+}

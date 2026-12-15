@@ -24,6 +24,12 @@ last two comparisons. At **any** positive start through
 tests give the same answer. This leaves room for a
 large rounding error even on the correct row.
 
+[Where would the winners of one escape have to be?](escape_windows.md)
+Every sufficiently late block of three bit lengths would
+need at least five winning starts from its component.
+Counting winning visits can also bound the step of the
+last new value in a whole table.
+
 The [research plan](../CONTINUATION.md#what-changes-in-the-research-plan)
 explains why an excellent estimate for most entries can
 still leave one record, or one infinite trajectory, unresolved.
@@ -118,6 +124,13 @@ through $N$, first arrival repeats with binary period $2^n$
 if and only if the inverse error repeats with ternary
 period $3^n$. Both hold through $N=1024$. The equivalence
 is in core Lean. The numerical range uses one native check.
+
+[One component in every large band](escape_windows.md)
+joins arrival time to the multiplier comparison. A visit
+at or above $\lfloor3m/2\rfloor$ from below that cutoff
+can be reproduced at least as early by a winning row in
+$[m,5m/3]$ for $m\ge2^{500}$. This also bounds the
+height and number of discoveries from a successful test.
 
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

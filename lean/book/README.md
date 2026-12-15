@@ -50,6 +50,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 31](Chapter31.html) uses comparisons in both directions to ask for a positive error per step.
 [Chapter 32](Chapter32.html) sums the possible failures at the first start across all odd depths, with exponential weights.
 [Chapter 33](Chapter33.html) checks when the two budgets and the multiplier order agree without changing the start.
+[Chapter 34](Chapter34.html) follows one hypothetical escaping component through every sufficiently large range of starts.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -86,6 +87,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [31](Chapter31.html) | Can large errors persist? | [BoundedCredit](../Collatz/BoundedCredit.lean), [AgreedBlock](../Collatz/AgreedBlock.lean), [RunOffsets](../Collatz/RunOffsets.lean), [ManyMisses](../Collatz/ManyMisses.lean), [ClosedWinner](../Collatz/ClosedWinner.lean) |
 | [32](Chapter32.html) | Adding the possible exceptions | [VisitorGap](../Collatz/VisitorGap.lean), [FallDuration](../Collatz/FallDuration.lean) |
 | [33](Chapter33.html) | When do three tests agree? | [LocalVisitors](../Collatz/LocalVisitors.lean), [TwoPowers](../Collatz/TwoPowers.lean), [VisitorScan](../Collatz/VisitorScan.lean), [VisitorNative](../Collatz/VisitorNative.lean), [SameSource](../Collatz/SameSource.lean), [PeriodLink](../Collatz/PeriodLink.lean), [WholePeriod](../Collatz/WholePeriod.lean) |
+| [34](Chapter34.html) | One escaping component in every large band | [VisitWindow](../Collatz/VisitWindow.lean), [WindowTest](../Collatz/WindowTest.lean), [WindowHeights](../Collatz/WindowHeights.lean), [WindowPair](../Collatz/WindowPair.lean), [WindowCount](../Collatz/WindowCount.lean) |
 
 ### Reading path for cycle bounds
 
@@ -310,6 +312,15 @@ stand or fall together at any horizon. The
 [least row attaining the best multiplier](results.html#r-right-path)
 recovers the entire set seen in time in the checked ranges.
 [Proof and scope](../../research_report/clock_agreement.md)
+
+[Chapter 34](Chapter34.html) returns to a fixed component.
+[One interval of rows](results.html#r-window-visit)
+can reproduce every high visit. Counting the winning
+visits there gives [a date for the last discovery](results.html#r-window-date)
+if the interval loses by a common deadline. Otherwise
+an escaping component would need [five permanent
+winners in three bit lengths](results.html#r-five-winners).
+[Proof and scope](../../research_report/escape_windows.md)
 
 ### Returning to competing starts
 

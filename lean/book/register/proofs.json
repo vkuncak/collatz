@@ -420,5 +420,14 @@
   {"ids":"N415","related":"profile-dates","lean":"Multiplier.AtProfile.comparison Multiplier.AtProfile.of_reverse Multiplier.Preferred.survives Multiplier.winner_preferred Multiplier.cycle_multiplier Multiplier.winner_once Multiplier.preferred_own Multiplier.first_least Multiplier.same_source"},
   {"ids":"N416","related":"binary-ternary","lean":"Multiplier.power_period_iff Multiplier.binary_own_iff Multiplier.binary_ternary Multiplier.period_jump Multiplier.breaks_on_row Multiplier.binary_odd_iff"},
   {"ids":"N417","related":"right-path","lean":"Multiplier.zero_walk_own Multiplier.equal_if_small Multiplier.AtProfile.estimate Multiplier.preferred_error Multiplier.early_estimate Multiplier.test_ranges Multiplier.period1024 Multiplier.binary1024 Multiplier.rise_period1024 Multiplier.always_small Multiplier.right_path Multiplier.true_cost"},
-  {"ids":"N418","related":"preferred-maximum","lean":"Multiplier.preferred_seen Multiplier.preferred_maximum"}
+  {"ids":"N418","related":"preferred-maximum","lean":"Multiplier.preferred_seen Multiplier.preferred_maximum"},
+  {"ids":"N419","related":"window-visit","lean":"Multiplier.first_leaves Multiplier.first_lower Multiplier.window_bounds Multiplier.window_visit"},
+  {"ids":"N420","related":"first-edge","lean":"Multiplier.equal_date Multiplier.same_or_above"},
+  {"ids":"N421","related":"window-escape","lean":"Multiplier.winners_settle Multiplier.large_winners Multiplier.window_escape"},
+  {"ids":"N422","related":"window-loss","lean":"Multiplier.window_loss_iff Multiplier.window_bounded Multiplier.all_lengths Multiplier.sparse_lengths Multiplier.window_wait"},
+  {"ids":"N423","related":"window-date","lean":"Multiplier.short_table Multiplier.window_volume Multiplier.window_length Multiplier.window_zero Multiplier.last_window_date Multiplier.repeat_from_volume Multiplier.window_repeat"},
+  {"ids":"N424","related":"window-height","lean":"Multiplier.window_max"},
+  {"ids":"N425","related":"relative-pair","lean":"Multiplier.first_least_at Multiplier.WindowPair.common Multiplier.WindowPair.split Multiplier.window_pair Multiplier.close_pair"},
+  {"ids":"N426","related":"geometric-rows","lean":"Multiplier.own_interval Multiplier.pair_fraction Multiplier.in_every_interval Multiplier.geometric_rows Multiplier.many_winners"},
+  {"ids":"N427","related":"five-winners","lean":"Multiplier.five_winners Multiplier.band_mem Multiplier.five_survive Multiplier.four_left"}
 ]

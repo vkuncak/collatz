@@ -489,6 +489,19 @@ takes [Rhin's estimate](cite:rhin1987) as an explicit
 hypothesis. The growing counts and allowance laws of
 207 remain outside this formalization.
 
+[Chapter 34](Chapter34.html) varies the interval of
+starting values in a **single** escaping component.
+The representative minimizing corrected height in
+[207](cite:weaver2026deadline) works against all rivals
+without a time restriction on the multiplier comparison.
+The [many representatives](results.html#r-geometric-rows)
+here need only win at their own deadlines. A single
+component would require [at least five in each sufficiently
+late block of three bit lengths](results.html#r-five-winners).
+Their paths must meet, potentially at different times.
+The proof combines the first-arrival table, persistence
+of a loss and the relative correction estimate.
+
 The [discovery limit](results.html#r-discovery-mean) links
 this law to new heights. Weighting by the power $s$ induces
 rise odds $3^s$ exactly. Compare the multiplier models of

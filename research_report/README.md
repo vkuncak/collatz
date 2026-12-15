@@ -16,6 +16,10 @@ $$
   $b=a$ for all targets through deadline 1,024 and at
   every deadline if $D<2^{20}$. It excludes every odd
   exception through 646 rises (Lean, one native check).
+* [One escaping component](escape_windows.md) would require
+  at least five permanent multiplier winners in every sufficiently
+  late block of three bit lengths. Four unresolved rows would
+  be harmless in a successful test at arbitrarily late blocks.
 * [A first arrival](rival_ranges.md) bounds the starts
   to consider, independently of the deadline for fixed
   initial row. [A fixed correction list](recovery_rows.md)
@@ -129,6 +133,13 @@ through $N$, first arrival repeats with binary period $2^n$
 if and only if the inverse error repeats with ternary
 period $3^n$. Both hold through $N=1024$. The equivalence
 is in core Lean. The numerical range uses one native check.
+
+[One component in every large band](escape_windows.md)
+joins arrival time to the multiplier comparison. A visit
+at or above $\lfloor3m/2\rfloor$ from below that cutoff
+can be reproduced at least as early by a winning row in
+$[m,5m/3]$ for $m\ge2^{500}$. This also bounds the
+height and number of discoveries from a successful test.
 
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

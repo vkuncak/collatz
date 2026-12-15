@@ -249,3 +249,34 @@ Agreement still permits large errors from additions,
 and tells us nothing about when a winning word must
 end. Return to the [single component question](../../CONTINUATION.md#where-this-leaves-the-three-questions).
 No series of constant refinements is in progress.
+
+## 8. One escaping component across bit lengths
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/83b3cb411a5a30c7bc05d52ddb8ea1c1c1bc6982) ·
+[Chapter 34](../../lean/book/Chapter34.html) ·
+[Guide](../../guide/escape_windows.md) · [Proof](../../research_report/escape_windows.md)
+
+A first visit from a lower table fixes the lower end
+of the interval for a winning replacement. Chapter 24
+fixes the upper end. The same argument on a hypothetical
+escaping trajectory forces a permanent multiplier winner
+in every sufficiently large interval of any fixed ratio
+above three halves. Five disjoint intervals fit into
+three bit lengths. The deadline in this comparison is
+essential. Only one unrestricted winner per component
+is possible.
+
+The [finite version](../../lean/Collatz/WindowHeights.lean)
+also addresses the relation between height and time.
+A count of winning visits gives a bound on the last
+new value and a separate time bound for repetition.
+The five new modules passed kernel replay. The cumulative
+receipts cover 1,639 core and 2,113 Mathlib queries.
+
+**Reassessment.** A density result leaves room for all
+five winners, indeed for many more. The [pair at each
+cutoff](../../lean/Collatz/WindowPair.lean) has more
+structure than the count. If it consists of different
+rows, the first is just below the edge and the second
+just above. Vary the cutoff while retaining one component.
+No constant refinement is in progress.

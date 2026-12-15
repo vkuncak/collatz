@@ -339,5 +339,10 @@
     "id":"machine-criterion","chapter":57,"title":"Can two bits decide unsigned termination?",
     "report":"","guide":"",
     "intro":"Finite path lifting gives the converse to the odd-count estimate, including the sharp constant. A least failure would violate it on exact paths of every prescribed length."
+  },
+  {
+    "id":"quiet-height","chapter":58,"title":"How high can an orbit go while one bit stays clear?",
+    "report":"","guide":"",
+    "intro":"Keep one bit clear on a segment including its endpoint. The gains on such segments determine whether a machine cycle can overflow. A separate first-drop test accounts for cycles without overflow as well."
   }
 ]

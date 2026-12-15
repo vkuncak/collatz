@@ -46,6 +46,12 @@ $b+1$. Ask whether the odd-count excess $5h-3t$ stays
 bounded on exact walks with bit $b$ clear. The optimal
 bound at bit 31 is 104. At bit 63 even finiteness is open.
 
+[A return in the low bits](missing_height.md) relates
+the largest possible gain and the time of the first
+drop to unsigned termination. A single growing return
+while bit $b$ stays clear forces exponentially growing
+families of exact starts.
+
 [The score proof](score_paths.md) controls the full
 effect of the added ones on any high path of distinct
 inputs. The multiplier is accurate within factors $e$,

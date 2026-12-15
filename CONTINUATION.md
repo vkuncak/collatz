@@ -15,6 +15,26 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · Exact height and a missing bit
+
+[Chapter 58](lean/book/Chapter58.html) and the
+[comparison with prior work](research_report/missing_height.md)
+answer the question from the preceding checkpoint.
+Unbounded relative gains with bit $b$ clear are
+equivalent to an overflowing cycle at width $b+1$.
+A first drop or a set bit by a common deadline for
+all exact starts above 1 is equivalent to unsigned
+termination. The [checks](research_directions/inverse-error-2026-12-15/README.md#37-height-and-first-drops)
+separate the analytic input from the arithmetic.
+There is still no decision here at 64 bits.
+
+Use the actual seven-step family to study the dependence
+on width. Which **other** bits disappear simultaneously
+from the same growing exact trajectories? Look for a
+general test using the 2-adic periodic point of a
+fixed parity word. The numerical refinements on the
+main exact-height question remain paused.
+
 ## 15 December 2026 · Two columns of an exact trajectory
 
 The [exact criterion](research_report/machine_criterion.md)

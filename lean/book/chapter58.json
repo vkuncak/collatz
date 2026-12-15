@@ -1,0 +1,42 @@
+{
+  "chapter": 58,
+  "title": "How high can an orbit go while one bit stays clear?",
+  "subtitle": "The time of a peak, a whole class of growing trajectories and an exact first-drop test for unsigned termination.",
+  "modules": [
+    {
+      "path": "Collatz/QuietBound.lean",
+      "title": "A repeated residue bounds the peak"
+    },
+    {
+      "path": "Collatz/QuietPeak.lean",
+      "title": "A finite set of starting values"
+    },
+    {
+      "path": "Collatz/QuietRise.lean",
+      "title": "Choose the starting point on a cycle"
+    },
+    {
+      "path": "Collatz/QuietPower.lean",
+      "title": "Exponential growth along an entire progression"
+    },
+    {
+      "path": "Collatz/QuietCriterion.lean",
+      "title": "A single return with a gain"
+    },
+    {
+      "path": "Collatz/QuietStops.lean",
+      "title": "The possibility of an exact cycle"
+    },
+    {
+      "path": "Collatz/QuietDrop.lean",
+      "title": "A first drop or a set bit"
+    },
+    {
+      "path": "Collatz/QuietTest.lean",
+      "title": "A finite test and a nine-bit example"
+    }
+  ],
+  "expected_exercises": [
+    "58.1"
+  ]
+}

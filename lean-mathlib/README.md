@@ -1396,3 +1396,19 @@ lake build CollatzAnalysis.AllWidths
 lake env lean CheckWhole.lean | diff -u whole_verification.txt -
 lake env leanchecker -v CollatzAnalysis.UnitBand CollatzAnalysis.UnitPack CollatzAnalysis.UnitArc CollatzAnalysis.UnitCost CollatzAnalysis.SmallCost CollatzAnalysis.MiddleCost CollatzAnalysis.WholeCost CollatzAnalysis.AllWidths
 ```
+
+## Heights and unsigned termination
+
+[QuietHeight](CollatzAnalysis/QuietHeight.lean) closes the
+hypothesis of the core [first-drop test](../lean/Collatz/QuietDrop.lean).
+The general equivalences inherit both compiled exact checks.
+The 64-bit versions need only `DropScan.checked32`.
+The exact interval below $2^{63}$ is an explicit additional
+premise of `with_exact_interval` alone. See the
+[11 queries](quiet_height_verification.txt).
+
+```sh
+lake build CollatzAnalysis.QuietHeight
+lake env lean CheckQuietHeight.lean | diff -u quiet_height_verification.txt -
+lake env leanchecker -v CollatzAnalysis.QuietHeight
+```

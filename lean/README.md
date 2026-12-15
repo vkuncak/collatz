@@ -1529,3 +1529,21 @@ all prefixes at bit 63. See the
 lake build Collatz.ExactCharges32 Collatz.ExactCharges64
 lake env lean CheckCharge.lean | diff -u charge_verification.txt -
 ```
+
+## A first drop or a set digit
+
+[QuietBound](Collatz/QuietBound.lean) and
+[QuietPeak](Collatz/QuietPeak.lean) prove the peak and
+representative reductions. [QuietPower](Collatz/QuietPower.lean)
+and [QuietCriterion](Collatz/QuietCriterion.lean) use
+`Overflow.SmallError` for the exponential families.
+[QuietTest](Collatz/QuietTest.lean) includes the nine-bit
+example by kernel reduction. None of these
+[42 queries](quiet_verification.txt) needs native
+evaluation. [QuietHeight](../lean-mathlib/CollatzAnalysis/QuietHeight.lean)
+supplies the multiplier hypothesis.
+
+```sh
+lake build Collatz.QuietTest
+lake env lean CheckQuiet.lean | diff -u quiet_verification.txt -
+```

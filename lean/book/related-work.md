@@ -174,6 +174,19 @@ machine periods enters either result.
 Consequently the OR identity covers [all columns](results.html#r-allbits),
 including on a single lap of any positive exact cycle.
 
+[Chapter 58](Chapter58.html) uses the same finite
+lifting argument in a question about **height**.
+In [Nashida's terminology](cite:nashida2026finite)
+one can stop exact trajectories when bit $b$ appears.
+The only expanding components that remain are single
+cycles. A positive start can copy a long piece of such
+a cycle. The sign estimate identifies precisely which
+cycles expand. This gives both an [exact gain test](results.html#r-quiet-height)
+and a [uniform first-drop criterion](results.html#r-quiet-drop)
+for the unsigned program. The criterion needs no
+assumption about the convergence of a large exact
+interval.
+
 [Kiemes, §§3 and 7](cite:kiemes2025) follows the moving
 leading and trailing positions on an odd-step encoding.
 Here we ask about a **fixed** digit on the shortcut clock.

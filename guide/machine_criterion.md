@@ -77,3 +77,6 @@ The [95-value result](high_band.md) restricts the two
 columns next to bit 63 as well. It supplies a sharp
 deadline on that smaller set. It does not by itself
 bound the score on unrestricted runs missing bit 63.
+
+For a version using only the heights of iterates, see
+[the peak and first-drop tests](missing_height.md).

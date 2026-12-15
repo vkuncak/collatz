@@ -1250,3 +1250,46 @@ fixed bit stays clear, is unbounded relative gain equivalent
 to a machine cycle that actually wraps? Compare the sign
 theorem and look at the arithmetic of the explicit seven-step
 family. The numerical refinements remain paused.
+
+## 37. Height and first drops
+
+[Report](../../research_report/missing_height.md) ·
+[Guide](../../guide/missing_height.md) ·
+[Chapter 58](../../lean/book/Chapter58.html)
+
+There is no intermediate growth case. With bit $b$
+clear, either all peak times can be brought below
+$2^b$ on their own paths, or there are classes
+growing exponentially at every prefix up to any
+prescribed time. The latter occurs exactly when a
+cycle overflows. A small nontrivial exact cycle would
+also prevent unsigned termination. A common deadline
+for a first drop or a set bit characterizes termination
+without either possibility left out.
+
+From `lean/` the [42 queries](../../lean/quiet_verification.txt)
+have no native dependence.
+
+```sh
+lake build Collatz.QuietTest
+lake env lean CheckQuiet.lean | diff -u quiet_verification.txt -
+```
+
+From `lean-mathlib/` the [11 queries](../../lean-mathlib/quiet_height_verification.txt)
+instantiate the exact error input with the two earlier
+computations for the general statement and the exact
+height through $2^{32}$ alone for bit 63.
+
+```sh
+lake build CollatzAnalysis.QuietHeight
+lake env lean CheckQuietHeight.lean | diff -u quiet_height_verification.txt -
+lake env leanchecker -v CollatzAnalysis.QuietHeight
+```
+
+**Assessment.** A single growing return is a compact
+negative certificate. The large finite bounds on a
+positive certificate are not a computational strategy
+for 64 bits. Next, exploit **width** as the variable
+instead of the time cutoff. Read simultaneous zero
+digits in the 2-adic lifts. No series of numerical
+threshold improvements is active.

@@ -215,6 +215,11 @@ import Collatz.RunSearch
 import Collatz.LastThree
 import Collatz.SingleCutoff
 import Collatz.EveryPeriod
+import Collatz.OutsideCost
+import Collatz.LastExit
+import Collatz.SparseRepair
+import Collatz.ShortWinner
+import Collatz.FewRecords
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -2253,4 +2258,29 @@ import Collatz.EveryPeriod
 #print axioms Collatz.Multiplier.every_period
 #print axioms Collatz.Multiplier.first_four
 #print axioms Collatz.Multiplier.six_steps
+#print axioms Collatz.Multiplier.first_stays
+#print axioms Collatz.Multiplier.outside_credit
+#print axioms Collatz.Multiplier.outside_predict
+#print axioms Collatz.Multiplier.outside_miss
+#print axioms Collatz.Multiplier.last_exit
+#print axioms Collatz.Multiplier.missed_counts
+#print axioms Collatz.Multiplier.tries_iff
+#print axioms Collatz.Multiplier.repaired_sound
+#print axioms Collatz.Multiplier.try_budget
+#print axioms Collatz.Multiplier.try_time
+#print axioms Collatz.Multiplier.try_examples
+#print axioms Collatz.Multiplier.repair_visit
+#print axioms Collatz.Multiplier.repair_all
+#print axioms Collatz.Multiplier.repair_peak
+#print axioms Collatz.Multiplier.repair_maximum
+#print axioms Collatz.Multiplier.repair_first
+#print axioms Collatz.Multiplier.UnseenBefore.stays
+#print axioms Collatz.Multiplier.TableRecord.early
+#print axioms Collatz.Multiplier.near_cost
+#print axioms Collatz.Multiplier.short_pass
+#print axioms Collatz.Multiplier.short_winner
+#print axioms Collatz.Multiplier.short_estimate
+#print axioms Collatz.Multiplier.three_below
+#print axioms Collatz.Multiplier.few_unique
+#print axioms Collatz.Multiplier.short_record
 #print axioms Collatz.Modification.count_by_weight

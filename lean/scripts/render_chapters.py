@@ -142,7 +142,18 @@ main>p{max-width:78ch}h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere;font-
 
 
 def contents(chapters: list[dict]) -> str:
-    parts = {1: "First steps", 5: "Returns and residues", 8: "Research topics"}
+    parts = {
+        1: "First steps",
+        5: "Returns and residues",
+        8: "Research topics",
+        13: "Heights and first visits",
+        19: "Competing starts",
+        24: "Finding the least start",
+        27: "How far can the inverse estimate be off?",
+        32: "Comparing clocks and sources",
+        36: "Convergence and boundedness",
+        40: "Records and table size",
+    }
     rows = []
     for manifest in chapters:
         n = manifest["chapter"]

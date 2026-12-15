@@ -12,6 +12,13 @@ $$
              D-a=(D-b)+(b-a),\qquad a\le b\le D.
 $$
 
+* [Last exits and sparse corrections](outside_cost.md)
+  reduce the additional forward search to at most
+  $\lceil b/8\rceil$ rows for the running maximum through
+  the last date attainable with $b$ falls in a binary band.
+  This uses the inverse test as given. Every first arrival
+  from $x<N$ with at most $2(N-x)$ falls maximizes the
+  multiplier even in a partial block.
 * [One high endpoint detects a whole run](missed_runs.md)
   of missed records starting at the earliest possible
   date. The maximum at a **single time** determines

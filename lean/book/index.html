@@ -31,6 +31,8 @@ nav a:nth-child(even){text-align:right}}
 .route ol{padding:0 0 0 1.18em;margin:0}
 .route li{padding:.23rem 0 .23rem .1rem}
 .route li::marker{font:500 .82rem system-ui,sans-serif}
+.case{grid-column:1/-1;margin:0;color:#344e40;line-height:1.5;font-size:1.04rem;padding:.25rem .2rem}
+.case strong{font-weight:600;color:#244635}
 .reading-note{font-size:.96rem;color:#48584d;margin:1.2rem 0 0}
 @media(max-width:550px){header{padding:.1rem 0 1.6rem}header h1{margin-top:1.5rem}.route{padding:.85em}}
 </style></head><body>
@@ -50,28 +52,23 @@ nav a:nth-child(even){text-align:right}}
 <ol>
 <li><a href="Chapter01.html#module-collatz-fixedtime-878a848667">Compare the four three-bit starts</a></li>
 <li><a href="Chapter02.html#module-collatz-index-d9cfe1cff0">Turn six steps from 47 into one jump</a></li>
-<li><a href="Chapter04.html#module-collatz-searchlab-82e022a8ea">Check exactly when 7 drops below 7</a></li>
-<li><a href="Chapter14.html">Find the three largest values in one row</a></li>
+<li><a href="Chapter04.html#module-collatz-searchlab-82e022a8ea">Check when 7 first drops below 7</a></li>
 <li><a href="Chapter15.html">Follow 4 and 5 until they meet</a></li>
-<li><a href="Chapter16.html">See why 12 and 13 reach the same height</a></li>
-<li><a href="Chapter21.html#module-collatz-onlyvisit-d48041a794">Why does the test miss the peak from 27?</a></li>
-<li><a href="results.html#r-copies-27">Insert zeros into the bits of a starting value</a></li>
-<li><a href="results.html#r-worst-five">Why does the estimate give 28 instead of 27?</a></li>
+<li><a href="results.html#r-six-exceptions">Delete even starts and count what is lost</a></li>
+<li><a href="Chapter40.html">Find the winning row in a table of 100</a></li>
 </ol></section>
 <section class="route"><h2>Explore the main results</h2>
 <ol>
+<li><a href="results.html#r-first-hit">Where must a nontrivial cycle go?</a></li>
 <li><a href="results.html#r-two-times">When can the highest peak occur?</a></li>
 <li><a href="Chapter04.html#module-collatz-sixtyfour-4591d5dd66">Find a maximum over 2<sup>63</sup> starts</a></li>
-<li><a href="results.html#r-half-height">Almost all the values carry half the sum</a></li>
-<li><a href="results.html#r-time-height">How does height reflect the time left?</a></li>
-<li><a href="results.html#r-peak-rate">How many isolated peaks are there?</a></li>
-<li><a href="results.html#r-six-exceptions">Delete half the starts and lose six heights</a></li>
-<li><a href="results.html#r-discovery-mean">How much does the last column add?</a></li>
-<li><a href="results.html#r-one-binary">Can a smaller start get there in time?</a></li>
-<li><a href="results.html#r-odd-mass">How often could the first odd start be exceptional?</a></li>
+<li><a href="results.html#r-half-height">Which heights carry half the sum?</a></li>
+<li><a href="Chapter36.html">Can an inverse estimate detect convergence?</a></li>
+<li><a href="Chapter39.html">Can one observation bound future heights?</a></li>
 </ol></section>
+<p class="case"><strong>Follow 27 and 31.</strong> Both reach 242. It takes <a href="results.html#r-fixed-time">eight steps from 27 and five from 31</a>. End the table at 27 and 242 becomes the <a href="Chapter41.html">third missed record in a row</a>. Include 31 and <a href="Chapter38.html">47 later heights change from permanent misses to late predictions</a>.</p>
 </aside>
-<p class="reading-note">Hover over a Lean name or focus it with Tab for a preview. Select it to read the definition or proof. The <a href="results.html">research highlights</a> also cover <a href="results.html#r-single">convergence on a single class</a>, <a href="results.html#r-local-periods">possible cycles</a> and <a href="results.html#r-typical-gain">exceptional climbs</a>.</p>
+<p class="reading-note">Hover over a Lean name or focus it with Tab for a preview. Select it to read the definition or proof. Visit <a href="results.html">Results by question</a> for a short selection, the wider highlights and the full index.</p>
 <main>
 <h2>First steps</h2>
 <a class="chapter" href="Chapter01.html"><span>01</span><div><strong>Two ways to count steps</strong><p>Follow 7 by hand, translate the conjecture into Lean and compare the heights of trajectories at the same time.</p></div><span aria-hidden="true">→</span></a>
@@ -88,41 +85,49 @@ nav a:nth-child(even){text-align:right}}
 <a class="chapter" href="Chapter10.html"><span>10</span><div><strong>Ranking selected excursions</strong><p>Select pieces of a parity string. Test decreasing tuples and see why local statistics can miss order.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter11.html"><span>11</span><div><strong>Cycles, high climbs and competing starts</strong><p>Count marks on a hypothetical cycle, study how high successive landings can go and compare the starts reaching the same endpoint.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter12.html"><span>12</span><div><strong>When a smaller start takes longer</strong><p>Compare two paths with the same endpoint and number of visits. How many extra rises and falls must a smaller start use?</p></div><span aria-hidden="true">→</span></a>
+<h2>Heights and first visits</h2>
 <a class="chapter" href="Chapter13.html"><span>13</span><div><strong>How many high values appear, and when?</strong><p>Start many trajectories together. Count each value once, then find the time needed for high values to appear.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter14.html"><span>14</span><div><strong>How many values lie near the maximum?</strong><p>Find the three largest values on one row. Compare height with the time left. See which columns supply most of the squares.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter15.html"><span>15</span><div><strong>How similar are neighboring trajectories?</strong><p>When do neighbors meet? Count different peak heights, then build a start that beats a growing neighborhood at two consecutive times.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter16.html"><span>16</span><div><strong>How often is a height repeated?</strong><p>Read one digit per rise. Count the different heights and work out how many starting values give each one.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter17.html"><span>17</span><div><strong>How many high entries are repeats?</strong><p>Count duplicates near the maximum. Then delete every even start and find exactly which six values disappear.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter18.html"><span>18</span><div><strong>Which arrival times are possible?</strong><p>Prescribe a destination and a number of rises. Find the gaps in the possible times from odd starts.</p></div><span aria-hidden="true">→</span></a>
+<h2>Competing starts</h2>
 <a class="chapter" href="Chapter19.html"><span>19</span><div><strong>Can one start always have the best multiplier?</strong><p>Compare different starting values and different times at a meeting. Find one representative per escaping component.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter20.html"><span>20</span><div><strong>What happens at the threshold?</strong><p>Weigh parity words so that the log multiplier has mean zero. How much can a rival take away?</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter21.html"><span>21</span><div><strong>When does a winning path discover its height?</strong><p>Compare a path with the best earlier arrival. How many starts let it become first?</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter22.html"><span>22</span><div><strong>How much comes from the last column?</strong><p>Count each height on its first appearance. Follow its weight from a finite grid to a limiting integral.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter23.html"><span>23</span><div><strong>Can a fixed copy keep making first appearances?</strong><p>Fix the low bits, lengthen the word and compare all the copies at once.</p></div><span aria-hidden="true">→</span></a>
+<h2>Finding the least start</h2>
 <a class="chapter" href="Chapter24.html"><span>24</span><div><strong>How many rival starts must we check?</strong><p>A bound for every deadline, a small exact test and the difference between a finite list and a finite wait.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter25.html"><span>25</span><div><strong>When does the best multiplier find the least start?</strong><p>Move the target, compare the starting values and find a finite test for the largest error.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter26.html"><span>26</span><div><strong>Can the first member of a winning class be exceptional?</strong><p>Let the visitor take any number of steps. Count only the odd ones, then bound the possible exceptions using the even ones.</p></div><span aria-hidden="true">→</span></a>
+<h2>How far can the inverse estimate be off?</h2>
 <a class="chapter" href="Chapter27.html"><span>27</span><div><strong>How wrong can the inverse estimate be?</strong><p>The number of falls bounds the error in rows. To seek large errors we return to winning words and the order of their rises.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter28.html"><span>28</span><div><strong>Testing the worst order</strong><p>What would a shorter path have to do to win?</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter29.html"><span>29</span><div><strong>How fast can the error grow?</strong><p>Weight every step and compare the whole path with a rotation.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter30.html"><span>30</span><div><strong>How large must the start be?</strong><p>Distinct states and the information in a parity block.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter31.html"><span>31</span><div><strong>Can large errors persist?</strong><p>Keep winning while the multiplier stays bounded.</p></div><span aria-hidden="true">→</span></a>
+<h2>Comparing clocks and sources</h2>
 <a class="chapter" href="Chapter32.html"><span>32</span><div><strong>Adding the possible exceptions</strong><p>How a visitor&#x27;s cost and a deadline for falls give a convergent series</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter33.html"><span>33</span><div><strong>When do three tests agree?</strong><p>Comparing actual visits by time and by rises with the multiplier test on the original row</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter34.html"><span>34</span><div><strong>One escaping component in every large band</strong><p>What a finite range of winning rows says about all future heights from a larger table</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter35.html"><span>35</span><div><strong>Agreement or many reversals</strong><p>A difference of starting rows forces a lead in time in the same escaping component</p></div><span aria-hidden="true">→</span></a>
+<h2>Convergence and boundedness</h2>
 <a class="chapter" href="Chapter36.html"><span>36</span><div><strong>Can an exact inverse detect convergence?</strong><p>The two parity patterns that cost no whole starting row and what their frequency says about a fixed trajectory</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter37.html"><span>37</span><div><strong>Must the inverse error eventually repeat?</strong><p>Fixing the input while the target moves separates periodic error from a growing worst case</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter38.html"><span>38</span><div><strong>A fixed delay or a permanent miss?</strong><p>How many distinct heights stay undetected as the deadline increases?</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter39.html"><span>39</span><div><strong>Two thresholds for each escaping component</strong><p>How the true table and its prediction would differ at the onset of unbounded growth</p></div><span aria-hidden="true">→</span></a>
+<h2>Records and table size</h2>
 <a class="chapter" href="Chapter40.html"><span>40</span><div><strong>Can all the records be right while many heights are missed?</strong><p>An exact maximum for partial blocks and the extra rows needed for every discovery</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter41.html"><span>41</span><div><strong>Can the estimate miss record after record?</strong><p>A test for consecutive missed records, the fixed-time maximum and two density laws</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="Chapter42.html"><span>42</span><div><strong>How large a period does one yes or no answer need?</strong><p>Which tables miss a discovery, and why all the low bits can matter</p></div><span aria-hidden="true">→</span></a>
+<a class="chapter" href="Chapter43.html"><span>43</span><div><strong>Which rows can rescue a missed height?</strong><p>A smaller search from the last exit and a test for winning the multiplier comparison</p></div><span aria-hidden="true">→</span></a>
 <h2 id="literature">Related work and bibliography</h2>
 <a class="chapter" href="related-work.html"><span>A</span><div><strong>Related work</strong><p>Compare what is known about typical orbits, exceptional climbs and possible cycles. See which questions the proofs in this book address.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="related-work.html#bibliography"><span>B</span><div><strong>Bibliography</strong><p>Find a paper by author, title or DOI and follow the link to the source.</p></div><span aria-hidden="true">→</span></a>
 <h2 id="indices">Indices</h2>
-<a class="chapter" href="results.html"><span>C</span><div><strong>Results by question</strong><p>Start with the highlights, then browse the strongest results for each question and see what remains open.</p></div><span aria-hidden="true">→</span></a>
+<a class="chapter" href="results.html"><span>C</span><div><strong>Results by question</strong><p>Take the short tour, browse the highlights or search every question. Read each result with its assumptions and proof status.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="statements.html"><span>D</span><div><strong>Statement register</strong><p>Find a result from the guide, report or research notes. Check the hypotheses, proof status and source.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="lemma-index.html"><span>E</span><div><strong>Search Lean</strong><p>Look up a definition, theorem or lemma by name in the chapters or the Mathlib project.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="sources.html"><span>F</span><div><strong>Source index</strong><p>Find declarations and files, including private lemmas, older Lean projects and research notes. See which proofs use a definition.</p></div><span aria-hidden="true">→</span></a>

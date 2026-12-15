@@ -1,0 +1,31 @@
+{
+  "chapter": 43,
+  "title": "Which rows can rescue a missed height?",
+  "subtitle": "A smaller search from the last exit and a test for winning the multiplier comparison",
+  "modules": [
+    {
+      "path": "Collatz/OutsideCost.lean",
+      "title": "A fall can cost half a row"
+    },
+    {
+      "path": "Collatz/LastExit.lean",
+      "title": "The last visit inside the starting table"
+    },
+    {
+      "path": "Collatz/SparseRepair.lean",
+      "title": "Extra rows for every discovery or just the peak"
+    },
+    {
+      "path": "Collatz/ShortWinner.lean",
+      "title": "First arrival and best multiplier"
+    },
+    {
+      "path": "Collatz/FewRecords.lean",
+      "title": "The last row after two falls"
+    }
+  ],
+  "expected_exercises": [
+    "43.1",
+    "43.2"
+  ]
+}

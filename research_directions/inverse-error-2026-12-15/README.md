@@ -472,3 +472,29 @@ connection between fixed-time growth and the first run
 of missed records is stronger for the original dynamics.
 Revisit what happens when the second fall becomes competitive.
 No constant refinement is active.
+
+## 17. Recheck one row per eight permitted falls
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/33fb0285e9acb1b1edb00a381c9a9f8754357c15) ·
+[Chapter 43](../../lean/book/Chapter43.html) ·
+[Guide](../../guide/outside_cost.md) · [Proof](../../research_report/outside_cost.md)
+
+The comparison between the first and sixteenth
+checkpoints changes the correction algorithm. A fall
+leaving the walk outside the starting table costs at
+most half a row up to the stated allowance. The last
+exit gives a sufficient source among just one residue
+modulo four. This reduces the additional forward work
+to at most $\lceil b/8\rceil$ rows for the running
+maximum through $S_b(k)$. The inverse optimization
+is still required. The first visitor wins on multiplier
+whenever $f\le2(N-x)$, with ties explicitly separated.
+All five modules passed core checking and replay.
+The receipts cover 2,063 core and 2,150 Mathlib queries.
+
+**Reassessment.** The record test now covers two falls
+after any interruption. It still asks for a record as
+input. Look for a way to check this assumption from
+one-fall competitors. A long list of constant refinements
+would be secondary to such a change in the search.
+No constant refinement is active.

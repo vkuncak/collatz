@@ -263,5 +263,10 @@
     "id":"full-period","chapter":42,"title":"How large a period does one yes or no answer need?",
     "report":"","guide":"",
     "intro":"Hold the horizon fixed and vary the upper bound on the starting number. Can we predict every visit by its own date?"
+  },
+  {
+    "id":"outside-cost","chapter":43,"title":"Which rows can rescue a missed height?",
+    "report":"","guide":"",
+    "intro":"Compare the cost of a short list of forward paths with the error in estimating a starting number. The table includes zero and both clocks count inputs to the shortcut."
   }
 ]

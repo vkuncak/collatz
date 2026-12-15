@@ -47,6 +47,7 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
     definitions = set()
     expressions = 0
     featured = 0
+    tour = defaultdict(list)
     for row in paths:
         anchor = row["id"]
         chapter = row["chapter"]
@@ -111,6 +112,12 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
             expressions += q["rendered_expression_count"]
         feature = ' data-featured="true"' if row.get("featured") else ""
         featured += bool(feature)
+        if "start" in row:
+            shortcut = row["start"]
+            if not feature or not isinstance(shortcut, str) or not shortcut.strip():
+                raise reader.RenderError(f"Expected a short tour label on a highlight at {anchor}")
+            tour[chapter].append(f'<a href="#r-{anchor}">{escape(shortcut)}</a>')
+            feature += ' data-tour="true"'
         label = '<span class="no-lean">[NoLean]</span> ' if source else ""
         sections[chapter].append(
             f'<article id="r-{anchor}" data-kind="{kind}"{feature}>'
@@ -126,13 +133,17 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
     blocks = "".join(
         f'<section data-chapter="{c}" id="chapter-{c}"><h2><a href="Chapter{c:02d}.html">'
         f'{c:02d} &nbsp; {escape(labels[c])}</a></h2>{"".join(sections[c])}</section>' for c in labels)
+    picks = [link for c in labels for link in tour[c]]
+    if not picks:
+        raise reader.RenderError("The results index needs a starting selection")
     template = (Path(__file__).parent / "results.html").read_text(encoding="utf-8")
     for key, value in {
         "katex-css": reader.embedded_katex_css(), "katex-js": reader.embedded_katex_js(),
         "open-css": reader.OPEN_QUESTION_STYLE,
+        "tour": str(len(picks)), "picks": "".join(picks),
         "count": str(len(seen)), "featured": str(featured), "options": options, "sections": blocks,
     }.items():
         template = template.replace(f"<!-- {key} -->", value)
     output.write_text(template, encoding="utf-8")
-    return {"entries": len(seen), "highlights": featured, "proofs": dict(totals), "linked_lemmas": len(linked),
+    return {"entries": len(seen), "tour": len(picks), "highlights": featured, "proofs": dict(totals), "linked_lemmas": len(linked),
             "linked_definitions": len(definitions), "subsumed": sorted(covered), "expressions": expressions}

@@ -13,6 +13,12 @@
   belongs to the least start 27. Dividing by that
   multiplier still gives the wrong starting row. See
   [how to correct a whole table](recovery_rows.md).
+* **Rechecking starting rows.** To recover all discoveries
+  through step 51 from starts below 28, add just
+  [19, 23 and 27](outside_cost.md) to the inverse test.
+  For a budget of eight falls even 27 alone suffices.
+  Trying a few existing rows and increasing the number
+  of rows allowed by the predictor are different operations.
 * **A smaller visitor on one trajectory.** Add $2^n$
   to a fixed $x$ before running $n$ steps. The
   [race to 101](one_binary.md) shows how a smaller visitor

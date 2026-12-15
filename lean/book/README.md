@@ -26,6 +26,12 @@ The first four chapters form a short course. The remaining
 chapters are a guided tour of the research, with links to the actual
 definitions and theorems. The conjecture is open.
 
+For a short route, [take the tour](results.html) or
+[follow 27 and 31](#one-example-three-questions). They reach
+242 on different dates. Changing which of them is in the table
+changes when 242 sets a record. Keeping the table fixed and
+changing the deadline asks when a prediction catches up.
+
 To follow **height and time**, start with [four three-bit numbers](Chapter01.html#module-collatz-fixedtime-878a848667),
 compare [the highest and latest peaks](Chapter03.html#module-collatz-twotimes-7ee5ac005a),
 and see how to [certify a record among 64-bit starts](Chapter04.html#module-collatz-sixtyfour-4591d5dd66).
@@ -59,6 +65,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 40](Chapter40.html) compares the cost of predicting the running records with that of covering every discovery.
 [Chapter 41](Chapter41.html) starts at the first possible missed record. One halving between two climbs gives as many consecutive missed records as we ask for.
 [Chapter 42](Chapter42.html) finds a single possible miss and uses it to identify the least period of the all-heights test at every horizon.
+[Chapter 43](Chapter43.html) uses the last exit to cut the list of extra rows and identify record misses after two falls.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -104,6 +111,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [40](Chapter40.html) | Can all the records be right while many heights are missed? | [CompleteClimbs](../Collatz/CompleteClimbs.lean), [ExtraRows](../Collatz/ExtraRows.lean), [CutoffPeriod](../Collatz/CutoffPeriod.lean), [LeastCostPeriod](../Collatz/LeastCostPeriod.lean), [CostLevels](../Collatz/CostLevels.lean), [CostNative](../Collatz/CostNative.lean) |
 | [41](Chapter41.html) | Can the estimate miss record after record? | [OneFallEstimate](../Collatz/OneFallEstimate.lean), [SingleVisit](../Collatz/SingleVisit.lean), [RecordEdge](../Collatz/RecordEdge.lean), [FirstRun](../Collatz/FirstRun.lean), [RunFrequency](../Collatz/RunFrequency.lean), [RunWindow](../Collatz/RunWindow.lean), [RunSearch](../Collatz/RunSearch.lean) |
 | [42](Chapter42.html) | How large a period does one yes or no answer need? | [LastThree](../Collatz/LastThree.lean), [SingleCutoff](../Collatz/SingleCutoff.lean), [EveryPeriod](../Collatz/EveryPeriod.lean) |
+| [43](Chapter43.html) | Which rows can rescue a missed height? | [OutsideCost](../Collatz/OutsideCost.lean), [LastExit](../Collatz/LastExit.lean), [SparseRepair](../Collatz/SparseRepair.lean), [ShortWinner](../Collatz/ShortWinner.lean), [FewRecords](../Collatz/FewRecords.lean) |
 
 ### Reading path for cycle bounds
 
@@ -408,6 +416,12 @@ period in the cutoff is exactly $2^n$ for each $n\ge5$ even when
 we ask only whether any extra row is needed.
 [Guide](../../guide/discovery_period.md) · [Proofs](../../research_report/discovery_period.md)
 
+[Chapter 43](Chapter43.html) uses the last exit from the starting
+table to reduce the number of forward paths needed to correct the
+maximum. A first visit with one or two falls always attains the
+best multiplier, including when the estimate misses a record.
+[Guide](../../guide/outside_cost.md) · [Proofs](../../research_report/outside_cost.md)
+
 ### Returning to competing starts
 
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)
@@ -458,7 +472,7 @@ The same shortcuts appear at the top and bottom of the contents page.
 
 | If you know… | Start here |
 | --- | --- |
-| A mathematical question | [Results by question](results.html) starts with highlights and groups stronger and weaker versions. |
+| A mathematical question | [Results by question](results.html) opens with the short tour and links to the strongest result for each question. |
 | A numbered statement or a result from the notes | The [statement register](statements.html) gives its wording, status and source, including results without a Lean proof. |
 | A Lean name such as `landing` | [Search Lean](lemma-index.html) covers public definitions, theorems and lemmas in the chapters and the optional Mathlib development. Filter by section or kind. The old lemma links still work. |
 | A file, a private helper or a historical declaration | The [source index](sources.html) locates the file or declaration. Use **Used by** to follow a name into later arguments. |
@@ -472,9 +486,10 @@ numerical experiments. See the [mathematical conventions](../../complex-explorer
 
 The [index of non-subsumed results](results.html) is a reading guide.
 The [contents](index.html) suggest two paths, one through examples
-and one through the main questions. The result list opens with a
-selection of highlights. Choose **All questions** to browse farther, or search across
-the entire list by topic or Lean name and filter by chapter or proof type.
+and one through the main questions. The **Short tour** gives a first selection.
+Choose **Highlights** for a wider view, or **All questions** to browse
+the entire list. Searching by topic or Lean name and filtering by chapter
+or proof type reach all entries. Reset brings back the tour.
 The title carries **[NoLean]** when a written argument is still
 needed for the full statement. A mixed entry also lists the formal
 lemmas used in that argument. The optional Mathlib project distinguishes
@@ -500,6 +515,10 @@ what is missing.
 If the new result implies
 an older one in the same scope, replace the older entry and list its
 name in `subsumes`. Keep incomparable hypotheses or conclusions separate.
+Use `featured` for a highlight. For a short tour stop, also give
+it a `start` label for the jump links. Keep that selection small.
+The PDF reading guide and HTML tour use the same entries, in the
+same order. The full result index follows the chapters in print.
 The renderer checks names, paths, chapter coverage and links. Deciding
 whether the mathematical implication holds is an editorial task.
 

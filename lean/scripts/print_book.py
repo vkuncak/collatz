@@ -60,7 +60,7 @@ class Edition:
         self.chapters = []
         self.destinations = {}
         self.bookmarks = []
-        self.highlights = []
+        self.tour = []
         self.lean = {}
         self.book_title = reader.BOOK_TITLE
         self.sections = 0
@@ -89,7 +89,7 @@ class Edition:
                            else self.repo + "lean/book/" + link.path)
                     online.append(f'<a href="{url}">{number} · {escape(label)}</a>')
         contents = "".join(f"<h2>{escape(heading)}</h2>{toc(items)}" for heading, items in parts)
-        highlights = [(key, str(i), title) for i, (key, title) in enumerate(self.highlights, 1)]
+        tour = [(key, str(i), title) for i, (key, title) in enumerate(self.tour, 1)]
         return f"""
         <div class="title-page" id="cover">
           <div><h1>{escape(self.book_title)}</h1><div class="question">{question}</div></div>
@@ -105,8 +105,8 @@ class Edition:
         <p class="web-only"><strong>In the HTML edition</strong><br>{" &nbsp; / &nbsp; ".join(online)}</p>
         <p>Select a title or page number to jump to it. Names in parentheses link to the Lean source.</p></div>
         <div class="front" id="paths"><p class="kicker">Reading guide</p><h1>Two ways into the book</h1>
-        {routes}<h2>Highlights</h2>
-        {toc(highlights)}
+        {routes}<h2>Short tour of the results</h2>
+        {toc(tour)}
         <p><strong class="no-lean">[NoLean]</strong> means that the full statement needs a written argument.
         An implication proved in Lean can still have an explicit mathematical hypothesis.</p>
         </div>"""
@@ -162,8 +162,8 @@ class Edition:
             for item in s.xpath("./article"):
                 key = item.get("id")
                 title = one(item, "./h3").text_content()
-                if item.get("data-featured"):
-                    self.highlights.append((key, title))
+                if item.get("data-tour"):
+                    self.tour.append((key, title))
                 pieces.append(f'<div class="result" id="{key}">')
                 for p in item.xpath("./div[contains(@class,'type ')] | ./h3 | ./div[@class='body']"):
                     pieces.append(markup(p))

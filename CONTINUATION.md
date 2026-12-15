@@ -15,6 +15,35 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · First visits charge half a row per fall
+
+[Chapter 43](lean/book/Chapter43.html) combines
+[first visits](guide/outside_cost.md) with the
+[fall clock](guide/fall_clock.md). From the last exit
+$x<N$, a missed visit needs at least $3d+1$ rises
+and $2d-1$ falls with $d=N-x$. It also needs
+$x\equiv3\bmod4$. At most $\lceil b/8\rceil$
+extra forward paths recover the running maximum
+through $S_b(k)$ at cutoff $2^k$. The inverse search
+is additional. At most $\lfloor(n+15)/20\rfloor$
+extra paths suffice for **all** discoveries at deadline $n$.
+
+At a first date with at most $2d$ falls the actual
+multiplier is best, even in a partial block. With
+one or two falls a running record is missed exactly
+when its source is $N-1$. See [proofs](research_report/outside_cost.md).
+The revised [book](lean/book/README.md) offers a short tour
+above the broader highlights and the complete index.
+
+**Reassessment.** This answers the question about
+two falls **given** the record. Can we certify the
+record by testing fewer-fall rivals at only a few
+dates? Use the strong lower bound from the last row
+against the charged upper bound on others. The new
+search width uses a different source after a restart.
+It does not replace the bound on the error at the
+least source. No constant refinement is active.
+
 ## 15 December 2026 · The least period is settled for all horizons
 
 [Chapter 42](lean/book/Chapter42.html) uses the one-fall

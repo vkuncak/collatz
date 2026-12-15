@@ -1,0 +1,31 @@
+{
+  "chapter": 31,
+  "title": "Can large errors persist?",
+  "subtitle": "Keep winning while the multiplier stays bounded.",
+  "modules": [
+    {
+      "path": "Collatz/BoundedCredit.lean",
+      "title": "What a bounded multiplier buys"
+    },
+    {
+      "path": "Collatz/ClosedWinner.lean",
+      "title": "When both possible next steps lose"
+    },
+    {
+      "path": "Collatz/AgreedBlock.lean",
+      "title": "Read agreeing blocks in either direction"
+    },
+    {
+      "path": "Collatz/RunOffsets.lean",
+      "title": "Bound the possible exits from an interval"
+    },
+    {
+      "path": "Collatz/ManyMisses.lean",
+      "title": "One row, many missed heights"
+    }
+  ],
+  "expected_exercises": [
+    "31.1",
+    "31.2"
+  ]
+}

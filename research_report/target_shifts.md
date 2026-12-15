@@ -120,8 +120,9 @@ See [MissIntervals](../lean/Collatz/MissIntervals.lean),
 `miss_period`, `misses46`, `only46_step` and `first46_step`.
 
 This is an infinite family of general table sizes.
-Neither an unbounded error nor a new family of dyadic
-records follows.
+The shift alone leaves the error unchanged. For unbounded
+errors see [bounded winners](bounded_winners.md). The table
+sizes in that construction are also unrestricted.
 
 ## Relation to prior work
 

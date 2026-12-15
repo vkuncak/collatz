@@ -948,6 +948,20 @@ lake build CollatzAnalysis.FiniteMargin
 lake env leanchecker -v CollatzAnalysis.CutRank CollatzAnalysis.BlockEdits CollatzAnalysis.EditWeights CollatzAnalysis.BlockStates CollatzAnalysis.TableSize CollatzAnalysis.FiniteMargin
 ```
 
+## Predictable changes of the next bit
+
+[PredictableFlips](CollatzAnalysis/PredictableFlips.lean)
+gives the finite binary tree inequality `Trial.bound` with
+a charge for conditioning. It proves the two sets of numerical
+bounds used in [the construction](../research_report/bounded_winners.md).
+The choice of events, block distributions, use of the Lovász
+local lemma and dimension estimate remain [NoLean].
+
+```sh
+lake build CollatzAnalysis.PredictableFlips
+lake env leanchecker -v CollatzAnalysis.PredictableFlips
+```
+
 ## Counting small cycle values
 
 [GridSum](CollatzAnalysis/GridSum.lean) estimates the balanced

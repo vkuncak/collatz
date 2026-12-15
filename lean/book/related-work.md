@@ -346,6 +346,17 @@ locations](results.html#r-edit-weight). This gives a
 [strict gap](results.html#r-table-gap) on every polynomial
 table without assuming either manuscript.
 
+[Chapter 31](Chapter31.html) uses [Hoeffding’s inequalities](cite:hoeffding1963)
+for independent bits and sampling without replacement.
+The [infinite construction](results.html#r-bounded-winners)
+[NoLean] uses the finite asymmetric Lovász local lemma
+as stated by [Moser and Tardos, Theorem 1.1](cite:mosertardos2010),
+followed by compactness. Which bits a comparison must
+inspect matters. The [block comparison](results.html#r-agreed-block)
+can skip long intervals even though the corresponding
+event spans them. The proof uses only existence from
+the local lemma. It gives no efficient sampling algorithm.
+
 The [first-meeting estimate](results.html#r-first-meet-exp)
 uses aligned clocks and the prediction of agreement as in
 [187](cite:weaver2026saved). It fixes both remaining rise

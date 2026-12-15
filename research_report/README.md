@@ -115,6 +115,8 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [How large must the start be?](table_margin.md) For tables of polynomial size the inverse error per step stays strictly below the upper rate. One finite test gives the exact margin for locating all missed visits across table sizes and deadlines.
 
+[Winning with a bounded multiplier](bounded_winners.md) gives a written proof [NoLean] that the largest inverse error grows linearly. Lean checks the implication from bounded winners, a winning prefix with no winning child and the arithmetic of skipping or recovering blocks.
+
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#above-one-the-last-column-has-a-positive-share) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).

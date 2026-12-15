@@ -203,5 +203,10 @@
     "id":"block-size","chapter":30,"title":"How large must the start be?",
     "report":"","guide":"",
     "intro":"Start with a first visit. The weights from Chapter 29 constrain how many parity blocks can appear among its distinct states."
+  },
+  {
+    "id":"boundedwords","chapter":31,"title":"Can large errors persist?",
+    "report":"","guide":"",
+    "intro":"The upper rate concerns the hardest targets. For a lower bound seek one infinite sequence of parity choices with all prefix multipliers bounded and all prefixes winning. Separate the resulting residue system from an ordinary starting number."
   }
 ]

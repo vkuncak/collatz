@@ -47,6 +47,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 28](Chapter28.html) explains how to test thousands of deadlines by comparing a shortest rival with a suffix.
 [Chapter 29](Chapter29.html) gives an unconditional asymptotic upper bound and describes paths close to it.
 [Chapter 30](Chapter30.html) bounds inverse errors for tables whose starting values grow polynomially in the deadline.
+[Chapter 31](Chapter31.html) uses comparisons in both directions to ask for a positive error per step.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -80,6 +81,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [28](Chapter28.html) | Testing the worst order | [ShortRival](../Collatz/ShortRival.lean), [LowStrip](../Collatz/LowStrip.lean), [CutLabels](../Collatz/CutLabels.lean), [GapStep](../Collatz/GapStep.lean), [AllCuts](../Collatz/AllCuts.lean), [BracketTime](../Collatz/BracketTime.lean), [OrderNative](../Collatz/OrderNative.lean) |
 | [29](Chapter29.html) | How fast can the error grow? | [QuarterStep](../Collatz/QuarterStep.lean), [WorstRow](../Collatz/WorstRow.lean), [TightWord](../Collatz/TightWord.lean) |
 | [30](Chapter30.html) | How large must the start be? | [DistinctBlocks](../Collatz/DistinctBlocks.lean), [RowMargin](../Collatz/RowMargin.lean) |
+| [31](Chapter31.html) | Can large errors persist? | [BoundedCredit](../Collatz/BoundedCredit.lean), [AgreedBlock](../Collatz/AgreedBlock.lean), [RunOffsets](../Collatz/RunOffsets.lean), [ManyMisses](../Collatz/ManyMisses.lean), [ClosedWinner](../Collatz/ClosedWinner.lean) |
 
 ### Reading path for cycle bounds
 
@@ -279,6 +281,14 @@ gives a [strict gap for polynomial tables](results.html#r-table-gap).
 The [finite margin](results.html#r-finite-margin) recovers
 the largest error through a deadline by testing the
 first binary period at each earlier time.
+
+[Chapter 31](Chapter31.html) gives a [linear lower bound](results.html#r-bounded-winners)
+[NoLean]. The [finite implication](results.html#r-capped-error)
+in Lean assumes a uniform bound on the multipliers of
+winning words at each length. A [seventeen-step example](results.html#r-no-child)
+explains why extending one arbitrary winner is insufficient.
+Compare [the same row at many times](results.html#r-missed-row)
+with the exclusion of a fixed starting number for all time.
 
 ### Returning to competing starts
 

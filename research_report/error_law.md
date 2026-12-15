@@ -187,5 +187,6 @@ rows. They give no first return for a fixed input.
 
 **Open question** Is the leading constant for the actual
 worst error $c$? We know the [exact finite formula](error_sweep.md).
-An asymptotic lower bound can use many alternative words. It
-need not establish that the particular greedy order always wins.
+The [bounded multiplier construction](bounded_winners.md)
+[NoLean] gives a positive lower rate with other words. Its
+constant leaves the comparison with $c$ open.

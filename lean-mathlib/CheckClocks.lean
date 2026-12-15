@@ -249,6 +249,7 @@ import CollatzAnalysis.EditWeights
 import CollatzAnalysis.BlockStates
 import CollatzAnalysis.TableSize
 import CollatzAnalysis.FiniteMargin
+import CollatzAnalysis.PredictableFlips
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2343,3 +2344,9 @@ import CollatzAnalysis.FiniteMargin
 #print axioms CollatzAnalysis.Survival.rows_le
 #print axioms CollatzAnalysis.Survival.polynomial_margins
 #print axioms CollatzAnalysis.Survival.polynomial_patch
+#print axioms CollatzAnalysis.Survival.Trial.bound
+#print axioms CollatzAnalysis.Survival.Trial.tail
+#print axioms CollatzAnalysis.Survival.raw_coin
+#print axioms CollatzAnalysis.Survival.block_coin
+#print axioms CollatzAnalysis.Survival.mismatch_prices
+#print axioms CollatzAnalysis.Survival.tilt_prices

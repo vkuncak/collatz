@@ -15,6 +15,36 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · An infinite family of winning words
+
+The [written proof](research_report/bounded_winners.md)
+[NoLean] gives a positive lower rate for the maximum
+inverse error at **every** sufficiently large deadline.
+The [guide](guide/bounded_winners.md) and [Chapter 31](lean/book/Chapter31.html)
+explain which implications Lean checks. Each length has
+a witness between $2^n$ and $2^{n+1}-1$ giving misses on
+the same row for many times. There are also arbitrarily
+large witnesses. These are first appearances. No record
+or divergence claim follows.
+
+**Review priority.** The main new point is that a long
+comparison can skip blocks, with no dependence charge
+for those variables. Check the [projection and counting](research_report/bounded_winners.md#very-long-comparisons-reveal-only-selected-blocks)
+and the treatment of the [change of law](research_report/bounded_winners.md#short-rivals-and-the-change-of-law)
+before using the lower bound. The theorem in Lean
+`linear_worst` assumes `BoundedWinners K`. Keep the
+probability input visible in further consequences.
+
+**Next.** Bounded winners cannot come from one natural
+starting value. Return to the [overall plan](#what-changes-in-the-research-plan).
+Study what an escaping component would force in
+successive bands of ordinary integers. Revisit the
+[odd visitor exception](research_report/odd_visitors.md)
+using the costs of falls. For the growth question,
+distinguish an error in rows from an attained height
+and distinguish a first appearance from the first time
+a threshold is reached. No constant tuning is under way.
+
 ## 15 December 2026 · How large must the start be?
 
 [Chapter 30](lean/book/Chapter30.html) brings three older

@@ -151,3 +151,40 @@ of the multiplier. Even a construction on one such
 string gives a sequence of finite problems with changing
 inputs. For one positive integer the relevant test
 remains eventual defeat. No constant tuning is active.
+
+## 5. Keeping all prefix multipliers bounded
+
+[Previous checkpoint](https://github.com/vkuncak/collatz/commit/3a9083f0af78d98cd00026a7d16d32f812734f39) ·
+[Chapter 31](../../lean/book/Chapter31.html) ·
+[Guide](../../guide/bounded_winners.md) · [Argument](../../research_report/bounded_winners.md)
+
+A winning word can end with no winning child.
+[The example](../../lean/Collatz/ClosedWinner.lean) has
+length seventeen. The infinite construction instead
+samples blocks with deterministic totals and excludes
+first losses using the Lovász local lemma. The key to
+the dependence bound is to leave some blocks entirely
+uninspected. At unequal counts the exit label fixes a
+common block up to its tag. At equal counts the
+divisibility of the offset can permit skipping a block.
+
+**Proof status.** [NoLean] for the probabilistic existence
+theorem, the dimension and unconditional linear lower rate.
+[Core Lean](../../lean/Collatz/BoundedCredit.lean) checks the
+implication from a cap to arbitrary large errors and an
+obstruction for each fixed input. [ManyMisses](../../lean/Collatz/ManyMisses.lean)
+checks a stronger conclusion about one row at many times.
+The [inventory](../../research_report/bounded_winners.md#proof-status)
+identifies the comparison and finite probability lemmas.
+The cumulative receipts cover 1,546 core and 2,099 Mathlib
+queries. No new native checks.
+
+**Reassessment.** This changes the order question from
+a finite observation to a general result, subject to
+review of the written proof. The size of the positive
+constant is secondary. It leaves us with two different
+questions. What does an escaping component force for
+ordinary representatives, where bounded winners cannot
+occur indefinitely? And how much of this effect can
+occur in one dyadic table, or for actual height records?
+No constant tuning is active.

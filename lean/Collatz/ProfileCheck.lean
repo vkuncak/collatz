@@ -79,9 +79,12 @@ height. We make no assertion that this height is a record.
 It rules out a general correction using only the last
 four rows.
 
-**Open question** Can the difference between the profile
-estimate and the least starting value be arbitrarily large
-as the deadline grows?
+[Chapter 31](Chapter31.html) returns to the size of
+this difference as the deadline grows. Its [written
+argument](results.html#r-bounded-winners) **[NoLean]**
+gives examples with error proportional to the deadline
+at suitably chosen table sizes.
+The restriction to powers of two is a separate issue.
 -/
 
 def source46 := 2^46-5

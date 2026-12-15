@@ -95,6 +95,10 @@ the error stays bounded for all time. The height reached
 can still be very large. Error measures the starting
 rows misclassified by the inverse test.
 
+[Winning with bounded multipliers](bounded_winners.md)
+[NoLean] gives a positive lower rate. The existence
+proof uses many possible orders of the steps.
+
 **Open question** Can we obtain this leading coefficient
 for actual errors at all large deadlines? [The starting sizes](table_margin.md)
 would have to exceed every fixed power of the deadline.

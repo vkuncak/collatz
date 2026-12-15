@@ -158,6 +158,11 @@ import Collatz.WorstRow
 import Collatz.TightWord
 import Collatz.DistinctBlocks
 import Collatz.RowMargin
+import Collatz.BoundedCredit
+import Collatz.AgreedBlock
+import Collatz.RunOffsets
+import Collatz.ManyMisses
+import Collatz.ClosedWinner
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -1669,4 +1674,39 @@ import Collatz.RowMargin
 #print axioms Collatz.Multiplier.margin_equiv
 #print axioms Collatz.Multiplier.finite_margin
 #print axioms Collatz.Multiplier.check_five
+#print axioms Collatz.Multiplier.scaled_credit
+#print axioms Collatz.Multiplier.credit_tag
+#print axioms Collatz.Multiplier.cap_lower
+#print axioms Collatz.Multiplier.linear_errors
+#print axioms Collatz.Multiplier.linear_worst
+#print axioms Collatz.Multiplier.capped_length
+#print axioms Collatz.Multiplier.no_fixed_input
+#print axioms Collatz.Multiplier.common_offset
+#print axioms Collatz.Multiplier.skip_offset
+#print axioms Collatz.Multiplier.forced_agreement
+#print axioms Collatz.Multiplier.cancel_three_gap
+#print axioms Collatz.Multiplier.offset_cancel_lt
+#print axioms Collatz.Multiplier.offset_cancel
+#print axioms Collatz.Multiplier.common_divides
+#print axioms Collatz.Multiplier.block_mod
+#print axioms Collatz.Multiplier.recover_block
+#print axioms Collatz.Multiplier.ballot_segment
+#print axioms Collatz.Multiplier.segment_cap
+#print axioms Collatz.Multiplier.same_tail_bound
+#print axioms Collatz.Multiplier.rival_piece
+#print axioms Collatz.Multiplier.run_exit
+#print axioms Collatz.Multiplier.start_cap
+#print axioms Collatz.Multiplier.equal_gap
+#print axioms Collatz.Multiplier.skip_bound
+#print axioms Collatz.Multiplier.CreditCap.prefix
+#print axioms Collatz.Multiplier.capped_height
+#print axioms Collatz.Multiplier.one_miss_row
+#print axioms Collatz.Multiplier.whole_miss_row
+#print axioms Collatz.Multiplier.row_each_time
+#print axioms Collatz.Multiplier.MissRow.unique
+#print axioms Collatz.Multiplier.missed_interval
+#print axioms Collatz.Multiplier.closed_live
+#print axioms Collatz.Multiplier.closed_fall
+#print axioms Collatz.Multiplier.closed_rise
+#print axioms Collatz.Multiplier.closed_branch
 #print axioms Collatz.Modification.count_by_weight

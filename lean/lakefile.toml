@@ -19,4 +19,12 @@ name = "ResidueScan"
 precompileModules = true
 
 [[lean_lib]]
+name = "BandScan"
+precompileModules = true
+
+[[lean_lib]]
+name = "BandExactScan"
+precompileModules = true
+
+[[lean_lib]]
 name = "Collatz"

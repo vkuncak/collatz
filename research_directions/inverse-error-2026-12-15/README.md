@@ -1126,3 +1126,94 @@ instead of testing a longer list of periods, use
 intervals of starts sharing overflow decisions to ask
 how long **any** trajectory can stay high. This is
 also a question about exact arcs between overflows.
+
+## 35. The upper interval
+
+[Report and literature](../../research_report/high_band.md) ·
+[Guide](../../guide/high_band.md) ·
+[Chapter 1A](../../lean/book/Chapter01A.html) ·
+[Chapter 53](../../lean/book/Chapter53.html)
+
+From $[2^{61},2^{63})$, the 64-bit loop has unique records
+of 87 steps to drop and 95 to leave. The exact map has a
+unique 82-step exit, upwards. The **low words** of the exact
+map can stay in the interval for 95 consecutive values.
+Every exact start attaining this belongs to one specified
+class modulo $2^{158}$, with no upper bound on the other
+digits. The lifting principle is prior work. Determining
+the path, its length and its unique first word is the new
+calculation. We have no full classification at 64 bits.
+
+From `lean/`, use the pinned Lean 4.37.0-rc1.
+
+```sh
+lake build Collatz.BandLeast Collatz.BandClass Collatz.BandExact
+lake env lean CheckBand.lean | diff -u band_verification.txt -
+```
+
+The [85 queries](../../lean/band_verification.txt) isolate
+the two new native checks `Band.checked` and `Band.checkedExact`.
+The witnesses and the construction of the 158-bit representative
+use kernel reduction. The least-failure statement also uses
+the earlier exact height check. The stand-alone binary of the
+two-sided Lean check used 95,952 KiB peak RSS and took 6.4 s in
+one x86-64 Linux run. To measure this separately from building
+the proofs, run from `lean/` with the toolchain on PATH.
+
+```sh
+tmp=$(mktemp -d)
+cp BandScan.lean "$tmp/Bench.lean"
+echo 'def main (args : List String) : IO Unit := IO.println (Collatz.Band.run ((args.headD "25").toNat!))' >> "$tmp/Bench.lean"
+(cd "$tmp" && lean -c Bench.c Bench.lean && leanc -O3 -o bench Bench.c)
+python3 -c 'import resource,subprocess,sys,time; t=time.monotonic(); subprocess.run([sys.argv[1],"25"],check=True); print(time.monotonic()-t,resource.getrusage(-1).ru_maxrss)' "$tmp/bench"
+```
+
+Two C++ implementations give different checks, neither
+an input to Lean. From this directory, use GCC with
+unsigned 128-bit support.
+
+```sh
+g++ -std=c++17 -O3 -Wall -Wextra -Werror band_join.cpp -o /tmp/band_join
+/tmp/band_join
+g++ -std=c++17 -O3 -march=native -Wall -Wextra -Werror band.cpp -o /tmp/band
+for mode in drop leave exact; do
+    echo "# $mode"
+    /tmp/band 64 "$mode" || exit 1
+done > /tmp/band64.txt
+diff -u band64.txt /tmp/band64.txt
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all band.cpp -o /tmp/band_check
+python3 check_band.py /tmp/band_check
+```
+
+[Two-sided implementation](band_join.cpp). The instrumented
+run took 2.1 s here. The same counts held under the undefined
+behavior sanitizer. The table stores 2,646,571 keys. The
+2,720,099 forward groups cover 2,490,933,124,793 odd midpoint
+candidates. The lookup produces 7,776,208 matches, of which
+5,669,866 exit in the next three steps. The inverse rejects
+false matches and leaves 256,964 reconstructions for replay.
+One start attains each deadline.
+
+[Forward-only implementation](band.cpp). No inverse table.
+The small stack and histogram suffice. A 160-step safety cap
+returns a nonzero status if any singleton is unresolved.
+The exact, unsigned drop and unsigned exit runs took about
+0.11, 1.6 and 93 seconds respectively. [The output](band64.txt)
+gives first time, number of starts and least start at this
+time for each task. No 64-bit case hit the cap. The
+[Python comparison](check_band.py) independently checks all
+51 whole distributions at widths 3 through 19, including
+the unresolved cases, and all 264 recorded witnesses at 64.
+It also replays the exact 158-bit representative.
+The histograms and timings are experimental. The sharp
+deadlines and the uniqueness of the maximizers have
+separate proofs in Lean.
+
+**Assessment.** This was a structural choice of interval.
+Two even steps force departure and a single trit gives
+the odd predecessor. Expanding to a larger interval would
+lose that property. There is no series of constant
+refinements in progress. Keep the earlier high-path
+numerical tuning paused. Look instead for a width-independent
+explanation of high runs, and for which statements about
+the finite graph transfer both ways to exact trajectories.

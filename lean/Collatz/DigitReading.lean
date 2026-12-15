@@ -23,6 +23,13 @@ the optional Mathlib development. We first do this
 for bit 63. The [general proof](Chapter55.html)
 works for every column.
 
+A third question looks at three neighboring bits. Can
+positions 63, 62 and 61 keep showing only 001, 010 or
+011? We obtain a **sharp** limit of 95 values and an
+explicit class of all the starting integers attaining
+it (`Band.longest`). If the entire number has to lie
+between the same bounds, the limit is 82.
+
 Read this chapter independently of the visit frequency in
 [Chapter 52](Chapter52.html). Here we study the information
 in a digit over time, without needing a uniform estimate on

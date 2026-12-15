@@ -135,6 +135,22 @@ for **exact** starts above the 63rd place value, including
 the endpoint $2^{63}$. This application uses no unproved
 bound on the length of a cycle.
 
+For a concrete vertex deletion as in
+[Monks et al., §6.2](cite:Monks2012), keep just
+$[2^{61},2^{63})$ modulo $2^{64}$. Our
+[unsigned interval check](results.html#r-band-machine)
+finds a path with 95 vertices and proves there is
+no other path that long. This is where the computation
+enters. By [Nashida's finite lifting lemma](cite:nashida2026finite)
+the 94 transitions specify one class modulo $2^{158}$.
+We calculate that [exact class](results.html#r-band-class)
+for a run in **three fixed bits**. Requiring the
+whole value to stay in the interval gives a
+[shorter record of 82](results.html#r-band-exact).
+We found no earlier computation of these specific
+records. The finite path lifting principle itself
+is prior work.
+
 The [estimate per overflow](results.html#r-overflow-count)
 uses the [score estimate](results.html#r-score-arc) once
 between consecutive wraps. It implies a

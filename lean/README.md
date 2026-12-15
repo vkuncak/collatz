@@ -1484,3 +1484,29 @@ use the existing `DropScan.checked32`. See the
 lake build Collatz.MachineExtra Collatz.InverseExample
 lake env lean CheckRivals.lean | diff -u rivals_verification.txt -
 ```
+
+## A high unsigned interval and three bits of exact orbits
+
+[BandScan](BandScan.lean) combines 25 odd-to-odd transitions
+with 33 forward steps. [BandRecords](Collatz/BandRecords.lean)
+takes the result of the computation as a hypothesis and
+checks both witnesses in the kernel.
+[BandSharp](Collatz/BandSharp.lean) uses `Band.checked`
+to prove uniqueness and the sharp deadlines of 87, 95 and
+96. [BandClass](Collatz/BandClass.lean) transfers the
+95-value record to **exact** orbits. The explicit 158-bit
+representative is a kernel calculation. The lower cutoff
+and congruences in [BandLeast](Collatz/BandLeast.lean)
+also use the older `DropScan.checked32`.
+
+[BandExactScan](BandExactScan.lean) is a separate forward
+test for exact values. [BandExact](Collatz/BandExact.lean)
+uses only `Band.checkedExact` as extra evaluation axiom.
+The exact maximum is 82 values. See the
+[85 queries](band_verification.txt) and the
+[reproduction notes](../research_directions/inverse-error-2026-12-15/README.md#35-the-upper-interval).
+
+```sh
+lake build Collatz.BandLeast Collatz.BandClass Collatz.BandExact
+lake env lean CheckBand.lean | diff -u band_verification.txt -
+```

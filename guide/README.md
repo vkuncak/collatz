@@ -2,7 +2,10 @@
 
 An optional [machine arithmetic detour](machine_words.md)
 asks what changes when a numerator **wraps before division**.
-The exact interval and height results below use the full numerator.
+[Three bits and a sharp deadline](high_band.md) shows how
+a 64-bit search also bounds runs of patterns on **exact**
+orbits of arbitrary size. A longest run has 95 values.
+The exact interval and height results use the full numerator.
 
 [A bit of the exact walk](digit_frequency.md) uses a
 finite machine as an auxiliary calculation. It bounds

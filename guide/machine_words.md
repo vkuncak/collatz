@@ -105,3 +105,11 @@ the checked interval.
 For a different application see [testing earlier starts](inverse_sieve.md#a-caveat-at-64-bits).
 A bound on the number of even steps in a competing
 route lets us ensure that every intermediate value fits.
+
+## How long can a word stay high?
+
+[One interval, three different records](high_band.md)
+explains why every 64-bit start visits $[0,2^{61})$
+within 96 steps, where a least failing start could
+still lie and how the high search gives a sharp
+95-value record for bits of exact orbits.

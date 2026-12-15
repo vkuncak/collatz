@@ -1,7 +1,7 @@
 {
   "chapter": "1A",
   "title": "What if the machine overflows?",
-  "subtitle": "Optional detour into unsigned arithmetic. Every 32-bit input exits. Other widths can create new cycles. What is known for 64 bits?",
+  "subtitle": "An optional detour into unsigned arithmetic. All 32-bit inputs exit. Every 64-bit word visits a value below 2⁶¹ within 96 steps. Does it always stop?",
   "modules": [
     {
       "path": "Collatz/Wrapped.lean",
@@ -68,6 +68,58 @@
       "title": "A bound for every overflow on a lap"
     },
     {
+      "path": "BandScan.lean",
+      "title": "Two small searches for a very large interval"
+    },
+    {
+      "path": "Collatz/BandLocal.lean",
+      "title": "Finding the first odd state"
+    },
+    {
+      "path": "Collatz/BandArrow.lean",
+      "title": "One ternary digit tells us the previous odd value"
+    },
+    {
+      "path": "Collatz/BandKey.lean",
+      "title": "What 25 odd transitions buy us"
+    },
+    {
+      "path": "Collatz/BandWindow.lean",
+      "title": "Pruning impossible combinations"
+    },
+    {
+      "path": "Collatz/BandTable.lean",
+      "title": "A table of possible keys"
+    },
+    {
+      "path": "Collatz/BandCover.lean",
+      "title": "Every failure supplies a key"
+    },
+    {
+      "path": "Collatz/BandJoin.lean",
+      "title": "Looking up a whole progression at once"
+    },
+    {
+      "path": "Collatz/BandBranch.lean",
+      "title": "Following a progression across an overflow"
+    },
+    {
+      "path": "Collatz/BandTrace.lean",
+      "title": "Why the test suffices"
+    },
+    {
+      "path": "Collatz/BandRecords.lean",
+      "title": "The two starts that take longest"
+    },
+    {
+      "path": "Collatz/BandNative.lean",
+      "title": "The compiled equality"
+    },
+    {
+      "path": "Collatz/BandSharp.lean",
+      "title": "Exactly how long the machine can stay high"
+    },
+    {
       "path": "Collatz/MachineRival.lean",
       "title": "Fitting inverse paths into a machine word"
     },
@@ -78,6 +130,10 @@
     {
       "path": "Collatz/MachineExtra.lean",
       "title": "An inequality for a least failure"
+    },
+    {
+      "path": "Collatz/BandLeast.lean",
+      "title": "Where could a first failure hide?"
     }
   ],
   "expected_exercises": [

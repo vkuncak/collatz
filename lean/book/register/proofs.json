@@ -592,5 +592,11 @@
   {"ids":"N587","related":"rival-rotation","lean":"Competitor.need Competitor.local_digits Competitor.binary Competitor.rotate Competitor.rotated"},
   {"ids":"N588","related":"rival-interval","lean":"Competitor.preimage Competitor.smaller Competitor.necessary Competitor.interval Multiplier.least_wins Prefix.reaches22"},
   {"ids":"N589","related":"rival-eight","lean":"Competitor.at_twenty Competitor.separation Competitor.merger"},
-  {"ids":"N590","related":"machine-rival","lean":"Competitor.exists_least Competitor.Least.minimal Competitor.path_bound Competitor.agrees Competitor.Least.initial Competitor.Least.inequality Competitor.Least.extra Competitor.Least.protect Competitor.Least.eight"}
+  {"ids":"N590","related":"machine-rival","lean":"Competitor.exists_least Competitor.Least.minimal Competitor.path_bound Competitor.agrees Competitor.Least.initial Competitor.Least.inequality Competitor.Least.extra Competitor.Least.protect Competitor.Least.eight"},
+  {"ids":"N591","related":"band-trit","lean":"Band.odd_after_even Band.next_odd Band.trit Band.unique_previous"},
+  {"ids":"N592","related":"band-complete","lean":"Band.key_at_middle Band.aligned Band.join_impossible Band.branch_complete Band.verified Band.records"},
+  {"ids":"N593","related":"band-machine","lean":"Band.checked Band.unique_drop Band.unique_exit Band.sharp87 Band.sharp95 Band.sharp96 Band.recurrent Band.reduction"},
+  {"ids":"N594","related":"band-possible","lean":"Band.least_low Band.least_shape Band.four Band.need Band.candidate_reduction"},
+  {"ids":"N595","related":"band-class","lean":"Band.tag_iff Band.path Band.seed_eq Band.longest Band.gap Band.sharp"},
+  {"ids":"N596","related":"band-exact","lean":"Band.exact_complete Band.exact_example Band.exact_record Band.checkedExact Band.exact_unique Band.exact_deadline"}
 ]

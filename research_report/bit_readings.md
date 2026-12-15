@@ -156,3 +156,11 @@ finite deadline, and the discharge at bit 63 using the
 all-period multiplier estimate. We do not claim priority
 for the elementary coding consequences. See also the
 [comparison](../lean/book/related-work.html#lit-machine).
+
+## A sharp fixed-window application
+
+The [longest high run](high_band.md#an-exact-theorem-for-three-bits)
+uses the lifting theorem to give a single residue class
+modulo $2^{158}$. Here the observer sees three neighboring
+bits at once. The finite machine resolves the
+maximum length as well as the initial word.

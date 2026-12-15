@@ -15,6 +15,29 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 15 December 2026 · An exact record from an unsigned search
+
+[Checkpoint 35](research_directions/inverse-error-2026-12-15/README.md#35-the-upper-interval)
+settles the two high-interval deadlines from checkpoint 34
+in Lean. The [guide](guide/high_band.md) and
+[report](research_report/high_band.md) distinguish the
+unsigned state, the exact integer and its low 64 bits.
+The last interpretation gives a sharp theorem for every
+positive integer. Exactly one class modulo $2^{158}$ has
+95 successive values with bits 63 through 61 in 001, 010,
+011. The maximum for full values in the same band is 82.
+The least-failure restriction still leaves many candidates.
+Do not claim termination at 64 bits or a longer ordinary
+convergence prefix from these results.
+
+The machine remains an optional detour. Prefer a general
+transfer or a width-independent explanation of what makes
+the search small over moving the lower edge or checking
+more periods. Return to the exact height and time questions
+when this no longer gives structural information. The earlier
+high-path constant chase remains paused. No new constant
+sequence is running.
+
 ## 15 December 2026 · Inverse paths in a binary sieve
 
 [Chapter 56](lean/book/Chapter56.html) and the

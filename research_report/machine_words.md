@@ -268,3 +268,12 @@ wrapped 64-bit cycle has expanding parity word. On the
 least-period lap its multiplier exceeds $11/10$. This
 uses a reciprocal sum over the states instead of an
 error bound that grows with the period.
+
+## A deadline independent of the period
+
+[The upper interval search](high_band.md) proves sharp
+unsigned deadlines of 87 for a first drop and 95 for
+a visit below $2^{61}$ from $[2^{61},2^{63})$.
+It does not assume a cycle or a period bound. The
+95-step witness gives a unique extremal class of
+exact starts for three bit positions.

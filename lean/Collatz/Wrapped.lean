@@ -13,7 +13,9 @@ running. The repeated states might all be above 1.
 
 We will find loops for infinitely many word widths, prove
 termination for every unsigned 32-bit input, and see how
-far we can go for 64 bits. The later chapters study exact
+far we can go for 64 bits. In particular every 64-bit
+word reaches a value below $2^{61}$ within 96 steps
+(`Band.sharp96`). It could then rise again. The later chapters study exact
 arithmetic again. [Chapter 52](Chapter52.html) uses a finite
 estimate from this machine to prove a theorem about the
 digits on an exact orbit. [Chapter 53](Chapter53.html)

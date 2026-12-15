@@ -1,0 +1,145 @@
+'Collatz.Band.advance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.below_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.below_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Tall.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Tall.take' does not depend on any axioms
+'Collatz.Band.Tall.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.high_of_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.odd_after_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.next_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.trit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.unique_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.back_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.half_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.half_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.undouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Key.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Key.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Key.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Key.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Key.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Window.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.whole' does not depend on any axioms
+'Collatz.Band.Window.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Window.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Window.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.Keeps.refl' does not depend on any axioms
+'Collatz.Band.Keeps.trans' does not depend on any axioms
+'Collatz.Band.push_get' depends on axioms: [propext, Quot.sound]
+'Collatz.Band.push_keeps' depends on axioms: [propext, Quot.sound]
+'Collatz.Band.push_mem' depends on axioms: [propext, Quot.sound]
+'Collatz.Band.build_keeps' depends on axioms: [propext, Quot.sound]
+'Collatz.Band.Keeps.hit' does not depend on any axioms
+'Collatz.Band.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.key_at_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.aligned' depends on axioms: [propext]
+'Collatz.Band.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.join_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.branch_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.stride0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.stride1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.trace_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.first_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.no_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.drop_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.exit_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.upper_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.deadlines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.unique_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.unique_exit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.visits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.recurrent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.sharp87' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.sharp95' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.sharp96' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.least_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.least_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Band.need' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Band.candidate_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1,
+ Collatz.DropScan.checked32._native.native_decide.ax_1_1]
+'Collatz.Band.tag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.seed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.longest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.Stays.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.leaves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.restrict_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.exact_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.exact_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.exact_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Band.exact_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checkedExact._native.native_decide.ax_1_1]
+'Collatz.Band.exact_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checkedExact._native.native_decide.ax_1_1]
+'Collatz.Band.exact_deadline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.Band.checkedExact._native.native_decide.ax_1_1]
+'Collatz.Band.checked' depends on axioms: [Collatz.Band.checked._native.native_decide.ax_1_1]
+'Collatz.Band.checkedExact' depends on axioms: [Collatz.Band.checkedExact._native.native_decide.ax_1_1]

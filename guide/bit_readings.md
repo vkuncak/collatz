@@ -68,3 +68,12 @@ also handles equality and the bit already set at time zero.
 [The next step](global_residue.md) establishes the sign
 test at **every** width. The OR therefore has no gaps at
 all. A single lap suffices on a cycle.
+
+## Watching three columns instead
+
+[Three bits and a sharp deadline](high_band.md) uses
+the lifting rule above to give an entire progression
+of maximizers. With positions 63 through 61 restricted
+to 001, 010 or 011, exactly 95 consecutive readings
+are possible. The proof has no upper limit on the size
+of the exact start.

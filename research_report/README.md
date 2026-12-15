@@ -74,6 +74,13 @@ $3^h/2^t$, using two rotations of a reciprocal sum.
 the score proof. It gives a statement about the bitwise OR
 of exact trajectories.
 
+The [upper interval calculation](high_band.md) proves
+that every 64-bit word reaches a value below $2^{61}$
+within 96 steps. On **exact** orbits, at most 95 consecutive
+values can show only 001, 010 or 011 in positions 63 through
+61. One class modulo $2^{158}$ realizes the maximum. At
+most 82 consecutive full values can lie in $[2^{61},2^{63})$.
+
 ## What a single date tells us about a large interval
 
 [The kernel proof of the 64-bit peak](peak_interval.md) uses

@@ -20,14 +20,12 @@ use a separate compiled count (`Digit.cap31`) and the height
 check behind `Wrap.lower_limit`. [Chapter 52](Chapter52.html)
 proves the counting argument and applies it to exact $T$.
 
-## Back to exact arithmetic
+## Two more 64-bit questions
 
-The machine loops, their periods and the 214-step deadline
-concern only fixed-width arithmetic. For ordinary positive
-integers $T$ never sends a positive input to zero.
-[Chapter 2](Chapter02.html) uses a remainder to *select*
-states on the exact trajectory. The next value is still
-computed with all the digits.
+The rest of this optional chapter studies how long **any**
+64-bit input can stay high and where the **least** failure
+could occur. To continue directly with the exact shortcut,
+go to [Chapter 2](Chapter02.html).
 -/
 
 namespace Collatz.Wrap

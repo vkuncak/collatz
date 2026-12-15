@@ -1,7 +1,7 @@
 {
   "chapter": 53,
   "title": "What can one binary digit reveal?",
-  "subtitle": "Prescribe any finite string. Detect eventual periodicity from one column. Follow bit 63 first, then extend the test to every position.",
+  "subtitle": "One column detects periodicity. Three neighboring bits give a sharp limit of 95 consecutive readings in a specified set.",
   "modules": [
     {
       "path": "Collatz/DigitReading.lean",
@@ -14,6 +14,26 @@
     {
       "path": "Collatz/DigitStream.lean",
       "title": "An algorithm with four registers"
+    },
+    {
+      "path": "Collatz/BandClass.lean",
+      "title": "An exact record with three bits"
+    },
+    {
+      "path": "BandExactScan.lean",
+      "title": "What if we keep the whole number?"
+    },
+    {
+      "path": "Collatz/BandStay.lean",
+      "title": "Proving the forward search complete"
+    },
+    {
+      "path": "Collatz/BandExactNative.lean",
+      "title": "A second, independent test"
+    },
+    {
+      "path": "Collatz/BandExact.lean",
+      "title": "Three different questions about the same interval"
     },
     {
       "path": "Collatz/DigitCycle.lean",
@@ -41,6 +61,7 @@
     }
   ],
   "expected_exercises": [
-    "53.1"
+    "53.1",
+    "53.2"
   ]
 }

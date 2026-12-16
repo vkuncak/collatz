@@ -25,6 +25,14 @@ give the mathematical and reproducibility details. This review
 ends the research on this branch. After merge, verify the merge
 tree before starting any further work on a fresh branch.
 
+The [reviewed HTML and Lean](https://github.com/vkuncak/collatz/commit/1de4a35faf68f13c4f46c00c4d89c65528ca32bb)
+are authoritative. The 1172-page PDF fallback links to that revision.
+It includes Chapter 90 on pages 551–555. The print check compares
+all 1121 bookmark labels and their nesting with the source.
+All 27 core and 10 Mathlib verification records reproduced exactly.
+The 192 core and 29 Mathlib proof modules changed here passed
+kernel replay in batches.
+
 The sole research branch `research/binary-transducers-2026-12-16`
 starts at main `7251623a8a2281197fccdfa8d8f6a86c2c6f9dd7`, the merge
 of [#75](https://github.com/vkuncak/collatz/pull/75). The tree matches

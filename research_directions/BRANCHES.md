@@ -17,6 +17,8 @@ The first open problem is to combine a short input interval and
 a longer deadline for the smaller visitor. No imports or
 constant refinements remain in progress. Any further research
 belongs on a new branch after the merge is verified.
+The [source snapshot](https://github.com/vkuncak/collatz/commit/1de4a35faf68f13c4f46c00c4d89c65528ca32bb)
+is the reference for the refreshed print fallback.
 
 ## 15 December 2026 · Inverse errors
 

@@ -2,10 +2,10 @@
 
 **The HTML book and Lean sources are authoritative.** The
 [PDF](Collatz-in-Lean.pdf) is a conventional fallback for reading and
-printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/1de4a35faf68f13c4f46c00c4d89c65528ca32bb)
-covers Chapters 1–90. The optional Chapter 1A is on pages 14–31.
-Chapters 64–90 run from page 459 through page 555, with the
-tree of winning visits on pages 551–555.
+printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/48fa76d1bb8498f9d7a9376ba142a17b8367978b)
+covers Chapters 1–90. The optional Chapter 1A is on pages 13–31.
+Chapters 64–90 run from page 460 through page 556, with the
+tree of winning visits on pages 552–556.
 Both editions use the same source. See
 [Print edition](#print-edition) below.
 

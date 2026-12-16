@@ -306,3 +306,36 @@ includes an example with 3,334 small inputs by kernel reduction.
 The [Mathlib receipt](../../lean-mathlib/stream_settle_verification.txt)
 covers the separate implication for repetition with both the time
 hypothesis and the external logarithm bound explicit.
+
+## Counting high continuations
+
+[Chapter 75](../../lean/book/Chapter75.html) and the
+[report](../../research_report/continuation_counts.md) distinguish
+ordinary input bits from the parity of the next shortcut step.
+
+~~~sh
+python3 -B -I -S stairs.py
+~~~
+
+The program checks the count table against the recursive count
+through 32 more bits. It compares all jumps with every parity word
+through 13 and tests four affine inputs directly through 8. Larger
+sample rows use the decomposition at the minimum. The rows above
+128 use only the exact size formula.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamStairs
+lake env lean CheckStreamCounts.lean
+lake env leanchecker -v Collatz.StreamSurvival Collatz.StreamMass Collatz.StreamProfile Collatz.StreamLevel Collatz.StreamParityState Collatz.StreamStairs
+cd ../lean-mathlib
+lake build CollatzAnalysis.StreamCounts
+lake env lean CheckStreamCounts.lean
+lake env leanchecker -v CollatzAnalysis.StreamScores CollatzAnalysis.StreamCuts CollatzAnalysis.StreamCounts
+~~~
+
+The [core receipt](../../lean/stream_counts_verification.txt)
+covers the recurrence and the exact equivalence on parity words.
+The [Mathlib receipt](../../lean-mathlib/stream_counts_verification.txt)
+covers the number of distinct answers as the earlier prefix varies.

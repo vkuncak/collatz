@@ -671,5 +671,9 @@
   {"ids":"N681","related":"overshoot-example","lean":"Overshoot.scans_spec Overshoot.batch_spec Overshoot.last_small Overshoot.small10000 Overshoot.late100"},
   {"ids":"N682","related":"overshoot-peak","lean":"Overshoot.scales Overshoot.tests Overshoot.linear Overshoot.height Overshoot.grammar_height"},
   {"ids":"N683","related":"overshoot-exit","lean":"Overshoot.first_drop Overshoot.progress Overshoot.leave Overshoot.band_exit"},
-  {"ids":"N684","related":"overshoot-repetition","lean":"Overshoot.entry Overshoot.repeats Overshoot.to_one Overshoot.small_cycle CollatzAnalysis.StreamSettle.by_bits CollatzAnalysis.StreamSettle.grammar"}
+  {"ids":"N684","related":"overshoot-repetition","lean":"Overshoot.entry Overshoot.repeats Overshoot.to_one Overshoot.small_cycle CollatzAnalysis.StreamSettle.by_bits CollatzAnalysis.StreamSettle.grammar"},
+  {"ids":"N685","related":"survival-count","lean":"Survival.spec Survival.split Survival.count_eq Survival.actual"},
+  {"ids":"N686","related":"survival-profile","lean":"Survival.profile_iff Survival.earlier Survival.parity_iff Survival.child_count Survival.example_counts"},
+  {"ids":"N687","related":"survival-rises","lean":"Survival.realize Survival.plateau Survival.strict Survival.count_key"},
+  {"ids":"N688","related":"survival-size","lean":"Survival.profile_iff Survival.example_stairs CollatzAnalysis.StreamScores.exact"}
 ]

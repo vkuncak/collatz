@@ -103,6 +103,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 72](Chapter72.html) turns escape into a question about binary prefixes and shows where regular approximations fail.
 [Chapter 73](Chapter73.html) asks what it would take for a grammar or even a single counter to separate these paths.
 [Chapter 74](Chapter74.html) uses the same test at two scales to control all future records of $M$.
+[Chapter 75](Chapter75.html) counts successful continuations and shows exactly how much the count remembers.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -181,6 +182,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [72](Chapter72.html) | Can one finite machine rule out escape? | [StreamProgression](../Collatz/StreamProgression.lean), [StreamPostpone](../Collatz/StreamPostpone.lean), [StreamCover](../Collatz/StreamCover.lean), [StreamRegular](../Collatz/StreamRegular.lean), [StreamMistakes](../Collatz/StreamMistakes.lean), [StreamEscape](../Collatz/StreamEscape.lean), [StreamPadding](../Collatz/StreamPadding.lean), [StreamFalsePath](../Collatz/StreamFalsePath.lean) |
 | [73](Chapter73.html) | How much would one stack buy? | [StreamSeparator](../Collatz/StreamSeparator.lean), [StreamGrammar](../Collatz/StreamGrammar.lean), [StreamPump](../Collatz/StreamPump.lean), [StreamPumpBound](../Collatz/StreamPumpBound.lean), [StreamStack](../Collatz/StreamStack.lean), [StreamSeparation](../Collatz/StreamSeparation.lean) |
 | [74](Chapter74.html) | A smaller test for a late peak | [StreamOvershoot](../Collatz/StreamOvershoot.lean), [StreamRestart](../Collatz/StreamRestart.lean), [StreamPeakBound](../Collatz/StreamPeakBound.lean), [StreamPeakScale](../Collatz/StreamPeakScale.lean), [StreamBandExit](../Collatz/StreamBandExit.lean), [StreamSettle](../Collatz/StreamSettle.lean), [StreamSmall](../Collatz/StreamSmall.lean) |
+| [75](Chapter75.html) | What can a count remember? | [StreamSurvival](../Collatz/StreamSurvival.lean), [StreamMass](../Collatz/StreamMass.lean), [StreamProfile](../Collatz/StreamProfile.lean), [StreamLevel](../Collatz/StreamLevel.lean), [StreamParityState](../Collatz/StreamParityState.lean), [StreamStairs](../Collatz/StreamStairs.lean) |
 
 ### Reading path for machine arithmetic
 

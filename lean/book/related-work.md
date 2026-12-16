@@ -1584,6 +1584,13 @@ of [Rhin](cite:rhin1987) as an explicit additional premise to turn a
 hypothetical uniform coefficient deadline into a polynomial bound on
 time to repetition.
 
+[Chapter 75](Chapter75.html) returns to the active words of [Terras](cite:terras1976).
+Allow an arbitrary initial multiplier from a surviving prefix. The count
+at one deadline determines the entire future test on parity words. The
+different possible counts are indexed by threshold multipliers. Splitting
+at the least partial product as in the fluctuation argument of
+[Sparre Andersen](cite:andersen1954sums) computes the increases at all thresholds.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

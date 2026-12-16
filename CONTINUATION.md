@@ -102,9 +102,14 @@ Under a linear coefficient deadline the all-time peak occurs
 strictly before that deadline on sufficiently large bands.
 No power gap is assumed there. Polynomial time to a repeated
 state uses the extra external premise `RhinTwo`.
-Next distinguish counting all high continuations from deciding
-one specified continuation. Revisit actual height ordering and
-the time of the maximum. No sequence of constant refinements
+[Chapter 75](lean/book/Chapter75.html) and the
+[count theorem](research_report/continuation_counts.md)
+give the minimal state for future parities. One count determines
+the entire test and there are quadratically many different counts
+at a given horizon across all earlier lengths.
+Next contrast the corresponding test on ordinary starting bits.
+Use the decomposition at the minimum for the rank and time of
+each actual orbit value. No sequence of constant refinements
 is active.
 
 ## 15 December 2026 · Closing review of PR #75

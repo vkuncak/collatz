@@ -65,6 +65,11 @@ Run `lake build Collatz.StreamSmall` and `lake env lean CheckStreamSettle.lean`.
 See the [receipt](stream_settle_verification.txt) and the
 [conditional bound on time to repetition](../lean-mathlib/CollatzAnalysis/StreamSettle.lean).
 
+[Chapter 75](book/Chapter75.html) gives exact states for counting survivors in a full block.
+Run `lake build Collatz.StreamStairs` and `lake env lean CheckStreamCounts.lean`.
+See the [receipt](stream_counts_verification.txt) and the
+[exact number of counts](../lean-mathlib/CollatzAnalysis/StreamCounts.lean).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

@@ -331,3 +331,33 @@ use the two-logarithm estimate `RhinTwo`. This leaves a fixed
 finite set to check for convergence. See [Chapter 74](../lean/book/Chapter74.html)
 and the [proof and dependencies](../research_report/recursive_peaks.md).
 The coefficient bound itself remains open.
+
+## What a count remembers
+
+Take 7 and 11 as four-bit prefixes, read low bit first.
+After four steps each has had three rises. Their values are
+13 and 20. Appending the bit 1 adds 27 at that point. To avoid
+a coefficient contraction we need the fifth step to be odd.
+Thus 7 needs a 0 and 11 needs a 1. Both have exactly one
+successful continuation, but they are different continuations.
+
+[Chapter 75](../lean/book/Chapter75.html) proves that for a
+complete block of $2^r$ continuations the count ignores the
+carry. A stronger fact is that the count alone determines the
+answer on every future **parity word**. Each next parity can
+be processed knowing just the count and the remaining horizon.
+For a stream of ordinary input digits the circuit still needs
+to find those parities.
+
+Why is the count so informative? A prefix multiplier $Q$ faces
+comparisons with $2^i/3^m$ when the next $i$ steps have $m$
+rises. A larger $Q$ can only help on a common parity word.
+Equal counts therefore force identical answers word by word.
+Across all surviving prefixes there are exactly
+$1+\sum_{i=1}^r\lceil i\log_3 2\rceil$ different counts.
+For 64 more bits this means 1,345 labels. Eleven bits identify
+a label in a table. Writing the count itself can take 65 bits.
+
+See the [proof](../research_report/continuation_counts.md)
+and [exact table generator](../research_directions/binary-transducers-2026-12-16/stairs.py).
+The count doesn't tell us that a particular infinite path drops.

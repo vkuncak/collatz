@@ -27,6 +27,12 @@ See the [receipt](stream_coverage_verification.txt).
 repetition. Run `lake build CollatzAnalysis.StreamSettle` and
 `lake env lean CheckStreamSettle.lean`. See the [receipt](stream_settle_verification.txt).
 
+[StreamScores](CollatzAnalysis/StreamScores.lean), [StreamCuts](CollatzAnalysis/StreamCuts.lean)
+and [StreamCounts](CollatzAnalysis/StreamCounts.lean) prove the exact size
+of the answer set in [Chapter 75](../lean/book/Chapter75.html).
+Run `lake build CollatzAnalysis.StreamCounts` and `lake env lean CheckStreamCounts.lean`.
+See the [receipt](stream_counts_verification.txt).
+
 ## Height and time on the fall clock
 
 [SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer

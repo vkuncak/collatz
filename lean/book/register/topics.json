@@ -380,5 +380,6 @@
   {"id":"fusion","chapter":71,"title":"Squaring a Collatz circuit","report":"","guide":"","intro":"Doubling one module definition and evaluating its two calls incur different costs."},
   {"id":"coverage","chapter":72,"title":"Can one finite machine rule out escape?","report":"","guide":"","intro":"A regular cover cannot remove all positive paths continued with zeros, even though a single such path in the exact language would witness escape."},
   {"id":"separation","chapter":73,"title":"How much would one stack buy?","report":"","guide":"","intro":"For each positive integer we require rejection of at least one prefix of its digits continued with zeros. No prefix closure is assumed for the cover."},
-  {"id":"overshoot","chapter":74,"title":"A smaller test for a late peak","report":"","guide":"","intro":"The first coefficient contraction can put a record path only slightly above the top of its starting band. Test those low bits next."}
+  {"id":"overshoot","chapter":74,"title":"A smaller test for a late peak","report":"","guide":"","intro":"The first coefficient contraction can put a record path only slightly above the top of its starting band. Test those low bits next."},
+  {"id":"survival","chapter":75,"title":"What can a count remember?","report":"","guide":"","intro":"In a complete block we can discard the carry for counting. Supplying the future orbit parities directly also makes that count sufficient for making decisions."}
 ]

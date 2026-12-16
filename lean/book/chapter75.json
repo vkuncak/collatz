@@ -1,0 +1,34 @@
+{
+  "chapter": 75,
+  "title": "What can a count remember?",
+  "subtitle": "An exact comparison of prefix multipliers, future parity words and the cost of naming a count.",
+  "modules": [
+    {
+      "path": "Collatz/StreamSurvival.lean",
+      "title": "What is left after a prefix?"
+    },
+    {
+      "path": "Collatz/StreamMass.lean",
+      "title": "Counting arbitrary blocks of high digits"
+    },
+    {
+      "path": "Collatz/StreamProfile.lean",
+      "title": "How much information do the counts retain?"
+    },
+    {
+      "path": "Collatz/StreamLevel.lean",
+      "title": "At a fixed depth, how many rises must we remember?"
+    },
+    {
+      "path": "Collatz/StreamParityState.lean",
+      "title": "A count is already a state if the input gives the parities"
+    },
+    {
+      "path": "Collatz/StreamStairs.lean",
+      "title": "How many distinct counts are possible?"
+    }
+  ],
+  "expected_exercises": [
+    "75.1"
+  ]
+}

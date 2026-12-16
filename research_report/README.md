@@ -39,6 +39,10 @@ coefficient stopping time. A single counter would then suffice.
 twice. A linear coefficient deadline would settle the all-time peak
 before that deadline, with no logarithm estimate needed.
 
+[What can a count remember?](continuation_counts.md) characterizes
+the exact state for counting. One count determines the entire Boolean
+test when the remaining inputs are parities.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

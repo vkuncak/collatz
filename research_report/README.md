@@ -60,6 +60,11 @@ shows how every allowed ternary class appears at a binary cut.
 The pruned inverse tree supplies an identity matrix in the table of
 answers to both finite reachability questions.
 
+[Is the union regular?](regular_limit.md) proves that any regular
+binary question unchanged by a shortcut step is constant on
+positives. For eventual arrival at 1 a finite automaton exists
+if and only if Collatz holds.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

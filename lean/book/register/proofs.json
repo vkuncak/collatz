@@ -696,5 +696,9 @@
   {"ids":"N710","related":"basin-columns","lean":"Basin.column Basin.realize Basin.all_columns Basin.at_level Basin.change_base"},
   {"ids":"N711","related":"basin-width","lean":"Basin.width Basin.candidate_count Basin.exact_width Basin.within_width"},
   {"ids":"N712","related":"basin-isolation","lean":"Basin.above Basin.below Basin.separated Basin.few Basin.isolated"},
-  {"ids":"N713","related":"basin-transfer","lean":"Basin.branches Basin.many Basin.rem_inj Basin.match_only Basin.on_time Basin.sample_square Basin.identity Basin.Matrix.lower Basin.transfer"}
+  {"ids":"N713","related":"basin-transfer","lean":"Basin.branches Basin.many Basin.rem_inj Basin.match_only Basin.on_time Basin.sample_square Basin.identity Basin.Matrix.lower Basin.transfer"},
+  {"ids":"N715","related":"union-regular","lean":"Basin.reaches_invariant Basin.positive_budget Basin.two_states Basin.union_regular Basin.least"},
+  {"ids":"N716","related":"invariant-rigidity","lean":"TwoBases.restricted TwoBases.rules TwoBases.from_tail TwoBases.reduce TwoBases.neighbors TwoBases.constant TwoBases.promote TwoBases.rigidity"},
+  {"ids":"N717","related":"basin-kernels","lean":"Basin.Invariant.section Basin.Invariant.kernel Basin.Invariant.both"},
+  {"ids":"N718","related":"two-bases","lean":"TwoBases.close TwoBases.blocks TwoBases.on_tail TwoBases.shift TwoBases.common_shift TwoBases.tail TwoBases.cobham"}
 ]

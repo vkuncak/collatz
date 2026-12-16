@@ -136,10 +136,15 @@ at any deadline of at least $9r$, at a suitable split.
 Every unit restriction modulo $3^h$ occurs at each binary depth
 from $4h$ onwards. Even nondeterministic readers need
 exponentially many states for each finite-time question.
-Next analyze the union. Its membership bit is unchanged by
-the shortcut, so the restriction theorem simultaneously gives
-two bases for a test of regularity. A separate direction charges
-only for odd steps, as in Stérin's language.
+[Chapter 80](lean/book/Chapter80.html) and the
+[regularity argument](research_report/regular_limit.md) show that
+the union is regular iff Collatz holds. Any invariant regular
+question is constant on positives. The key input is the restriction
+to 1 modulo 3, for which both kernels are inside the binary kernel.
+The needed case of Cobham's theorem is proved in core Lean.
+Compare the order of the deadline and suffix-length limits next.
+Also examine targets other than 1 and the odd-step budget as in
+Stérin's language.
 The time and rank question at the boundary counts 40 and 41
 and streaming the order from nearby heights remain separate threads.
 No sequence of constant refinements is active.

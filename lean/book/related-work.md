@@ -1623,6 +1623,18 @@ the rectangle argument of [Glaister and Shallit, Theorem 1](cite:glaistershallit
 Our step constructs the distinguishing pairs by isolating a multiple
 of a power of two inside each ternary restriction.
 
+[Chapter 80](Chapter80.html) proves the part of
+[Cobham's theorem](cite:cobham1969) needed for binary and
+ternary kernels. It adapts the local periods of [Krebs](cite:krebs2018).
+[Mol, Rampersad, Shallit and Stipulanti](cite:mol2019) also study
+the length of agreement on a finite initial interval.
+[Bell and Lagarias, Theorem 1.2](cite:belllagarias2015) characterize
+the rationality of the generating function for starts reaching 1.
+Here the weaker hypothesis of regularity of their binary representations
+already implies convergence. The argument works by proving that
+any regular question unchanged by a shortcut step is constant on
+the positive integers.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

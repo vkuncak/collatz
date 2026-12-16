@@ -845,6 +845,40 @@
       "venue": "Information Processing Letters 59(2), 75–77",
       "doi": "10.1016/0020-0190(96)00095-6",
       "url": "https://cs.uwaterloo.ca/~shallit/Papers/nfa.pdf"
+    },
+    {
+      "id": "cobham1969",
+      "authors": "Alan Cobham",
+      "title": "On the base-dependence of sets of numbers recognizable by finite automata",
+      "year": 1969,
+      "venue": "Mathematical Systems Theory 3(2), 186–192",
+      "doi": "10.1007/BF01746527"
+    },
+    {
+      "id": "krebs2018",
+      "authors": "Thijmen J. P. Krebs",
+      "title": "A more reasonable proof of Cobham’s theorem",
+      "year": 2018,
+      "venue": "arXiv:1801.06704",
+      "url": "https://arxiv.org/abs/1801.06704"
+    },
+    {
+      "id": "mol2019",
+      "authors": "Lucas Mol, Narad Rampersad, Jeffrey Shallit and Manon Stipulanti",
+      "title": "Cobham’s Theorem and Automaticity",
+      "year": 2019,
+      "venue": "International Journal of Foundations of Computer Science 30(8), 1363–1379",
+      "doi": "10.1142/S0129054119500308",
+      "url": "https://arxiv.org/abs/1809.00679"
+    },
+    {
+      "id": "belllagarias2015",
+      "authors": "Jason P. Bell and Jeffrey C. Lagarias",
+      "title": "3x+1 inverse orbit generating functions almost always have natural boundaries",
+      "year": 2015,
+      "venue": "Acta Arithmetica 170(2), 101–120",
+      "doi": "10.4064/aa170-2-1",
+      "url": "https://arxiv.org/abs/1408.6884"
     }
   ]
 }

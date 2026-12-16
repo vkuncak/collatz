@@ -1,0 +1,30 @@
+import Collatz.StreamRigidity
+
+#print axioms Collatz.Basin.reaches_invariant
+#print axioms Collatz.Basin.Invariant.iterate
+#print axioms Collatz.Basin.Invariant.section
+#print axioms Collatz.Basin.Invariant.kernel
+#print axioms Collatz.Basin.Invariant.both
+#print axioms Collatz.Basin.positive_budget
+#print axioms Collatz.Basin.two_states
+#print axioms Collatz.Basin.union_regular
+#print axioms Collatz.Basin.least
+#print axioms Collatz.TwoBases.interval
+#print axioms Collatz.TwoBases.repeat_label
+#print axioms Collatz.TwoBases.ratio
+#print axioms Collatz.TwoBases.close
+#print axioms Collatz.TwoBases.alike
+#print axioms Collatz.TwoBases.blocks
+#print axioms Collatz.TwoBases.on_tail
+#print axioms Collatz.TwoBases.shift
+#print axioms Collatz.TwoBases.common_shift
+#print axioms Collatz.TwoBases.tail
+#print axioms Collatz.TwoBases.cobham
+#print axioms Collatz.TwoBases.restricted
+#print axioms Collatz.TwoBases.rules
+#print axioms Collatz.TwoBases.from_tail
+#print axioms Collatz.TwoBases.reduce
+#print axioms Collatz.TwoBases.neighbors
+#print axioms Collatz.TwoBases.constant
+#print axioms Collatz.TwoBases.promote
+#print axioms Collatz.TwoBases.rigidity

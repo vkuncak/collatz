@@ -457,3 +457,18 @@ lake build Collatz.StreamExponential
 lake env lean CheckStreamExponential.lean | diff -u stream_exponential_verification.txt -
 lake env leanchecker -v Collatz.StreamColumns Collatz.StreamBasinWidth Collatz.StreamBranches Collatz.StreamIsolation Collatz.StreamCross Collatz.StreamCoverCut Collatz.StreamNFA Collatz.StreamExponential
 ~~~
+
+## Regularity of the union
+
+[Chapter 80](../../lean/book/Chapter80.html) and the
+[proof](../../research_report/regular_limit.md) include the
+binary and ternary case of Cobham's theorem. The hypothesis
+that the union is regular is still open.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamRigidity
+lake env lean CheckStreamRigidity.lean | diff -u stream_rigidity_verification.txt -
+lake env leanchecker -v Collatz.StreamKernels Collatz.StreamNearPowers Collatz.StreamColors Collatz.StreamRecurrent Collatz.StreamLocalPeriod Collatz.StreamCobham Collatz.StreamBreakPeriod Collatz.StreamConstant Collatz.StreamRigidity
+~~~

@@ -86,6 +86,10 @@ See the [receipt](stream_basin_verification.txt).
 Run `lake build Collatz.StreamExponential` and `lake env lean CheckStreamExponential.lean`.
 See the [receipt](stream_exponential_verification.txt).
 
+[Chapter 80](book/Chapter80.html) shows that regularity of the union is equivalent to Collatz. The proof includes the required case of Cobham's theorem.
+Run `lake build Collatz.StreamRigidity` and `lake env lean CheckStreamRigidity.lean`.
+See the [receipt](stream_rigidity_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

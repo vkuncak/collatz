@@ -12858,6 +12858,19 @@
     "decl-Collatz.orbit_add": [[90,0,9],[280,11,9]],
     "decl-Collatz.walk": [[25,0,4],[82,0,4],[84,2,4],[86,1,4],[183,0,4],[257,0,4],[280,6,4],[308,1,4]]
   }},
+  "Collatz.StreamBreakPeriod": {"tokens": "f154a6bcc8ff1480090374e797c884e08617d8787251da5930752e96057795d3", "references": {
+    "decl-Collatz.Basin.Invariant": [[65,0,9]],
+    "decl-Collatz.Basin.Invariant.double": [[103,8,6],[103,17,6],[115,8,6]],
+    "decl-Collatz.Basin.Question": [[10,0,8],[26,0,8],[42,0,8],[54,0,8],[57,0,8]],
+    "decl-Collatz.Basin.third": [[69,1,5],[74,1,5],[84,0,5]],
+    "decl-Collatz.T": [[123,0,1],[127,0,1]],
+    "decl-Collatz.TwoBases.EvenRule": [[73,0,8],[253,0,8],[325,0,8]],
+    "decl-Collatz.TwoBases.Eventual": [[176,0,8]],
+    "decl-Collatz.TwoBases.Fixed": [[68,0,5],[171,0,5],[256,0,5],[320,0,5],[348,0,5]],
+    "decl-Collatz.TwoBases.Period": [[136,0,6],[183,0,6],[245,0,6],[332,0,6],[340,0,6]],
+    "decl-Collatz.TwoBases.Period.many": [[312,8,4],[385,8,4]],
+    "decl-Collatz.TwoBases.Period.three": [[389,2,5]]
+  }},
   "Collatz.StreamCarry": {"tokens": "2a38ab31ce4ed2002fed16d335f6d4fe78b2c3d45385a6127012d016f9b505de", "references": {
     "decl-Collatz.Stream.Available": [[62,0,9],[75,0,9],[224,0,9],[236,0,9],[446,0,9],[455,0,9],[500,0,9]],
     "decl-Collatz.Stream.Listed": [[505,0,6]],
@@ -12919,6 +12932,36 @@
     "decl-Collatz.Stream.lastRise": [[313,3,8],[407,0,8],[428,8,8],[500,5,8],[507,3,8],[520,8,8]],
     "decl-Collatz.Stream.read": [[81,2,4],[111,61,11],[149,1,4],[196,0,11],[247,7,11],[534,1,11],[544,1,11]]
   }},
+  "Collatz.StreamCobham": {"tokens": "7fc0d85ed7f420a7839513e80456e235c9eebad241216f0d94f89aba27d7f7d0", "references": {
+    "decl-Collatz.Basin.Automatic": [[149,0,9],[154,0,9]],
+    "decl-Collatz.Basin.Invariant": [[202,0,9]],
+    "decl-Collatz.Basin.Invariant.both": [[221,3,4],[223,3,4]],
+    "decl-Collatz.Basin.Question": [[10,0,8],[83,0,8],[87,0,8],[146,0,8],[199,0,8]],
+    "decl-Collatz.Basin.Regular": [[206,0,7]],
+    "decl-Collatz.Basin.Stores": [[90,0,6],[96,0,6]],
+    "decl-Collatz.Basin.criterion": [[217,0,9]],
+    "decl-Collatz.Basin.third": [[210,1,5]],
+    "decl-Collatz.TwoBases.Eventual": [[101,0,8],[158,0,8],[209,0,8]],
+    "decl-Collatz.TwoBases.Power.pos": [[127,2,3]],
+    "decl-Collatz.TwoBases.close": [[113,0,5]],
+    "decl-Collatz.TwoBases.common_shift": [[130,1,12]],
+    "decl-Collatz.TwoBases.offset": [[126,0,6]],
+    "decl-Collatz.TwoBases.on_tail": [[108,0,7]],
+    "decl-Collatz.TwoBases.tail": [[171,0,4],[220,0,4]]
+  }},
+  "Collatz.StreamColors": {"tokens": "b5f6bbb24da08f3cce8651ebd23482e5f4b6bc131b22225fe2056387050ea332", "references": {
+    "decl-Collatz.Basin.Question": [[11,0,8],[33,0,8],[49,0,8],[63,0,8],[66,0,8],[79,0,8],[102,0,8],[208,0,8]],
+    "decl-Collatz.Basin.Stores": [[161,0,6],[167,0,6]],
+    "decl-Collatz.Hardware.bit_bound": [[89,0,18]],
+    "decl-Collatz.Hardware.bit_eq": [[134,0,15]],
+    "decl-Collatz.Hardware.bits": [[54,0,13]],
+    "decl-Collatz.TwoBases.Power": [[173,0,5]],
+    "decl-Collatz.TwoBases.Power.pos": [[197,2,3],[204,2,3]],
+    "decl-Collatz.TwoBases.alike": [[255,0,5]],
+    "decl-Collatz.TwoBases.answer": [[55,1,6],[143,0,6],[152,1,6],[156,1,6]],
+    "decl-Collatz.TwoBases.color": [[84,0,5],[95,0,5],[97,2,5],[177,0,5],[179,2,5]],
+    "decl-Collatz.TwoBases.shifts": [[57,1,6],[86,5,6],[124,7,6]]
+  }},
   "Collatz.StreamColumns": {"tokens": "2f8bab2aea1103259ee366235577938ebb1cabcd287f8a1115f00f7d57d861c0", "references": {
     "decl-Collatz.Basin.Column": [[105,0,6],[163,0,6],[247,0,6],[291,0,6]],
     "decl-Collatz.Basin.Exact": [[321,1,5],[326,1,5],[359,11,5]],
@@ -12942,6 +12985,28 @@
     "decl-Collatz.orbit_add": [[359,22,9]],
     "decl-Collatz.walk": [[55,0,4],[109,1,4],[117,0,4],[178,0,4],[260,0,4],[359,17,4]],
     "decl-Collatz.walk_lift": [[283,0,9]]
+  }},
+  "Collatz.StreamConstant": {"tokens": "1ca42ce1dd8df6de6fdd999bd86060c37c04113e3cf9b350347f636021311825", "references": {
+    "decl-Collatz.Basin.Invariant": [[206,0,9],[331,0,9]],
+    "decl-Collatz.Basin.Invariant.double": [[282,3,6]],
+    "decl-Collatz.Basin.Question": [[10,0,8]],
+    "decl-Collatz.Basin.Regular": [[335,0,7]],
+    "decl-Collatz.Basin.third": [[212,0,5],[216,0,5]],
+    "decl-Collatz.T": [[307,1,1],[311,0,1],[324,0,1]],
+    "decl-Collatz.T_pos": [[314,1,5]],
+    "decl-Collatz.TwoBases.EvenRule": [[150,0,8]],
+    "decl-Collatz.TwoBases.Eventual": [[154,0,8]],
+    "decl-Collatz.TwoBases.Fixed": [[93,0,5],[98,0,5],[145,0,5]],
+    "decl-Collatz.TwoBases.Period": [[82,0,6]],
+    "decl-Collatz.TwoBases.Period.many": [[121,4,4],[124,4,4]],
+    "decl-Collatz.TwoBases.adjust": [[115,0,6]],
+    "decl-Collatz.TwoBases.constant": [[352,1,8]],
+    "decl-Collatz.TwoBases.from_tail": [[170,0,9]],
+    "decl-Collatz.TwoBases.neighbors": [[194,1,9]],
+    "decl-Collatz.TwoBases.promote": [[350,0,7]],
+    "decl-Collatz.TwoBases.reduce": [[176,0,6]],
+    "decl-Collatz.TwoBases.restricted": [[357,1,10]],
+    "decl-Collatz.TwoBases.rules": [[353,1,5],[355,1,5]]
   }},
   "Collatz.StreamCountWords": {"tokens": "39d2ac715d292c4c7d415cbca8f773d2f3ccd5dfea125341e89394d4bfd416f3", "references": {
     "decl-Collatz.DropScan.address": [[30,0,7]],
@@ -13473,6 +13538,29 @@
     "decl-Collatz.ResidueProduct.Word": [[13,0,4],[31,0,4],[112,0,4],[124,0,4],[244,0,4],[355,0,4]],
     "decl-Collatz.ResidueProduct.ones": [[87,1,4],[128,3,4],[263,1,4],[284,0,4]]
   }},
+  "Collatz.StreamKernels": {"tokens": "4d689228e96b197ede764e200f67deb1b2ed9f9fcfd19127996fefb1787384a4", "references": {
+    "decl-Collatz.Basin.Appears": [[178,0,7],[239,0,7],[284,0,7]],
+    "decl-Collatz.Basin.Appears.trans": [[305,3,5]],
+    "decl-Collatz.Basin.Column": [[185,0,6]],
+    "decl-Collatz.Basin.Invariant": [[46,0,9],[78,0,9],[116,0,9],[138,0,9],[172,0,9],[259,0,9]],
+    "decl-Collatz.Basin.Invariant.iterate": [[162,3,7]],
+    "decl-Collatz.Basin.Invariant.kernel": [[289,3,6],[315,3,6]],
+    "decl-Collatz.Basin.Invariant.section": [[202,7,7],[217,3,7]],
+    "decl-Collatz.Basin.Question": [[8,0,8],[21,0,8],[34,0,8],[42,0,8],[176,0,8],[222,0,8]],
+    "decl-Collatz.Basin.Stores": [[233,0,6],[263,0,6],[268,0,6],[274,0,6]],
+    "decl-Collatz.Basin.Stores.member": [[304,2,6],[313,2,6]],
+    "decl-Collatz.Basin.afterSteps": [[84,0,10]],
+    "decl-Collatz.Basin.change_base": [[164,0,11]],
+    "decl-Collatz.Basin.column": [[201,5,6]],
+    "decl-Collatz.Basin.reaches": [[47,0,7]],
+    "decl-Collatz.Basin.realize": [[210,0,7]],
+    "decl-Collatz.Basin.sectionAt": [[145,0,9],[149,2,9],[189,0,9],[224,0,9]],
+    "decl-Collatz.Basin.third": [[270,1,5],[276,1,5],[286,1,5]],
+    "decl-Collatz.Reaches": [[26,0,7]],
+    "decl-Collatz.T": [[13,1,1],[27,0,1],[107,1,1],[130,1,1]],
+    "decl-Collatz.oddCount": [[152,1,8]],
+    "decl-Collatz.walk": [[155,1,4]]
+  }},
   "Collatz.StreamLanding": {"tokens": "f01f783861eacf17bb0398607fb7e16bb06c838ecf1f186faf7294368e567273", "references": {
     "decl-Collatz.InS": [[103,0,3],[214,0,3],[221,0,3],[225,0,3]],
     "decl-Collatz.OddSource.short": [[151,11,15],[157,0,15]],
@@ -13579,6 +13667,16 @@
     "decl-Collatz.walk": [[47,4,4],[308,0,4],[313,1,4],[325,1,4]],
     "decl-Collatz.walk_lift": [[296,3,9],[299,6,9],[321,1,9]],
     "decl-collatz-streamlist-collatz-stream-spent-read-67f4444491": [[257,0,10]]
+  }},
+  "Collatz.StreamLocalPeriod": {"tokens": "8aafb30b936bdfeb8d81e03d0e18f8c64c927bc8144d9784f1de3bd50054c6c5", "references": {
+    "decl-Collatz.Basin.Question": [[10,0,8],[13,0,8]],
+    "decl-Collatz.Basin.Stores": [[27,0,6],[33,0,6],[261,0,6],[267,0,6]],
+    "decl-Collatz.TwoBases.Power": [[39,0,5],[43,0,5],[273,0,5],[277,0,5]],
+    "decl-Collatz.TwoBases.Representatives": [[287,0,15]],
+    "decl-Collatz.TwoBases.blocks": [[148,0,6],[158,1,6],[169,1,6]],
+    "decl-Collatz.TwoBases.color": [[59,0,5],[61,2,5],[66,0,5],[68,2,5],[288,1,5]],
+    "decl-Collatz.TwoBases.repeat_shift": [[311,0,12]],
+    "decl-Collatz.TwoBases.shift": [[324,0,5]]
   }},
   "Collatz.StreamMass": {"tokens": "566a212449e97a02f88d20a1170764d0a78d25b9c486d2efe1f3e2fe5a75b3e7", "references": {
     "decl-Collatz.Coverage.Contracts": [[338,1,9],[391,11,9]],
@@ -13703,6 +13801,18 @@
     "decl-Collatz.Basin.size": [[509,1,4],[510,2,4],[564,1,4]],
     "decl-Collatz.Basin.together": [[372,1,8],[410,1,8],[430,1,8],[502,1,8],[532,1,8],[556,1,8]],
     "decl-Collatz.Basin.value": [[67,1,5],[203,1,5],[455,0,5],[471,0,5],[544,1,5],[550,1,5]]
+  }},
+  "Collatz.StreamNearPowers": {"tokens": "8824be42218c9605d848b8d7f19f91e98dc0d3555a1ef1a7bcf626fe70086cd0", "references": {
+    "decl-Collatz.Cuts.binary_unit": [[475,0,16]],
+    "decl-Collatz.TwoBases.Power": [[354,0,5],[405,0,5],[408,0,5],[446,0,5],[454,0,5]],
+    "decl-Collatz.TwoBases.by_label": [[170,1,8],[430,1,8]],
+    "decl-Collatz.TwoBases.exponent": [[18,8,8],[34,2,8],[37,6,8],[191,4,8],[196,7,8],[232,3,8],[233,2,8],[243,0,8],[244,2,8],[310,6,8],[325,6,8],[440,3,8],[441,2,8],[476,1,8],[477,2,8]],
+    "decl-Collatz.TwoBases.interval": [[88,1,8],[99,1,8],[268,1,8]],
+    "decl-Collatz.TwoBases.label": [[70,2,5],[74,0,5],[80,1,5],[113,0,5],[115,2,5],[129,1,5],[189,0,5],[194,7,5],[213,0,5],[215,2,5],[222,0,5]],
+    "decl-Collatz.TwoBases.ratio": [[424,0,5]],
+    "decl-Collatz.TwoBases.repeat_label": [[419,0,12]],
+    "decl-Collatz.TwoBases.small_gap": [[467,11,9],[504,11,9]],
+    "decl-Collatz.TwoBases.window": [[280,0,6],[298,0,6]]
   }},
   "Collatz.StreamNormalize": {"tokens": "4477bd9ea403f164cf683d262a73918352a9faa51dd25bde68d255edbd30870b", "references": {
     "decl-Collatz.Survival.congr_times": [[183,0,11],[228,0,11]],
@@ -14167,6 +14277,16 @@
     "decl-Collatz.ResidueProduct.Word": [[35,0,4],[40,0,4]],
     "decl-Collatz.walk": [[21,1,4],[23,2,4],[164,0,4],[166,2,4],[239,0,4],[241,2,4]]
   }},
+  "Collatz.StreamRecurrent": {"tokens": "b1058220055f0d2d8faacc20c4827b7f33700f5d269a926db7939e9d8bb58d32", "references": {
+    "decl-Collatz.Basin.Question": [[284,0,14]],
+    "decl-Collatz.TwoBases.Representatives": [[49,0,15],[62,0,15],[103,0,15],[205,0,15],[295,0,15]],
+    "decl-Collatz.TwoBases.Representatives.extend": [[261,3,6],[272,3,6]],
+    "decl-Collatz.TwoBases.color": [[296,1,5],[306,1,5]],
+    "decl-Collatz.TwoBases.color_lt": [[320,1,8]],
+    "decl-Collatz.TwoBases.common": [[305,0,6]],
+    "decl-Collatz.TwoBases.shifts": [[309,4,6]],
+    "decl-Collatz.TwoBases.single": [[235,0,6]]
+  }},
   "Collatz.StreamRegular": {"tokens": "a0ba34725693d211726ffbfc90cc06fe8f8b274f0e8d6991d41a1f0ec958c513", "references": {
     "decl-Collatz.Coverage.Contracts": [[70,1,9]],
     "decl-Collatz.Coverage.Reader": [[34,0,6],[57,3,4],[74,2,6],[76,2,7],[154,2,7],[165,8,4],[436,2,6],[438,2,7]],
@@ -14198,6 +14318,22 @@
     "decl-Collatz.orbit_add": [[222,6,9]],
     "decl-Collatz.walk": [[39,0,4],[65,0,4],[73,0,4],[182,0,4],[190,0,4],[222,1,4],[271,0,4]],
     "decl-Collatz.walk_lift": [[93,8,9]]
+  }},
+  "Collatz.StreamRigidity": {"tokens": "7c76e653481b63458e4b6ec1dc6348ead6d2b7c52a53f7b901f935166b30bf09", "references": {
+    "decl-Collatz.Basin.Budget": [[7,0,6],[114,0,6],[178,0,6]],
+    "decl-Collatz.Basin.Regular": [[142,0,7]],
+    "decl-Collatz.Basin.initial": [[216,1,7]],
+    "decl-Collatz.Basin.minimal": [[16,0,7],[197,0,7],[296,0,7],[300,0,7]],
+    "decl-Collatz.Basin.nonzero": [[132,1,7],[244,1,7]],
+    "decl-Collatz.Basin.positive_budget": [[138,0,15]],
+    "decl-Collatz.Basin.reaches": [[115,0,7],[122,0,7],[143,0,7],[179,0,7],[222,0,7],[223,0,7],[234,0,7],[249,1,7],[250,0,7],[261,1,7],[262,0,7]],
+    "decl-Collatz.Basin.reaches_invariant": [[160,0,17]],
+    "decl-Collatz.Basin.sectionAt": [[38,0,9],[55,1,9],[80,0,9],[97,1,9],[222,8,9],[249,9,9],[261,9,9]],
+    "decl-Collatz.Basin.two_states": [[170,3,10],[297,1,10]],
+    "decl-Collatz.Basin.union_regular": [[192,1,13]],
+    "decl-Collatz.CollatzConjecture": [[112,0,17],[145,0,17],[182,0,17]],
+    "decl-Collatz.TwoBases.rigidity": [[159,1,17]],
+    "decl-Collatz.conjecture_iff": [[132,9,14],[153,0,14]]
   }},
   "Collatz.StreamRotation": {"tokens": "25f56e4d1f495bc17e2d35ea9e459530f5c7111ee3c653e8bea76cc3e3b47335", "references": {
     "decl-Collatz.Cuts.binary_unit": [[184,1,11],[231,1,11]],

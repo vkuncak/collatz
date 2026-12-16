@@ -507,3 +507,32 @@ regardless of whether the conjecture is true. The size at
 a finite deadline and the size of the limiting language are
 different issues. See [Chapter 79](../lean/book/Chapter79.html)
 and the [rates obtained from pruned inverse trees](../research_report/backward_states.md).
+
+## Can the limiting question have a finite machine?
+
+[Chapter 80](../lean/book/Chapter80.html) gives a striking
+equivalence. The padded binary language of the integers that
+ever reach 1 is regular **if and only if** they are all the
+positive integers. If finite, its minimal machine has two
+states. It just remembers whether a 1 has appeared.
+
+The crucial change from a deadline is that the membership bit
+$S(x)$ now agrees with $S(Tx)$. All the questions $S(c+3^h q)$
+on unit classes appear after reading binary prefixes. Hence a
+finite binary machine also gives a finite **ternary** kernel
+for $g(q)=S(3q+1)$. By
+[Cobham's theorem](https://doi.org/10.1007/BF01746527), $g$
+is eventually periodic. The two identities
+$g(4x+1)=g(x)$ and $g(6x+1)=g(2x)$ then force it to be
+constant. This works for any invariant yes/no question on
+positive numbers.
+
+The [proof and literature comparison](../research_report/regular_limit.md)
+explain the connection to [Bell and Lagarias](https://arxiv.org/abs/1408.6884)
+on rational generating functions. Lean proves the needed two-base
+theorem (`TwoBases.cobham`), rigidity (`TwoBases.rigidity`)
+and the equivalence (`Basin.least`).
+
+**Open question.** Can we bound the number of distinct questions
+about *eventual* acceptance after reading low bits? The number
+about arrival by a finite deadline grows exponentially.

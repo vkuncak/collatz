@@ -115,6 +115,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 84](Chapter84.html) characterizes the internal nodes of the low-first survival diagram and proves a verification rule for sets of current heights.
 [Chapter 85](Chapter85.html) computes the 501-node count and bounds the diagram including inverse comparisons. It proves a sufficient check on accepted paths.
 [Chapter 86](Chapter86.html) bounds the cost of listing survivors of the two meeting tests. The proof of the rate continues in Lean with Mathlib.
+[Chapter 87](Chapter87.html) bounds the number of residual questions at every depth, including after hiding the additional parities.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -205,6 +206,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [84](Chapter84.html) | Decision diagrams for unresolved starts | [StreamNode](../Collatz/StreamNode.lean), [StreamRobdd](../Collatz/StreamRobdd.lean), [StreamImages](../Collatz/StreamImages.lean), [StreamOrders](../Collatz/StreamOrders.lean) |
 | [85](Chapter85.html) | Decision diagrams on orbit parities | [StreamTrit](../Collatz/StreamTrit.lean), [StreamSieve](../Collatz/StreamSieve.lean), [StreamParityBox](../Collatz/StreamParityBox.lean), [StreamParityNodes](../Collatz/StreamParityNodes.lean), [StreamParityLimits](../Collatz/StreamParityLimits.lean), [StreamParityCount](../Collatz/StreamParityCount.lean) |
 | [86](Chapter86.html) | How many starts escape every smaller visitor? | [StreamSolo](../Collatz/StreamSolo.lean), [StreamUniversal](../Collatz/StreamUniversal.lean), [StreamSoloClock](../Collatz/StreamSoloClock.lean), [StreamSoloGrowth](../Collatz/StreamSoloGrowth.lean), [StreamSoloSize](../Collatz/StreamSoloSize.lean) |
+| [87](Chapter87.html) | Decision diagrams beyond the input width | [StreamEvents](../Collatz/StreamEvents.lean), [StreamSectors](../Collatz/StreamSectors.lean), [StreamRectangle](../Collatz/StreamRectangle.lean), [StreamRowCount](../Collatz/StreamRowCount.lean), [StreamCauchy](../Collatz/StreamCauchy.lean), [StreamLayer](../Collatz/StreamLayer.lean), [StreamProjection](../Collatz/StreamProjection.lean), [StreamOffsets](../Collatz/StreamOffsets.lean) |
 
 ### Reading path for machine arithmetic
 

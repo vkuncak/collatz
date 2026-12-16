@@ -173,9 +173,18 @@ for common residues, height and odd strides. Lean with
 Mathlib proves the limit. A credit for arbitrary early
 visitors can exceed both budgets and is a separate question.
 
-For symbolic counting after the
-input width, split the graph by path counts and use
-cyclic address windows.
+[Chapter 87](lean/book/Chapter87.html) proves the
+[parity diagram layer bound](research_report/window_diagrams.md),
+including projection to k inputs. The interval cache
+constructs it in time polynomial in t times the square root
+of the number of passing words before the address restriction.
+It can take much more work than the reduced diagram size.
+Next look for a compact language of counter and affine
+updates with semantic rules for arithmetic progressions.
+Preserve the distinction between membership, counting and
+proving a set empty. Separately, recursive cuts by path
+counts should give a fourth-root space bound for counting
+and listing, using the streams in Chapter 51.
 Deferred questions include the other targets (compare Bell and
 Lagarias, Theorem 1.2), a single progression using §82 of the
 report, and the odd clock.

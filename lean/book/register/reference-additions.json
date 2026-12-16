@@ -895,6 +895,25 @@
       "year": 1990,
       "venue": "IEEE Transactions on Computers 39(5), 710–713",
       "doi": "10.1109/12.53586"
+    },
+    {
+      "id": "hosaka1994",
+      "authors": "Kazuhisa Hosaka, Yasuhiko Takenaga and Shuzo Yajima",
+      "title": "On the size of ordered binary decision diagrams representing threshold functions",
+      "year": 1994,
+      "venue": "ISAAC 1994, LNCS 834, 584–592",
+      "doi": "10.1007/3-540-58325-4_226",
+      "url": "https://hdl.handle.net/2433/84052",
+      "label": "Kyoto report"
+    },
+    {
+      "id": "abio2012",
+      "authors": "Ignasi Abío, Robert Nieuwenhuis, Albert Oliveras, Enric Rodríguez-Carbonell and Valentin Mayer-Eichberger",
+      "title": "A New Look at BDDs for Pseudo-Boolean Constraints",
+      "year": 2012,
+      "venue": "Journal of Artificial Intelligence Research 45, 443–480",
+      "doi": "10.1613/jair.3653",
+      "url": "https://arxiv.org/abs/1401.5860"
     }
   ]
 }

@@ -614,3 +614,33 @@ lake build CollatzAnalysis.StreamSoloLimit
 lake env lean CheckStreamSolo.lean | diff -u stream_solo_verification.txt -
 lake env leanchecker -v CollatzAnalysis.StreamAllTails CollatzAnalysis.StreamLinearTails CollatzAnalysis.StreamOdds CollatzAnalysis.StreamEntropy CollatzAnalysis.StreamSoloBlock CollatzAnalysis.StreamBlockRate CollatzAnalysis.StreamSoloStride CollatzAnalysis.StreamSoloLimit
 ~~~
+
+## Parity diagrams on partial periods
+
+[Chapter 87](../../lean/book/Chapter87.html) uses
+[a circular window](../../research_report/window_diagrams.md).
+Reproduce the rows from this directory using GCC with 128-bit
+integers. Arguments are pairs of width and date.
+
+~~~sh
+g++ -std=c++20 -Wall -Wextra -O3 decision/windows.cpp -o /tmp/windows
+/tmp/windows 8 8 8 9 8 12 8 16 8 32 12 12 12 13 12 18 12 24 14 14 14 15 14 21 14 28 16 16 16 17 16 24 16 32 20 20 20 21 20 30 20 40 24 24 24 25 24 36 26 26 26 27 26 39 28 29 30 31 32 32 32 33 32 34 32 35 32 36 32 37 32 38 32 39 32 40 32 41 32 42 36 37 40 40 40 41 40 42 42 43 | diff -u decision/windows.txt -
+~~~
+
+The first graph hides the last variables, the second retains
+them. Columns give the number of displayed variables, full
+period passing words, actual accepted count, sum of the
+per-group limits, sectors computed, dictionary hits, distinct
+internal nodes, and maximum internal layer. Each run compares
+membership with exact iteration, on the whole displayed cube
+through 18 inputs or a sample of 262,144 for larger instances.
+The 27 common rows with `orders.txt` also agree for both the
+count and the parity node column.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamOffsets
+lake env lean CheckStreamOffsets.lean | diff -u stream_windows_verification.txt -
+lake env leanchecker -v Collatz.StreamEvents Collatz.StreamSectors Collatz.StreamRectangle Collatz.StreamRowCount Collatz.StreamCauchy Collatz.StreamLayer Collatz.StreamProjection Collatz.StreamOffsets
+~~~

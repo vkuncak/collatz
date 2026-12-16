@@ -114,6 +114,10 @@ See the [receipt](stream_parity_obdd_verification.txt).
 Run `lake build Collatz.StreamSoloSize` and `lake env lean CheckStreamSoloSize.lean`.
 See the [receipt](stream_solo_verification.txt).
 
+[Chapter 87](book/Chapter87.html) bounds the number of residual questions at every depth, including after hiding the additional parities.
+Run `lake build Collatz.StreamOffsets` and `lake env lean CheckStreamOffsets.lean`.
+See the [receipt](stream_windows_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

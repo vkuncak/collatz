@@ -1676,6 +1676,16 @@ the width. It determines the exponent in the sublinear
 extension regime. The polynomial factor in the fair-bit
 density is a different level of precision.
 
+[Hosaka, Takenaga and Yajima](cite:hosaka1994) bound
+width for ordinary threshold functions from both ends.
+[Abío et al., Sections 3 and 5](cite:abio2012) store
+intervals of equivalent right-hand sides when constructing
+decision diagrams. [Chapter 87](Chapter87.html) uses
+circular intervals and offsets depending on the rise
+count. It bounds the number of rows in terms of the
+number of paths that pass the test before restricting the
+address, also when hiding the last parity variables.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

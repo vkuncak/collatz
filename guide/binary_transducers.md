@@ -667,3 +667,30 @@ at step $n$ is already at least $2^m x$.
 This limits explicit enumeration and merging equal heights.
 A diagram may still do much better. Also, a visitor who
 comes later with more odd inputs is outside the theorem.
+
+## What happens after the available bits run out?
+
+Suppose the input has $k=40$ bits. At $t=41$ no new first
+drop is possible. A graph on the first 40 parities takes
+204 nodes. Requiring the next parity as input and checking
+it against the starting range takes 737,082 in the experiment.
+
+[Chapter 87](../lean/book/Chapter87.html) handles either
+choice. Test $t$ parities with a counter and require the
+address below $2^k$ (`Obdd.windowTest`). We can then hide
+the final variables (`Obdd.hideLast`). Exactly one completion
+of a prefix has a legal address. The test on $k$ variables
+therefore addresses the actual bounded search.
+
+For each rise count at a given step, a prefix accepts a
+moving **interval** of suffixes, ordered by the part they
+contribute to the address. Each suffix can switch in and
+out only once around the circle. For $A$ prefixes and $S$
+viable suffixes we need at most $\min(A,2S)$ different
+nonempty rows. Since $AS$ counts the passing paths through
+this state, the [whole diagram](../research_report/window_diagrams.md)
+has size polynomial in $t$ times the square root of the
+number of passing words before the cutoff. Lean verifies
+the row bound (`Obdd.projected_square`). The construction
+stores intervals whenever a recursive call returns a node,
+allowing later offsets to reuse it.

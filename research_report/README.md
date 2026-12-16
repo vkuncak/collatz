@@ -91,6 +91,10 @@ construction at any fixed inverse comparison depth.
 proves the exact exponential rate for two clocks on high blocks,
 including uniform height bounds in every progression of odd stride.
 
+[Decision diagrams beyond one parity period](window_diagrams.md)
+give a square-root bound in the number of passing words,
+including after hiding the parities beyond the input width.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

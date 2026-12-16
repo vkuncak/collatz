@@ -245,3 +245,25 @@ lake env leanchecker -v Collatz.StreamUnique Collatz.StreamFusion Collatz.Stream
 [Proof receipt](../../lean/stream_composition_verification.txt).
 The only change to the earlier modules is to expose the width
 comparison `Stream.maximal` used again in the composition proof.
+
+## Arithmetic progressions and infinite paths
+
+[Chapter 72](../../lean/book/Chapter72.html) and
+[the report](../../research_report/regular_escape.md) separate
+one fixed regular cover from families of tests. From `lean/` run
+
+~~~sh
+lake build Collatz.StreamFalsePath
+lake env lean CheckStreamCoverage.lean
+lake env leanchecker -v Collatz.StreamProgression Collatz.StreamPostpone Collatz.StreamCover Collatz.StreamRegular Collatz.StreamMistakes Collatz.StreamEscape Collatz.StreamPadding Collatz.StreamFalsePath
+cd ../lean-mathlib
+lake build CollatzAnalysis.StreamCoverage
+lake env lean CheckStreamCoverage.lean
+lake env leanchecker -v CollatzAnalysis.StreamCoverage
+~~~
+
+The [core receipt](../../lean/stream_coverage_verification.txt)
+covers the escape equivalence and the regular obstruction directly.
+The [Mathlib receipt](../../lean-mathlib/stream_coverage_verification.txt)
+removes the gap hypothesis from the stronger progression result.
+No numerical cutoff or conjecture about orbits is assumed.

@@ -1560,6 +1560,14 @@ shortcut with endpoints in range. For the example of avoiding multiples
 of three the entire answer depends only on the product of the clause
 budget and the number of steps per transition.
 
+[Chapter 72](Chapter72.html) asks for a cover of all low-bit words
+with no coefficient contraction yet. Any fixed regular cover retains
+a full arithmetic progression, even some paths certified to reach 1.
+This limits that particular safety argument. The progression test
+extends the [dyadic screen](Chapter49.html) to odd strides and gives
+an explicit gap between possible counterexamples. Compare the role
+of the least representative in [Lagarias, Theorem E](cite:lagarias1985).
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

@@ -239,3 +239,33 @@ description length, gates, cycle depth and latency. For an induction
 proof we need a further distinction. Evaluating one integer cheaply
 and deciding a property of **every** integer in a class are different
 tasks.
+
+## Can the small description prove descent on a whole class?
+
+Consider $x+2^b q u$ with $q$ odd. A common drop deadline on the
+tail exists exactly when some prefix through the first $b$ bits
+contracts at $x$. That same time works for **all** $u>0$.
+At $u=0$ check $x$ itself. When the test fails we can force as
+many extra rises as we like by choosing the high part. This
+extends the [three-way classification](../lean/book/Chapter49.html)
+to arbitrary odd strides and bounds the gaps between witnesses.
+
+Keep each word of low bits with no contraction yet. An **escaping
+orbit exists iff some positive integer's digits, followed by
+zeros forever, stay in this set at every length**. The difficult
+direction uses the earlier result that the multiplier of an
+escaping orbit tends to infinity. Some suffix must avoid every
+contraction, or we could concatenate contractions indefinitely.
+
+Equivalently, to rule out escape, for every $x>0$ find one $n$
+with $x<2^n$ for which $2^n+x$ drops below its own start by
+step $n$. This leaves cycles as a separate problem.
+
+[Chapter 72](../lean/book/Chapter72.html) proves that replacing
+the surviving words by **any single regular superset** cannot
+do this job. After enough low ones the approximation accepts
+every continuation. It even keeps every prefix of arbitrarily
+large numbers known to reach 1. See the
+[proof and examples](../research_report/regular_escape.md).
+This is a reason to study families of summaries with growing
+memory, with a proof of what each one preserves.

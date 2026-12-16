@@ -51,6 +51,11 @@ See the [receipt](stream_bands_verification.txt) and the
 Run `lake build Collatz.StreamSensitive` and `lake env lean CheckStreamComposition.lean`.
 See the [receipt](stream_composition_verification.txt).
 
+[Chapter 72](book/Chapter72.html) proves the progression and infinite-path results.
+Run `lake build Collatz.StreamFalsePath` and `lake env lean CheckStreamCoverage.lean`.
+See the [receipt](stream_coverage_verification.txt) and the
+[positive-index theorem](../lean-mathlib/CollatzAnalysis/StreamCoverage.lean).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

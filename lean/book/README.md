@@ -100,6 +100,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 69](Chapter69.html) finds the coarsest exact abstraction of a carry component for any observation.
 [Chapter 70](Chapter70.html) proves when low bits decide actual descent and minimizes a family of Boolean tests.
 [Chapter 71](Chapter71.html) compares squaring a streaming machine with building a circuit for a whole word.
+[Chapter 72](Chapter72.html) turns escape into a question about binary prefixes and shows where regular approximations fail.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -175,6 +176,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [69](Chapter69.html) | Which questions survive abstraction? | [StreamThreshold](../Collatz/StreamThreshold.lean), [StreamRotation](../Collatz/StreamRotation.lean), [StreamQuotient](../Collatz/StreamQuotient.lean), [StreamLevels](../Collatz/StreamLevels.lean) |
 | [70](Chapter70.html) | Deciding descent from the low bits | [StreamBand](../Collatz/StreamBand.lean), [StreamForce](../Collatz/StreamForce.lean), [StreamPeriod](../Collatz/StreamPeriod.lean), [StreamBandTest](../Collatz/StreamBandTest.lean), [StreamDescent](../Collatz/StreamDescent.lean), [StreamWidth](../Collatz/StreamWidth.lean) |
 | [71](Chapter71.html) | Squaring a Collatz circuit | [StreamFusion](../Collatz/StreamFusion.lean), [StreamBatch](../Collatz/StreamBatch.lean), [StreamDelay](../Collatz/StreamDelay.lean), [StreamSquaring](../Collatz/StreamSquaring.lean), [StreamSensitive](../Collatz/StreamSensitive.lean) |
+| [72](Chapter72.html) | Can one finite machine rule out escape? | [StreamProgression](../Collatz/StreamProgression.lean), [StreamPostpone](../Collatz/StreamPostpone.lean), [StreamCover](../Collatz/StreamCover.lean), [StreamRegular](../Collatz/StreamRegular.lean), [StreamMistakes](../Collatz/StreamMistakes.lean), [StreamEscape](../Collatz/StreamEscape.lean), [StreamPadding](../Collatz/StreamPadding.lean), [StreamFalsePath](../Collatz/StreamFalsePath.lean) |
 
 ### Reading path for machine arithmetic
 

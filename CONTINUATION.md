@@ -81,9 +81,18 @@ Distinguish a hierarchy of definitions, shared gates on the stream
 and the circuit receiving a parameterized width all at once.
 The latter has a quasi-linear size upper bound via fast multiplication.
 All $k$ low wires can matter even for the Boolean height question.
-Next measure whether small summaries suffice to decide descent on
-a whole class. Then revisit height ordering and the time of the
-maximum. No sequence of constant refinements is active.
+[Chapter 72](lean/book/Chapter72.html) and
+[the escape report](research_report/regular_escape.md) give an
+exact test for a uniform drop on progression tails. If a single
+positive integer survives after arbitrarily many padded zeros,
+it escapes. Conversely every escaping orbit has such a suffix.
+Every finite automaton covering all surviving words accepts
+every continuation after enough low ones, including all the
+prefixes of explicit paths to one. Keep cycles separate.
+Next test what a stack or a counter could achieve. Distinguish
+counting all high continuations from deciding one specified
+continuation. Revisit actual height ordering and the time of
+the maximum. No sequence of constant refinements is active.
 
 ## 15 December 2026 · Closing review of PR #75
 

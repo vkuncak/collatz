@@ -657,5 +657,10 @@
   {"ids":"N664","related":"fusion-plan","lean":"Fusion.cost Fusion.span Fusion.power Fusion.limit Fusion.sharp"},
   {"ids":"N665","related":"fusion-latency","lean":"Fusion.delayed Fusion.no_early Fusion.exact_delay"},
   {"ids":"N666","related":"fusion-batch","lean":"Fusion.lift Fusion.product Fusion.correct Fusion.all_inputs Fusion.doubled"},
-  {"ids":"N668","related":"fusion-sensitive","lean":"Fusion.force_distinguishes Fusion.sensitive"}
+  {"ids":"N668","related":"fusion-sensitive","lean":"Fusion.force_distinguishes Fusion.sensitive"},
+  {"ids":"N670","related":"coverage-deadline","lean":"Coverage.lift_drop Coverage.sufficient Coverage.force Coverage.survives Coverage.postpone Coverage.exact Coverage.any_deadline Coverage.all_positive Coverage.whole CollatzAnalysis.StreamCoverage.all_positive CollatzAnalysis.StreamCoverage.whole"},
+  {"ids":"N672","related":"coverage-escape","lean":"Coverage.growing Coverage.bounded_contracts Coverage.escapes Coverage.escapes_suffix Coverage.witness"},
+  {"ids":"N673","related":"coverage-padded","lean":"Coverage.padded_contracts Coverage.tail_test Coverage.padding Coverage.regular_family Coverage.no_escape Coverage.conjecture"},
+  {"ids":"N674","related":"coverage-regular","lean":"Coverage.accept_all Coverage.Reader.repeats Coverage.Reader.loop Coverage.Reader.cylinder Coverage.Reader.mistake Coverage.Reader.no_exact"},
+  {"ids":"N675","related":"coverage-false","lean":"Coverage.Reader.kept Coverage.Reader.false_path"}
 ]

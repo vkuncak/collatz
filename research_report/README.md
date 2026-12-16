@@ -27,6 +27,10 @@ abstraction, its size and a circuit for a comparison on the actual orbit.
 [Squaring a circuit](squaring_circuits.md) distinguishes the cost of
 writing a definition, streaming the input and receiving all bits at once.
 
+[What can finite automata prove about escape?](regular_escape.md)
+characterizes common deadlines and shows why every fixed regular
+cover retains entire paths that reach one.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

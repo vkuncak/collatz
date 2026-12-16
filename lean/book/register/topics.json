@@ -377,5 +377,6 @@
   {"id":"circuit","chapter":68,"title":"How much logic does a transition need?","report":"","guide":"","intro":"Use one binary code per state. Measure memory bits and the gates of the shared circuit feeding them separately."},
   {"id":"observation","chapter":69,"title":"Which questions survive abstraction?","report":"","guide":"","intro":"Keep the input action but ask only for an observation of the carry after a continuation. Specify that observation before merging states."},
   {"id":"bands","chapter":70,"title":"Deciding descent from the low bits","report":"","guide":"","intro":"A deadline allows us to throw away high bits even when the multiplier is still changing."},
-  {"id":"fusion","chapter":71,"title":"Squaring a Collatz circuit","report":"","guide":"","intro":"Doubling one module definition and evaluating its two calls incur different costs."}
+  {"id":"fusion","chapter":71,"title":"Squaring a Collatz circuit","report":"","guide":"","intro":"Doubling one module definition and evaluating its two calls incur different costs."},
+  {"id":"coverage","chapter":72,"title":"Can one finite machine rule out escape?","report":"","guide":"","intro":"A regular cover cannot remove all positive paths continued with zeros, even though a single such path in the exact language would witness escape."}
 ]

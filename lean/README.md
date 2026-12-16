@@ -82,6 +82,10 @@ See the [receipt](stream_order_verification.txt) and the [unconditional versions
 Run `lake build Collatz.StreamFirstGap` and `lake env lean CheckStreamBasin.lean`.
 See the [receipt](stream_basin_verification.txt).
 
+[Chapter 79](book/Chapter79.html) forces exponentially many states in either input direction, even allowing nondeterminism.
+Run `lake build Collatz.StreamExponential` and `lake env lean CheckStreamExponential.lean`.
+See the [receipt](stream_exponential_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

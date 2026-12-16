@@ -55,6 +55,11 @@ for successful continuations. The pair preserves the final rise count.
 graphs for exact time and cumulative visits on padded binary input.
 The first missing positive value stays 27 from step 16 through 69.
 
+[Why the graphs must grow exponentially](backward_states.md)
+shows how every allowed ternary class appears at a binary cut.
+The pruned inverse tree supplies an identity matrix in the table of
+answers to both finite reachability questions.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

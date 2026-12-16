@@ -836,6 +836,15 @@
       "title": "Order Statistics of Partial Sums",
       "venue": "Annals of Mathematical Statistics 31(4), 1034–1044",
       "doi": "10.1214/aoms/1177705676"
+    },
+    {
+      "id": "glaistershallit1996",
+      "authors": "Ian Glaister, Jeffrey Shallit",
+      "year": 1996,
+      "title": "A lower bound technique for the size of nondeterministic finite automata",
+      "venue": "Information Processing Letters 59(2), 75–77",
+      "doi": "10.1016/0020-0190(96)00095-6",
+      "url": "https://cs.uwaterloo.ca/~shallit/Papers/nfa.pdf"
     }
   ]
 }

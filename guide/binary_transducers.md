@@ -482,3 +482,28 @@ Those gaps and the update rules are proved in
 [Chapter 78](../lean/book/Chapter78.html). The [full table](../research_report/backward_languages.md)
 is computational. [Stérin](https://arxiv.org/abs/1907.00775)
 uses the related clock which charges only for the odd steps.
+
+## Why not just compress every backwards level?
+
+Take $n$ steps and split a padded input into $d$ low bits
+of value $x$ and an unread integer $q$. After $d$ steps
+the answer has to be looked up at $3^h q+c$, where $h$
+counts the odd steps. For $d\ge4h$, every $c$ prime to
+three below $3^h$ is possible. The earlier inverse bound
+is exactly what makes the binary and ternary questions match.
+
+There is a cost to telling these questions apart. A positive
+multiple of $2^s$ has a neighborhood of radius $3^r$ with no
+**other** possible visit to 1 by time $s+r$, provided $s\ge4r$
+and $r>0$. Take all $a$ prime to three reaching 1 at time
+$r$ and use the quotient and remainder of $2^s a$ modulo $3^r$.
+Each matching pair gives a solution. Every mismatch lands in
+the excluded neighborhood of a multiple.
+
+Thus even a nondeterministic machine, reading from either
+end, needs at least $2^k$ states for $n\ge36k$, for being
+at 1 at time $n$ or for having visited 1 by then. This holds
+regardless of whether the conjecture is true. The size at
+a finite deadline and the size of the limiting language are
+different issues. See [Chapter 79](../lean/book/Chapter79.html)
+and the [rates obtained from pruned inverse trees](../research_report/backward_states.md).

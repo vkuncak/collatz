@@ -129,9 +129,17 @@ leading zeros. The previous graph is the 0 child of the new root.
 At 64 steps 861,962 states represent the cumulative set. The first
 gap is still 27, verified through 69. Keep the issue of the limit
 separate from the complexity at individual dates.
-Next use the inverse time bounds to realize ternary classes as
-binary residuals, study the odd-step budget and try to prove
-that regularity of the union already implies convergence.
+[Chapter 79](lean/book/Chapter79.html) and the
+[lower bound](research_report/backward_states.md)
+turn all the unit ancestors at step $r$ into an identity submatrix
+at any deadline of at least $9r$, at a suitable split.
+Every unit restriction modulo $3^h$ occurs at each binary depth
+from $4h$ onwards. Even nondeterministic readers need
+exponentially many states for each finite-time question.
+Next analyze the union. Its membership bit is unchanged by
+the shortcut, so the restriction theorem simultaneously gives
+two bases for a test of regularity. A separate direction charges
+only for odd steps, as in Stérin's language.
 The time and rank question at the boundary counts 40 and 41
 and streaming the order from nearby heights remain separate threads.
 No sequence of constant refinements is active.

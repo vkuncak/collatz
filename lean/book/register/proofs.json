@@ -691,5 +691,10 @@
   {"ids":"N704","related":"basin-limits","lean":"Basin.alternates Basin.adjacent Basin.within_next Basin.padding Basin.contains Basin.union Basin.goal Basin.largest Basin.attained Basin.strictly"},
   {"ids":"N705","related":"basin-machine","lean":"Basin.observed Basin.recovers Basin.minimal Basin.criterion Basin.pair Basin.terminals Basin.trim Basin.basic_bound Basin.levels"},
   {"ids":"N706","related":"basin-update","lean":"Basin.even Basin.odd Basin.advance Basin.stay Basin.old_exact Basin.old_within Basin.update"},
-  {"ids":"N707","related":"basin-initial","lean":"Basin.double Basin.complete Basin.sample Basin.plateau Basin.after"}
+  {"ids":"N707","related":"basin-initial","lean":"Basin.double Basin.complete Basin.sample Basin.plateau Basin.after"},
+  {"ids":"N709","related":"basin-exponential","lean":"Basin.Cover.lower Basin.NFA.midway Basin.square Basin.layer Basin.exponential Basin.nondeterministic Basin.deterministic"},
+  {"ids":"N710","related":"basin-columns","lean":"Basin.column Basin.realize Basin.all_columns Basin.at_level Basin.change_base"},
+  {"ids":"N711","related":"basin-width","lean":"Basin.width Basin.candidate_count Basin.exact_width Basin.within_width"},
+  {"ids":"N712","related":"basin-isolation","lean":"Basin.above Basin.below Basin.separated Basin.few Basin.isolated"},
+  {"ids":"N713","related":"basin-transfer","lean":"Basin.branches Basin.many Basin.rem_inj Basin.match_only Basin.on_time Basin.sample_square Basin.identity Basin.Matrix.lower Basin.transfer"}
 ]

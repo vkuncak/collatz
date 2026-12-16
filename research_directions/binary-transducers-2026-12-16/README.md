@@ -442,3 +442,18 @@ lake build Collatz.StreamFirstGap
 lake env lean CheckStreamBasin.lean | diff -u stream_basin_verification.txt -
 lake env leanchecker -v Collatz.StreamBasin Collatz.StreamPadded Collatz.StreamLanguages Collatz.StreamPreimage Collatz.StreamTrim Collatz.StreamFirstGap
 ~~~
+
+## Exponential state lower bound
+
+The [proof](../../research_report/backward_states.md) is independent of
+the state enumeration. It applies to deterministic and nondeterministic
+readers with either digit order. The transfer from the pruned tree is
+also verified. The asymptotic estimates use external published counts.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamExponential
+lake env lean CheckStreamExponential.lean | diff -u stream_exponential_verification.txt -
+lake env leanchecker -v Collatz.StreamColumns Collatz.StreamBasinWidth Collatz.StreamBranches Collatz.StreamIsolation Collatz.StreamCross Collatz.StreamCoverCut Collatz.StreamNFA Collatz.StreamExponential
+~~~

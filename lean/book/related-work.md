@@ -1615,6 +1615,14 @@ many halvings at a fixed number of odd steps. His choice of one
 representation per ancestor can include leading zeros. We allow
 all paddings and keep the earlier graph at each new deadline.
 
+[Chapter 79](Chapter79.html) transfers the pruned leaf counts of
+[Applegate and Lagarias](cite:applegatelagarias1995tree), as stated in
+[Kontorovich and Lagarias, Theorem 2.4 and (6.2)](cite:arxiv0910.1944),
+to lower and upper bounds on the size of the machines. It uses
+the rectangle argument of [Glaister and Shallit, Theorem 1](cite:glaistershallit1996).
+Our step constructs the distinguishing pairs by isolating a multiple
+of a power of two inside each ternary restriction.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

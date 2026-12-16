@@ -1,0 +1,50 @@
+{
+  "chapter": 88,
+  "title": "One search for a whole progression",
+  "subtitle": "A smaller start has extra time to meet us. Two numbers can describe successful visits on an infinite set of starts.",
+  "modules": [
+    {
+      "path": "Collatz/StreamAllowance.lean",
+      "title": "Two ways to give the rival a head start"
+    },
+    {
+      "path": "Collatz/StreamTritCredit.lean",
+      "title": "A period for every allowance"
+    },
+    {
+      "path": "Collatz/StreamCreditGap.lean",
+      "title": "Enough room between two increments"
+    },
+    {
+      "path": "Collatz/StreamTicket.lean",
+      "title": "One instruction for every positive copy"
+    },
+    {
+      "path": "Collatz/StreamIssue.lean",
+      "title": "Issuing the certificate at the first loss"
+    },
+    {
+      "path": "Collatz/StreamNoTicket.lean",
+      "title": "Can the arithmetic test miss a real meeting?"
+    },
+    {
+      "path": "Collatz/StreamCreditTest.lean",
+      "title": "A test and its range of validity"
+    },
+    {
+      "path": "Collatz/StreamSix.lean",
+      "title": "Where a sixth step matters"
+    },
+    {
+      "path": "Collatz/StreamInspect.lean",
+      "title": "A common search for two kinds of query"
+    },
+    {
+      "path": "Collatz/StreamCompile.lean",
+      "title": "Turning the search into a program for a class"
+    }
+  ],
+  "expected_exercises": [
+    "88.1"
+  ]
+}

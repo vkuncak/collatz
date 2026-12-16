@@ -694,3 +694,43 @@ number of passing words before the cutoff. Lean verifies
 the row bound (`Obdd.projected_square`). The construction
 stores intervals whenever a recursive call returns a node,
 allowing later offsets to reuse it.
+
+## Chapter 88 · A program for an arithmetic progression
+
+[Book](../lean/book/Chapter88.html) ·
+[Argument with the inverse estimates](../research_report/credit_programs.md)
+
+If a smaller positive start reaches our height, convergence
+transfers. Fix a date $d$ and let the smaller start take up
+to $d+c$ steps. This is the existence question in
+[Weaver 207](https://rstation.ai/problems/collatz/papers/207/v1).
+The answer includes any earlier meeting with at most $c$
+extra steps since the two paths can continue together.
+
+Write $r=\lfloor(c+1)\log_3 2\rfloor$ and $P=2^d3^r$.
+For each $0\le x<P$ query the inverse tree at $T^d(x)$
+with `Credit.emit d c r x`. The output has two cases.
+
+* No pair. None of $X=x+Pu$, $u\ge1$, have a smaller
+  visitor meeting the deadline.
+* A pair $(s,v)$. Let $h$ count rises in our $d$ steps
+  and $a$ in the rival's $s$ steps at the base. On every
+  such lift the smaller source is $v+2^s3^{h+r-a}u$.
+  Check it once using `Credit.Ticket`.
+
+The base itself can be queried via `Credit.test`. That
+distinction matters whenever a class is represented by
+a small number. A program can accelerate a proof by
+reusing work on arbitrarily large starts. Finding all
+the winning classes separately could still be expensive.
+
+A useful test case is $X=1275+1296u$. No smaller start
+can ever reach this multiple of three. At the fourth
+height the answer changes when $c$ goes from five to six.
+In ten steps $1007+1024u$ reaches that height. Allowances
+of three, four and five always agree once $X\ge27\cdot2^d$.
+The proof uses the same inverse search for reachability,
+the meeting question and the construction of a formula.
+Core Lean checks positive certificates. The Mathlib file
+[StreamCreditExact](../lean-mathlib/CollatzAnalysis/StreamCreditExact.lean)
+also justifies failure on a whole class.

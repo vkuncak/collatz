@@ -866,6 +866,15 @@ takes [Rhin's estimate](cite:rhin1987) as an explicit
 hypothesis. The growing counts and allowance laws of
 207 remain outside this formalization.
 
+[Chapter 88](Chapter88.html) takes the event $V_{d,c}(X)>0$
+of [207, §1](cite:weaver2026deadline) at arbitrary fixed date
+$d$ and allowance $c$. We vary $X$ in a progression.
+[One pair of integers](results.html#r-credit-exact) constructs
+a visitor on every positive lift if any lift admits one.
+This applies without an escaping path hypothesis. Theorem 2
+of 207 studies lists of visitors as the date changes along
+copies of a reference path. Our period concerns existence.
+
 [Chapter 34](Chapter34.html) varies the interval of
 starting values in a **single** escaping component.
 The representative minimizing corrected height in

@@ -179,10 +179,19 @@ including projection to k inputs. The interval cache
 constructs it in time polynomial in t times the square root
 of the number of passing words before the address restriction.
 It can take much more work than the reduced diagram size.
-Next look for a compact language of counter and affine
-updates with semantic rules for arithmetic progressions.
-Preserve the distinction between membership, counting and
-proving a set empty. Separately, recursive cuts by path
+[Chapter 88](lean/book/Chapter88.html) compiles a query
+on an inverse tree to [one progression instruction](research_report/credit_programs.md)
+for smaller visitors with extra time. Both successful and
+failed searches have uniform meaning on positive lifts.
+Next bound how many starts remain with sublinear extra
+time. Compare each ordinary winner to a later winner
+over all ternary extensions. Additional rises cost ternary
+digits, which may pay for a geometric sum at biases
+just above log base three of two. Then adapt Chapter 19
+to first meetings where the rival is longer. Also compare
+real-time counters and affine registers for inverse and
+meeting languages, keeping membership, counting and
+emptiness separate. Separately, recursive cuts by path
 counts should give a fourth-root space bound for counting
 and listing, using the streams in Chapter 51.
 Deferred questions include the other targets (compare Bell and

@@ -95,6 +95,10 @@ including uniform height bounds in every progression of odd stride.
 give a square-root bound in the number of passing words,
 including after hiding the parities beyond the input width.
 
+[An inverse search with extra time](credit_programs.md) returns
+one instruction for a whole progression. A smaller visitor
+on one positive lift implies a uniform formula on all of them.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

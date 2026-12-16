@@ -723,5 +723,9 @@
   {"ids":"N740","related":"solo-strides","lean":"Obdd.win_forced Obdd.all_lifts Obdd.charged Obdd.bit_lift Obdd.position_inj CollatzAnalysis.Survival.forced_card CollatzAnalysis.Survival.all_blocks CollatzAnalysis.Survival.common_residues CollatzAnalysis.Survival.forced_height CollatzAnalysis.Survival.stride_lower CollatzAnalysis.Survival.stride_upper CollatzAnalysis.Survival.stride_rates"},
   {"ids":"N741","related":"circle-sectors","lean":"Obdd.event_count Obdd.sector_lt Obdd.seen_agree Obdd.moves Obdd.all_marks Obdd.sectors_agree"},
   {"ids":"N742","related":"window-rows","lean":"Obdd.rectangle Obdd.in_group Obdd.same_region Obdd.few_regions Obdd.group_product Obdd.group_square Obdd.list_cauchy Obdd.count_cover Obdd.square_sum Obdd.layer_square Obdd.before_hiding Obdd.Rows.show_all Obdd.projected_square"},
-  {"ids":"N743","related":"window-hidden","lean":"Obdd.only_start Obdd.hide_exact Obdd.hide_waiting Obdd.extend_offset Obdd.offset_rise Obdd.offset_fall Obdd.offset_last"}
+  {"ids":"N743","related":"window-hidden","lean":"Obdd.only_start Obdd.hide_exact Obdd.hide_waiting Obdd.extend_offset Obdd.offset_rise Obdd.offset_fall Obdd.offset_last"},
+  {"ids":"N746","related":"credit-clocks","lean":"Credit.time_cap Credit.clocks Credit.standard Credit.by_trits Credit.three_four_five Credit.period Credit.plateau"},
+  {"ids":"N747","related":"credit-exact","lean":"Credit.margin Credit.Ticket.run Credit.issue Credit.no_first Credit.Meeting.later Credit.Meeting.eliminate CollatzAnalysis.Credit.exact_meeting CollatzAnalysis.Credit.high_iff CollatzAnalysis.Credit.compile CollatzAnalysis.Credit.uniform CollatzAnalysis.Credit.flat"},
+  {"ids":"N748","related":"credit-search","lean":"Credit.found Credit.missed Credit.inverse Credit.checked Credit.emits Credit.test_spec CollatzAnalysis.Credit.decide_all"},
+  {"ids":"N749","related":"credit-six","lean":"Credit.no_direct Credit.six_values Credit.six_program CollatzAnalysis.Credit.six_first"}
 ]

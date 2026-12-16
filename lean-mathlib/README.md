@@ -46,6 +46,10 @@ See the [receipt](stream_order_verification.txt).
 Run `lake build CollatzAnalysis.StreamSoloLimit` and `lake env lean CheckStreamSolo.lean`.
 See the [receipt](stream_solo_verification.txt).
 
+[StreamCreditExact](CollatzAnalysis/StreamCreditExact.lean) proves the unconditional progression and search results for [Chapter 88](../lean/book/Chapter88.html).
+Run `lake build CollatzAnalysis.StreamCreditExact` and `lake env lean CheckStreamCredit.lean`.
+See the [receipt](stream_credit_verification.txt).
+
 ## Height and time on the fall clock
 
 [SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer

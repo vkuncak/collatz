@@ -118,6 +118,10 @@ See the [receipt](stream_solo_verification.txt).
 Run `lake build Collatz.StreamOffsets` and `lake env lean CheckStreamOffsets.lean`.
 See the [receipt](stream_windows_verification.txt).
 
+[Chapter 88](book/Chapter88.html) uses the same inverse search for visits and progression certificates, including with extra steps for a smaller visitor.
+Run `lake build Collatz.StreamCompile` and `lake env lean CheckStreamCompile.lean`.
+See the [receipt](stream_credit_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

@@ -644,3 +644,23 @@ lake build Collatz.StreamOffsets
 lake env lean CheckStreamOffsets.lean | diff -u stream_windows_verification.txt -
 lake env leanchecker -v Collatz.StreamEvents Collatz.StreamSectors Collatz.StreamRectangle Collatz.StreamRowCount Collatz.StreamCauchy Collatz.StreamLayer Collatz.StreamProjection Collatz.StreamOffsets
 ~~~
+
+## A program for positive lifts
+
+Check `StreamInspect` for the common search and `StreamCompile` for the compiler. The example returns `some (10,1007)`. The proof of `Credit.six_first` refers to a calculation on two small inverse trees.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamCompile
+lake env lean CheckStreamCompile.lean | diff -u stream_credit_verification.txt -
+lake env leanchecker -v Collatz.StreamAllowance Collatz.StreamTritCredit Collatz.StreamCreditGap Collatz.StreamTicket Collatz.StreamIssue Collatz.StreamNoTicket Collatz.StreamCreditTest Collatz.StreamSix Collatz.StreamInspect Collatz.StreamCompile
+~~~
+
+From `lean-mathlib/` run
+
+~~~sh
+lake build CollatzAnalysis.StreamCreditExact
+lake env lean CheckStreamCredit.lean | diff -u stream_credit_verification.txt -
+lake env leanchecker -v CollatzAnalysis.StreamCreditExact
+~~~

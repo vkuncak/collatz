@@ -595,3 +595,23 @@ periodic pattern of dates. We prove that the pattern would
 actually have to become constant. The [argument](../research_report/first_dates.md)
 uses a stronger form of rigidity, allowing a finite set of
 exceptions to the block invariance (`Basin.TailStep.units`).
+
+## Representing the starts still needing work
+
+[Chapter 84](../lean/book/Chapter84.html) uses ordered binary
+decision diagrams with one shared test for each distinct future
+question that needs the current bit. Switching the answer from
+known to unknown preserves all the internal nodes (`Obdd.complement`).
+For ordinary bits read low first, the [minimal machine](../research_report/survival_machines.md)
+already needs every next test at each undecided prefix (`Obdd.actual`).
+Through step 64 this gives 2,411,472,684 nodes by enumeration.
+Even the single layer at bit 31 has a verified lower bound of
+5,687,369 (`Obdd.layer64`).
+
+Instead change the evidence. Take all heights reached in a few
+steps from a known lower interval. Advance the new band as a
+set, dropping known heights and merging identical ones. Lean
+proves the equivalence at every step (`Obdd.frontier_iff`).
+The [experiment and order comparisons](../research_report/decision_diagrams.md)
+show why fewer remaining starts need not imply smaller diagrams.
+The dramatic saving at 64 steps comes from changing coordinates.

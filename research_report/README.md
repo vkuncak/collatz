@@ -78,6 +78,11 @@ convergence, and classifies visits on an arbitrary set of dates.
 that first arrival at 1 in any infinite set of dates with
 infinite complement defines a nonregular binary language.
 
+[Decision diagrams for unresolved starts](decision_diagrams.md)
+derives the low-first node count and proves correctness of
+iterating sets of unresolved heights. The experiments compare
+bit orders, including exact minima on small instances.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

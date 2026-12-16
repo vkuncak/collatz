@@ -154,9 +154,16 @@ are classified. [Chapter 83](lean/book/Chapter83.html) classifies
 [first visits](research_report/first_dates.md) using rigidity
 outside a finite set. A first visit to a unit target at a date
 in $A$ is nonregular whenever both $A$ and its complement are
-infinite. Classify the other targets next. Compare
-Bell and Lagarias, Theorem 1.2. Also examine a single progression
-using §82 of the report, and the odd clock.
+infinite. [Chapter 84](lean/book/Chapter84.html) and the
+[order experiments](research_report/decision_diagrams.md)
+start the decision diagram investigation. Low-first survival
+needs a test at every undecided node. We proved the separate
+iteration on sets of unresolved heights, which safely merges
+orbits. Next use parity coordinates and seek bounds for both
+construction and continuation past the input width.
+Deferred questions include the other targets (compare Bell and
+Lagarias, Theorem 1.2), a single progression using §82 of the
+report, and the odd clock.
 The time and rank question at the boundary counts 40 and 41
 and streaming the order from nearby heights remain separate threads.
 No sequence of constant refinements is active.

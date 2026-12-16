@@ -879,6 +879,22 @@
       "venue": "Acta Arithmetica 170(2), 101–120",
       "doi": "10.4064/aa170-2-1",
       "url": "https://arxiv.org/abs/1408.6884"
+    },
+    {
+      "id": "bryant1986",
+      "authors": "Randal E. Bryant",
+      "title": "Graph-Based Algorithms for Boolean Function Manipulation",
+      "year": 1986,
+      "venue": "IEEE Transactions on Computers C-35(8), 677–691",
+      "doi": "10.1109/TC.1986.1676819"
+    },
+    {
+      "id": "friedmansupowit1990",
+      "authors": "S. J. Friedman and K. J. Supowit",
+      "title": "Finding the optimal variable ordering for binary decision diagrams",
+      "year": 1990,
+      "venue": "IEEE Transactions on Computers 39(5), 710–713",
+      "doi": "10.1109/12.53586"
     }
   ]
 }

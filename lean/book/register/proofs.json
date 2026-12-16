@@ -710,5 +710,8 @@
   {"ids":"N725","related":"phase-schedule","lean":"Basin.AgreeFrom.automatic Basin.AgreeFrom.regular Basin.Often.answers Basin.few_dates Basin.both_dates Basin.scheduled"},
   {"ids":"N726","related":"first-dates","lean":"Basin.FiniteDates.small Basin.CofiniteDates.iff Basin.first_dates Basin.one_residue Basin.square_dates"},
   {"ids":"N727","related":"first-units","lean":"Basin.dyadic_first Basin.dyadic_answer Basin.Regular.zero_loop Basin.dates_periodic Basin.first_shift Basin.timed_step Basin.dates_constant Basin.unit_dates"},
-  {"ids":"N728","related":"tail-rigid","lean":"Basin.Regular.affine Basin.TailStep.ternary Basin.TailStep.periodic Basin.TailStep.good Basin.TailStep.link Basin.TailStep.units"}
+  {"ids":"N728","related":"tail-rigid","lean":"Basin.Regular.affine Basin.TailStep.ternary Basin.TailStep.periodic Basin.TailStep.good Basin.TailStep.link Basin.TailStep.units"},
+  {"ids":"N729","related":"obdd-nodes","lean":"Obdd.waiting Obdd.merge Obdd.test Obdd.actual Obdd.layer64"},
+  {"ids":"N730","related":"obdd-complement","lean":"Obdd.complement Obdd.branch_at"},
+  {"ids":"N731","related":"obdd-heights","lean":"Obdd.image_iff Obdd.remove_iff Obdd.credit_ok Obdd.frontier_iff Obdd.band Obdd.one_image Obdd.triple_bit Obdd.carry"}
 ]

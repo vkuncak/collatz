@@ -112,6 +112,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 81](Chapter81.html) compares finite tables with unrestricted high digits and explains which order of limits matters for convergence.
 [Chapter 82](Chapter82.html) proves nonregularity of each phase, extends the rigidity theorem to any fixed block of steps and classifies arbitrary observation dates.
 [Chapter 83](Chapter83.html) classifies every set of permitted first visits to 1. It proves rigidity with a finite set of exceptions.
+[Chapter 84](Chapter84.html) characterizes the internal nodes of the low-first survival diagram and proves a verification rule for sets of current heights.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -199,6 +200,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [81](Chapter81.html) | Two orders of limits | [StreamPlateau](../Collatz/StreamPlateau.lean), [StreamWindowLimit](../Collatz/StreamWindowLimit.lean), [StreamSmallTables](../Collatz/StreamSmallTables.lean), [StreamTargetPower](../Collatz/StreamTargetPower.lean), [StreamDistinguish](../Collatz/StreamDistinguish.lean), [StreamFullCut](../Collatz/StreamFullCut.lean), [StreamCutSize](../Collatz/StreamCutSize.lean) |
 | [82](Chapter82.html) | The parity of the arrival time | [StreamFixedSteps](../Collatz/StreamFixedSteps.lean), [StreamStridePeriod](../Collatz/StreamStridePeriod.lean), [StreamDoubleQuestion](../Collatz/StreamDoubleQuestion.lean), [StreamStrideConstant](../Collatz/StreamStrideConstant.lean), [StreamStrideRigidity](../Collatz/StreamStrideRigidity.lean), [StreamPhase](../Collatz/StreamPhase.lean), [StreamFiniteChange](../Collatz/StreamFiniteChange.lean), [StreamDates](../Collatz/StreamDates.lean), [StreamPhaseRows](../Collatz/StreamPhaseRows.lean) |
 | [83](Chapter83.html) | Which first visits can a machine recognize? | [StreamTailStep](../Collatz/StreamTailStep.lean), [StreamAffineTest](../Collatz/StreamAffineTest.lean), [StreamTailPeriod](../Collatz/StreamTailPeriod.lean), [StreamTailRigid](../Collatz/StreamTailRigid.lean), [StreamFirstVisit](../Collatz/StreamFirstVisit.lean), [StreamFirstSchedule](../Collatz/StreamFirstSchedule.lean), [StreamFirstClass](../Collatz/StreamFirstClass.lean), [StreamSquareDates](../Collatz/StreamSquareDates.lean) |
+| [84](Chapter84.html) | Decision diagrams for unresolved starts | [StreamNode](../Collatz/StreamNode.lean), [StreamRobdd](../Collatz/StreamRobdd.lean), [StreamImages](../Collatz/StreamImages.lean), [StreamOrders](../Collatz/StreamOrders.lean) |
 
 ### Reading path for machine arithmetic
 

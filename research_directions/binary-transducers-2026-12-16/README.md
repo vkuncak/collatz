@@ -524,3 +524,35 @@ lake build Collatz.StreamSquareDates
 lake env lean CheckStreamSquareDates.lean | diff -u stream_first_dates_verification.txt -
 lake env leanchecker -v Collatz.StreamTailStep Collatz.StreamAffineTest Collatz.StreamTailPeriod Collatz.StreamTailRigid Collatz.StreamFirstVisit Collatz.StreamFirstSchedule Collatz.StreamFirstClass Collatz.StreamSquareDates
 ~~~
+
+## OBDDs and images of the remaining heights
+
+The [report](../../research_report/decision_diagrams.md) separates
+ordinary bit orders, parities as inputs and symbolic propagation
+of heights. The following run reproduces the order table from
+this directory. It also tests the image algorithm against actual
+sets after each step for small bands. Timing in the last field
+is only a local measurement.
+
+~~~sh
+g++ -std=c++20 -O3 -Wall -Wextra decision/orders.cpp -o /tmp/orders
+/tmp/orders 8 12 14 16 20 24 26 | diff -u decision/orders.txt -
+python3 -I -S decision/images.py 4 8 12 16 --credit 0 4 8 --test
+python3 -I -S decision/images.py 18 20 22 --credit 0 4 8
+~~~
+
+The fields in the tuples are width, credit, first empty time,
+preparation size, peak pending OBDD, its last peak time, maximum
+and sum of pre-compaction graph lengths during updates, the
+pair (heights, OBDD nodes) at the width, and seconds.
+The 64-bit number uses the two earlier `survival` counts above
+minus one sink and 24 all-accepting layers. The C++ and Python
+runs are independent of the [core replay](../../lean/stream_obdd_verification.txt).
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamOrders
+lake env lean CheckStreamOrders.lean | diff -u stream_obdd_verification.txt -
+lake env leanchecker -v Collatz.StreamNode Collatz.StreamRobdd Collatz.StreamImages Collatz.StreamOrders
+~~~

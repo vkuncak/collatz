@@ -1633,6 +1633,7 @@ the rationality of the generating function for starts reaching 1.
 Here the weaker hypothesis of regularity of their binary representations
 already implies convergence. The argument works by proving that
 any regular question unchanged by a shortcut step is constant on
+the positive integers.
 
 [Chapter 81](Chapter81.html) also uses the rectangle argument
 of [Glaister and Shallit](cite:glaistershallit1996) to give an
@@ -1651,7 +1652,13 @@ to the block identity, so that [Cobham's theorem](cite:cobham1969)
 also applies to a question about the first visit itself.
 A repeating pattern of allowed dates can survive regularity
 only when it is constant.
-the positive integers.
+
+[Chapter 84](Chapter84.html) uses the reduced ordered diagrams
+of [Bryant](cite:bryant1986) and the subset optimization of
+[Friedman and Supowit](cite:friedmansupowit1990). Here the
+survival question has no redundant next test at any undecided
+prefix in low-first order. We also try symbolic iteration on
+the heights left after removing a known set.
 
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is

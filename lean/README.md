@@ -102,6 +102,10 @@ See the [receipt](stream_phase_verification.txt).
 Run `lake build Collatz.StreamSquareDates` and `lake env lean CheckStreamSquareDates.lean`.
 See the [receipt](stream_first_dates_verification.txt).
 
+[Chapter 84](book/Chapter84.html) characterizes the internal nodes of the low-first survival diagram and proves a verification rule for sets of current heights.
+Run `lake build Collatz.StreamOrders` and `lake env lean CheckStreamOrders.lean`.
+See the [receipt](stream_obdd_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

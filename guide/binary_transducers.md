@@ -109,3 +109,31 @@ auxiliary bit recording coprimality to three makes one clause enough
 at every width. [Chapter 66](../lean/book/Chapter66.html) proves the
 threshold. The [report](../research_report/regular_invariants.md)
 also gives the smallest automata for the resulting approximation.
+
+## Checking a supplied answer costs more
+
+Suppose we already have a proposed answer and read its low bits
+together with the input. At three shortcut steps the verifier
+can be forced to remember the first two output bits even when
+it knows exactly which two steps it just performed. Both the
+carry and the proposed answer matter. After the third step
+only their **difference** matters.
+
+| Task | Three steps | Eight steps | Exponential base |
+|---|---:|---:|---:|
+| Write the answer to $T^k$ | 47 | 9,995 | 3 |
+| Check aligned words for $T^k$ | 90 | 24,342 | 3.90517… |
+| Write the answer to $C^k$ | 17 | 158 | 1.73205… |
+| Check aligned words for $C^k$ | 30 | 1,028 | 2.33177… |
+
+For the machine writing the answer the dominant cost is
+multiplication **after** the clock expires. In the checker the
+dominant cost moves **before** expiry. If we pick a state uniformly
+from a large checker, about 60.9% of the steps of the shortcut
+already accounted for are rises. This prediction comes from counting
+the [different heights](fixed_falls.md) that the machine needs to
+remember. It does not describe a random orbit.
+
+[Chapter 67](../lean/book/Chapter67.html) proves the classification
+for the shortcut. The [report](../research_report/paired_transducers.md)
+also explains the ordinary clock and derives the rates.

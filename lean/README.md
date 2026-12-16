@@ -29,6 +29,10 @@ bounded-clause inductive invariants for avoiding multiples of three.
 Run `lake build Collatz.StreamInvariant` and `lake env lean CheckStreamSafety.lean`.
 See the [receipt](stream_safety_verification.txt).
 
+[Chapter 67](book/Chapter67.html) minimizes the aligned binary tests
+for the graph of each shortcut power. Run `lake build Collatz.StreamPairSize`
+and `lake env lean CheckStreamPairs.lean`. See the [receipt](stream_pairs_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

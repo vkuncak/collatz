@@ -1523,6 +1523,10 @@ uniform constructions in other bases. Our
 allows a final output word. It identifies the smallest machine for
 each power on both clocks. The number of states contributed before
 the last clock tick is governed by the [height repetitions](Chapter16.html).
+In [Chapter 67](Chapter67.html) the aligned graph on pairs of
+binary words has a larger minimum exponential rate than the machine
+which can choose when to emit digits. The rates use the earlier
+fixed-count calculation following [Leen](cite:leen2026tilted).
 
 **Tracking reachability.** [Esparza, Raskin and Welzel-Mohr](cite:esparza2025)
 intersect all inductive invariants expressible with a bounded number

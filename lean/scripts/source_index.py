@@ -146,6 +146,7 @@ def write(book, modules, refs, output):
                                 "binary_transducers.md")]
     supplements.append(root / "research_report/landing_transducers.md")
     supplements.append(root / "research_report/regular_invariants.md")
+    supplements.append(root / "research_report/paired_transducers.md")
     supplements.extend((root / "guide/formalizations.md", root / "research_report/rational_digits.md"))
     collections.append(("supplements", "Guide and report supplements", [note_link(root, p) for p in supplements]))
     collections.append(("report", "Report sources in reading order", report_files(root)))

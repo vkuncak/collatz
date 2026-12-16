@@ -138,3 +138,25 @@ lake env leanchecker -v Collatz.StreamClause Collatz.StreamAncestors Collatz.Str
 
 The [receipt](../../lean/stream_safety_verification.txt) includes
 the exact survivor theorem, threshold and equal-budget law.
+
+## Synchronous graph recognizers
+
+[Exact state counts and exponential rates](../../research_report/paired_transducers.md).
+Run `python3 -B -I -S pairs.py` here. States are equations on high
+parts. The executable keeps **every** low word in the initial phase,
+then minimizes by ordinary partition refinement, independently of
+the characterization of equal equations. It compares with the exact
+formula through powers 9 and 13 for the shortcut and ordinary clocks,
+respectively. It also checks every pair through width seven.
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamPairSize
+lake env lean CheckStreamPairs.lean
+lake env leanchecker -v Collatz.StreamPairs Collatz.StreamExtremes Collatz.StreamIdentify Collatz.StreamWindows Collatz.StreamPairList Collatz.StreamPairCover Collatz.StreamPairSize
+~~~
+
+The shortcut [receipt](../../lean/stream_pairs_verification.txt)
+includes the full minimization over lists of continuation tests.
+The rates use the [fixed count calculation](../inverse-competition-2026-12-13/ENTROPY.md)
+and are written.

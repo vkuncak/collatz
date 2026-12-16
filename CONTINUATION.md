@@ -47,9 +47,15 @@ model checking paper to the exact graph on padded words. For starts
 prime to three and unsafe multiples of three the strongest bounded
 invariant depends just on the product of the step and clause budgets.
 The [report](research_report/regular_invariants.md) gives both minimal
-automata. Next compare a synchronous recognizer for the graph itself.
-Keep the fixed binary width separate from the exact orbit. This is a
-structural question. No sequence of constant refinements is active.
+automata. Keep the fixed binary width separate from the exact orbit.
+
+[Chapter 67](lean/book/Chapter67.html) gives the exact minimum list
+of tests on pairs for the shortcut graph. The [report](research_report/paired_transducers.md)
+also addresses the ordinary clock. The fixed-count entropy theorem
+sets the growth rates of the checkers and of the transient states of
+the computers. The concentration concerns states, not typical orbits.
+Next study what the carry components do under long words and their
+maps between levels. No sequence of constant refinements is active.
 
 ## 15 December 2026 · Closing review of PR #75
 

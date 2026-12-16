@@ -95,6 +95,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 64](Chapter64.html) computes the exact number of states for every power of both maps on binary inputs.
 [Chapter 65](Chapter65.html) finds a regular family of indices in the sufficient class whose next landing defeats finite memory.
 [Chapter 66](Chapter66.html) gives an exact tradeoff between grouping steps and using more clauses in a safety proof.
+[Chapter 67](Chapter67.html) classifies the smallest synchronous checker for every shortcut power.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -165,6 +166,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [64](Chapter64.html) | How many states compute a Collatz iterate? | [StreamStep](../Collatz/StreamStep.lean), [StreamRun](../Collatz/StreamRun.lean), [StreamSlope](../Collatz/StreamSlope.lean), [StreamUnique](../Collatz/StreamUnique.lean), [StreamStates](../Collatz/StreamStates.lean), [StreamList](../Collatz/StreamList.lean), [StreamCarry](../Collatz/StreamCarry.lean), [StreamSize](../Collatz/StreamSize.lean), [StreamMinimum](../Collatz/StreamMinimum.lean) |
 | [65](Chapter65.html) | Can a finite machine compute one landing? | [StreamLanding](../Collatz/StreamLanding.lean), [StreamLength](../Collatz/StreamLength.lean), [StreamObserver](../Collatz/StreamObserver.lean), [StreamScales](../Collatz/StreamScales.lean), [StreamCut](../Collatz/StreamCut.lean) |
 | [66](Chapter66.html) | How many clauses does a shortcut save? | [StreamClause](../Collatz/StreamClause.lean), [StreamAncestors](../Collatz/StreamAncestors.lean), [StreamInvariant](../Collatz/StreamInvariant.lean) |
+| [67](Chapter67.html) | Why can checking an answer cost more than writing it? | [StreamPairs](../Collatz/StreamPairs.lean), [StreamExtremes](../Collatz/StreamExtremes.lean), [StreamIdentify](../Collatz/StreamIdentify.lean), [StreamWindows](../Collatz/StreamWindows.lean), [StreamPairList](../Collatz/StreamPairList.lean), [StreamPairCover](../Collatz/StreamPairCover.lean), [StreamPairSize](../Collatz/StreamPairSize.lean) |
 
 ### Reading path for machine arithmetic
 

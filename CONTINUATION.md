@@ -159,8 +159,16 @@ infinite. [Chapter 84](lean/book/Chapter84.html) and the
 start the decision diagram investigation. Low-first survival
 needs a test at every undecided node. We proved the separate
 iteration on sets of unresolved heights, which safely merges
-orbits. Next use parity coordinates and seek bounds for both
-construction and continuation past the input width.
+orbits. [Chapter 85](lean/book/Chapter85.html) and the
+[parity construction](research_report/parity_diagrams.md)
+give 501 tests on chronological parities at 64 steps.
+Twelve rival rises leave 15,107,022,683,661,712 candidates
+in 385,190 nodes. Two separate algorithms agree.
+Next combine the exponential bound on late losses with
+the power gap to study the obstruction to enumeration
+even after extra steps. For symbolic counting after the
+input width, split the graph by path counts and use
+cyclic address windows.
 Deferred questions include the other targets (compare Bell and
 Lagarias, Theorem 1.2), a single progression using §82 of the
 report, and the odd clock.

@@ -83,6 +83,10 @@ derives the low-first node count and proves correctness of
 iterating sets of unresolved heights. The experiments compare
 bit orders, including exact minima on small instances.
 
+[Decision diagrams on orbit parities](parity_diagrams.md)
+counts 501 nodes through step 64 and gives a polynomial
+construction at any fixed inverse comparison depth.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

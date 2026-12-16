@@ -615,3 +615,23 @@ proves the equivalence at every step (`Obdd.frontier_iff`).
 The [experiment and order comparisons](../research_report/decision_diagrams.md)
 show why fewer remaining starts need not imply smaller diagrams.
 The dramatic saving at 64 steps comes from changing coordinates.
+
+## A small diagram for a very large set
+
+On a full $k$-bit block use the $k$ orbit parities, in time
+order. This bijection changes the variables themselves.
+[Chapter 85](../lean/book/Chapter85.html) counts exactly 501
+tests for coefficient survival through 64 steps (`Obdd.parity64`).
+A generalization includes the [shorter rival test](inverse_sieve.md)
+with at most $j$ odd steps. After $h$ rises we can reconstruct
+the current height modulo $3^{\min(j,h)}$ without knowing the
+start (`Obdd.move_correct`). Thus at layer $d$ we need at most
+$(d+1)3^j$ slots. Lean proves the reduction from convergence
+to checking accepted addresses (`Obdd.check_words`).
+
+At $j=12$ a [pair of implementations](../research_report/parity_diagrams.md)
+gives 15,107,022,683,661,712 accepted starts below $2^{64}$.
+The diagram uses 385,190 internal nodes. A remaining task
+is to check these paths without listing all those starts.
+Every winning word survives even unrestricted comparison
+of this kind (`Obdd.live_word`).

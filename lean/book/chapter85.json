@@ -1,0 +1,34 @@
+{
+  "chapter": 85,
+  "title": "Decision diagrams on orbit parities",
+  "subtitle": "A 501-node diagram for 64 steps. The same inputs also supply enough ternary digits to check for a shorter rival.",
+  "modules": [
+    {
+      "path": "Collatz/StreamTrit.lean",
+      "title": "How an odd step buys one more ternary digit"
+    },
+    {
+      "path": "Collatz/StreamSieve.lean",
+      "title": "A decision diagram with small layers"
+    },
+    {
+      "path": "Collatz/StreamParityBox.lean",
+      "title": "How many nodes and which obligations?"
+    },
+    {
+      "path": "Collatz/StreamParityNodes.lean",
+      "title": "Exactly 501 internal nodes at 64 steps"
+    },
+    {
+      "path": "Collatz/StreamParityLimits.lean",
+      "title": "What survives even a very deep comparison?"
+    },
+    {
+      "path": "Collatz/StreamParityCount.lean",
+      "title": "Replaying a small instance"
+    }
+  ],
+  "expected_exercises": [
+    "85.1"
+  ]
+}

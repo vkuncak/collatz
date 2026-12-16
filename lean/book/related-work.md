@@ -1660,6 +1660,13 @@ survival question has no redundant next test at any undecided
 prefix in low-first order. We also try symbolic iteration on
 the heights left after removing a known set.
 
+[Chapter 85](Chapter85.html) uses the parity bijection
+of [Terras](cite:terras1976) to re-encode the input.
+The simple counter for surviving parity words can also
+read the needed ternary digits of the height and apply
+the [inverse sieve](Chapter56.html). We distinguish this
+operation from variable ordering in the original coordinates.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

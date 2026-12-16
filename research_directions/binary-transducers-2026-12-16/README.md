@@ -556,3 +556,32 @@ lake build Collatz.StreamOrders
 lake env lean CheckStreamOrders.lean | diff -u stream_obdd_verification.txt -
 lake env leanchecker -v Collatz.StreamNode Collatz.StreamRobdd Collatz.StreamImages Collatz.StreamOrders
 ~~~
+
+## Diagrams on parity words
+
+[Chapter 85](../../lean/book/Chapter85.html) gives the proof
+for the Boolean function, the memory bound and the size formula
+with no rival rises. For the [larger computations](../../research_report/parity_diagrams.md)
+compare the reduced diagram with a forward dynamic program using
+exact multipliers, with assertions enabled. At width 18 the first
+program also checks the answers for each integer separately.
+Timings from the diagram generator are omitted in the receipt.
+
+~~~sh
+g++ -std=c++20 -O3 -Wall -Wextra decision/parity_obdd.cpp -o /tmp/parity
+g++ -std=c++20 -O3 -Wall -Wextra decision/parity_dp.cpp -o /tmp/prefixes
+for k in 18 64; do /tmp/parity "$k" {0..12}; done | cut -d' ' -f1-6 | diff -u decision/parity.txt -
+for k in 18 64; do /tmp/prefixes "$k" {0..12}; done > /tmp/parity-prefixes
+grep -E '^(18|64) ' decision/parity.txt | cut -d' ' -f1-3 | diff -u /tmp/parity-prefixes -
+~~~
+
+Both use GCC with 128-bit integers. Brace expansion in the
+commands uses Bash. See the [kernel receipt](../../lean/stream_parity_obdd_verification.txt).
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamParityCount
+lake env lean CheckStreamParityCount.lean | diff -u stream_parity_obdd_verification.txt -
+lake env leanchecker -v Collatz.StreamTrit Collatz.StreamSieve Collatz.StreamParityBox Collatz.StreamParityNodes Collatz.StreamParityLimits Collatz.StreamParityCount
+~~~

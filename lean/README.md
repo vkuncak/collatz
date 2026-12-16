@@ -106,6 +106,10 @@ See the [receipt](stream_first_dates_verification.txt).
 Run `lake build Collatz.StreamOrders` and `lake env lean CheckStreamOrders.lean`.
 See the [receipt](stream_obdd_verification.txt).
 
+[Chapter 85](book/Chapter85.html) computes the 501-node count and bounds the diagram including inverse comparisons. It proves a sufficient check on accepted paths.
+Run `lake build Collatz.StreamParityCount` and `lake env lean CheckStreamParityCount.lean`.
+See the [receipt](stream_parity_obdd_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

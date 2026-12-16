@@ -713,5 +713,8 @@
   {"ids":"N728","related":"tail-rigid","lean":"Basin.Regular.affine Basin.TailStep.ternary Basin.TailStep.periodic Basin.TailStep.good Basin.TailStep.link Basin.TailStep.units"},
   {"ids":"N729","related":"obdd-nodes","lean":"Obdd.waiting Obdd.merge Obdd.test Obdd.actual Obdd.layer64"},
   {"ids":"N730","related":"obdd-complement","lean":"Obdd.complement Obdd.branch_at"},
-  {"ids":"N731","related":"obdd-heights","lean":"Obdd.image_iff Obdd.remove_iff Obdd.credit_ok Obdd.frontier_iff Obdd.band Obdd.one_image Obdd.triple_bit Obdd.carry"}
+  {"ids":"N731","related":"obdd-heights","lean":"Obdd.image_iff Obdd.remove_iff Obdd.credit_ok Obdd.frontier_iff Obdd.band Obdd.one_image Obdd.triple_bit Obdd.carry"},
+  {"ids":"N733","related":"parity-obdd","lean":"Obdd.layer_iff Obdd.layer_exact Obdd.distinct Obdd.ask Obdd.parity64 Obdd.no_rivals"},
+  {"ids":"N734","related":"parity-visitors","lean":"Obdd.lifted Obdd.lifted_step Obdd.move_correct Obdd.from_snapshot Obdd.next_snapshot Obdd.read_iff Obdd.on_input Obdd.at_address Obdd.room Obdd.layer_bound Obdd.slot_eq Obdd.common_test Obdd.screened_interval Obdd.check_words Obdd.example_check"},
+  {"ids":"N735","related":"parity-sandwich","lean":"Obdd.integer_iff Obdd.contains Obdd.contained Obdd.live_word Obdd.zero_comparison Obdd.all_rivals Obdd.deeper Obdd.decrease"}
 ]

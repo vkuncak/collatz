@@ -87,6 +87,10 @@ bit orders, including exact minima on small instances.
 counts 501 nodes through step 64 and gives a polynomial
 construction at any fixed inverse comparison depth.
 
+[How many starts escape both meeting tests?](isolated_starts.md)
+proves the exact exponential rate for two clocks on high blocks,
+including uniform height bounds in every progression of odd stride.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

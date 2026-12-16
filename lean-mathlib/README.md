@@ -41,6 +41,11 @@ See the [receipt](stream_apply_verification.txt).
 Run `lake build CollatzAnalysis.StreamOrder` and `lake env lean CheckStreamOrder.lean`.
 See the [receipt](stream_order_verification.txt).
 
+[StreamSoloLimit](CollatzAnalysis/StreamSoloLimit.lean) proves the exact exponential rate for isolation under two clocks in [Chapter 86](../lean/book/Chapter86.html).
+[StreamSoloStride](CollatzAnalysis/StreamSoloStride.lean) gives a simultaneous lower bound for isolation and height in every progression of odd stride.
+Run `lake build CollatzAnalysis.StreamSoloLimit` and `lake env lean CheckStreamSolo.lean`.
+See the [receipt](stream_solo_verification.txt).
+
 ## Height and time on the fall clock
 
 [SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer

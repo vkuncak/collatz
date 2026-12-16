@@ -1667,6 +1667,15 @@ read the needed ternary digits of the height and apply
 the [inverse sieve](Chapter56.html). We distinguish this
 operation from variable ordering in the original coordinates.
 
+[Chapter 86](Chapter86.html) complements
+[Weaver 178](cite:weaver2026meeting) with a bound uniform
+in the high part, including every odd progression. Isolation
+is tested both by elapsed time and by the number of rises.
+The proof also guarantees growth and covers steps beyond
+the width. It determines the exponent in the sublinear
+extension regime. The polynomial factor in the fair-bit
+density is a different level of precision.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

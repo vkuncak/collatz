@@ -110,6 +110,10 @@ See the [receipt](stream_obdd_verification.txt).
 Run `lake build Collatz.StreamParityCount` and `lake env lean CheckStreamParityCount.lean`.
 See the [receipt](stream_parity_obdd_verification.txt).
 
+[Chapter 86](book/Chapter86.html) bounds the cost of listing survivors of the two meeting tests. The proof of the rate continues in Lean with Mathlib.
+Run `lake build Collatz.StreamSoloSize` and `lake env lean CheckStreamSoloSize.lean`.
+See the [receipt](stream_solo_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

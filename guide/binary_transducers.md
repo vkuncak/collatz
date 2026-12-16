@@ -635,3 +635,35 @@ The diagram uses 385,190 internal nodes. A remaining task
 is to check these paths without listing all those starts.
 Every winning word survives even unrestricted comparison
 of this kind (`Obdd.live_word`).
+
+## How many paths can a meeting test leave?
+
+Suppose we compare the height of $x$ at step $i$ against
+every smaller start. A visitor may catch up either by step
+$i$ or with at most as many odd inputs as our path, even
+if it takes longer. Also reject repeats. The survivors
+(`Obdd.Solo`) have distinct heights at every common date.
+One comparison at the last date actually tests all earlier
+dates, since a rival can follow the same remaining path.
+
+[Chapter 86](../lean/book/Chapter86.html) and the
+[proof](../research_report/isolated_starts.md) show that
+on $[2^n,2^{n+1})$ even $n+o(n)$ steps leave
+$2^{(0.949955527\ldots+o(1))n}$ such starts. This is the
+same exponent as simply testing for a drop. Lean with
+Mathlib checks the limit (`Survival.binary_rate`).
+Even restricting to any fixed odd modulus and residue
+leaves this exponent.
+
+Why? Take parity prefixes that win the multiplier comparison
+**whatever the next $m$ parities are**. Above the critical
+bias late losses have exponentially small probability. A
+single losing extension would already use up a fraction
+at least $(1-p)^m$ of the prefix's probability. For a
+sufficiently small positive $m/n$ this leaves many prefixes.
+Taking $m$ hypothetical falls shows that the actual height
+at step $n$ is already at least $2^m x$.
+
+This limits explicit enumeration and merging equal heights.
+A diagram may still do much better. Also, a visitor who
+comes later with more odd inputs is outside the theorem.

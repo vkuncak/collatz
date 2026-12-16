@@ -164,9 +164,16 @@ orbits. [Chapter 85](lean/book/Chapter85.html) and the
 give 501 tests on chronological parities at 64 steps.
 Twelve rival rises leave 15,107,022,683,661,712 candidates
 in 385,190 nodes. Two separate algorithms agree.
-Next combine the exponential bound on late losses with
-the power gap to study the obstruction to enumeration
-even after extra steps. For symbolic counting after the
+[Chapter 86](lean/book/Chapter86.html) combines late losses
+and the power gap. Even testing all smaller starts at both
+clocks (time OR odd count) and merging equal heights leaves
+the full exponent of simple no-drop for n+o(n) dates per
+block of 2^n high starts. See [isolation](research_report/isolated_starts.md)
+for common residues, height and odd strides. Lean with
+Mathlib proves the limit. A credit for arbitrary early
+visitors can exceed both budgets and is a separate question.
+
+For symbolic counting after the
 input width, split the graph by path counts and use
 cyclic address windows.
 Deferred questions include the other targets (compare Bell and

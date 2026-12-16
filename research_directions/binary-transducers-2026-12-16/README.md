@@ -585,3 +585,32 @@ lake build Collatz.StreamParityCount
 lake env lean CheckStreamParityCount.lean | diff -u stream_parity_obdd_verification.txt -
 lake env leanchecker -v Collatz.StreamTrit Collatz.StreamSieve Collatz.StreamParityBox Collatz.StreamParityNodes Collatz.StreamParityLimits Collatz.StreamParityCount
 ~~~
+
+## Both clocks and arbitrary high parts
+
+See [Chapter 86](../../lean/book/Chapter86.html) and
+[the report](../../research_report/isolated_starts.md).
+From this directory run
+
+~~~sh
+python3 -B decision/all_tails.py | diff -u decision/all_tails.txt -
+~~~
+
+The last column uses actual meetings on five small bands.
+Larger cases use the earlier winning-word enumeration.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamSoloSize
+lake env lean CheckStreamSoloSize.lean | diff -u stream_solo_verification.txt -
+lake env leanchecker -v Collatz.StreamSolo Collatz.StreamUniversal Collatz.StreamSoloClock Collatz.StreamSoloGrowth Collatz.StreamSoloSize
+~~~
+
+From `lean-mathlib/` run
+
+~~~sh
+lake build CollatzAnalysis.StreamSoloLimit
+lake env lean CheckStreamSolo.lean | diff -u stream_solo_verification.txt -
+lake env leanchecker -v CollatzAnalysis.StreamAllTails CollatzAnalysis.StreamLinearTails CollatzAnalysis.StreamOdds CollatzAnalysis.StreamEntropy CollatzAnalysis.StreamSoloBlock CollatzAnalysis.StreamBlockRate CollatzAnalysis.StreamSoloStride CollatzAnalysis.StreamSoloLimit
+~~~

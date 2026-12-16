@@ -42,7 +42,7 @@ are two and four. Thus the identity gives $4=3+1$.
 
 **Open question.** Which of the arithmetically eligible
 gaps occur on actual edges, at some date or already at
-the root?
+the root? The Lean statement is (`Credit.AllSlotsOccur`).
 -/
 
 namespace Collatz.Credit
@@ -95,7 +95,13 @@ the values the registers can take.
 /-!
 # Questions connecting the chapters
 
-**Open question.** Can we combine the prefix test in
+**Open question.** For starts in $[2^n,2^{n+1})$, observe at
+$d=n+m$. Let a smaller visitor take up to $d+c$ steps.
+If $m+c=o(n)$, does the number of starts with no such visitor
+have exponent $H_2(\log_3 2)$? The Lean statement is
+(`CollatzAnalysis.SurvivorQuestions.NearWidthExponent`).
+
+Can we combine the prefix test in
 [Chapter 86](Chapter86.html), the bound for a late
 first loss in [Chapter 19](Chapter19.html) and the
 mass in [Chapter 89](Chapter89.html)? The aim is to
@@ -104,6 +110,12 @@ date and the rival deadline exceed the input width.
 A first meeting can now have a **longer** rival.
 This changes which path needs to be shortened to align
 the final steps.
+
+**Open question.** Are there fixed integers $a>1$ and $b\ge0$
+such that observing at $an$ and allowing the rival another $bn$
+steps leaves only subexponentially many survivors in
+$[2^n,2^{n+1})$? The Lean statement is
+(`CollatzAnalysis.SurvivorQuestions.SubexponentialAtLinearBudget`).
 
 **Open question.** Can the interval method of
 [Chapter 87](Chapter87.html) and the four lists in
@@ -126,5 +138,15 @@ The results leave both escape and nontrivial positive
 cycles open. They do not certify convergence through
 $2^{64}$.
 -/
+
+end Collatz.Credit
+
+namespace Collatz.Credit
+
+/-- Every arithmetically allowed pair of extra time and extra rises occurs
+between two consecutive ordinary winners, somewhere in the inverse tree. -/
+def AllSlotsOccur : Prop := ∀ k : Nat, ∃ d x v : Nat,
+  Edge d x (d + (slot k).1) v ∧
+    oddCount (d + (slot k).1) v = oddCount d x + (slot k).2
 
 end Collatz.Credit

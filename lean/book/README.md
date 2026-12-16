@@ -2,10 +2,10 @@
 
 **The HTML book and Lean sources are authoritative.** The
 [PDF](Collatz-in-Lean.pdf) is a conventional fallback for reading and
-printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/1de4a35faf68f13c4f46c00c4d89c65528ca32bb)
-covers Chapters 1–90. The optional Chapter 1A is on pages 14–31.
-Chapters 64–90 run from page 459 through page 555, with the
-tree of winning visits on pages 551–555.
+printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/48fa76d1bb8498f9d7a9376ba142a17b8367978b)
+covers Chapters 1–90. The optional Chapter 1A is on pages 13–31.
+Chapters 64–90 run from page 460 through page 556, with the
+tree of winning visits on pages 552–556.
 Both editions use the same source. See
 [Print edition](#print-edition) below.
 
@@ -42,7 +42,8 @@ and [Chapter 90](Chapter90.html) relates meetings to first appearances.
 The [closing assessment](../../research_report/binary_review.md)
 connects these questions to earlier chapters and lists open problems.
 
-For a short route, [take the tour](results.html) or
+For a short route, [take the tour](results.html), browse the
+[longer selection](results.html#highlights) of general results, or
 [follow 27 and 31](#one-example-three-questions). They reach
 242 on different dates. Changing which of them is in the table
 changes when 242 sets a record. Keeping the table fixed and
@@ -669,6 +670,22 @@ The PDF reading guide and HTML tour use the same entries, in the
 same order. The full result index follows the chapters in print.
 The renderer checks names, paths, chapter coverage and links. Deciding
 whether the mathematical implication holds is an editorial task.
+
+## Open questions
+
+The [open questions index](open-questions.html) searches marked questions
+across the chapters, results and statement register. Filter by origin or
+by whether the proposition is stated in Lean. Each entry leads back to
+the full discussion. The printed chapters retain these questions in context.
+
+A proposition definition records the claim without asserting it. For a
+precise question, use a public `def Name : Prop := ...` in the chapter's
+Lean module or in the Mathlib project. Start the narrative paragraph
+with `**Open question**`. Within that paragraph write
+``The Lean statement is (`Name`).`` using the qualified Lean name if
+needed. The renderer checks that this link leads to a public definition.
+Questions without a Lean statement remain searchable. Update the question
+and its label if it is resolved.
 
 ## Related work
 

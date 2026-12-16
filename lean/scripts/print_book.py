@@ -70,7 +70,10 @@ class Edition:
     def front(self):
         index = page("index.html")
         figure = markup(one(index, "//figure"))
-        routes = markup(one(index, "//aside[@class='routes']"))
+        paths = one(index, "//aside[@class='routes']")
+        # The numbered tour below presents these same entries with page numbers.
+        one(paths, "./section[2]/ol").drop_tree()
+        routes = markup(paths)
         question = "".join(markup(p) for p in index.xpath("//header/div/p"))
         # Follow the HTML part order and numbering, including the web-only tools.
         parts, online = [], []
@@ -87,6 +90,8 @@ class Edition:
                 else:
                     url = ((self.repo + "complex-explorer/README.md") if link.path.startswith("../")
                            else self.repo + "lean/book/" + link.path)
+                    if link.path == "open-questions.html":
+                        url = link.path
                     online.append(f'<a href="{url}">{number} · {escape(label)}</a>')
         contents = "".join(f"<h2>{escape(heading)}</h2>{toc(items)}" for heading, items in parts)
         tour = [(key, str(i), title) for i, (key, title) in enumerate(self.tour, 1)]
@@ -280,6 +285,13 @@ class Edition:
             if node.get("data-print-source"):
                 node.set("href", node.attrib.pop("data-print-source"))
             link = urlsplit(node.get("href"))
+            if link.path == "open-questions.html":
+                node.set("href", "https://vkuncak.github.io/collatz/open-questions.html" +
+                         ("#" + link.fragment if link.fragment else ""))
+                continue
+            if link.path == "results.html" and link.fragment in {"highlights", "everything"}:
+                node.set("href", "#questions")
+                continue
             if link.path == "../../complex-explorer/index.html":
                 node.set("href", self.repo + "complex-explorer/index.html")
                 continue

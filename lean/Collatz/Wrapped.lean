@@ -27,7 +27,7 @@ A repeated cycle can lie entirely above 1.
   return to this connection in the last section.
 
 **Open question.** Does every unsigned 64-bit
-word exit?
+word exit? The Lean statement is (`Wrap.AllExit64`).
 
 For a short route read through the first seven-step
 example, then the 32-bit answer and the last section.
@@ -86,6 +86,9 @@ theorem numerator (w x : Nat) (pos : 0 < w) :
   rw [eq, Nat.mod_mul_right_div_self]
   unfold step T
   split <;> rfl
+
+/-- Every input to the unsigned 64-bit loop eventually reaches zero or one. -/
+def AllExit64 : Prop := ∀ x < 2^64, Stops 64 x
 
 theorem step64_eq (x : UInt64) :
     (if x % 2 == 0 then x / 2 else (3*x+1) / 2 : UInt64).toNat = step 64 x.toNat := by

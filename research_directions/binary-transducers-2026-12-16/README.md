@@ -684,3 +684,31 @@ lake build CollatzAnalysis.StreamCountTail
 lake env lean CheckStreamVisitPeriod.lean | diff -u stream_credit_rate_verification.txt -
 lake env leanchecker -v CollatzAnalysis.StreamQuota CollatzAnalysis.StreamQuotaStep CollatzAnalysis.StreamPayments CollatzAnalysis.StreamPaymentBound CollatzAnalysis.StreamBudgetBand CollatzAnalysis.StreamBandOdds CollatzAnalysis.StreamWeightedCount CollatzAnalysis.StreamVisitPeriod CollatzAnalysis.StreamAllowanceStep CollatzAnalysis.StreamAllowanceTail CollatzAnalysis.StreamCountTail
 ~~~
+
+## Incoming edges and first removals
+
+[Chapter 90](../../lean/book/Chapter90.html) indexes winning visits by the low ternary digits of the target. The [tree report](../../research_report/record_tree.md) distinguishes ordinary records from actual smaller visitors. In core Lean check lookup, the possible gaps between records and the earlier multiplier. In Mathlib check the count by incoming edges.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamRecordCount
+lake env lean CheckStreamRecordCount.lean | diff -u stream_records_verification.txt -
+lake env leanchecker -v Collatz.StreamCalendar Collatz.StreamOccupancy Collatz.StreamNewDigit Collatz.StreamExtraFalls Collatz.StreamTritVisit Collatz.StreamTritLookup Collatz.StreamPredecessor Collatz.StreamRecordGap Collatz.StreamNotice Collatz.StreamEdgeProfile Collatz.StreamRecordCount
+~~~
+
+From `lean-mathlib/` run
+
+~~~sh
+lake build CollatzAnalysis.StreamEdges
+lake env lean CheckStreamEdges.lean | diff -u stream_records_verification.txt -
+lake env leanchecker -v CollatzAnalysis.StreamEdges
+~~~
+
+From this directory check the one-pass count against direct searches and the stored table.
+
+~~~sh
+python3 -I -S -B decision/edges.py | diff -u decision/edges.txt -
+~~~
+
+The [closing assessment](../../research_report/binary_review.md) compares the six lines of work, states the main open question for short intervals, and lists connections to earlier chapters. The reductions for counters with bounded updates are written arguments [NoLean].

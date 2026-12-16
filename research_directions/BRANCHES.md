@@ -11,6 +11,12 @@ proofs, experiments, report, guide and publication. No other imports.
 
 [PR #76](https://github.com/vkuncak/collatz/pull/76) opened against
 `main` at branch head `f2a1f32f663bc5012e5cf9b64ce3dc764e08c352`.
+The [closing assessment](../research_report/binary_review.md)
+covers Chapters 64–90 through the [tree of winning visits](../research_report/record_tree.md).
+The first open problem is to combine a short input interval and
+a longer deadline for the smaller visitor. No imports or
+constant refinements remain in progress. Any further research
+belongs on a new branch after the merge is verified.
 
 ## 15 December 2026 · Inverse errors
 

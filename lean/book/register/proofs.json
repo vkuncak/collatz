@@ -732,5 +732,9 @@
   {"ids":"N751","related":"credit-replace","lean":"Credit.improved Credit.backup Credit.within Credit.link Credit.Link.injective Credit.five_eight CollatzAnalysis.Extra.pay CollatzAnalysis.Extra.ledger"},
   {"ids":"N752","related":"credit-floor","lean":"CollatzAnalysis.Extra.fixed_share CollatzAnalysis.Extra.band_share CollatzAnalysis.Extra.explicit_share CollatzAnalysis.Extra.edge_inside CollatzAnalysis.Extra.all_dates CollatzAnalysis.Extra.real_share"},
   {"ids":"N753","related":"credit-tail","lean":"Credit.full_cost CollatzAnalysis.Extra.new_cost CollatzAnalysis.Extra.telescope CollatzAnalysis.Extra.tail CollatzAnalysis.Extra.explicit_tail CollatzAnalysis.Extra.edge_difference CollatzAnalysis.Extra.fair_tail"},
-  {"ids":"N754","related":"credit-number","lean":"Credit.standard CollatzAnalysis.Extra.quota_prices CollatzAnalysis.Extra.many_cells CollatzAnalysis.Extra.upper_cells CollatzAnalysis.Extra.uniform_rate CollatzAnalysis.Extra.real_rate"}
+  {"ids":"N754","related":"credit-number","lean":"Credit.standard CollatzAnalysis.Extra.quota_prices CollatzAnalysis.Extra.many_cells CollatzAnalysis.Extra.upper_cells CollatzAnalysis.Extra.uniform_rate CollatzAnalysis.Extra.real_rate"},
+  {"ids":"N755","related":"record-trits","lean":"Credit.Visit.equal Credit.Visit.order Credit.Visit.beats Credit.Visit.loses Credit.Visit.reduce Credit.Visit.extend Credit.marked_mod Credit.Visit.limit Credit.label_iff Credit.lookup_iff Credit.query_correct"},
+  {"ids":"N756","related":"record-slots","lean":"Credit.must_fit Credit.Calendar.unique Credit.Calendar.rises Credit.Calendar.same Credit.NewTrit.step Credit.NewStep.trit Credit.no_third Credit.slot_ok Credit.Calendar.is_slot Credit.first_slots"},
+  {"ids":"N757","related":"record-profile","lean":"Credit.previous Credit.Edge.unique Credit.Edge.clocks Credit.Edge.instruction Credit.Edge.attains Credit.Edge.profile"},
+  {"ids":"N758","related":"edge-count","lean":"Credit.Edge.source Credit.Notice.occurs Credit.Produces.unique Credit.from_winner Credit.origin CollatzAnalysis.Extra.bijection CollatzAnalysis.Extra.removals CollatzAnalysis.Extra.edge_count"}
 ]

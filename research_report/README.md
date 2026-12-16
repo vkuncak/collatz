@@ -1,5 +1,9 @@
 # Collatz reduction certificates and rational coverage
 
+**[What the binary experiments changed](binary_review.md)** gives the short
+route through Chapters 64–90, the main open question and four ways
+to combine results across the book.
+
 [The minimum reverse binary transducer](binary_transducers.md)
 counts the states for each fixed power of both Collatz maps. The
 transient states measure repeated heights, the closed components
@@ -102,6 +106,10 @@ on one positive lift implies a uniform formula on all of them.
 [A count on every full period](credit_density.md) gives
 a fixed positive share for a range of parity biases,
 a uniform error bound and the exponent for ordinary counts.
+
+[A tree of inverse records](record_tree.md) gives the eligible
+deadlines, recovers a progression formula from the next node,
+and counts first removals by the incoming edges.
 
 ## How long must we search to bound every future height?
 

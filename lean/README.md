@@ -126,6 +126,10 @@ See the [receipt](stream_credit_verification.txt).
 Run `lake build Collatz.StreamLastRise` and `lake env lean CheckStreamLastRise.lean`.
 See the [receipt](stream_credit_rate_verification.txt).
 
+[Chapter 90](book/Chapter90.html) uses one tree of inverse winners for extra meeting time, counting removals and the previous multiplier of a discovery.
+Run `lake build Collatz.StreamRecordCount` and `lake env lean CheckStreamRecordCount.lean`.
+See the [receipt](stream_records_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

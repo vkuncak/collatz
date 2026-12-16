@@ -1,0 +1,6 @@
+'CollatzAnalysis.Extra.changed_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Extra.mem_incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Extra.ordinary_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Extra.bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Extra.removals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Extra.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]

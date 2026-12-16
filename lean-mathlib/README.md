@@ -55,6 +55,10 @@ See the [receipt](stream_credit_verification.txt).
 Run `lake build CollatzAnalysis.StreamCountTail` and `lake env lean CheckStreamVisitPeriod.lean`.
 See the [receipt](stream_credit_rate_verification.txt).
 
+[StreamEdges](CollatzAnalysis/StreamEdges.lean) counts first removals by a bijection with ordinary winners in [Chapter 90](../lean/book/Chapter90.html).
+Run `lake build CollatzAnalysis.StreamEdges` and `lake env lean CheckStreamEdges.lean`.
+See the [receipt](stream_records_verification.txt).
+
 ## Height and time on the fall clock
 
 [SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer

@@ -727,6 +727,18 @@ even for arbitrarily large allowances. The proof uses
 finite periods and [bounds the additional mass](results.html#r-credit-tail)
 removed by any further increase in the allowance.
 
+[Chapter 90](Chapter90.html) uses the earlier
+[uniqueness of the winning word](results.html#r-word-choice)
+to store one label per occupied ternary prefix.
+In the terminology of [207, §1](cite:weaver2026deadline)
+the query on high periods is whether the visitor count
+is positive. [The allowed lags](results.html#r-record-slots)
+describe the first allowance where this can happen,
+and [the edge identity](results.html#r-edge-count)
+counts the changes across dates. The labels retain
+winning visits. Counting every visitor would require
+more information.
+
 [187, §6 and Appendix A](cite:weaver2026saved) aligns two
 paths to study the time saved by a smaller visitor during
 a long excursion without strict descent. [Chapter 19](Chapter19.html)

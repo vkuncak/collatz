@@ -118,6 +118,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 87](Chapter87.html) bounds the number of residual questions at every depth, including after hiding the additional parities.
 [Chapter 88](Chapter88.html) uses the same inverse search for visits and progression certificates, including with extra steps for a smaller visitor.
 [Chapter 89](Chapter89.html) bounds how many starts survive arbitrarily large finite allowances and how much further refinement can remove.
+[Chapter 90](Chapter90.html) uses one tree of inverse winners for extra meeting time, counting removals and the previous multiplier of a discovery.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -211,6 +212,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [87](Chapter87.html) | Decision diagrams beyond the input width | [StreamEvents](../Collatz/StreamEvents.lean), [StreamSectors](../Collatz/StreamSectors.lean), [StreamRectangle](../Collatz/StreamRectangle.lean), [StreamRowCount](../Collatz/StreamRowCount.lean), [StreamCauchy](../Collatz/StreamCauchy.lean), [StreamLayer](../Collatz/StreamLayer.lean), [StreamProjection](../Collatz/StreamProjection.lean), [StreamOffsets](../Collatz/StreamOffsets.lean) |
 | [88](Chapter88.html) | One search for a whole progression | [StreamAllowance](../Collatz/StreamAllowance.lean), [StreamTritCredit](../Collatz/StreamTritCredit.lean), [StreamCreditGap](../Collatz/StreamCreditGap.lean), [StreamTicket](../Collatz/StreamTicket.lean), [StreamIssue](../Collatz/StreamIssue.lean), [StreamNoTicket](../Collatz/StreamNoTicket.lean), [StreamCreditTest](../Collatz/StreamCreditTest.lean), [StreamSix](../Collatz/StreamSix.lean), [StreamInspect](../Collatz/StreamInspect.lean), [StreamCompile](../Collatz/StreamCompile.lean) |
 | [89](Chapter89.html) | How many starts survive extra time? | [StreamBudgetChoice](../Collatz/StreamBudgetChoice.lean), [StreamResizing](../Collatz/StreamResizing.lean), [StreamDigitsBudget](../Collatz/StreamDigitsBudget.lean), [StreamCreditRate](../Collatz/StreamCreditRate.lean), [StreamLastRise](../Collatz/StreamLastRise.lean) |
+| [90](Chapter90.html) | One ternary tree for winning visits | [StreamCalendar](../Collatz/StreamCalendar.lean), [StreamOccupancy](../Collatz/StreamOccupancy.lean), [StreamNewDigit](../Collatz/StreamNewDigit.lean), [StreamExtraFalls](../Collatz/StreamExtraFalls.lean), [StreamTritVisit](../Collatz/StreamTritVisit.lean), [StreamTritLookup](../Collatz/StreamTritLookup.lean), [StreamPredecessor](../Collatz/StreamPredecessor.lean), [StreamRecordGap](../Collatz/StreamRecordGap.lean), [StreamNotice](../Collatz/StreamNotice.lean), [StreamEdgeProfile](../Collatz/StreamEdgeProfile.lean), [StreamRecordCount](../Collatz/StreamRecordCount.lean) |
 
 ### Reading path for machine arithmetic
 

@@ -1,5 +1,8 @@
 # Computing a thousand steps without a thousand machines
 
+[Research overview and open questions](../research_report/binary_review.md) ·
+[The final tree and a worked example](../research_report/record_tree.md)
+
 [Proof and state count](../research_report/binary_transducers.md) ·
 [Reproduction and sources](../research_directions/binary-transducers-2026-12-16/README.md)
 
@@ -768,3 +771,56 @@ about the cost of a symbolic algorithm. One instruction
 can handle a large number of starts. Conversely a small
 error in mass cannot justify discarding a single untested
 case in an exhaustive check.
+
+## Chapter 90 · The same tree answers two questions
+
+[Book](../lean/book/Chapter90.html) ·
+[Proofs and example](../research_report/record_tree.md) ·
+[Where the chapters fit together](../research_report/binary_review.md)
+
+At $y=71$ we have $T^2(31)=T^5(27)=71$.
+Read the trits of 71 from the low end. The winning path
+at depth two comes from $31$. The next winning path is
+at depth four and comes from $27$. We have learned both
+that three extra steps suffice to beat the first visit,
+and that the ratio of the best earlier multiplier to the
+new one is $2^3/3^2=8/9$. The latter was just what we
+needed in Chapter 21 for first appearances.
+
+An occupied node stores a date and the source for the
+least target with this ternary address. For the other
+targets add the multiple of a power of two given by
+`Credit.lookup`. At consecutive occupied nodes the extra
+time $i$ and extra rises $j$ satisfy
+$2\cdot3^{j-1}\le2^i<3^j$. The first possible extra times
+are $1,3,6,9,11,14,17,19$. The generator `Credit.slot`
+uses only comparisons of integers. Every nonempty ordinary
+winner is responsible for exactly one first removal
+(`Extra.edge_count`). This lets the program answer many
+questions in one pass through the winners.
+
+## Where to look next
+
+**Open question.** How many starts remain when both the
+observation date and the allowed time for the rival are
+just past the bit length? The full period bound in Chapter
+89 is insensitive to where survivors are located within
+that period. Start with its biased mass and try the
+late-meeting argument of Chapter 19 on both sides of the
+cut in Chapter 86. Chapter 90 restricts the possible gaps.
+
+For a symbolic implementation, use ordinary counters for
+rise counts and affine formulas for the possible endpoints.
+Test an inverse query by fixing the endpoint, and a meeting
+by equating endpoints. Retain the winning tree only for
+questions it preserves. The useful standard for adding an
+operation is a proof that it eliminates a whole class,
+shares work across queries or gives a certified error.
+
+For the separate question about maxima, study which
+near ties in the old multiplier occur on these edges.
+Compare with actual peak times on the same starting band.
+For interval verification, the challenge is to generate
+few **tasks**, even when there are many surviving inputs.
+[The closing assessment](../research_report/binary_review.md)
+gives concrete tests for each suggestion.

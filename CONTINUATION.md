@@ -15,7 +15,15 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
-## 16 December 2026 · Binary transducers
+## 16 December 2026 · Closing review of PR #76
+
+Start with the [closing assessment](research_report/binary_review.md)
+for the contributions of Chapters 64–90, their limits and the
+next questions. The [guide](guide/binary_transducers.md) and
+[checks](research_directions/binary-transducers-2026-12-16/README.md)
+give the mathematical and reproducibility details. This review
+ends the research on this branch. After merge, verify the merge
+tree before starting any further work on a fresh branch.
 
 The sole research branch `research/binary-transducers-2026-12-16`
 starts at main `7251623a8a2281197fccdfa8d8f6a86c2c6f9dd7`, the merge
@@ -189,22 +197,31 @@ for all extra allowances on full periods. It bounds
 the mass that can be removed by any further increase.
 The sharper fair-bit natural density order follows from
 Weaver 178. Keep the biased comparison separate.
-Next index winners by their target trits and study the
-clocks between successive occupied nodes. Compare real-time
-counters and affine registers for inverse and meeting
-languages. For periods longer than the input, adapt Chapter
-19 to a first loss with a longer rival. Chapter 89
-supplies a positive starting mass on a slightly shorter
-prefix. Keep membership, counting and emptiness separate.
-Separately, recursive cuts by path
-counts should give a fourth-root space bound for counting
-and listing, using the streams in Chapter 51.
-Deferred questions include the other targets (compare Bell and
+[Chapter 90](lean/book/Chapter90.html) indexes winners by
+the low ternary digits of their target. The [tree report](research_report/record_tree.md)
+gives the affine formula at an occupied node, the possible time
+and rise gaps, and the identity counting removals by incoming
+edges. The parent gives the previous multiplier of Chapter 21.
+The separate bounded-counter reductions for inverse and meeting
+languages are written arguments [NoLean].
+
+**Open question.** For $X$ in $[2^n,2^{n+1})$, $d=n+m$ and
+$m+c=o(n)$, do $2^{(\eta+o(1))n}$ starts have no smaller
+positive visitor to $T^d(X)$ by $d+c$, where $\eta=H_2(\log_3 2)$?
+Try fixed positive $c$ first. Start Chapter 89 on a shorter
+prefix with room for the trits. Use the gaps in Chapter 90,
+align the first loss as in Chapter 19, then try to handle all
+the unused bits as in Chapter 86. The move from a complete
+period to actual starts and the change of clock both need proofs.
+See the [closing assessment](research_report/binary_review.md)
+for the four steps and separate leads on peaks, interval
+verification and inverse reachability. No sequence of constant
+refinements is active.
+
+Deferred questions include other targets (compare Bell and
 Lagarias, Theorem 1.2), a single progression using §82 of the
-report, and the odd clock.
-The time and rank question at the boundary counts 40 and 41
-and streaming the order from nearby heights remain separate threads.
-No sequence of constant refinements is active.
+report, the odd clock, the time and rank boundary counts 40
+and 41 and streaming the order from nearby heights.
 
 ## 15 December 2026 · Closing review of PR #75
 

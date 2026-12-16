@@ -579,3 +579,19 @@ also classify arbitrary observation dates. Sampling at powers
 of two gives a nonregular language. Sampling at squares detects
 all convergent starts because both parities recur arbitrarily
 late. Lean checks this classification (`Basin.scheduled`).
+
+## Prescribing the first visit itself
+
+[Chapter 83](../lean/book/Chapter83.html) asks whether the
+**first** arrival at 1 falls on a permitted date. For any set
+of dates $A$, the resulting binary language is regular exactly
+when $A$ is finite or when $A$ is cofinite and Collatz holds
+(`Basin.first_dates`). In particular sampling at squares
+gives the whole basin, but requiring first arrival at a square
+date gives a nonregular language (`Basin.square_dates`).
+
+On powers of two a finite reader would force an ultimately
+periodic pattern of dates. We prove that the pattern would
+actually have to become constant. The [argument](../research_report/first_dates.md)
+uses a stronger form of rigidity, allowing a finite set of
+exceptions to the block invariance (`Basin.TailStep.units`).

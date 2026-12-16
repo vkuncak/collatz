@@ -111,6 +111,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 80](Chapter80.html) shows that regularity of the union is equivalent to Collatz. The proof includes the required case of Cobham's theorem.
 [Chapter 81](Chapter81.html) compares finite tables with unrestricted high digits and explains which order of limits matters for convergence.
 [Chapter 82](Chapter82.html) proves nonregularity of each phase, extends the rigidity theorem to any fixed block of steps and classifies arbitrary observation dates.
+[Chapter 83](Chapter83.html) classifies every set of permitted first visits to 1. It proves rigidity with a finite set of exceptions.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -197,6 +198,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [80](Chapter80.html) | Is the union regular? | [StreamKernels](../Collatz/StreamKernels.lean), [StreamNearPowers](../Collatz/StreamNearPowers.lean), [StreamColors](../Collatz/StreamColors.lean), [StreamRecurrent](../Collatz/StreamRecurrent.lean), [StreamLocalPeriod](../Collatz/StreamLocalPeriod.lean), [StreamCobham](../Collatz/StreamCobham.lean), [StreamBreakPeriod](../Collatz/StreamBreakPeriod.lean), [StreamConstant](../Collatz/StreamConstant.lean), [StreamRigidity](../Collatz/StreamRigidity.lean) |
 | [81](Chapter81.html) | Two orders of limits | [StreamPlateau](../Collatz/StreamPlateau.lean), [StreamWindowLimit](../Collatz/StreamWindowLimit.lean), [StreamSmallTables](../Collatz/StreamSmallTables.lean), [StreamTargetPower](../Collatz/StreamTargetPower.lean), [StreamDistinguish](../Collatz/StreamDistinguish.lean), [StreamFullCut](../Collatz/StreamFullCut.lean), [StreamCutSize](../Collatz/StreamCutSize.lean) |
 | [82](Chapter82.html) | The parity of the arrival time | [StreamFixedSteps](../Collatz/StreamFixedSteps.lean), [StreamStridePeriod](../Collatz/StreamStridePeriod.lean), [StreamDoubleQuestion](../Collatz/StreamDoubleQuestion.lean), [StreamStrideConstant](../Collatz/StreamStrideConstant.lean), [StreamStrideRigidity](../Collatz/StreamStrideRigidity.lean), [StreamPhase](../Collatz/StreamPhase.lean), [StreamFiniteChange](../Collatz/StreamFiniteChange.lean), [StreamDates](../Collatz/StreamDates.lean), [StreamPhaseRows](../Collatz/StreamPhaseRows.lean) |
+| [83](Chapter83.html) | Which first visits can a machine recognize? | [StreamTailStep](../Collatz/StreamTailStep.lean), [StreamAffineTest](../Collatz/StreamAffineTest.lean), [StreamTailPeriod](../Collatz/StreamTailPeriod.lean), [StreamTailRigid](../Collatz/StreamTailRigid.lean), [StreamFirstVisit](../Collatz/StreamFirstVisit.lean), [StreamFirstSchedule](../Collatz/StreamFirstSchedule.lean), [StreamFirstClass](../Collatz/StreamFirstClass.lean), [StreamSquareDates](../Collatz/StreamSquareDates.lean) |
 
 ### Reading path for machine arithmetic
 

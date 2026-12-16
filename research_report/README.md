@@ -74,6 +74,10 @@ column. A different order gives a finite-table criterion for Collatz.
 nonregularity of both halves of the basin without assuming
 convergence, and classifies visits on an arbitrary set of dates.
 
+[Permitted dates for a first visit](first_dates.md) proves
+that first arrival at 1 in any infinite set of dates with
+infinite complement defines a nonregular binary language.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

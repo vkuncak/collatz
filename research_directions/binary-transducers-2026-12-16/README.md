@@ -510,3 +510,17 @@ lake build Collatz.StreamPhaseRows
 lake env lean CheckStreamPhaseRows.lean | diff -u stream_phase_verification.txt -
 lake env leanchecker -v Collatz.StreamFixedSteps Collatz.StreamStridePeriod Collatz.StreamDoubleQuestion Collatz.StreamStrideConstant Collatz.StreamStrideRigidity Collatz.StreamPhase Collatz.StreamFiniteChange Collatz.StreamDates Collatz.StreamPhaseRows
 ~~~
+
+## First visits on selected dates
+
+[Chapter 83](../../lean/book/Chapter83.html) and
+[the first-visit theorem](../../research_report/first_dates.md)
+allow any set of dates, including noncomputable ones.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamSquareDates
+lake env lean CheckStreamSquareDates.lean | diff -u stream_first_dates_verification.txt -
+lake env leanchecker -v Collatz.StreamTailStep Collatz.StreamAffineTest Collatz.StreamTailPeriod Collatz.StreamTailRigid Collatz.StreamFirstVisit Collatz.StreamFirstSchedule Collatz.StreamFirstClass Collatz.StreamSquareDates
+~~~

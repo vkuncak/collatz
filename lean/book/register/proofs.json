@@ -707,5 +707,8 @@
   {"ids":"N722","related":"fixed-meeting","lean":"Basin.meet_once Basin.first_sizes"},
   {"ids":"N723","related":"phase-halves","lean":"Basin.Phase.later Basin.Phase.stride Basin.split_phase Basin.different Basin.phases_irregular Basin.both_after"},
   {"ids":"N724","related":"phase-stride","lean":"Basin.Stride.merge Basin.Stride.column Basin.Stride.both Basin.Stride.twice TwoBases.expand TwoBases.good TwoBases.bridge TwoBases.gap TwoBases.agreement Basin.Stride.rigid"},
-  {"ids":"N725","related":"phase-schedule","lean":"Basin.AgreeFrom.automatic Basin.AgreeFrom.regular Basin.Often.answers Basin.few_dates Basin.both_dates Basin.scheduled"}
+  {"ids":"N725","related":"phase-schedule","lean":"Basin.AgreeFrom.automatic Basin.AgreeFrom.regular Basin.Often.answers Basin.few_dates Basin.both_dates Basin.scheduled"},
+  {"ids":"N726","related":"first-dates","lean":"Basin.FiniteDates.small Basin.CofiniteDates.iff Basin.first_dates Basin.one_residue Basin.square_dates"},
+  {"ids":"N727","related":"first-units","lean":"Basin.dyadic_first Basin.dyadic_answer Basin.Regular.zero_loop Basin.dates_periodic Basin.first_shift Basin.timed_step Basin.dates_constant Basin.unit_dates"},
+  {"ids":"N728","related":"tail-rigid","lean":"Basin.Regular.affine Basin.TailStep.ternary Basin.TailStep.periodic Basin.TailStep.good Basin.TailStep.link Basin.TailStep.units"}
 ]

@@ -1645,6 +1645,12 @@ column of at least the same slope.
 under any fixed positive number of steps. The even and odd
 visits to 1 are each nonregular. This separates a condition
 on the total time from the fixed rise count in [Stérin](cite:sterin2020).
+
+[Chapter 83](Chapter83.html) allows finitely many exceptions
+to the block identity, so that [Cobham's theorem](cite:cobham1969)
+also applies to a question about the first visit itself.
+A repeating pattern of allowed dates can survive regularity
+only when it is constant.
 the positive integers.
 
 Eliahou and Verger-Gaugry also prove that a limiting

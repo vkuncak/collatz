@@ -1,0 +1,42 @@
+{
+  "chapter": 83,
+  "title": "Which first visits can a machine recognize?",
+  "subtitle": "A visit on a square date and a first visit on a square date are different questions. One classification works for every set of dates.",
+  "modules": [
+    {
+      "path": "Collatz/StreamTailStep.lean",
+      "title": "Allowing exceptions near the origin"
+    },
+    {
+      "path": "Collatz/StreamAffineTest.lean",
+      "title": "Reading a progression with a finite machine"
+    },
+    {
+      "path": "Collatz/StreamTailPeriod.lean",
+      "title": "Filling in the beginning of the periodic sequence"
+    },
+    {
+      "path": "Collatz/StreamTailRigid.lean",
+      "title": "The constant answer outside a small set of rays"
+    },
+    {
+      "path": "Collatz/StreamFirstVisit.lean",
+      "title": "First visits and a test on the powers of two"
+    },
+    {
+      "path": "Collatz/StreamFirstSchedule.lean",
+      "title": "Why a repeating pattern is impossible"
+    },
+    {
+      "path": "Collatz/StreamFirstClass.lean",
+      "title": "Exactly which first visits are regular?"
+    },
+    {
+      "path": "Collatz/StreamSquareDates.lean",
+      "title": "One set of dates, two very different questions"
+    }
+  ],
+  "expected_exercises": [
+    "83.1"
+  ]
+}

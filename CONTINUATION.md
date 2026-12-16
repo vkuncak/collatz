@@ -150,10 +150,13 @@ high parts first, all late dates recover the forward columns
 even for the cumulative question. [Chapter 82](lean/book/Chapter82.html) proves
 [nonregularity of each phase](research_report/arrival_phase.md)
 and rigidity for every block length. Arbitrary observation dates
-are classified. Next distinguish a permitted visit from the first
-visit being at a permitted date. The latter should be much more
-restrictive. Also examine regularity on a single progression
-using §82 of the report, targets other than 1, and the odd clock.
+are classified. [Chapter 83](lean/book/Chapter83.html) classifies
+[first visits](research_report/first_dates.md) using rigidity
+outside a finite set. A first visit to a unit target at a date
+in $A$ is nonregular whenever both $A$ and its complement are
+infinite. Classify the other targets next. Compare
+Bell and Lagarias, Theorem 1.2. Also examine a single progression
+using §82 of the report, and the odd clock.
 The time and rank question at the boundary counts 40 and 41
 and streaming the order from nearby heights remain separate threads.
 No sequence of constant refinements is active.

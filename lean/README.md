@@ -98,6 +98,10 @@ See the [receipt](stream_cut_size_verification.txt).
 Run `lake build Collatz.StreamPhaseRows` and `lake env lean CheckStreamPhaseRows.lean`.
 See the [receipt](stream_phase_verification.txt).
 
+[Chapter 83](book/Chapter83.html) classifies every set of permitted first visits to 1. It proves rigidity with a finite set of exceptions.
+Run `lake build Collatz.StreamSquareDates` and `lake env lean CheckStreamSquareDates.lean`.
+See the [receipt](stream_first_dates_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

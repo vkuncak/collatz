@@ -4,7 +4,7 @@ import Std
 # Chapter overview
 
 **Open question** Does every positive integer eventually reach 1?
-This is the Collatz conjecture (`CollatzConjecture`).
+The Lean statement is (`CollatzConjecture`).
 
 **What we prove.** Two ways of counting steps lead to equivalent
 statements of the conjecture. Starting with 7, the usual rule gives $7\to22\to11$. Since the step from 22 is
@@ -121,6 +121,14 @@ def Periodic (f : Nat → Nat) (x : Nat) : Prop :=
 /-- A positive point returning to itself under the shortcut, outside the loop through 1 and 2. -/
 def NontrivialCycle (x : Nat) : Prop :=
   0 < x ∧ Periodic T x ∧ x ≠ 1 ∧ x ≠ 2
+
+/-!
+**Open question** Does the shortcut have only the positive cycle through 1 and 2?
+The Lean statement is (`NoNontrivialCycle`).
+-/
+
+/-- The shortcut has no nontrivial positive cycle. -/
+def NoNontrivialCycle : Prop := ∀ x, ¬ NontrivialCycle x
 
 /-- A positive point returning to itself under the ordinary rule, outside the loop
 through 1, 4 and 2. -/

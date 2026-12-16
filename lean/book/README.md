@@ -42,7 +42,8 @@ and [Chapter 90](Chapter90.html) relates meetings to first appearances.
 The [closing assessment](../../research_report/binary_review.md)
 connects these questions to earlier chapters and lists open problems.
 
-For a short route, [take the tour](results.html) or
+For a short route, [take the tour](results.html), browse the
+[longer selection](results.html#highlights) of general results, or
 [follow 27 and 31](#one-example-three-questions). They reach
 242 on different dates. Changing which of them is in the table
 changes when 242 sets a record. Keeping the table fixed and
@@ -669,6 +670,22 @@ The PDF reading guide and HTML tour use the same entries, in the
 same order. The full result index follows the chapters in print.
 The renderer checks names, paths, chapter coverage and links. Deciding
 whether the mathematical implication holds is an editorial task.
+
+## Open questions
+
+The [open questions index](open-questions.html) searches marked questions
+across the chapters, results and statement register. Filter by origin or
+by whether the proposition is stated in Lean. Each entry leads back to
+the full discussion. The printed chapters retain these questions in context.
+
+A proposition definition records the claim without asserting it. For a
+precise question, use a public `def Name : Prop := ...` in the chapter's
+Lean module or in the Mathlib project. Start the narrative paragraph
+with `**Open question**`. Within that paragraph write
+``The Lean statement is (`Name`).`` using the qualified Lean name if
+needed. The renderer checks that this link leads to a public definition.
+Questions without a Lean statement remain searchable. Update the question
+and its label if it is resolved.
 
 ## Related work
 

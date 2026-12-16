@@ -22,7 +22,7 @@ the bit order leaves the two-state test unchanged.
 that each individual level is regular. Conversely the
 exponential lower bound at each finite deadline does not
 preclude a two-state limit. The limit can forget **when**
-a start arrived.
+a start arrived. The Lean statement is (`Basin.EventualArrivalRegular`).
 -/
 
 namespace Collatz.Basin
@@ -50,6 +50,9 @@ theorem two_states (conj : CollatzConjecture) : Budget reaches 2 := by
     exact propext ⟨nonzero,conjecture_iff.mp conj x⟩
   rw [e]
   exact positive_budget
+
+/-- The padded binary language of starts that ever reach one is regular. -/
+def EventualArrivalRegular : Prop := Regular reaches
 
 theorem union_regular : Regular reaches ↔ CollatzConjecture := by
   constructor

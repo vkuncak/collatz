@@ -904,10 +904,15 @@ def render_markdown(text: str, prefix: str, heading_ids: dict[str, int] | None =
     safe.close()
     result = "".join(safe.parts)
     label = "<strong>Open question</strong>"
+    result = result.replace("<strong>Open question.</strong>", label)
     if label in result:
         if result.count(label) != result.count("<p>" + label):
             raise RenderError("Start each open question in a separate paragraph")
-        result = result.replace("<p>" + label, '<p class="open-question">' + label)
+        chunks = result.split("<p>" + label)
+        result = chunks[0] + "".join(
+            f'<p class="open-question" id="{stable_anchor("open", f"{page}:{context_id}:{i}")}">{label}{chunk}'
+            for i, chunk in enumerate(chunks[1:], 1)
+        )
     math_inventory = MathOutputInventory()
     math_inventory.feed(result)
     expected_math = [(stable_anchor("math", context_id + ":" + entry.token), entry.tex) for entry in protected.expressions]

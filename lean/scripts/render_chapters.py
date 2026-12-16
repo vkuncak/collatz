@@ -16,6 +16,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render_textbook as reader
+import open_questions
 import results_index
 import literature
 import statement_index
@@ -175,10 +176,14 @@ def contents(chapters: list[dict]) -> str:
                     f'<p>{html.escape(manifest["subtitle"])}</p></div><span aria-hidden="true">→</span></a>')
     template = (Path(__file__).parent / "contents.html").read_text(encoding="utf-8")
     quick_links = [("results.html", "Results"), ("lemma-index.html", "Search Lean"),
-                   ("statements.html", "Statement register"),
+                   ("statements.html", "Statement register"), (open_questions.PAGE, "Open questions"),
                    ("../../complex-explorer/index.html", "Complex explorer")]
     links = "".join(f'<a href="{url}">{label}</a>' for url, label in quick_links)
     template = template.replace("<!-- quick-links -->", links)
+    results = json.loads((BOOK / "results.json").read_text(encoding="utf-8"))
+    stops = "".join(f'<li><a href="results.html#r-{row["id"]}">{html.escape(row["start"])}</a></li>'
+                    for row in results if row.get("start"))
+    template = template.replace("<!-- main-results -->", stops)
     template = template.replace("<!-- open-css -->", reader.OPEN_QUESTION_STYLE)
     return template.replace("<!-- chapters -->", "\n".join(rows))
 
@@ -229,18 +234,20 @@ def render(dest: Path) -> None:
     print(f"{related['topics']} literature topics, {related['bibliography_entries']} references")
     register = statement_index.write(BOOK, refs, dest / statement_index.PAGE)
     print(f"{register['guide']} guide entries, {register['report']} report entries, {register['notes']} notes")
+    questions = open_questions.write(dest / open_questions.PAGE, chapters, refs)
+    print(f"{questions['questions']} open questions, {questions['lean_statements']} stated in Lean")
     sources = source_index.write(BOOK, modules, refs, dest / source_index.PAGE)
     print(f"{sum(sources.values())} declaration and source lookups")
     for filename in (reader.LEMMA_INDEX_PAGE, results_index.PAGE, literature.PAGE, statement_index.PAGE,
-                     source_index.PAGE):
+                     source_index.PAGE, open_questions.PAGE):
         output = dest / filename
         output.write_text(refs.library.decorate(filename, output.read_text()))
     usages = sum(map(len, refs.library.links.values()))
     print(f"{usages} uses resolved by Lean, {sum(r['elements'] for r in refs.library.counts.values())} previews")
-    report = {"code_references": usages, "previews": refs.library.counts, "results": results, "register": register, "sources": sources, "related_work": related, "scope": "Source and rendering checks only. Compile the Lean modules separately.",
+    report = {"code_references": usages, "previews": refs.library.counts, "results": results, "register": register, "sources": sources, "related_work": related, "open_questions": questions, "scope": "Source and rendering checks only. Compile the Lean modules separately.",
               "modules": len(modules), "public_declarations": len(names), "chapters": summary,
               "index_sha256": {n: hashlib.sha256((dest / n).read_bytes()).hexdigest()
-                               for n in ("index.html", reader.LEMMA_INDEX_PAGE, results_index.PAGE, literature.PAGE, statement_index.PAGE, source_index.PAGE)}}
+                               for n in ("index.html", reader.LEMMA_INDEX_PAGE, results_index.PAGE, literature.PAGE, statement_index.PAGE, source_index.PAGE, open_questions.PAGE)}}
     (dest / "chapters.render-report.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
 
 

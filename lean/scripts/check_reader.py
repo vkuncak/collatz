@@ -5,8 +5,12 @@ from collections import Counter
 from html.parser import HTMLParser
 import json
 import re
+import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from open_questions import QUESTION
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
@@ -34,13 +38,20 @@ class Page(HTMLParser):
         self.in_code = False
         self.blocks = {}
         raw = path.read_text(encoding="utf-8")
+        self.questions = {anchor for anchor, _ in QUESTION.findall(raw.partition("<script")[0])}
+        self.question_links = re.findall(r'<a class="origin" href="([^"#]+)#([^"]+)">', raw)
+        self.question_cards = re.findall(r'<article id="q-open-[^"]+" data-lean="(true|false)"', raw)
         if self.name == "index.html":
+            route = re.search(r'<h2>Explore the main results</h2>(.*?)</section>', raw, re.S)
+            if not route or 'href="results.html#highlights"' not in route[1]:
+                raise ValueError("The main results need a link to the longer selection")
+            self.home_tour = re.findall(r'<a href="results\.html#r-([^"]+)">', route[1])
             navs = re.findall(r"<nav\b[^>]*>(.*?)</nav>", raw, re.S)
             if len(navs) != 2 or navs[0] != navs[1] or "related-work.html" in navs[0]:
                 raise ValueError("Keep the contents page navigation identical at both ends")
             main = re.search(r"<main>(.*)</main>", raw, re.S)[1]
             expected = ["related-work.html", "related-work.html#bibliography", "results.html",
-                        "statements.html", "lemma-index.html", "sources.html", explorer]
+                        "statements.html", "lemma-index.html", "sources.html", "open-questions.html", explorer]
             if re.findall(r'<a class="chapter" href="([^"]+)">', main)[-len(expected):] != expected:
                 raise ValueError("Missing literature, index or explorer entry in the contents")
         if self.name.startswith("Chapter"):
@@ -58,7 +69,7 @@ class Page(HTMLParser):
             self.highlights = re.findall(r'<article id="r-([^"]+)"[^>]* data-featured="true"', raw)
             self.open_questions = {key for key, body in re.findall(
                 r'<article id="r-([^"]+)"[^>]*>(.*?)</article>', raw, re.S)
-                if '<p class="open-question"><strong>Open question</strong>' in body}
+                if QUESTION.search(body)}
             self.unformalized = {key for key, heading in re.findall(
                 r'<article id="r-([^"]+)"[^>]*>.*?<h3>(.*?)</h3>', raw, re.S)
                 if "[NoLean]" in heading}
@@ -80,7 +91,7 @@ class Page(HTMLParser):
                 if (("[NoLean]" in heading) == exact or not '<div class="wording">' in body
                         or status != next((k for k in ("lean", "history", "partial") if k in labels), "written")
                         or ('class="proof-links"' in body) != (status != "written")
-                        or ('<p class="open-question"><strong>Open question</strong>' in body)
+                        or bool(QUESTION.search(body))
                         != ("open" in labels)):
                     raise ValueError(f"Check the statement and proof label at {key}")
             self.statements = len(entries)
@@ -211,6 +222,15 @@ def main():
     if counts != {target: n for p in pages.values() for target, n in p.counts.items()}:
         raise ValueError("Check the counts in the Used by links")
     report = json.loads((ROOT / "book/chapters.render-report.json").read_text())
+    question_sources = {(p.name, anchor) for p in pages.values()
+                        if p.name.startswith("Chapter") or p.name in {"results.html", "statements.html"}
+                        for anchor in p.questions}
+    question_page = pages["open-questions.html"]
+    if (len(question_page.question_links) != len(question_sources)
+            or set(question_page.question_links) != question_sources
+            or len(question_page.question_cards) != report["open_questions"]["questions"]
+            or question_page.question_cards.count("true") != report["open_questions"]["lean_statements"]):
+        raise ValueError("The open question index must cover every marked question in the book")
     if report["previews"] != {
             p.name: {"elements": sum(p.references.values()), "distinct": len(p.references)}
             for p in pages.values() if p.references}:
@@ -226,7 +246,8 @@ def main():
     index = pages["results.html"]
     tour = {row["id"] for row in results if row.get("start")}
     featured = {row["id"] for row in results if row.get("featured")}
-    if not tour or index.shortcuts != index.tour or set(index.tour) != tour:
+    if (not tour or index.shortcuts != index.tour or set(index.tour) != tour
+            or pages["index.html"].home_tour != index.tour):
         raise ValueError("The short tour and its links must present the same results in order")
     if not tour <= featured or set(index.highlights) != featured:
         raise ValueError("The short tour must be a subset of the highlights")

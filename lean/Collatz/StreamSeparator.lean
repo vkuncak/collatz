@@ -9,9 +9,12 @@ positive integer. It cannot. What if we give it a stack?
 
 We prove that this approach would require a **time bound**.
 On every positive $x$, the first coefficient contraction must
-arrive by a constant times the number of binary digits
-(`Separation.LogTime`). Conversely that very bound would
+arrive by a constant times the number of binary digits. Conversely that very bound would
 already give a cover checkable with a single counter.
+
+**Open question** Is there a uniform constant times the bit length
+by which every positive start has a coefficient contraction?
+The Lean statement is (`Separation.LogTime`).
 
 A cover need only reject **one** prefix along each positive
 integer's digits, continued with zeros (`Separation.Blocks`).
@@ -49,7 +52,7 @@ def Blocks (L : Language) := ∀ x, 0<x → ∃ n, ¬L n (x%2^n)
 def Repeats (L : Language) := ∃ B D : Nat, 0<D ∧
   ∀ n x, 0<n → x<2^n → ∀ j, B*n≤j → L (n+j) x → L (n+j+D) x
 
-def LogTime := ∃ C : Nat, ∀ n x, 0<x → x<2^n → Contracts (C*n) x
+def LogTime : Prop := ∃ C : Nat, ∀ n x, 0<x → x<2^n → Contracts (C*n) x
 
 variable {L : Language} {x n t k : Nat}
 

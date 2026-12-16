@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Open questions · Collatz in Lean</title>
+<style><!-- css --></style>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:1rem clamp(1rem,4vw,2.5rem) 3rem;max-width:58rem;background:#fcfbf8;color:#26332c;font:1.1rem/1.6 Georgia,serif}
+a{color:#235a43;text-underline-offset:.16em}nav,.controls,.meta,.origins,#count{font:500 .88rem/1.5 system-ui,sans-serif}
+nav,.controls,.meta{display:flex;flex-wrap:wrap;gap:.5rem 1rem}nav{border-bottom:1px solid #cddbd0;padding:.25rem 0 .9rem}h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:400;line-height:1.1;margin:1.25em 0 .35em}p{max-width:66ch;margin:.6em 0 1.2em}
+.controls{align-items:end;background:#eaf1eb;padding:.8rem;border-top:2px solid #41775e}.controls label{display:grid;gap:.24rem;max-width:100%;flex:1 1 10rem}.controls label:first-child{flex-basis:17rem}
+.controls :is(input,select,button){max-width:100%;min-height:2.5rem;font:inherit;color:inherit;background:#fff;border:1px solid #809388;border-radius:.2rem;padding:.35rem .55rem}.controls button{cursor:pointer}
+#count,.meta,.origins{color:#455b4e}.meta{justify-content:space-between}.meta span{font-weight:650;color:#75401f}
+article{padding:1.1rem 0;border-top:1px solid #cddbd0;scroll-margin-top:1rem;overflow-wrap:anywhere}article:target{outline:2px solid #658a76;outline-offset:.32rem}
+.prompt{margin:.34em 0 .6em;max-width:70ch}.math-display{display:block;overflow:auto}[hidden]{display:none!important}
+</style></head><body>
+<nav aria-label="Book navigation"><a href="index.html">Collatz in Lean</a><a href="results.html">Results</a><a href="statements.html">Statement register</a></nav>
+<main><header><h1>Open questions</h1>
+<p>Search questions marked as open in the chapters, results and statement register. “Stated in Lean” links to a proposition definition. The question remains open.</p></header>
+<div class="controls" hidden>
+<label>Search questions<input id="query" type="search" autocomplete="off" placeholder="Topic, chapter or Lean name"></label>
+<label>Statement<select id="status"><option value="">All questions</option><option value="true">Stated in Lean</option><option value="false">Written questions</option></select></label>
+<label>Source<select id="scope"><option value="">All sources</option><option value="Chapter">Book chapters</option><option value="Result">Results by question</option><option value="Register">Statement register</option></select></label>
+<button id="reset" type="button">Reset</button>
+</div>
+<p id="count" role="status"><!-- count --> open questions</p>
+<!-- cards --></main>
+<script><!-- js --></script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const query = byId("query"), status = byId("status"), scope = byId("scope");
+  const rows = Array.from(document.querySelectorAll("article"), node => ({
+    node, text: (node.textContent + " " +
+      Array.from(node.querySelectorAll("[data-tex]"), math => math.dataset.tex).join(" ")).toLowerCase()
+  }));
+  for (const math of document.querySelectorAll("[data-tex]")) {
+    katex.render(math.dataset.tex, math, {displayMode: math.classList.contains("math-display"), trust:false, throwOnError:true});
+  }
+  function filter() {
+    const words = query.value.trim().toLowerCase().split(/\s+/);
+    let count = 0;
+    for (const {node, text} of rows) {
+      node.hidden = !!((status.value && status.value !== node.dataset.lean) ||
+        (scope.value && !node.dataset.scope.split(" ").includes(scope.value)) ||
+        !words.every(word => text.includes(word)));
+      if (!node.hidden) count++;
+    }
+    byId("count").textContent = count === 0 ? "No matches" : count + (count === 1 ? " open question" : " open questions");
+  }
+  function reset() {
+    query.value = status.value = scope.value = "";
+    filter();
+  }
+  function reveal() {
+    const target = byId(location.hash.slice(1));
+    if (!target?.matches("article")) return;
+    if (target.hidden) reset();
+    document.fonts.ready.then(() => target.scrollIntoView());
+  }
+  document.querySelector(".controls").hidden = false;
+  query.addEventListener("input", filter);
+  status.addEventListener("change", filter);
+  scope.addEventListener("change", filter);
+  byId("reset").addEventListener("click", reset);
+  addEventListener("hashchange", reveal);
+  reveal();
+})();
+</script></body></html>

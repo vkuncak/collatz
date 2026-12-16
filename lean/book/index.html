@@ -36,7 +36,7 @@ nav a:nth-child(even){text-align:right}}
 .reading-note{font-size:.96rem;color:#48584d;margin:1.2rem 0 0}
 @media(max-width:550px){header{padding:.1rem 0 1.6rem}header h1{margin-top:1.5rem}.route{padding:.85em}}
 </style></head><body>
-<nav aria-label="Book navigation"><a href="results.html">Results</a><a href="lemma-index.html">Search Lean</a><a href="statements.html">Statement register</a><a href="../../complex-explorer/index.html">Complex explorer</a></nav>
+<nav aria-label="Book navigation"><a href="results.html">Results</a><a href="lemma-index.html">Search Lean</a><a href="statements.html">Statement register</a><a href="open-questions.html">Open questions</a><a href="../../complex-explorer/index.html">Complex explorer</a></nav>
 <header><div><h1>Collatz in Lean</h1>
 <p>Start with 7. Halve an even number, or triple an odd number, add one and halve the result.</p>
 <p class="open-question"><strong>Open question</strong> Will every positive integer eventually reach 1?</p>
@@ -59,18 +59,13 @@ nav a:nth-child(even){text-align:right}}
 <li><a href="Chapter40.html">Find the winning row in a table of 100</a></li>
 </ol></section>
 <section class="route"><h2>Explore the main results</h2>
-<ol>
-<li><a href="results.html#r-first-hit">Where must a nontrivial cycle go?</a></li>
-<li><a href="results.html#r-two-times">When can the highest peak occur?</a></li>
-<li><a href="Chapter04.html#module-collatz-sixtyfour-4591d5dd66">Find a maximum over 2<sup>63</sup> starts</a></li>
-<li><a href="results.html#r-half-height">Which heights carry half the sum?</a></li>
-<li><a href="Chapter59.html">Which bits appear in fourteen values?</a></li>
-<li><a href="Chapter36.html">Can an inverse estimate detect convergence?</a></li>
-<li><a href="Chapter39.html">Can one observation bound future heights?</a></li>
-</ol></section>
+<ol><li><a href="results.html#r-step-counts">Translate periods between the two Collatz clocks</a></li><li><a href="results.html#r-first-hit">Find a residue class every positive nontrivial cycle visits</a></li><li><a href="results.html#r-sharp">Compute the exact early maximum as a function of time and width</a></li><li><a href="results.html#r-two-times">Relate the latest stop to the highest peak</a></li><li><a href="results.html#r-exact-window">Recognize convergence from exact inverse estimates</a></li><li><a href="results.html#r-time-rank">Exchange time and rank across a whole block</a></li><li><a href="results.html#r-union-regular">Characterize convergence by regularity of a language</a></li><li><a href="results.html#r-credit-exact">Turn one smaller visitor into an affine formula</a></li><li><a href="results.html#r-edge-count">Count first removals by the incoming edges of a tree</a></li></ol>
+<p><a href="results.html#highlights">Browse the longer selection</a></p>
+<p><a href="open-questions.html">Search open questions</a></p>
+</section>
 <p class="case"><strong>Follow 27 and 31.</strong> Both reach 242. It takes <a href="results.html#r-fixed-time">eight steps from 27 and five from 31</a>. End the table at 27 and 242 becomes the <a href="Chapter41.html">third missed record in a row</a>. Include 31 and <a href="Chapter38.html">47 later heights change from permanent misses to late predictions</a>.</p>
 </aside>
-<p class="reading-note">Hover over a Lean name or focus it with Tab for a preview. Select it to read the definition or proof. Visit <a href="results.html">Results by question</a> for a short selection, the wider highlights and the full index.</p>
+<p class="reading-note">Hover over a Lean name or focus it with Tab for a preview. Select it to read the definition or proof. Search the <a href="results.html#everything">full results index</a> by topic or Lean name.</p>
 <main>
 <h2>First steps</h2>
 <a class="chapter" href="Chapter01.html"><span>01</span><div><strong>Two ways to count steps</strong><p>Follow 7 by hand, translate the conjecture into Lean and compare the heights of trajectories at the same time.</p></div><span aria-hidden="true">→</span></a>
@@ -192,7 +187,8 @@ nav a:nth-child(even){text-align:right}}
 <a class="chapter" href="statements.html"><span>D</span><div><strong>Statement register</strong><p>Find a result from the guide, report or research notes. Check the hypotheses, proof status and source.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="lemma-index.html"><span>E</span><div><strong>Search Lean</strong><p>Look up a definition, theorem or lemma by name in the chapters or the Mathlib project.</p></div><span aria-hidden="true">→</span></a>
 <a class="chapter" href="sources.html"><span>F</span><div><strong>Source index</strong><p>Find declarations and files, including private lemmas, older Lean projects and research notes. See which proofs use a definition.</p></div><span aria-hidden="true">→</span></a>
-<a class="chapter" href="../../complex-explorer/index.html"><span>G</span><div><strong>Bonus: Complex Extension Fractal</strong><p>Zoom into the boundary between basins of attraction. Pick a point to follow its orbit and compare two extensions of the shortcut to the complex plane.</p></div><span aria-hidden="true">→</span></a>
+<a class="chapter" href="open-questions.html"><span>G</span><div><strong>Open questions</strong><p>Find questions by topic, chapter or Lean name and see which ones have proposition definitions.</p></div><span aria-hidden="true">→</span></a>
+<a class="chapter" href="../../complex-explorer/index.html"><span>H</span><div><strong>Bonus: Complex Extension Fractal</strong><p>Zoom into the boundary between basins of attraction. Pick a point to follow its orbit and compare two extensions of the shortcut to the complex plane.</p></div><span aria-hidden="true">→</span></a>
 </main>
-<footer><nav aria-label="Book navigation"><a href="results.html">Results</a><a href="lemma-index.html">Search Lean</a><a href="statements.html">Statement register</a><a href="../../complex-explorer/index.html">Complex explorer</a></nav></footer>
+<footer><nav aria-label="Book navigation"><a href="results.html">Results</a><a href="lemma-index.html">Search Lean</a><a href="statements.html">Statement register</a><a href="open-questions.html">Open questions</a><a href="../../complex-explorer/index.html">Complex explorer</a></nav></footer>
 </body></html>

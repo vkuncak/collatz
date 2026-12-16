@@ -35,13 +35,13 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
 </style></head><body>
 <nav aria-label="Book navigation"><a href="index.html">Collatz in Lean</a><a href="lemma-index.html">Search Lean</a><a href="statements.html">Statement register</a></nav>
 <main><header><h1>Results by question</h1>
-<p>The short tour follows the main questions from cycles to record heights. Search all results by topic or Lean name. The <a href="lemma-index.html">Lean index</a> includes intermediate lemmas.</p>
+<p>The short tour introduces the main results. The longer selection emphasizes laws, equivalences and symmetries that hold across a family. Search all results by topic or Lean name. The <a href="lemma-index.html">Lean index</a> includes intermediate lemmas.</p>
 <aside class="picks" aria-label="Short tour"><span>Jump to</span><!-- picks --></aside>
-<p><strong class="no-lean">[NoLean]</strong> marks a result whose full proof still needs a written argument. “Lean with Mathlib” uses the separate analysis project. Named assumptions remain hypotheses. Each <strong>Open question</strong> lies outside the proved statement.</p></header>
+<p><strong class="no-lean">[NoLean]</strong> marks a result whose full proof still needs a written argument. “Lean with Mathlib” uses the separate analysis project. Named assumptions remain hypotheses. Find unresolved problems in the <a href="open-questions.html">open questions index</a>.</p></header>
 <div class="views" role="group" aria-label="Which results to show" hidden>
 <button id="tour" aria-pressed="true">Short tour (<!-- tour -->)</button>
-<button id="highlights" aria-pressed="false">Highlights (<!-- featured -->)</button>
-<button id="everything" aria-pressed="false">All questions (<!-- count -->)</button></div>
+<button id="highlights" aria-pressed="false">Longer selection (<!-- featured -->)</button>
+<button id="everything" aria-pressed="false">All results (<!-- count -->)</button></div>
 <div class="filters">
 <label>Search this index<input id="query" type="search" autocomplete="off" placeholder="Topic or Lean name"></label>
 <label>Chapter<select id="chapter"><option value="">All chapters</option><!-- options --></select></label>
@@ -92,13 +92,16 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
   const reveal = () => {
     const target=el(location.hash.slice(1));
     if (!target) return;
-    if (target.tagName === "SECTION") {
+    const row = target.closest("article");
+    if (target.matches(".views button")) {
+      reset(target.id);
+    } else if (target.tagName === "SECTION") {
       view="everything";
       chapter.value=target.dataset.chapter;
       query.value=kind.value="";
       filter();
-    } else if (target.tagName === "ARTICLE") {
-      if (target.hidden) reset(target.dataset.tour ? "tour" : "everything");
+    } else if (row) {
+      if (row.hidden) reset(row.dataset.tour ? "tour" : "everything");
     } else return;
     document.fonts.ready.then(()=>target.scrollIntoView());
   };

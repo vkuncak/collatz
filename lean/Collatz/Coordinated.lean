@@ -11,7 +11,7 @@ still counts applications of the original shortcut $T$.
 
 **Open question** Is there a fixed $\epsilon>0$ and an unbounded
 sequence of starts $x$ for which some iterate of $T$ exceeds
-$x^{1.585+\epsilon}$? We allow a different time for each $x$.
+$x^{1.585+\epsilon}$? We allow a different time for each $x$. The Lean statement is (`Coordinated.BeyondOneClimb`).
 
 ## A test using just three integers
 
@@ -29,6 +29,12 @@ for any ordering of the odd and even steps.
 -/
 
 namespace Collatz.Coordinated
+
+/-- Some rational exponent strictly above 317/200 is exceeded along orbits
+from arbitrarily large starts. Integer powers avoid real arithmetic. -/
+def BeyondOneClimb : Prop :=
+  ∃ a b : Nat, 0 < b ∧ 317 * b < 200 * a ∧
+    ∀ N : Nat, ∃ x t : Nat, 0 < x ∧ N ≤ x ∧ x^a < (walk t x)^b
 
 theorem score_base {a b x t k p q : Nat} (base : 2^a ≤ 3^b)
     (pos : 0 < x) (size : x ≤ 2^k)

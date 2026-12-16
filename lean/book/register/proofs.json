@@ -700,5 +700,9 @@
   {"ids":"N715","related":"union-regular","lean":"Basin.reaches_invariant Basin.positive_budget Basin.two_states Basin.union_regular Basin.least"},
   {"ids":"N716","related":"invariant-rigidity","lean":"TwoBases.restricted TwoBases.rules TwoBases.from_tail TwoBases.reduce TwoBases.neighbors TwoBases.constant TwoBases.promote TwoBases.rigidity"},
   {"ids":"N717","related":"basin-kernels","lean":"Basin.Invariant.section Basin.Invariant.kernel Basin.Invariant.both"},
-  {"ids":"N718","related":"two-bases","lean":"TwoBases.close TwoBases.blocks TwoBases.on_tail TwoBases.shift TwoBases.common_shift TwoBases.tail TwoBases.cobham"}
+  {"ids":"N718","related":"two-bases","lean":"TwoBases.close TwoBases.blocks TwoBases.on_tail TwoBases.shift TwoBases.common_shift TwoBases.tail TwoBases.cobham"},
+  {"ids":"N719","related":"fixed-order","lean":"Basin.settles Basin.stable_rows Basin.collapse Basin.persistent Basin.thin_tables"},
+  {"ids":"N720","related":"fixed-plateau","lean":"Basin.Row.higher Basin.Plateau.regular Basin.growth Basin.short_layer"},
+  {"ids":"N721","related":"fixed-full","lean":"Basin.rotate_at Basin.choose_high Basin.crossed Basin.distinguish Basin.high_test Basin.full_cut Basin.profiles_bound"},
+  {"ids":"N722","related":"fixed-meeting","lean":"Basin.meet_once Basin.first_sizes"}
 ]

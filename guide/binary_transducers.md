@@ -536,3 +536,26 @@ and the equivalence (`Basin.least`).
 **Open question.** Can we bound the number of distinct questions
 about *eventual* acceptance after reading low bits? The number
 about arrival by a finite deadline grows exponentially.
+
+## Which limit should we measure?
+
+[Chapter 81](../lean/book/Chapter81.html) fixes $d$ low bits,
+puts one row per low value and one column per high part below
+$2^k$, and asks whether each start reaches 1 by step $n$.
+
+* Let $n$ grow first on each finite table. If Collatz holds, all
+  positive cells eventually say yes. There are two different
+  rows for $d\ge1$. If Collatz fails, at least $d+1$ rows can
+  be distinguished permanently using finitely many high parts.
+* Let $k$ grow first. At all sufficiently late deadlines,
+  the rows distinguish exactly the pairs of rise count and
+  height after $d$ steps. Even guessing the state at the cut
+  needs one choice per pair. For $d=4$ there are 12.
+
+The [criterion and experiment](../research_report/fixed_cut.md)
+give a way to phrase the first question without infinite rows.
+Fix even one $d\ge2$. Collatz holds iff arbitrarily large
+$k,n$ together give at most $d$ distinct rows. The kernel
+checks this criterion (`Basin.thin_tables`), the second
+order of limits (`Basin.full_cut`) and an example of two
+rows that merge and separate again (`Basin.meet_once`).

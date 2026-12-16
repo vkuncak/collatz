@@ -65,6 +65,11 @@ binary question unchanged by a shortcut step is constant on
 positives. For eventual arrival at 1 a finite automaton exists
 if and only if Collatz holds.
 
+[Two orders of limits](fixed_cut.md) compares the deadline with
+the number of possible high bits. At each fixed low depth the
+unrestricted machine eventually distinguishes every forward
+column. A different order gives a finite-table criterion for Collatz.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

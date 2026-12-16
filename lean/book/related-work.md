@@ -1633,6 +1633,12 @@ the rationality of the generating function for starts reaching 1.
 Here the weaker hypothesis of regularity of their binary representations
 already implies convergence. The argument works by proving that
 any regular question unchanged by a shortcut step is constant on
+
+[Chapter 81](Chapter81.html) also uses the rectangle argument
+of [Glaister and Shallit](cite:glaistershallit1996) to give an
+exact cost at a fixed cut for all sufficiently late deadlines.
+One distinguishing high part works against every competing
+column of at least the same slope.
 the positive integers.
 
 Eliahou and Verger-Gaugry also prove that a limiting

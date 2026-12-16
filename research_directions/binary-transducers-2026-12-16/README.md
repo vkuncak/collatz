@@ -472,3 +472,26 @@ lake build Collatz.StreamRigidity
 lake env lean CheckStreamRigidity.lean | diff -u stream_rigidity_verification.txt -
 lake env leanchecker -v Collatz.StreamKernels Collatz.StreamNearPowers Collatz.StreamColors Collatz.StreamRecurrent Collatz.StreamLocalPeriod Collatz.StreamCobham Collatz.StreamBreakPeriod Collatz.StreamConstant Collatz.StreamRigidity
 ~~~
+
+## Fixing the low bits
+
+For the [two orders of limits](../../research_report/fixed_cut.md)
+in [Chapter 81](../../lean/book/Chapter81.html) run this in the
+current directory.
+
+~~~sh
+python3 fixed_cut.py
+~~~
+
+This compares the canonical graphs with arithmetic columns at
+each depth through 16, for dates from one after the cut through
+64. The table on four low bits is checked against direct walks
+with at most eight high bits. The large table entries are empirical.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamCutSize
+lake env lean CheckStreamCutSize.lean | diff -u stream_cut_size_verification.txt -
+lake env leanchecker -v Collatz.StreamPlateau Collatz.StreamWindowLimit Collatz.StreamSmallTables Collatz.StreamTargetPower Collatz.StreamDistinguish Collatz.StreamFullCut Collatz.StreamCutSize
+~~~

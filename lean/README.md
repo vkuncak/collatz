@@ -90,6 +90,10 @@ See the [receipt](stream_exponential_verification.txt).
 Run `lake build Collatz.StreamRigidity` and `lake env lean CheckStreamRigidity.lean`.
 See the [receipt](stream_rigidity_verification.txt).
 
+[Chapter 81](book/Chapter81.html) compares finite tables with unrestricted high digits and explains which order of limits matters for convergence.
+Run `lake build Collatz.StreamCutSize` and `lake env lean CheckStreamCutSize.lean`.
+See the [receipt](stream_cut_size_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

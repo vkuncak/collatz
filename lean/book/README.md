@@ -109,6 +109,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 78](Chapter78.html) grows the two padded binary languages backwards from 1 and verifies the first missing values.
 [Chapter 79](Chapter79.html) forces exponentially many states in either input direction, even allowing nondeterminism.
 [Chapter 80](Chapter80.html) shows that regularity of the union is equivalent to Collatz. The proof includes the required case of Cobham's theorem.
+[Chapter 81](Chapter81.html) compares finite tables with unrestricted high digits and explains which order of limits matters for convergence.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -193,6 +194,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [78](Chapter78.html) | Which binary words can we reach backwards from 1? | [StreamBasin](../Collatz/StreamBasin.lean), [StreamPadded](../Collatz/StreamPadded.lean), [StreamLanguages](../Collatz/StreamLanguages.lean), [StreamPreimage](../Collatz/StreamPreimage.lean), [StreamTrim](../Collatz/StreamTrim.lean), [StreamFirstGap](../Collatz/StreamFirstGap.lean) |
 | [79](Chapter79.html) | Why must the backwards graphs grow exponentially? | [StreamColumns](../Collatz/StreamColumns.lean), [StreamBasinWidth](../Collatz/StreamBasinWidth.lean), [StreamBranches](../Collatz/StreamBranches.lean), [StreamIsolation](../Collatz/StreamIsolation.lean), [StreamCross](../Collatz/StreamCross.lean), [StreamCoverCut](../Collatz/StreamCoverCut.lean), [StreamNFA](../Collatz/StreamNFA.lean), [StreamExponential](../Collatz/StreamExponential.lean) |
 | [80](Chapter80.html) | Is the union regular? | [StreamKernels](../Collatz/StreamKernels.lean), [StreamNearPowers](../Collatz/StreamNearPowers.lean), [StreamColors](../Collatz/StreamColors.lean), [StreamRecurrent](../Collatz/StreamRecurrent.lean), [StreamLocalPeriod](../Collatz/StreamLocalPeriod.lean), [StreamCobham](../Collatz/StreamCobham.lean), [StreamBreakPeriod](../Collatz/StreamBreakPeriod.lean), [StreamConstant](../Collatz/StreamConstant.lean), [StreamRigidity](../Collatz/StreamRigidity.lean) |
+| [81](Chapter81.html) | Two orders of limits | [StreamPlateau](../Collatz/StreamPlateau.lean), [StreamWindowLimit](../Collatz/StreamWindowLimit.lean), [StreamSmallTables](../Collatz/StreamSmallTables.lean), [StreamTargetPower](../Collatz/StreamTargetPower.lean), [StreamDistinguish](../Collatz/StreamDistinguish.lean), [StreamFullCut](../Collatz/StreamFullCut.lean), [StreamCutSize](../Collatz/StreamCutSize.lean) |
 
 ### Reading path for machine arithmetic
 

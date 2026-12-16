@@ -142,9 +142,15 @@ the union is regular iff Collatz holds. Any invariant regular
 question is constant on positives. The key input is the restriction
 to 1 modulo 3, for which both kernels are inside the binary kernel.
 The needed case of Cobham's theorem is proved in core Lean.
-Compare the order of the deadline and suffix-length limits next.
-Also examine targets other than 1 and the odd-step budget as in
-Stérin's language.
+[Chapter 81](lean/book/Chapter81.html) compares the
+[two orders of limits](research_report/fixed_cut.md).
+At fixed low depth $d$, arbitrarily large finite tables with at
+most $d$ distinct rows would imply Collatz. With unrestricted
+high parts first, all late dates recover the forward columns
+even for the cumulative question. Investigate the parity of the
+arrival time retained in the two subsequences of exact dates.
+Also examine other targets, coverage modulo powers of three
+and Stérin's odd-step budget.
 The time and rank question at the boundary counts 40 and 41
 and streaming the order from nearby heights remain separate threads.
 No sequence of constant refinements is active.

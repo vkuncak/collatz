@@ -1,5 +1,14 @@
 # Consolidated branch map
 
+## 16 December 2026 · Binary transducers
+
+[PR #75](https://github.com/vkuncak/collatz/pull/75) was merged at
+`7251623a8a2281197fccdfa8d8f6a86c2c6f9dd7`, preserving the reviewed
+tree at `73aa036baad212a964ff82ed0d334c853911ed7e`. The single active
+branch `research/binary-transducers-2026-12-16` starts at that merge.
+The lead owns the [investigation](binary-transducers-2026-12-16/README.md),
+proofs, experiments, report, guide and publication. No other imports.
+
 ## 15 December 2026 · Inverse errors
 
 The user merged [#72](https://github.com/vkuncak/collatz/pull/72)

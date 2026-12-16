@@ -1,0 +1,54 @@
+# Computing a thousand steps without a thousand machines
+
+[Proof and state count](../research_report/binary_transducers.md) ·
+[Reproduction and sources](../research_directions/binary-transducers-2026-12-16/README.md)
+
+Give the machine a positive integer in binary, low bit first.
+Ask for the value after exactly $k$ shortcut steps, even if the
+orbit has already reached 1. How much of the input has to be saved?
+
+## Three steps from 13
+
+Ordinary binary writes 13 as 1101. We read the bits in the order
+1, 0, 1, 1. After each input bit, let $u$ stand for the unread
+high part. The middle column says exactly what remains to be computed.
+
+| Bits read, low first | Remaining computation | Output so far, low first |
+|---|---|---|
+| empty | $T^3(u)$ | empty |
+| 1 | $T^2(3u+2)$ | empty |
+| 10 | $T(3u+1)$ | empty |
+| 101 | $3u+2$ | empty |
+| 1011 | $3u+2$ | 1 |
+
+On the last line $u=0$. Emit the remaining 2, written 01 low bit
+first. The output is 101, or 5. Indeed $13\to20\to10\to5$.
+
+Starting at 12 gives the same result. There is a stronger reason
+than the two numerical examples. The low three bits of 12 and 13
+both leave the same formula $3u+2$. Put **any** common high bits
+in front of 100 and 101 in the usual written order. They still
+meet in three steps. One state suffices for both.
+
+## Why three integers suffice
+
+Keep the remaining clock $r$, the multiplier $q$ and a carry $c$.
+The unfinished calculation is $T^r(qu+c)$. Initially these three
+integers are $k,1,0$. Reading bit $b$ replaces $u$ by $2v+b$.
+Set $z=qb+c$.
+
+* While time remains, spend one step. If $z$ is even, halve $z$
+  for the new carry. If it is odd, use $(3z+1)/2$ and triple $q$.
+* Once time is up, emit $z\bmod2$ and keep $\lfloor z/2\rfloor$
+  with the same $q$. At end of input evaluate what remains at $u=0$.
+
+The number of states grows exponentially. The number of **bits**
+to record a state grows only linearly. Most states are ordinary
+carries for multiplication by powers of three. For $k=8$ the
+smallest machine has 9,995 states, including 6,561 for the single
+multiplier $3^8$. All 6,561 are needed even if we insist that the
+first eight input bits are ones.
+
+This is a different question from [detecting one bit](bit_readings.md)
+or asking whether all starts converge. There is no bound here on how
+long to run before reaching 1.

@@ -1,5 +1,10 @@
 # Collatz reduction certificates and rational coverage
 
+[The minimum reverse binary transducer](binary_transducers.md)
+counts the states for each fixed power of both Collatz maps. The
+transient states measure repeated heights, the closed components
+are the carries of multiplication by powers of three.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

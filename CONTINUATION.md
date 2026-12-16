@@ -15,6 +15,25 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 16 December 2026 · Binary transducers
+
+The sole research branch `research/binary-transducers-2026-12-16`
+starts at main `7251623a8a2281197fccdfa8d8f6a86c2c6f9dd7`, the merge
+of [#75](https://github.com/vkuncak/collatz/pull/75). The tree matches
+the reviewed head `73aa036baad212a964ff82ed0d334c853911ed7e`.
+The lead owns the mathematics, experiments, proofs and book.
+No imports. See the [registry](research_directions/BRANCHES.md).
+
+[First result](research_report/binary_transducers.md) and
+[checks](research_directions/binary-transducers-2026-12-16/README.md).
+For both clocks, the exponential cost in the minimal reverse-binary
+machine comes from the final multiplication. The other states are
+counted by Chapter 16. Preserve the output convention in comparisons.
+Next ask which costs survive when we only check a supplied graph pair,
+bound a safety property or skip directly to a first return. Keep
+the fixed binary width separate from the exact orbit. This is a
+structural question. No sequence of constant refinements is active.
+
 ## 15 December 2026 · Closing review of PR #75
 
 [PR #75](https://github.com/vkuncak/collatz/pull/75) on

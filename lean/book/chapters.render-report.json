@@ -323,16 +323,16 @@
     "mathlib": 3591,
     "private": 512,
     "earlier": 464,
-    "research": 535,
+    "research": 536,
     "original": 137,
     "history": 50,
-    "supplements": 8,
+    "supplements": 10,
     "report": 192
   },
   "related_work": {
     "topics": 12,
-    "bibliography_entries": 192,
-    "cited": 117,
+    "bibliography_entries": 196,
+    "cited": 121,
     "notes": [
       "01-soileau",
       "02-cycle-words",
@@ -1371,8 +1371,8 @@
     "index.html": "a0b1c5e1e6d80354165532c7d5adb89ce29af15e4a35b44848c58d381884b2ff",
     "lemma-index.html": "3634284fc942bbcfee02b4eef3b19bc7d606516b169fdd73aeb0cc117a6dcf43",
     "results.html": "baefe0700f31eeb6d1f2bf924700648e371bf502be290e30934f6ab80308f05d",
-    "related-work.html": "8ead5ca4ea438aa3bc4bff1974bc92cc69045c4719006480bbad9d84fff22eb2",
+    "related-work.html": "d3afacc8527a26e7d5d9ff4fd41a78b915d055cffd1c6c137c515d44e521a0e9",
     "statements.html": "f255ed60433c91ff55ff714f24ddca004f4936afdfc73887e868f37cfeca06a7",
-    "sources.html": "0a40719fbf8e0dd1dbb1109f4775d6c6b55a3e4dde98322251d0d2b2e424439e"
+    "sources.html": "e31917b9e70113f32cd4e98a94b29494be7f1b2de78c9dc87f2cbc7fff1ba8c4"
   }
 }

@@ -1510,6 +1510,27 @@ backwards. [Chapter 2](results.html#r-rational-digits) gives the
 three-state rule, proves minimality for immediate output from right
 to left and recognizes $20\bmod27$ by the suffix $121$.
 
+**Computing a fixed iterate in binary.** A carry and a parity test
+suffice for one shortcut step. There are two ways to pose the problem
+for many steps. In the Presburger construction of
+[Klaedtke](cite:klaedtke2005) a finite automaton reads an aligned
+input and proposed answer. For computing an answer directly,
+[Caucal and Rispal](cite:caucal2022) give sequential transducers.
+Their [paper on powers](cite:caucal2025) describes the difficulty
+of representing the products in reverse binary in §2 and develops
+uniform constructions in other bases. Our
+[reverse binary calculation](https://github.com/vkuncak/collatz/blob/main/research_report/binary_transducers.md)
+allows a final output word. It identifies the smallest machine for
+each power on both clocks. The number of states contributed before
+the last clock tick is governed by the [height repetitions](Chapter16.html).
+
+**Tracking reachability.** [Esparza, Raskin and Welzel-Mohr](cite:esparza2025)
+intersect all inductive invariants expressible with a bounded number
+of clauses at each width. Corollary 11 gives a regular overapproximation.
+Their transition system preserves word length. It fits the fixed-width
+machine of [Chapter 1A](Chapter01A.html) directly. To study exact
+orbits with padding one must also account for steps beyond that width.
+
 The same paper by Eliahou and Verger-Gaugry proves that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

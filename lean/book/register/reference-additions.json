@@ -728,6 +728,39 @@
       "title": "Collatz Constraint Network C: Spectral Representation of the Collatz Transfer Operator on the Ring of 2-adic Integers and Asymptotics of Spectral Gaps under Finite Truncation Scale Growth",
       "venue": "Zenodo preprint",
       "doi": "10.5281/zenodo.21844847"
+    },
+    {
+      "id": "klaedtke2005",
+      "authors": "Felix Klaedtke",
+      "year": 2005,
+      "title": "Bounds on the Automata Size for Presburger Arithmetic",
+      "venue": "Preprint",
+      "url": "https://arxiv.org/abs/cs/0506008"
+    },
+    {
+      "id": "caucal2022",
+      "authors": "Didier Caucal and Chloé Rispal",
+      "year": 2022,
+      "title": "Synchronizable functions on integers",
+      "venue": "Preprint",
+      "url": "https://arxiv.org/abs/2205.14018"
+    },
+    {
+      "id": "caucal2025",
+      "authors": "Didier Caucal and Chloé Rispal",
+      "year": 2025,
+      "title": "On the Powers of the Collatz Function",
+      "venue": "Machines, Computations, and Universality, 115–129",
+      "doi": "10.1007/978-3-031-81202-6_8"
+    },
+    {
+      "id": "esparza2025",
+      "authors": "Javier Esparza, Michael Raskin and Christoph Welzel-Mohr",
+      "year": 2025,
+      "title": "Regular Model Checking Upside-Down: An Invariant-Based Approach",
+      "venue": "Logical Methods in Computer Science 21(1), article 4",
+      "doi": "10.46298/lmcs-21(1:4)2025",
+      "url": "https://arxiv.org/abs/2205.03060"
     }
   ]
 }

@@ -94,6 +94,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 63](Chapter63.html) classifies the first possible gap between missing positions and reduces a general list of bits to the smallest machine.
 [Chapter 64](Chapter64.html) computes the exact number of states for every power of both maps on binary inputs.
 [Chapter 65](Chapter65.html) finds a regular family of indices in the sufficient class whose next landing defeats finite memory.
+[Chapter 66](Chapter66.html) gives an exact tradeoff between grouping steps and using more clauses in a safety proof.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -163,6 +164,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [63](Chapter63.html) | Which bits can stay zero as the gain grows? | [TwelveRows](../Collatz/TwelveRows.lean), [TwelveTest](../Collatz/TwelveTest.lean), [TwelvePath](../Collatz/TwelvePath.lean), [TwelveTrace](../Collatz/TwelveTrace.lean), [TwelveEquality](../Collatz/TwelveEquality.lean), [TwelveTransfer](../Collatz/TwelveTransfer.lean), [TwelveSupport](../Collatz/TwelveSupport.lean), [TwelveRise](../Collatz/TwelveRise.lean), [TwelveCopy](../Collatz/TwelveCopy.lean), [TwelveMask](../Collatz/TwelveMask.lean), [TwelveHeight](../Collatz/TwelveHeight.lean), [TwelveRank](../Collatz/TwelveRank.lean) |
 | [64](Chapter64.html) | How many states compute a Collatz iterate? | [StreamStep](../Collatz/StreamStep.lean), [StreamRun](../Collatz/StreamRun.lean), [StreamSlope](../Collatz/StreamSlope.lean), [StreamUnique](../Collatz/StreamUnique.lean), [StreamStates](../Collatz/StreamStates.lean), [StreamList](../Collatz/StreamList.lean), [StreamCarry](../Collatz/StreamCarry.lean), [StreamSize](../Collatz/StreamSize.lean), [StreamMinimum](../Collatz/StreamMinimum.lean) |
 | [65](Chapter65.html) | Can a finite machine compute one landing? | [StreamLanding](../Collatz/StreamLanding.lean), [StreamLength](../Collatz/StreamLength.lean), [StreamObserver](../Collatz/StreamObserver.lean), [StreamScales](../Collatz/StreamScales.lean), [StreamCut](../Collatz/StreamCut.lean) |
+| [66](Chapter66.html) | How many clauses does a shortcut save? | [StreamClause](../Collatz/StreamClause.lean), [StreamAncestors](../Collatz/StreamAncestors.lean), [StreamInvariant](../Collatz/StreamInvariant.lean) |
 
 ### Reading path for machine arithmetic
 

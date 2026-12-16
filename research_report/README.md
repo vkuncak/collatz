@@ -9,6 +9,9 @@ are the carries of multiplication by powers of three.
 finite transducer on ordinary digits, even on the sufficient class
 alone. On bounded returns the size is exponential in the rise budget.
 
+[Bounded clauses](regular_invariants.md) give an exact tradeoff
+between the power of the transition and the size of a safety proof.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

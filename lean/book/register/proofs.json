@@ -644,5 +644,6 @@
   {"ids":"N639","related":"stream-carries","lean":"Stream.carry_word Stream.hit_carry Stream.full_component Stream.banks_size"},
   {"ids":"N640","related":"landing-length","lean":"ReturnBits.image ReturnBits.grows ReturnBits.observe ReturnBits.irregular ReturnBits.separate ReturnBits.no_observer"},
   {"ids":"N641","related":"power-length","lean":"ReturnBits.product_band ReturnBits.pull_away ReturnBits.rigid ReturnBits.odd_powers"},
-  {"ids":"N643","related":"landing-scales","lean":"ReturnBits.progression ReturnBits.different_scales ReturnBits.clean_cut ReturnBits.count_scales ReturnBits.unbounded_cuts"}
+  {"ids":"N643","related":"landing-scales","lean":"ReturnBits.progression ReturnBits.different_scales ReturnBits.clean_cut ReturnBits.count_scales ReturnBits.unbounded_cuts"},
+  {"ids":"N646","related":"clauses-exact","lean":"Clauses.singleton Clauses.unique_source Clauses.too_few Clauses.sound_block Clauses.exact_survivors Clauses.excludes_zero Clauses.threshold Clauses.equal_budget Clauses.misses_three"}
 ]

@@ -86,3 +86,26 @@ extends the conclusion to every ordinary integer base, using the
 whole progression through each input in the table. The distinction
 between fixed time and a single variable-length jump matters even on
 this one class. The family says nothing about convergence after the jump.
+
+## Prove a property without storing the machine
+
+A shortcut step starting at a number prime to three cannot end at
+a multiple of three. How hard is it to prove this in binary using
+the [bounded clauses of Esparza, Raskin and Welzel-Mohr](https://arxiv.org/abs/2205.03060)?
+
+Take all numbers prime to three as possible starts, all padded to
+eight bits. Group two steps per transition and keep just the edges
+with both endpoints in range. To exclude 3 by induction we must
+also exclude 12, 48 and 192. Each is the only possible predecessor
+of the previous one. Each needs a separate clause of individual bit
+tests. These four clauses suffice. For example, the clause for 3
+requires one of the high six bits to be 1 or one of the low two
+bits to be 0.
+
+In general, with $k$ steps per transition and at most $b$ clauses
+per invariant, their intersection proves safety up to and including
+width $kb+1$. At the next width 3 survives. In contrast, one
+auxiliary bit recording coprimality to three makes one clause enough
+at every width. [Chapter 66](../lean/book/Chapter66.html) proves the
+threshold. The [report](../research_report/regular_invariants.md)
+also gives the smallest automata for the resulting approximation.

@@ -40,9 +40,15 @@ counted by Chapter 16. Preserve the output convention in comparisons.
 show that even on $83\bmod128$ a single step of $F$ is beyond
 finite transducers on ordinary integer digits. This concerns $F$ itself,
 not the further accelerated map on retained indices. The rise-capped
-and time-capped versions both have exponential state cost. Next
-compare a synchronous recognizer and a safety invariant. Keep
-the fixed binary width separate from the exact orbit. This is a
+and time-capped versions both have exponential state cost.
+
+[Chapter 66](lean/book/Chapter66.html) applies the suggested regular
+model checking paper to the exact graph on padded words. For starts
+prime to three and unsafe multiples of three the strongest bounded
+invariant depends just on the product of the step and clause budgets.
+The [report](research_report/regular_invariants.md) gives both minimal
+automata. Next compare a synchronous recognizer for the graph itself.
+Keep the fixed binary width separate from the exact orbit. This is a
 structural question. No sequence of constant refinements is active.
 
 ## 15 December 2026 · Closing review of PR #75

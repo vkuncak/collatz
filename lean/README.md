@@ -24,6 +24,11 @@ rules out finite transducers. Run `lake build Collatz.StreamCut` and
 `lake env lean CheckStreamReturn.lean`. See the
 [receipt](stream_return_verification.txt).
 
+[Chapter 66](book/Chapter66.html) computes the exact intersection of
+bounded-clause inductive invariants for avoiding multiples of three.
+Run `lake build Collatz.StreamInvariant` and `lake env lean CheckStreamSafety.lean`.
+See the [receipt](stream_safety_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

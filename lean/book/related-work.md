@@ -1530,8 +1530,12 @@ of clauses at each width. Corollary 11 gives a regular overapproximation.
 Their transition system preserves word length. It fits the fixed-width
 machine of [Chapter 1A](Chapter01A.html) directly. To study exact
 orbits with padding one must also account for steps beyond that width.
+[Chapter 66](Chapter66.html) applies their construction to the exact
+shortcut with endpoints in range. For the example of avoiding multiples
+of three the entire answer depends only on the product of the clause
+budget and the number of steps per transition.
 
-The same paper by Eliahou and Verger-Gaugry proves that a limiting
+Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$
 instead appends $2$ at an even input. For the distinction between

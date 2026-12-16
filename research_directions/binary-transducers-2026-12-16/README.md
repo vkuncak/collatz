@@ -121,3 +121,20 @@ question from the [fixed-target inverse languages](../sequence-existence-literat
 The image of the entire sufficient class omitting residue one modulo
 three is regular. Its map can nevertheless fail to preserve regularity
 on a subfamily.
+
+## Bounded clauses and representation
+
+[Exact intersection and two DFA sizes](../../research_report/regular_invariants.md).
+Run `python3 -B -I -S clauses.py` here. It checks 14,896 candidate
+unions at widths zero through five, powers one through seven. It
+also minimizes the two recognizers for each product through 64 and
+tests them on all words through width ten. From `lean/` run
+
+~~~sh
+lake build Collatz.StreamInvariant
+lake env lean CheckStreamSafety.lean
+lake env leanchecker -v Collatz.StreamClause Collatz.StreamAncestors Collatz.StreamInvariant
+~~~
+
+The [receipt](../../lean/stream_safety_verification.txt) includes
+the exact survivor theorem, threshold and equal-budget law.

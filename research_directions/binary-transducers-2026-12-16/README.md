@@ -176,3 +176,22 @@ lake env leanchecker -v Collatz.StreamCircuit Collatz.StreamGates Collatz.Stream
 See [the receipt](../../lean/stream_hardware_verification.txt) and
 [complexity proof](../../research_report/sequential_circuits.md).
 The AIG and Verilog generation are tested separately.
+
+## Exact abstractions
+
+[Bouajjani, Habermehl and Vojnar, CAV 2004](https://doi.org/10.1007/978-3-540-27813-9_29),
+§4.1 and §5, motivate the [calculation](../../research_report/carry_abstractions.md).
+Run `python3 -B -I -S abstraction.py`. It tests every partition
+and Boolean observation through nine carries, every threshold through
+243, every pair of adjacent carries against every threshold through
+81, and both transformation sets through 81. From `lean/` run
+
+~~~sh
+lake build Collatz.StreamLevels
+lake env lean CheckStreamObservations.lean
+lake env leanchecker -v Collatz.StreamThreshold Collatz.StreamRotation Collatz.StreamQuotient Collatz.StreamLevels
+~~~
+
+See the [receipt](../../lean/stream_observations_verification.txt).
+The count of congruences and the transformation monoids are written
+deductions, separate from the formal classification theorem.

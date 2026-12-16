@@ -61,9 +61,14 @@ give near-optimal storage, linear shared logic and logarithmic depth.
 The gate lower bound assumes one code per state. It applies even to
 arbitrary Boolean gates of one output. The gate net is tested, while
 Lean proves the lower bound and grouped arithmetic.
-Next consider exactly which observations survive an abstraction,
-especially high values at a prescribed deadline. No sequence of
-constant refinements is active.
+[Chapter 69](lean/book/Chapter69.html) and the
+[abstraction report](research_report/carry_abstractions.md)
+use Bouajjani, Habermehl and Vojnar. For a fixed carry multiplier
+all exact transition congruences are indexed by subsets of the
+ternary levels of the changes. Prescribing the input and prescribing
+the output give very different actions. Next apply exact abstractions
+before expiry to the height questions. No sequence of constant
+refinements is active.
 
 ## 15 December 2026 · Closing review of PR #75
 

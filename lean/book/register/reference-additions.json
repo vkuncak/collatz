@@ -769,6 +769,15 @@
       "title": "A Regular Layout for Parallel Adders",
       "venue": "IEEE Transactions on Computers C-31(3), 260–264",
       "doi": "10.1109/TC.1982.1675982"
+    },
+    {
+      "id": "bhv2004",
+      "authors": "Ahmed Bouajjani, Peter Habermehl and Tomáš Vojnar",
+      "year": 2004,
+      "title": "Abstract Regular Model Checking",
+      "venue": "Computer Aided Verification, LNCS 3114, 372–386",
+      "doi": "10.1007/978-3-540-27813-9_29",
+      "url": "https://hal.science/hal-00159512v1"
     }
   ]
 }

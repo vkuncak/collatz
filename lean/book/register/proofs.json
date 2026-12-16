@@ -648,5 +648,6 @@
   {"ids":"N646","related":"clauses-exact","lean":"Clauses.singleton Clauses.unique_source Clauses.too_few Clauses.sound_block Clauses.exact_survivors Clauses.excludes_zero Clauses.threshold Clauses.equal_budget Clauses.misses_three"},
   {"ids":"N648","related":"pairs-minimum","lean":"Pairs.realize Pairs.minimum Pairs.maximum Pairs.identify Pairs.all_offsets Pairs.all_tests Pairs.only_tests Pairs.unique_tests Pairs.exact_size"},
   {"ids":"N651","related":"circuit-lower","lean":"Hardware.ignores_input Hardware.ignores_carry Hardware.storage Hardware.gate_bound Hardware.power_bound Hardware.top_bank Hardware.bank_rule"},
-  {"ids":"N652","related":"circuit-group","lean":"Hardware.compose Hardware.local_parity Hardware.split Hardware.push_join Hardware.grouped Hardware.grouped_correct Hardware.drained"}
+  {"ids":"N652","related":"circuit-group","lean":"Hardware.compose Hardware.local_parity Hardware.split Hardware.push_join Hardware.grouped Hardware.grouped_correct Hardware.drained"},
+  {"ids":"N654","related":"observation-exact","lean":"Cuts.threshold Cuts.rotate Cuts.adjacent Cuts.arbitrary_observer Cuts.classify Cuts.truncate"}
 ]

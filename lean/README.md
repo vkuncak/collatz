@@ -38,6 +38,10 @@ grouped transition and the drain bound. Run `lake build Collatz.StreamClock`
 and `lake env lean CheckStreamHardware.lean`. See the [receipt](stream_hardware_verification.txt)
 and the [circuit generator](../research_directions/binary-transducers-2026-12-16/hardware/README.md).
 
+[Chapter 69](book/Chapter69.html) characterizes observational equivalence
+in a carry component. Run `lake build Collatz.StreamLevels` and
+`lake env lean CheckStreamObservations.lean`. See the [receipt](stream_observations_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

@@ -163,3 +163,25 @@ fan-out. The proof cannot follow just from counting the states.
 A shift register alone can have an exponential number of states.
 The [report](../research_report/sequential_circuits.md) distinguishes
 the gate proof, arithmetic proof and circuit tests.
+
+## Choose the observation first
+
+Suppose we are already in the multiplication component of size
+27. To know whether the **final carry** will be at least 9 after
+any continuation, keep just the leading ternary digit. The
+three-state component acts on that digit exactly. If the question
+is whether the carry is divisible by 3, all 27 states are needed.
+
+Here is how to decide in advance. Mark each place $a$ where the
+answer changes between carries $a-1$ and $a$. If a mark is
+divisible by exactly $j$ factors of three, mark every cut with
+that same number of factors. Merge each interval between marks.
+This gives precisely the distinctions required, for any observation.
+For instance the single threshold 9 marks cuts 9 and 18. A threshold
+of 1 forces all 18 cuts prime to three.
+
+[Chapter 69](../lean/book/Chapter69.html) proves this rule. The
+[report](../research_report/carry_abstractions.md) explains how it
+specializes the refinement method of
+[Bouajjani, Habermehl and Vojnar](https://doi.org/10.1007/978-3-540-27813-9_29),
+and how to generate a shortest word witnessing a false merger.

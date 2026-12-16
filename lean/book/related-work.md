@@ -1533,6 +1533,13 @@ parallel prefix construction used in our [Boolean networks](Chapter68.html).
 Shared prefix computations pass all the low bits between groups and
 supply the carries of the binary adders with logarithmic depth.
 
+**Choosing an abstraction.** [Bouajjani, Habermehl and Vojnar](cite:bhv2004)
+merge states according to intersections with predicate languages
+(§4) or agreement on short continuations (§5). [Chapter 69](Chapter69.html)
+computes the entire refinement for a carry threshold and identifies
+the stable equivalence for any observation of a carry. A single
+threshold can require exponentially many rounds in the trit count.
+
 **Tracking reachability.** [Esparza, Raskin and Welzel-Mohr](cite:esparza2025)
 intersect all inductive invariants expressible with a bounded number
 of clauses at each width. Corollary 11 gives a regular overapproximation.

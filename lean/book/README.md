@@ -97,6 +97,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 66](Chapter66.html) gives an exact tradeoff between grouping steps and using more clauses in a safety proof.
 [Chapter 67](Chapter67.html) classifies the smallest synchronous checker for every shortcut power.
 [Chapter 68](Chapter68.html) gives the linear circuit construction and a gate lower bound for any fixed code per state.
+[Chapter 69](Chapter69.html) finds the coarsest exact abstraction of a carry component for any observation.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -169,6 +170,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [66](Chapter66.html) | How many clauses does a shortcut save? | [StreamClause](../Collatz/StreamClause.lean), [StreamAncestors](../Collatz/StreamAncestors.lean), [StreamInvariant](../Collatz/StreamInvariant.lean) |
 | [67](Chapter67.html) | Why can checking an answer cost more than writing it? | [StreamPairs](../Collatz/StreamPairs.lean), [StreamExtremes](../Collatz/StreamExtremes.lean), [StreamIdentify](../Collatz/StreamIdentify.lean), [StreamWindows](../Collatz/StreamWindows.lean), [StreamPairList](../Collatz/StreamPairList.lean), [StreamPairCover](../Collatz/StreamPairCover.lean), [StreamPairSize](../Collatz/StreamPairSize.lean) |
 | [68](Chapter68.html) | How much logic does a transition need? | [StreamCircuit](../Collatz/StreamCircuit.lean), [StreamGates](../Collatz/StreamGates.lean), [StreamBlocks](../Collatz/StreamBlocks.lean), [StreamClock](../Collatz/StreamClock.lean) |
+| [69](Chapter69.html) | Which questions survive abstraction? | [StreamThreshold](../Collatz/StreamThreshold.lean), [StreamRotation](../Collatz/StreamRotation.lean), [StreamQuotient](../Collatz/StreamQuotient.lean), [StreamLevels](../Collatz/StreamLevels.lean) |
 
 ### Reading path for machine arithmetic
 

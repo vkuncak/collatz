@@ -374,5 +374,6 @@
   {"id":"stream-return","chapter":65,"title":"Can a finite machine compute one landing?","report":"","guide":"","intro":"The source is an index for the section $27k+20$. The target is its next index, with zero for an exit. This chapter uses the original first-return map on a restricted domain."},
   {"id":"clauses","chapter":66,"title":"How many clauses does a shortcut save?","report":"","guide":"","intro":"Keep both endpoints within the width and study the safety of starting at a number prime to three."},
   {"id":"pairs","chapter":67,"title":"Why can checking an answer cost more than writing it?","report":"","guide":"","intro":"Read one digit from each tape at each step and include every possible padding width."},
-  {"id":"circuit","chapter":68,"title":"How much logic does a transition need?","report":"","guide":"","intro":"Use one binary code per state. Measure memory bits and the gates of the shared circuit feeding them separately."}
+  {"id":"circuit","chapter":68,"title":"How much logic does a transition need?","report":"","guide":"","intro":"Use one binary code per state. Measure memory bits and the gates of the shared circuit feeding them separately."},
+  {"id":"observation","chapter":69,"title":"Which questions survive abstraction?","report":"","guide":"","intro":"Keep the input action but ask only for an observation of the carry after a continuation. Specify that observation before merging states."}
 ]

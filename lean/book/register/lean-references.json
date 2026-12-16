@@ -12883,6 +12883,18 @@
     "decl-Collatz.ReturnBits.pull_away": [[257,1,9]],
     "decl-Collatz.ReturnBits.rigid": [[438,0,5]]
   }},
+  "Collatz.StreamLevels": {"tokens": "0d88d6da85ccea147a526f78f03e31de1b84ae372b1023842e84744cc1a0802d", "references": {
+    "decl-Collatz.Cuts.Change": [[168,0,6]],
+    "decl-Collatz.Cuts.Distinct": [[158,0,8]],
+    "decl-Collatz.Cuts.Layer": [[31,0,5],[95,0,5],[102,0,5],[173,0,5],[183,0,5]],
+    "decl-Collatz.Cuts.advance": [[256,0,7],[264,0,7],[272,1,7],[272,9,7]],
+    "decl-Collatz.Cuts.arbitrary_observer": [[189,1,18]],
+    "decl-Collatz.Cuts.binary_unit": [[133,1,11]],
+    "decl-Collatz.Cuts.layer_exists": [[199,0,12]],
+    "decl-Collatz.Cuts.layer_of_mod": [[203,21,12]],
+    "decl-Collatz.Cuts.same_level": [[229,0,10]],
+    "decl-Collatz.Cuts.unit_mul": [[132,0,8]]
+  }},
   "Collatz.StreamList": {"tokens": "eab8cbdbd401be59ace3b10cc9c20c03dc22c53aeeb476a0bf273151fab637eb", "references": {
     "decl-Collatz.Stream.Available": [[102,0,9],[386,0,9]],
     "decl-Collatz.Stream.Edge": [[171,3,4],[227,3,4],[273,3,4]],
@@ -13035,6 +13047,25 @@
     "decl-Collatz.walk": [[37,0,4],[137,0,4],[141,0,4],[240,1,4]],
     "decl-Collatz.walk_lift": [[169,0,9],[230,14,9]]
   }},
+  "Collatz.StreamQuotient": {"tokens": "9607dec797bde5610027d27352b06ed486adf7aad0a8ab29f9902ac9166b5f2f", "references": {
+    "decl-Collatz.Cuts.Change": [[273,0,6]],
+    "decl-Collatz.Cuts.Distinct": [[264,0,8]],
+    "decl-Collatz.Cuts.adjacent": [[390,0,8]],
+    "decl-Collatz.Cuts.advance": [[62,1,7],[67,1,7],[185,0,7],[191,0,7],[209,0,7],[215,0,7],[238,1,7],[240,3,7]],
+    "decl-Collatz.Cuts.fits": [[301,1,4]],
+    "decl-Collatz.Cuts.monotone": [[291,1,8]],
+    "decl-Collatz.Cuts.splits": [[303,9,6]],
+    "decl-Collatz.Cuts.threshold": [[201,1,9]],
+    "decl-Collatz.Extremal.four_block": [[366,0,19]],
+    "decl-collatz-streamquotient-collatz-cuts-somewhere-d008aa46ef": [[290,0,9]]
+  }},
+  "Collatz.StreamRotation": {"tokens": "25f56e4d1f495bc17e2d35ea9e459530f5c7111ee3c653e8bea76cc3e3b47335", "references": {
+    "decl-Collatz.Cuts.binary_unit": [[184,1,11],[231,1,11]],
+    "decl-Collatz.Cuts.rotate": [[300,0,6]],
+    "decl-Collatz.Cuts.unit_mul": [[70,0,8],[183,0,8],[230,1,8]],
+    "decl-Collatz.Extremal.four_block": [[238,0,19]],
+    "decl-collatz-streamrotation-collatz-cuts-adjust-d51a742f60": [[229,0,6]]
+  }},
   "Collatz.StreamRun": {"tokens": "eebfa18dd54fc3c63a9e62796489def0bb0429af28f8a1e4dfe45998c5d660a7", "references": {
     "decl-Collatz.Stream.Edge": [[9,0,4],[11,0,4],[13,3,5],[13,11,5],[13,19,3],[13,27,5],[13,35,3],[13,41,4],[19,0,4],[44,5,5],[59,0,4],[69,2,3],[71,4,5],[92,0,4],[112,2,4]],
     "decl-Collatz.Stream.Edge.thenEdge": [[27,3,8],[35,1,13],[64,3,8],[79,12,13],[109,2,8]],
@@ -13154,6 +13185,12 @@
     "decl-Collatz.T": [[19,0,1],[336,6,1],[358,0,1],[367,0,1],[381,6,1],[402,0,1]],
     "decl-Collatz.orbit": [[67,0,5],[295,0,5],[309,1,5],[342,1,5],[378,1,5],[423,1,5],[432,6,5]],
     "decl-Collatz.ordinary": [[17,0,8],[336,8,8],[392,0,8],[403,0,8],[413,0,8],[418,0,8],[425,5,8]]
+  }},
+  "Collatz.StreamThreshold": {"tokens": "1579d0699978f08f9d993721231f6039e198fdbf62d4d36ce7d7533d3c1060ee", "references": {
+    "decl-Collatz.Cuts.advance": [[24,0,7],[46,0,7],[54,1,7],[63,0,7],[94,0,7],[128,0,7],[132,2,7],[149,0,7],[156,2,7],[233,0,7],[239,2,7],[300,0,7],[306,2,7]],
+    "decl-Collatz.Cuts.pull": [[330,3,4]],
+    "decl-Collatz.Cuts.splits": [[322,0,6]],
+    "decl-Collatz.Hardware.next": [[30,0,13],[52,0,13],[64,0,13]]
   }},
   "Collatz.StreamUnique": {"tokens": "c562e5f3b56c75b71f26df221e99a1dcacd103150037083533cb7d525e574059", "references": {
     "decl-Collatz.Stream.Front": [[472,0,5],[477,0,5],[564,0,5],[569,0,5],[577,0,5],[638,0,5],[644,0,5],[650,0,5],[655,0,5]],

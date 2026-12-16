@@ -95,10 +95,17 @@ context-free separators. A fixed multiple of bit length must
 suffice for first coefficient contraction. One counter would then
 suffice. Lean proves the normal-form case including zero extension.
 The time bound remains open.
-Next quantify the consequences for height and descent. Distinguish
-counting all high continuations from deciding one specified
-continuation. Revisit actual height ordering and the time of
-the maximum. No sequence of constant refinements is active.
+[Chapter 74](lean/book/Chapter74.html) and the
+[recursive peak test](research_report/recursive_peaks.md) use
+only the small overshoot above a band at first contraction.
+Under a linear coefficient deadline the all-time peak occurs
+strictly before that deadline on sufficiently large bands.
+No power gap is assumed there. Polynomial time to a repeated
+state uses the extra external premise `RhinTwo`.
+Next distinguish counting all high continuations from deciding
+one specified continuation. Revisit actual height ordering and
+the time of the maximum. No sequence of constant refinements
+is active.
 
 ## 15 December 2026 · Closing review of PR #75
 

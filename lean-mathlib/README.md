@@ -21,6 +21,12 @@ positive index in a progression with the prescribed low bits. Run
 `lake build CollatzAnalysis.StreamCoverage` and `lake env lean CheckStreamCoverage.lean`.
 See the [receipt](stream_coverage_verification.txt).
 
+[StreamSettle](CollatzAnalysis/StreamSettle.lean) uses the explicit
+`RhinTwo` premise with the hypothetical coefficient deadline of
+[Chapter 74](../lean/book/Chapter74.html) to derive polynomial time to
+repetition. Run `lake build CollatzAnalysis.StreamSettle` and
+`lake env lean CheckStreamSettle.lean`. See the [receipt](stream_settle_verification.txt).
+
 ## Height and time on the fall clock
 
 [SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer

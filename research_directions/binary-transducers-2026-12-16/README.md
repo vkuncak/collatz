@@ -284,3 +284,25 @@ and the construction for the converse. The
 [report](../../research_report/grammar_escape.md) identifies
 the external normal-form theorem and distinguishes existence
 of a separator from its verification.
+
+## Peak and settling deadlines
+
+[Chapter 74](../../lean/book/Chapter74.html) gives an elementary
+test on two scales for the all-time peak. Run these commands in
+`lean/` and then in the separate Mathlib project.
+
+~~~sh
+lake build Collatz.StreamSmall
+lake env lean CheckStreamSettle.lean
+lake env leanchecker -v Collatz.StreamOvershoot Collatz.StreamRestart Collatz.StreamPeakBound Collatz.StreamPeakScale Collatz.StreamBandExit Collatz.StreamSettle Collatz.StreamSmall
+cd ../lean-mathlib
+lake build CollatzAnalysis.StreamSettle
+lake env lean CheckStreamSettle.lean
+lake env leanchecker -v CollatzAnalysis.StreamSettle
+~~~
+
+The [core receipt](../../lean/stream_settle_verification.txt)
+includes an example with 3,334 small inputs by kernel reduction.
+The [Mathlib receipt](../../lean-mathlib/stream_settle_verification.txt)
+covers the separate implication for repetition with both the time
+hypothesis and the external logarithm bound explicit.

@@ -1576,6 +1576,14 @@ zero strings from each pending symbol. Lean proves the needed one-sided
 extension directly. Applying it to all zero extensions of ordinary integers
 yields the characterization by coefficient stopping time.
 
+[Chapter 74](Chapter74.html) allows a hypothetical failure of first-drop
+agreement. On a record-setting path this leaves only a small overshoot
+above the band. Applying the same coefficient test to that overshoot
+bounds the latest possible record. A separate argument uses the estimate
+of [Rhin](cite:rhin1987) as an explicit additional premise to turn a
+hypothetical uniform coefficient deadline into a polynomial bound on
+time to repetition.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

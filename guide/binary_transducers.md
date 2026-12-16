@@ -301,3 +301,33 @@ See [Chapter 73](../lean/book/Chapter73.html) and the
 [report](../research_report/grammar_escape.md) for the Lean
 theorems, the two-symbol grammar and the use of
 [Greibach's normal form](https://doi.org/10.1145/321250.321254).
+
+## Why the same test on a smaller number controls the peak
+
+For a $k$-bit band we want to know when to stop looking for new
+records of $M(k,t)$. Let $L>k$ be a proposed deadline. Two
+finite checks suffice.
+
+1. Every $k$-bit start has a coefficient contraction by $L$.
+2. Every $0\le r<L/3$ has one by $J$ with $J<k$ and
+   $L+J\le3\cdot2^{k-J}$.
+
+When both succeed, **every record occurs before step $L$**.
+Why does a much smaller test appear? At the first contraction
+the output is less than the start plus $L/3$. A winner must
+still be above the entire starting band. So it now looks like
+$2^k+r$ with $3r<L$. The second test forces this value back below
+$2^k$. While waiting it cannot beat the earlier peak $3^k-1$.
+The extra $J$ steps do not extend the peak deadline.
+
+Apply this observation recursively under the hypothetical
+coefficient bound $Cn$ on $n$-bit starts. For $C\ge2$ the
+all-time peak on $k$ bits would already be present by $Ck-1$
+when $k\ge16C^2$. No estimate on logarithms is used. This
+would make the peak polynomial in the starting size.
+
+For time to **repetition** we get $O(k^{16})$ if we additionally
+use the two-logarithm estimate `RhinTwo`. This leaves a fixed
+finite set to check for convergence. See [Chapter 74](../lean/book/Chapter74.html)
+and the [proof and dependencies](../research_report/recursive_peaks.md).
+The coefficient bound itself remains open.

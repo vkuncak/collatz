@@ -35,6 +35,10 @@ cover retains entire paths that reach one.
 context-free separator exists exactly under a logarithmic bound on
 coefficient stopping time. A single counter would then suffice.
 
+[A smaller test for a late peak](recursive_peaks.md) applies contraction
+twice. A linear coefficient deadline would settle the all-time peak
+before that deadline, with no logarithm estimate needed.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

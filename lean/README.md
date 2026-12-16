@@ -60,6 +60,11 @@ See the [receipt](stream_coverage_verification.txt) and the
 Run `lake build Collatz.StreamSeparation` and `lake env lean CheckStreamSeparation.lean`.
 See the [receipt](stream_separation_verification.txt).
 
+[Chapter 74](book/Chapter74.html) uses an overshoot to shorten the next test.
+Run `lake build Collatz.StreamSmall` and `lake env lean CheckStreamSettle.lean`.
+See the [receipt](stream_settle_verification.txt) and the
+[conditional bound on time to repetition](../lean-mathlib/CollatzAnalysis/StreamSettle.lean).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

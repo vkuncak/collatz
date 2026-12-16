@@ -144,6 +144,7 @@ def write(book, modules, refs, output):
     supplements = [root / folder / name for folder in ("guide", "research_report")
                    for name in ("landing_predecessors.md", "coordinated_climbs.md", "cycle_bound.md",
                                 "binary_transducers.md")]
+    supplements.append(root / "research_report/landing_transducers.md")
     supplements.extend((root / "guide/formalizations.md", root / "research_report/rational_digits.md"))
     collections.append(("supplements", "Guide and report supplements", [note_link(root, p) for p in supplements]))
     collections.append(("report", "Report sources in reading order", report_files(root)))

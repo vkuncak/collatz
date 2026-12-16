@@ -91,3 +91,33 @@ The book and reader checks passed with 634 modules, 713 results
 and 1,318 register entries. The minimum concerns input-deterministic
 machines. A graph recognizer or a nondeterministic transducer calls
 for a separate argument.
+
+## 3. A single jump and a regular input family
+
+After the [fixed-clock Lean checkpoint](https://github.com/vkuncak/collatz/commit/3c9edb15e2206340d8f2c1c1da0e99569136a4c2),
+we tested the clock change with the most restrictive elementary
+source family from S40–S42. [Chapter 65](../../lean/book/Chapter65.html)
+uses `(10)^n1010011` in conventional order, with the original index
+function. The [proof](../../research_report/landing_transducers.md)
+includes the normalized state lower bound even with nondeterministic
+transducers. The path argument for nondeterminism is written.
+
+Run `python3 -I -S landing.py` here. This checks 486 first visits,
+320 other progression instances, and finds exactly the predicted
+length-parity factors through length 64 among the first 12,000
+observations. These finite tests are separate from the general proofs.
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamCut
+lake env lean CheckStreamReturn.lean
+lake env leanchecker -v Collatz.StreamLanding Collatz.StreamLength Collatz.StreamObserver Collatz.StreamScales Collatz.StreamCut
+~~~
+
+All five modules replayed. The [receipt](../../lean/stream_return_verification.txt)
+records the hypotheses. The count of length-parity factors is proved
+on paper using irrational rotation. Distinguish this regularity
+question from the [fixed-target inverse languages](../sequence-existence-literature-2026-12-08/INVERSE_AND_SUFFICIENT_SETS.md).
+The image of the entire sufficient class omitting residue one modulo
+three is regular. Its map can nevertheless fail to preserve regularity
+on a subfamily.

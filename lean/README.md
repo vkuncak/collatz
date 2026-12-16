@@ -17,6 +17,13 @@ input prefix. [Report](../research_report/binary_transducers.md) and
 [axiom check](stream_verification.txt). Run `lake build Collatz.StreamMinimum`
 and `lake env lean CheckStream.lean` from this directory.
 
+[Chapter 65](book/Chapter65.html) uses the first return on $83\bmod128$
+to rule out every finite suffix list at an input cut. The
+[report](../research_report/landing_transducers.md) explains how this
+rules out finite transducers. Run `lake build Collatz.StreamCut` and
+`lake env lean CheckStreamReturn.lean`. See the
+[receipt](stream_return_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

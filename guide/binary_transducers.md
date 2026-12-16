@@ -58,3 +58,31 @@ both clocks in Lean. The subtle point is that a different machine
 might have written a different number of bits. Comparing the
 remaining answers after removing all their common low bits handles
 this freedom in the timing of the output.
+
+## One first return defeats every fixed machine
+
+Use the original landing index map $F$ on a very simple regular
+family. Write the strings in the usual order. Put $n$ copies of 10
+before 1010011. All indices lie in the sufficient class $83\bmod128$.
+
+| Copies | Input index | Output index | Shortcut time |
+|---:|---:|---:|---:|
+| 0 | 83 | 0 | 10 |
+| 1 | 339 | 6 | 12 |
+| 2 | 1,363 | 60 | 14 |
+| 3 | 5,459 | 546 | 16 |
+| 4 | 21,843 | 4,920 | 18 |
+
+The input grows by a factor close to four per block. The output
+follows $y\mapsto9y+6$. The extra time is spent in an uninterrupted
+climb. Appending two ones to the output gives exactly $3\cdot9^n$
+for $n>0$. Even the **parity of its length** defeats every binary
+finite automaton on the inputs. This is a low-complexity sequence.
+Only $2l$ different blocks of length $l$ occur.
+
+[Chapter 65](../lean/book/Chapter65.html) proves the arithmetic
+obstruction. The [report](../research_report/landing_transducers.md)
+extends the conclusion to every ordinary integer base, using the
+whole progression through each input in the table. The distinction
+between fixed time and a single variable-length jump matters even on
+this one class. The family says nothing about convergence after the jump.

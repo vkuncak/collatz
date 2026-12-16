@@ -370,5 +370,6 @@
     "report":"","guide":"",
     "intro":"For arbitrarily large exact gains, test simultaneous zeros by one expanding word at several machine widths."
   },
-  {"id":"stream","chapter":64,"title":"How many states compute a Collatz iterate?","report":"","guide":"","intro":"Read low bits first. A state represents the computation still required on the unread high bits. The end of the input can trigger a final output word."}
+  {"id":"stream","chapter":64,"title":"How many states compute a Collatz iterate?","report":"","guide":"","intro":"Read low bits first. A state represents the computation still required on the unread high bits. The end of the input can trigger a final output word."},
+  {"id":"stream-return","chapter":65,"title":"Can a finite machine compute one landing?","report":"","guide":"","intro":"The source is an index for the section $27k+20$. The target is its next index, with zero for an exit. This chapter uses the original first-return map on a restricted domain."}
 ]

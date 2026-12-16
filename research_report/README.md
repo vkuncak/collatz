@@ -5,6 +5,10 @@ counts the states for each fixed power of both Collatz maps. The
 transient states measure repeated heights, the closed components
 are the carries of multiplication by powers of three.
 
+[The first return](landing_transducers.md) cannot be computed by a
+finite transducer on ordinary digits, even on the sufficient class
+alone. On bounded returns the size is exponential in the rise budget.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

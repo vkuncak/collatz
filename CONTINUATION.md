@@ -35,8 +35,13 @@ choose its output delay independently at every prefix.
 For both clocks, the exponential cost in the minimal reverse-binary
 machine comes from the final multiplication. The other states are
 counted by Chapter 16. Preserve the output convention in comparisons.
-Next ask which costs survive when we only check a supplied graph pair,
-bound a safety property or skip directly to a first return. Keep
+[Chapter 65](lean/book/Chapter65.html) and the
+[first-return proof](research_report/landing_transducers.md)
+show that even on $83\bmod128$ a single step of $F$ is beyond
+finite transducers on ordinary integer digits. This concerns $F$ itself,
+not the further accelerated map on retained indices. The rise-capped
+and time-capped versions both have exponential state cost. Next
+compare a synchronous recognizer and a safety invariant. Keep
 the fixed binary width separate from the exact orbit. This is a
 structural question. No sequence of constant refinements is active.
 

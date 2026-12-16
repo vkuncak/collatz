@@ -1,0 +1,30 @@
+{
+  "chapter": 65,
+  "title": "Can a finite machine compute one landing?",
+  "subtitle": "One repeated pair of bits in the sufficient class, an output-length test and an obstruction valid in every integer base.",
+  "modules": [
+    {
+      "path": "Collatz/StreamLanding.lean",
+      "title": "Adding one copy of 10"
+    },
+    {
+      "path": "Collatz/StreamLength.lean",
+      "title": "A bit that finite memory cannot recover"
+    },
+    {
+      "path": "Collatz/StreamObserver.lean",
+      "title": "No bounded memory even for the length test"
+    },
+    {
+      "path": "Collatz/StreamScales.lean",
+      "title": "Would changing the base help?"
+    },
+    {
+      "path": "Collatz/StreamCut.lean",
+      "title": "Bounding the number of states at one cut"
+    }
+  ],
+  "expected_exercises": [
+    "65.1"
+  ]
+}

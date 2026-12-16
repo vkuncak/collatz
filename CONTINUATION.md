@@ -24,6 +24,12 @@ the reviewed head `73aa036baad212a964ff82ed0d334c853911ed7e`.
 The lead owns the mathematics, experiments, proofs and book.
 No imports. See the [registry](research_directions/BRANCHES.md).
 
+[PR #76](https://github.com/vkuncak/collatz/pull/76) opened at
+`f2a1f32f663bc5012e5cf9b64ce3dc764e08c352`.
+[Chapter 64](lean/book/Chapter64.html) verifies the count via
+`Stream.exact_size`. The lower bound even lets a competitor
+choose its output delay independently at every prefix.
+
 [First result](research_report/binary_transducers.md) and
 [checks](research_directions/binary-transducers-2026-12-16/README.md).
 For both clocks, the exponential cost in the minimal reverse-binary

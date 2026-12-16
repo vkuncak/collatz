@@ -8,6 +8,15 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## The minimum binary machine
+
+[Chapter 64](book/Chapter64.html) computes any fixed number of steps on
+both clocks. It proves that the reachable triples are exactly the listed
+ones and that no smaller family of future functions can handle every
+input prefix. [Report](../research_report/binary_transducers.md) and
+[axiom check](stream_verification.txt). Run `lake build Collatz.StreamMinimum`
+and `lake env lean CheckStream.lean` from this directory.
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

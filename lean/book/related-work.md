@@ -1519,7 +1519,7 @@ input and proposed answer. For computing an answer directly,
 Their [paper on powers](cite:caucal2025) describes the difficulty
 of representing the products in reverse binary in §2 and develops
 uniform constructions in other bases. Our
-[reverse binary calculation](https://github.com/vkuncak/collatz/blob/main/research_report/binary_transducers.md)
+[reverse binary calculation](results.html#r-stream-minimum)
 allows a final output word. It identifies the smallest machine for
 each power on both clocks. The number of states contributed before
 the last clock tick is governed by the [height repetitions](Chapter16.html).

@@ -74,3 +74,20 @@ $D_{d,h}$, with the fall count $d-h$. The expensive part after the
 last tick is present even on a single long climb. Next separate
 that cost from recognition of a graph, a safety property, or an
 unbounded first return. No run of constant improvements is active.
+
+## 2. A minimal list in Lean
+
+[PR #76](https://github.com/vkuncak/collatz/pull/76) opened at
+`f2a1f32f663bc5012e5cf9b64ce3dc764e08c352`. From `lean/` run
+
+~~~sh
+lake build Collatz.StreamMinimum
+lake env lean CheckStream.lean
+lake env leanchecker -v Collatz.StreamStep Collatz.StreamRun Collatz.StreamSlope Collatz.StreamUnique Collatz.StreamStates Collatz.StreamList Collatz.StreamCarry Collatz.StreamSize Collatz.StreamMinimum
+~~~
+
+All nine modules replayed. [Axiom receipt](../../lean/stream_verification.txt).
+The book and reader checks passed with 634 modules, 713 results
+and 1,318 register entries. The minimum concerns input-deterministic
+machines. A graph recognizer or a nondeterministic transducer calls
+for a separate argument.

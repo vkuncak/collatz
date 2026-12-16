@@ -138,3 +138,20 @@ and its transitions require only addition, multiplication by a small
 constant and shifts when $q$ is stored alongside $c$. No exponential
 table is required. All input lengths, including those much larger than
 the time horizon, are covered by the same description.
+
+## Lean scope
+
+[Chapter 64](../lean/book/Chapter64.html) proves both clocks in
+the arithmetic model of finite strings, with low bits and a width.
+`Stream.scan_value` verifies the computation at every input cut.
+`Stream.canonical` rules out an extra high zero on positive canonical
+inputs. `Stream.exact_list` characterizes reachable states and
+`Stream.no_merge` handles arbitrary output delays.
+[`Stream.exact_size`](../lean/Collatz/StreamMinimum.lean) gives a
+matching upper and lower bound on the number of future functions
+needed to serve every input cut. Each state supplies one such
+function. The explicit transitions stay on the listed states.
+The first sum in the theorem is implemented as a deduplicated list
+of triples in [StreamSize](../lean/Collatz/StreamSize.lean).
+The interpretation by fixed-height multiplicities and the asymptotic
+error estimates above are written deductions.

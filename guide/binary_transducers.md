@@ -52,3 +52,9 @@ first eight input bits are ones.
 This is a different question from [detecting one bit](bit_readings.md)
 or asking whether all starts converge. There is no bound here on how
 long to run before reaching 1.
+
+[Chapter 64](../lean/book/Chapter64.html) proves the minimum for
+both clocks in Lean. The subtle point is that a different machine
+might have written a different number of bits. Comparing the
+remaining answers after removing all their common low bits handles
+this freedom in the timing of the output.

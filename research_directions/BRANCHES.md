@@ -9,6 +9,9 @@ branch `research/binary-transducers-2026-12-16` starts at that merge.
 The lead owns the [investigation](binary-transducers-2026-12-16/README.md),
 proofs, experiments, report, guide and publication. No other imports.
 
+[PR #76](https://github.com/vkuncak/collatz/pull/76) opened against
+`main` at branch head `f2a1f32f663bc5012e5cf9b64ce3dc764e08c352`.
+
 ## 15 December 2026 · Inverse errors
 
 The user merged [#72](https://github.com/vkuncak/collatz/pull/72)

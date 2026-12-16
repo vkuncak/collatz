@@ -369,5 +369,6 @@
     "id":"twelve","chapter":63,"title":"Which bits can stay zero as the gain grows?",
     "report":"","guide":"",
     "intro":"For arbitrarily large exact gains, test simultaneous zeros by one expanding word at several machine widths."
-  }
+  },
+  {"id":"stream","chapter":64,"title":"How many states compute a Collatz iterate?","report":"","guide":"","intro":"Read low bits first. A state represents the computation still required on the unread high bits. The end of the input can trigger a final output word."}
 ]

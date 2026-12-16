@@ -761,6 +761,14 @@
       "venue": "Logical Methods in Computer Science 21(1), article 4",
       "doi": "10.46298/lmcs-21(1:4)2025",
       "url": "https://arxiv.org/abs/2205.03060"
+    },
+    {
+      "id": "brent1982",
+      "authors": "Richard P. Brent and H. T. Kung",
+      "year": 1982,
+      "title": "A Regular Layout for Parallel Adders",
+      "venue": "IEEE Transactions on Computers C-31(3), 260–264",
+      "doi": "10.1109/TC.1982.1675982"
     }
   ]
 }

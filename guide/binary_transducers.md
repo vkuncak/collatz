@@ -137,3 +137,29 @@ remember. It does not describe a random orbit.
 [Chapter 67](../lean/book/Chapter67.html) proves the classification
 for the shortcut. The [report](../research_report/paired_transducers.md)
 also explains the ordinary clock and derives the rates.
+
+## How much hardware do the states need?
+
+A machine with $3^h$ possible carries can keep one carry in
+about $1.585h$ bits. This alone tells us little about the logic
+for the next clock cycle. We need a Boolean circuit with sharing.
+
+Write the carry in groups of ternary digits. A group storing $a$
+in $j$ trits takes in one bit $b$. It divides $a+3^jb$ by two,
+keeps the quotient and passes the remainder to the next group.
+Since $3^j$ is odd, this remainder is the XOR of $b$ and the low
+bit of $a$. All the incoming bits can be computed together.
+A rise appends the trit 2 at the right end.
+
+This gives **linear size in the power $k$**. The
+[generator](../research_directions/binary-transducers-2026-12-16/hardware/README.md)
+writes a Boolean circuit or Verilog for either clock. For 1,024
+shortcut steps it needs 1,708 register bits and 52,471 shared
+two-input AND gates. Input length is unrestricted.
+
+[Chapter 68](../lean/book/Chapter68.html) explains why a fixed
+code for each state requires linearly many gates, even with free
+fan-out. The proof cannot follow just from counting the states.
+A shift register alone can have an exponential number of states.
+The [report](../research_report/sequential_circuits.md) distinguishes
+the gate proof, arithmetic proof and circuit tests.

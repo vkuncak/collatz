@@ -33,6 +33,11 @@ See the [receipt](stream_safety_verification.txt).
 for the graph of each shortcut power. Run `lake build Collatz.StreamPairSize`
 and `lake env lean CheckStreamPairs.lean`. See the [receipt](stream_pairs_verification.txt).
 
+[Chapter 68](book/Chapter68.html) proves a gate lower bound, the
+grouped transition and the drain bound. Run `lake build Collatz.StreamClock`
+and `lake env lean CheckStreamHardware.lean`. See the [receipt](stream_hardware_verification.txt)
+and the [circuit generator](../research_directions/binary-transducers-2026-12-16/hardware/README.md).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

@@ -1,0 +1,26 @@
+{
+  "chapter": 68,
+  "title": "How much logic does a transition need?",
+  "subtitle": "Counting shared Boolean gates, storing the carry in groups and appending one ternary digit.",
+  "modules": [
+    {
+      "path": "Collatz/StreamCircuit.lean",
+      "title": "Why copying old bits cannot work"
+    },
+    {
+      "path": "Collatz/StreamGates.lean",
+      "title": "A lower bound with arbitrary sharing"
+    },
+    {
+      "path": "Collatz/StreamBlocks.lean",
+      "title": "Appending one trit on every rise"
+    },
+    {
+      "path": "Collatz/StreamClock.lean",
+      "title": "One transition and the end of the input"
+    }
+  ],
+  "expected_exercises": [
+    "68.1"
+  ]
+}

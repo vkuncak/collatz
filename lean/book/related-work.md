@@ -1528,6 +1528,11 @@ binary words has a larger minimum exponential rate than the machine
 which can choose when to emit digits. The rates use the earlier
 fixed-count calculation following [Leen](cite:leen2026tilted).
 
+**Sequential circuits.** [Brent and Kung](cite:brent1982) give the
+parallel prefix construction used in our [Boolean networks](Chapter68.html).
+Shared prefix computations pass all the low bits between groups and
+supply the carries of the binary adders with logarithmic depth.
+
 **Tracking reachability.** [Esparza, Raskin and Welzel-Mohr](cite:esparza2025)
 intersect all inductive invariants expressible with a bounded number
 of clauses at each width. Corollary 11 gives a regular overapproximation.

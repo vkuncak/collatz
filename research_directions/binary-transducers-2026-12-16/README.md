@@ -160,3 +160,19 @@ The shortcut [receipt](../../lean/stream_pairs_verification.txt)
 includes the full minimization over lists of continuation tests.
 The rates use the [fixed count calculation](../inverse-competition-2026-12-13/ENTROPY.md)
 and are written.
+
+## Boolean networks
+
+See [the circuit guide](hardware/README.md) for generation, pin
+conventions, counts and independent testing. For the lower bound
+and the arithmetic of the grouped circuit run from `lean/`
+
+~~~sh
+lake build Collatz.StreamClock
+lake env lean CheckStreamHardware.lean
+lake env leanchecker -v Collatz.StreamCircuit Collatz.StreamGates Collatz.StreamBlocks Collatz.StreamClock
+~~~
+
+See [the receipt](../../lean/stream_hardware_verification.txt) and
+[complexity proof](../../research_report/sequential_circuits.md).
+The AIG and Verilog generation are tested separately.

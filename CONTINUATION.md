@@ -54,8 +54,16 @@ of tests on pairs for the shortcut graph. The [report](research_report/paired_tr
 also addresses the ordinary clock. The fixed-count entropy theorem
 sets the growth rates of the checkers and of the transient states of
 the computers. The concentration concerns states, not typical orbits.
-Next study what the carry components do under long words and their
-maps between levels. No sequence of constant refinements is active.
+[Chapter 68](lean/book/Chapter68.html) separates Boolean gates from
+state count. The [circuit proof](research_report/sequential_circuits.md)
+and [generator](research_directions/binary-transducers-2026-12-16/hardware/README.md)
+give near-optimal storage, linear shared logic and logarithmic depth.
+The gate lower bound assumes one code per state. It applies even to
+arbitrary Boolean gates of one output. The gate net is tested, while
+Lean proves the lower bound and grouped arithmetic.
+Next consider exactly which observations survive an abstraction,
+especially high values at a prescribed deadline. No sequence of
+constant refinements is active.
 
 ## 15 December 2026 · Closing review of PR #75
 

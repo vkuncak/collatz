@@ -15,6 +15,9 @@ between the power of the transition and the size of a safety proof.
 [Verifying a pair](paired_transducers.md) gives larger exponential
 rates on both clocks. Counting distinct heights determines those rates.
 
+[Sequential Boolean circuits](sequential_circuits.md) implement both
+exponential state families with linear-size shared logic.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

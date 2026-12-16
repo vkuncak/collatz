@@ -31,6 +31,10 @@ writing a definition, streaming the input and receiving all bits at once.
 characterizes common deadlines and shows why every fixed regular
 cover retains entire paths that reach one.
 
+[How much would one stack buy?](grammar_escape.md) shows that a
+context-free separator exists exactly under a logarithmic bound on
+coefficient stopping time. A single counter would then suffice.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

@@ -795,6 +795,22 @@
       "venue": "Annals of Mathematics 193(2), 563–617",
       "doi": "10.4007/annals.2021.193.2.4",
       "url": "https://www.texmacs.org/joris/nlogn/nlogn.pdf"
+    },
+    {
+      "id": "greibach1965",
+      "authors": "Sheila A. Greibach",
+      "year": 1965,
+      "title": "A New Normal-Form Theorem for Context-Free Phrase Structure Grammars",
+      "venue": "Journal of the ACM 12(1), 42–52",
+      "doi": "10.1145/321250.321254"
+    },
+    {
+      "id": "parikh1966",
+      "authors": "Rohit J. Parikh",
+      "year": 1966,
+      "title": "On Context-Free Languages",
+      "venue": "Journal of the ACM 13(4), 570–581",
+      "doi": "10.1145/321356.321364"
     }
   ]
 }

@@ -89,7 +89,13 @@ it escapes. Conversely every escaping orbit has such a suffix.
 Every finite automaton covering all surviving words accepts
 every continuation after enough low ones, including all the
 prefixes of explicit paths to one. Keep cycles separate.
-Next test what a stack or a counter could achieve. Distinguish
+[Chapter 73](lean/book/Chapter73.html) and the
+[grammar theorem](research_report/grammar_escape.md) characterize
+context-free separators. A fixed multiple of bit length must
+suffice for first coefficient contraction. One counter would then
+suffice. Lean proves the normal-form case including zero extension.
+The time bound remains open.
+Next quantify the consequences for height and descent. Distinguish
 counting all high continuations from deciding one specified
 continuation. Revisit actual height ordering and the time of
 the maximum. No sequence of constant refinements is active.

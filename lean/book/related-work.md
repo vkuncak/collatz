@@ -1568,6 +1568,14 @@ extends the [dyadic screen](Chapter49.html) to odd strides and gives
 an explicit gap between possible counterexamples. Compare the role
 of the least representative in [Lagarias, Theorem E](cite:lagarias1985).
 
+[Greibach](cite:greibach1965) puts context-free grammars for nonempty words
+in a form where each expansion consumes a letter. [Chapter 73](Chapter73.html)
+uses this external reduction to bound the stack after a prefix. The unary
+case of [Parikh](cite:parikh1966) would give eventual periodicity for the
+zero strings from each pending symbol. Lean proves the needed one-sided
+extension directly. Applying it to all zero extensions of ordinary integers
+yields the characterization by coefficient stopping time.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

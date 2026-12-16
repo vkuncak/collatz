@@ -269,3 +269,35 @@ large numbers known to reach 1. See the
 [proof and examples](../research_report/regular_escape.md).
 This is a reason to study families of summaries with growing
 memory, with a proof of what each one preserves.
+
+## One counter or a whole stack?
+
+Let a **separator** keep every surviving prefix and reject at
+least one prefix of each positive integer continued with zeros.
+A context-free separator exists **if and only if** there is a
+constant $C$ such that every positive $x$ has a coefficient
+contraction by $C$ times its bit length.
+
+Here is why. In a grammar emitting one bit per step, a prefix of
+$n$ bits leaves at most a constant times $n$ symbols waiting on
+the stack. If the remaining string of zeros is long enough, one
+symbol must emit many zeros. A repeated symbol in its derivation
+lets us insert a whole extra block of zeros. We can take the
+same increment $D$ for every word. If the padded digits of $x$
+survived long enough, the separator would accept $D$ consecutive
+lengths to which this argument applies. It would have to accept
+every later length as well.
+
+Conversely, under such a bound it is enough to remember the
+position $n$ of the most recent 1, accepting a nonempty word of
+length $d$ exactly when $d<Cn$. The empty word is kept separately.
+One counter suffices if we guess the last 1. In a bounded-width
+circuit we can simply store the two positions. With either
+representation the hard question is **coverage**. Proving that
+this short test contains the surviving words proves the requested
+time bound itself.
+
+See [Chapter 73](../lean/book/Chapter73.html) and the
+[report](../research_report/grammar_escape.md) for the Lean
+theorems, the two-symbol grammar and the use of
+[Greibach's normal form](https://doi.org/10.1145/321250.321254).

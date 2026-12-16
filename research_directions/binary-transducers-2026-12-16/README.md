@@ -267,3 +267,20 @@ covers the escape equivalence and the regular obstruction directly.
 The [Mathlib receipt](../../lean-mathlib/stream_coverage_verification.txt)
 removes the gap hypothesis from the stronger progression result.
 No numerical cutoff or conjecture about orbits is assumed.
+
+## The context-free separator
+
+From `lean/` check [Chapter 73](../../lean/book/Chapter73.html) with
+
+~~~sh
+lake build Collatz.StreamSeparation
+lake env lean CheckStreamSeparation.lean
+lake env leanchecker -v Collatz.StreamSeparator Collatz.StreamGrammar Collatz.StreamPump Collatz.StreamPumpBound Collatz.StreamStack Collatz.StreamSeparation
+~~~
+
+The [receipt](../../lean/stream_separation_verification.txt)
+covers a grammar in Greibach normal form, the common extension,
+and the construction for the converse. The
+[report](../../research_report/grammar_escape.md) identifies
+the external normal-form theorem and distinguishes existence
+of a separator from its verification.

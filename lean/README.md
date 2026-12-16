@@ -56,6 +56,10 @@ Run `lake build Collatz.StreamFalsePath` and `lake env lean CheckStreamCoverage.
 See the [receipt](stream_coverage_verification.txt) and the
 [positive-index theorem](../lean-mathlib/CollatzAnalysis/StreamCoverage.lean).
 
+[Chapter 73](book/Chapter73.html) characterizes grammar separators by coefficient stopping time.
+Run `lake build Collatz.StreamSeparation` and `lake env lean CheckStreamSeparation.lean`.
+See the [receipt](stream_separation_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

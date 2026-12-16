@@ -1,0 +1,34 @@
+{
+  "chapter": 73,
+  "title": "How much would one stack buy?",
+  "subtitle": "A uniform zero-extension lemma and a characterization by coefficient stopping time.",
+  "modules": [
+    {
+      "path": "Collatz/StreamSeparator.lean",
+      "title": "From one repeated length increment to a time bound"
+    },
+    {
+      "path": "Collatz/StreamGrammar.lean",
+      "title": "What remains on a stack after a prefix?"
+    },
+    {
+      "path": "Collatz/StreamPump.lean",
+      "title": "A uniform increment for the grammar"
+    },
+    {
+      "path": "Collatz/StreamPumpBound.lean",
+      "title": "A long path forces a repeated symbol"
+    },
+    {
+      "path": "Collatz/StreamStack.lean",
+      "title": "Constructing a two-symbol grammar"
+    },
+    {
+      "path": "Collatz/StreamSeparation.lean",
+      "title": "A characterization and its price"
+    }
+  ],
+  "expected_exercises": [
+    "73.1"
+  ]
+}

@@ -1,0 +1,30 @@
+import Collatz.StreamSeparation
+
+#print axioms Collatz.Separation.deadline
+#print axioms Collatz.Separation.necessary
+#print axioms Collatz.Separation.counter_cover
+#print axioms Collatz.Separation.counter_blocks
+#print axioms Collatz.Separation.equivalence
+#print axioms Collatz.Separation.no_escape
+#print axioms Collatz.Separation.Grammar.size
+#print axioms Collatz.Separation.Grammar.append
+#print axioms Collatz.Separation.Grammar.stack
+#print axioms Collatz.Separation.Grammar.common
+#print axioms Collatz.Separation.Grammar.long_piece
+#print axioms Collatz.Separation.Grammar.child
+#print axioms Collatz.Separation.Grammar.chain
+#print axioms Collatz.Separation.Grammar.unary
+#print axioms Collatz.Separation.Grammar.extend
+#print axioms Collatz.Separation.Grammar.repeats
+#print axioms Collatz.Separation.Grammar.separator
+#print axioms Collatz.Separation.Budget.spend
+#print axioms Collatz.Separation.Budget.afford
+#print axioms Collatz.Separation.Budget.limit
+#print axioms Collatz.Separation.Budget.recognizes
+#print axioms Collatz.Separation.Budget.covers
+#print axioms Collatz.Separation.Budget.blocks
+#print axioms Collatz.Separation.grammar_iff
+#print axioms Collatz.Separation.budget_iff
+#print axioms Collatz.Separation.exact_budget
+#print axioms Collatz.Separation.grammar_safe
+#print axioms Collatz.Separation.cycles_remain

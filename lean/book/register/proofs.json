@@ -662,5 +662,9 @@
   {"ids":"N672","related":"coverage-escape","lean":"Coverage.growing Coverage.bounded_contracts Coverage.escapes Coverage.escapes_suffix Coverage.witness"},
   {"ids":"N673","related":"coverage-padded","lean":"Coverage.padded_contracts Coverage.tail_test Coverage.padding Coverage.regular_family Coverage.no_escape Coverage.conjecture"},
   {"ids":"N674","related":"coverage-regular","lean":"Coverage.accept_all Coverage.Reader.repeats Coverage.Reader.loop Coverage.Reader.cylinder Coverage.Reader.mistake Coverage.Reader.no_exact"},
-  {"ids":"N675","related":"coverage-false","lean":"Coverage.Reader.kept Coverage.Reader.false_path"}
+  {"ids":"N675","related":"coverage-false","lean":"Coverage.Reader.kept Coverage.Reader.false_path"},
+  {"ids":"N676","related":"grammar-bound","lean":"Separation.grammar_iff Separation.budget_iff Separation.grammar_safe Separation.cycles_remain"},
+  {"ids":"N677","related":"grammar-pump","lean":"Separation.Grammar.size Separation.Grammar.stack Separation.Grammar.common Separation.Grammar.chain Separation.Grammar.unary Separation.Grammar.repeats"},
+  {"ids":"N678","related":"grammar-common","lean":"Separation.deadline Separation.necessary Separation.equivalence"},
+  {"ids":"N679","related":"grammar-counter","lean":"Separation.Budget.recognizes Separation.Budget.covers Separation.Budget.blocks Separation.exact_budget"}
 ]

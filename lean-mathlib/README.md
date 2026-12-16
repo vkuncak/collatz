@@ -37,6 +37,10 @@ See the [receipt](stream_counts_verification.txt).
 Run `lake build CollatzAnalysis.StreamApply` and `lake env lean CheckStreamApply.lean`.
 See the [receipt](stream_apply_verification.txt).
 
+[StreamOrder](CollatzAnalysis/StreamOrder.lean) supplies the verified power gap to [Chapter 77](../lean/book/Chapter77.html), including the odd strides version of the symmetry.
+Run `lake build CollatzAnalysis.StreamOrder` and `lake env lean CheckStreamOrder.lean`.
+See the [receipt](stream_order_verification.txt).
+
 ## Height and time on the fall clock
 
 [SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer

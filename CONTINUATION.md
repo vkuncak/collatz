@@ -115,8 +115,15 @@ digits a first drop through step 64 needs at least 23 bits by
 the kernel proof and exactly 29 by two state enumerations,
 allowing a free clock. Normalizing each carry by its odd multiplier
 makes the two successors roundings followed by a cyclic shift.
-Next apply the decomposition at the minimum to actual heights,
-comparing rank with time and keeping the final rise count.
+[Chapter 77](lean/book/Chapter77.html) and the
+[time and rank theorem](research_report/time_rank.md)
+show how to pair actual trajectories marked at one time.
+Rank becomes time, time becomes rank and the final rise count
+is unchanged. An optimal signed counter for the full horizon
+orders the heights with ties decided in favor of the earlier time.
+The product for each jump in Chapter 75 is now proved.
+Next examine the matching endpoint counts 40 and 41 at 64 steps
+and whether a short window can suffice to stream the sorted order.
 No sequence of constant refinements is active.
 
 ## 15 December 2026 · Closing review of PR #75

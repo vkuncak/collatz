@@ -395,3 +395,30 @@ mathematical state classification, counter, register lower bound
 and transition formulas. The [Mathlib checks](../../lean-mathlib/stream_apply_verification.txt)
 give the corresponding results for actual descent without a
 separate power-gap premise. Neither state enumeration is a Lean proof.
+
+## Ranks and times
+
+Run `python3 -I -S time_rank.py` here. The program compares the
+signed counter, partner and full rise-conditioned matrix with
+actual heights for every depth from 0 through 12 on an aligned
+block and a progression of stride 27. It checks the product rule
+through 256 at selected horizons and computes the matrix for
+every final rise count at 64 using large integer arithmetic.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamCountWords
+lake env lean CheckStreamOrder.lean | diff -u stream_order_verification.txt -
+lake env leanchecker -v Collatz.StreamSign Collatz.StreamMerge Collatz.StreamExchange Collatz.StreamOrder Collatz.StreamRank Collatz.StreamPartner Collatz.StreamSymmetry Collatz.StreamStride Collatz.StreamMinimumWord Collatz.StreamFactor Collatz.StreamJump Collatz.StreamCountWords
+cd ../lean-mathlib
+lake build CollatzAnalysis.StreamOrder
+lake env lean CheckStreamOrder.lean | diff -u stream_order_verification.txt -
+lake env leanchecker -v CollatzAnalysis.StreamOrder
+~~~
+
+The [core](../../lean/stream_order_verification.txt) and
+[Mathlib](../../lean-mathlib/stream_order_verification.txt) checks
+cover the symmetry, peak product and the earlier survivor count
+formula. See the [report](../../research_report/time_rank.md)
+for the full polynomial formula and its proof on paper.

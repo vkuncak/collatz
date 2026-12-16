@@ -811,6 +811,31 @@
       "title": "On Context-Free Languages",
       "venue": "Journal of the ACM 13(4), 570–581",
       "doi": "10.1145/321356.321364"
+    },
+    {
+      "id": "pitmantang2023",
+      "authors": "Jim Pitman and Wenpin Tang",
+      "year": 2023,
+      "title": "Extreme order statistics of random walks",
+      "venue": "Annales de l’Institut Henri Poincaré, Probabilités et Statistiques 59(1), 97–116",
+      "doi": "10.1214/22-AIHP1254",
+      "url": "https://arxiv.org/abs/2007.13991"
+    },
+    {
+      "id": "brandt1961",
+      "authors": "Achi Brandt",
+      "year": 1961,
+      "title": "A Generalization of a Combinatorial Theorem of Sparre Andersen About Sums of Random Variables",
+      "venue": "Mathematica Scandinavica 9, 352–358",
+      "doi": "10.7146/math.scand.a-10640"
+    },
+    {
+      "id": "wendel1960",
+      "authors": "J. G. Wendel",
+      "year": 1960,
+      "title": "Order Statistics of Partial Sums",
+      "venue": "Annals of Mathematical Statistics 31(4), 1034–1044",
+      "doi": "10.1214/aoms/1177705676"
     }
   ]
 }

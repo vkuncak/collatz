@@ -1,0 +1,8 @@
+'CollatzAnalysis.StreamOrder.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamOrder.no_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamOrder.by_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamOrder.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamOrder.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamOrder.all_strides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamOrder.peak_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamOrder.occupation' depends on axioms: [propext, Classical.choice, Quot.sound]

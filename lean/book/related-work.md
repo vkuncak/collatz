@@ -1598,6 +1598,16 @@ how many prefixes can share a code, even when only the final survival bit
 is needed. The two-increment test refines the [integer score](results.html#r-integer-score)
 by proving optimality for the chosen counter convention.
 
+[Chapter 77](Chapter77.html) exchanges time with rank on actual integer
+trajectories. At rank zero this gives the peak version of the
+[Sparre Andersen identity](cite:andersen1954sums). Compare
+[Brandt, Theorem 1.1](cite:brandt1961), including symmetric conditioning.
+For the invertible split into Feller chains and earlier work of
+[Wendel](cite:wendel1960) on ordered partial sums see
+[Pitman and Tang, §2 and §3.2](cite:pitmantang2023). The two-sided
+exchange at a mark and the application to complete blocks of ordinary
+Collatz starts use the segment comparison proved in this project.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

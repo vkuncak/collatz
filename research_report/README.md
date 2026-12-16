@@ -47,6 +47,10 @@ test when the remaining inputs are parities.
 classifies the exact states on ordinary digits. It compares four circuits
 and gives a verified 23-bit lower bound at 64 steps.
 
+[When does a height occupy a given rank?](time_rank.md) gives an explicit
+pairing on integers, a count for every peak time and the product formula
+for successful continuations. The pair preserves the final rise count.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

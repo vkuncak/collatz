@@ -105,6 +105,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 74](Chapter74.html) uses the same test at two scales to control all future records of $M$.
 [Chapter 75](Chapter75.html) counts successful continuations and shows exactly how much the count remembers.
 [Chapter 76](Chapter76.html) gives the exact states for deciding on ordinary bits, a storage lower bound and four circuit designs.
+[Chapter 77](Chapter77.html) exchanges time with rank on actual trajectories and proves the product rule for Chapter 75.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -185,6 +186,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [74](Chapter74.html) | A smaller test for a late peak | [StreamOvershoot](../Collatz/StreamOvershoot.lean), [StreamRestart](../Collatz/StreamRestart.lean), [StreamPeakBound](../Collatz/StreamPeakBound.lean), [StreamPeakScale](../Collatz/StreamPeakScale.lean), [StreamBandExit](../Collatz/StreamBandExit.lean), [StreamSettle](../Collatz/StreamSettle.lean), [StreamSmall](../Collatz/StreamSmall.lean) |
 | [75](Chapter75.html) | What can a count remember? | [StreamSurvival](../Collatz/StreamSurvival.lean), [StreamMass](../Collatz/StreamMass.lean), [StreamProfile](../Collatz/StreamProfile.lean), [StreamLevel](../Collatz/StreamLevel.lean), [StreamParityState](../Collatz/StreamParityState.lean), [StreamStairs](../Collatz/StreamStairs.lean) |
 | [76](Chapter76.html) | How much storage does one survival bit require? | [StreamLastDate](../Collatz/StreamLastDate.lean), [StreamFlip](../Collatz/StreamFlip.lean), [StreamDigits](../Collatz/StreamDigits.lean), [StreamDecision](../Collatz/StreamDecision.lean), [StreamPrice](../Collatz/StreamPrice.lean), [StreamPrices](../Collatz/StreamPrices.lean), [StreamCounter](../Collatz/StreamCounter.lean), [StreamApply](../Collatz/StreamApply.lean), [StreamTags](../Collatz/StreamTags.lean), [StreamSlots](../Collatz/StreamSlots.lean), [StreamStorage](../Collatz/StreamStorage.lean), [StreamWires](../Collatz/StreamWires.lean), [StreamNormalize](../Collatz/StreamNormalize.lean), [StreamHalves](../Collatz/StreamHalves.lean) |
+| [77](Chapter77.html) | When does a height occupy a given rank? | [StreamSign](../Collatz/StreamSign.lean), [StreamMerge](../Collatz/StreamMerge.lean), [StreamExchange](../Collatz/StreamExchange.lean), [StreamOrder](../Collatz/StreamOrder.lean), [StreamRank](../Collatz/StreamRank.lean), [StreamPartner](../Collatz/StreamPartner.lean), [StreamSymmetry](../Collatz/StreamSymmetry.lean), [StreamStride](../Collatz/StreamStride.lean), [StreamMinimumWord](../Collatz/StreamMinimumWord.lean), [StreamFactor](../Collatz/StreamFactor.lean), [StreamJump](../Collatz/StreamJump.lean), [StreamCountWords](../Collatz/StreamCountWords.lean) |
 
 ### Reading path for machine arithmetic
 

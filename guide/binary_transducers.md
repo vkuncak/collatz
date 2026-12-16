@@ -412,3 +412,45 @@ gives the counts and circuit comparisons. This still leaves the
 [escape question](../research_report/regular_escape.md) of how a
 fixed starting integer behaves under arbitrarily many zero
 extensions.
+
+## Exchange time and rank
+
+For $X\ge2^k$ we can use the counter for the full $k$ steps
+to order **all** the heights. If two scores coincide, put the
+earlier height first. At time $i$ the start is still at least
+$2^{k-i}$, so the comparison theorem applies to any segment
+from $i$ to a later time. No two actual heights tie.
+
+Take all starts from 32 through 63. Rank zero is the largest
+height among the six at times zero through five. There are
+seven starts with rank 3 at time 2, and seven with rank 2 at
+time 3. One pair is
+
+| Start | Time 0 | 1 | 2 | 3 | 4 | 5 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 54 | 54 | 27 | **41** | 62 | 31 | 47 |
+| 57 | 57 | 86 | 43 | **65** | 98 | 49 |
+
+This works for every time and rank on every complete block.
+It still works after selecting a fixed total rise count.
+We can exchange the two marked points by changing only the low
+bits. In particular, counting the heights above the starting
+point has the same distribution as asking when the peak occurs.
+
+The trick is to read the steps on each side **towards** the
+mark. Sort the letters on each side according to whether
+the segment from that letter to the mark has multiplier
+above or below one. Keep the order in the two resulting
+lists. Their combined sign tells us which list supplied the
+first letter, so this can be undone. Exchange the positive
+lists of the two halves and undo the sort. The time of the
+new mark is the old rank.
+
+This use of [Feller's construction](https://arxiv.org/abs/2007.13991)
+fits [Sparre Andersen's identity](https://doi.org/10.7146/math.scand.a-10407)
+and the symmetric conditioning in
+[Brandt's generalization](https://doi.org/10.7146/math.scand.a-10640).
+[Chapter 77](../lean/book/Chapter77.html) proves the result
+for exact Collatz heights. The [report](../research_report/time_rank.md)
+gives the full table formula and relates it to the earlier
+increase in the count of successful continuations.

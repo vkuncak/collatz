@@ -74,6 +74,10 @@ See the [receipt](stream_counts_verification.txt) and the
 Run `lake build Collatz.StreamHalves` and `lake env lean CheckStreamApply.lean`.
 See the [receipt](stream_apply_verification.txt) and the [actual descent versions](../lean-mathlib/CollatzAnalysis/StreamApply.lean).
 
+[Chapter 77](book/Chapter77.html) pairs trajectories by time and rank for all positive high parts and verifies the continuation count formula.
+Run `lake build Collatz.StreamCountWords` and `lake env lean CheckStreamOrder.lean`.
+See the [receipt](stream_order_verification.txt) and the [unconditional versions](../lean-mathlib/CollatzAnalysis/StreamOrder.lean).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

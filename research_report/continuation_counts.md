@@ -145,7 +145,7 @@ ordinary input bits can itself require substantial storage.
 
 ## Computing the whole table by splitting at the minimum
 
-**Counting formula [NoLean].** Let $P_s$ count words with
+**Counting formula.** Let $P_s$ count words with
 every nonempty prefix multiplier above one. Let $D_{i,m}$ count
 words of length $i$ with $m$ rises and every nonempty prefix
 multiplier below one. Both arrays start with one empty word and
@@ -161,6 +161,10 @@ the empty prefix in finding the minimum. Read the first part
 backwards. Its nonempty prefix multipliers are below one.
 Every nonempty prefix multiplier of the second part is above
 one. The choices are independent and determine the word.
+[Chapter 77](../lean/book/Chapter77.html) now verifies this
+increase in `OrderWalk.jump` and the connection with the preceding
+counts in `OrderWalk.counted`. See the [time and rank report](time_rank.md).
+
 This is the minimum decomposition in the
 [earlier report](sections/landing_modify.tex) related to
 [Sparre Andersen](https://doi.org/10.7146/math.scand.a-10407),

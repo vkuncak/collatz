@@ -1608,6 +1608,13 @@ For the invertible split into Feller chains and earlier work of
 exchange at a mark and the application to complete blocks of ordinary
 Collatz starts use the segment comparison proved in this project.
 
+[Chapter 78](Chapter78.html) builds the languages of all binary words
+reaching 1 at or by a fixed total time. [Stérin, Definition 29,
+Lemma 30 and Theorem 1](cite:sterin2020) instead allows arbitrarily
+many halvings at a fixed number of odd steps. His choice of one
+representation per ancestor can include leading zeros. We allow
+all paddings and keep the earlier graph at each new deadline.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

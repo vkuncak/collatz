@@ -687,5 +687,9 @@
   {"ids":"N700","related":"segment-order","lean":"OrderWalk.order OrderWalk.no_equal OrderWalk.by_score OrderWalk.actual CollatzAnalysis.StreamOrder.order CollatzAnalysis.StreamOrder.no_equal CollatzAnalysis.StreamOrder.by_score"},
   {"ids":"N701","related":"time-exchange","lean":"OrderWalk.pure_sides OrderWalk.merge_sides OrderWalk.sides_merge OrderWalk.exchange_spec OrderWalk.involution OrderWalk.new_time OrderWalk.new_place OrderWalk.size_exchange OrderWalk.ones_exchange"},
   {"ids":"N702","related":"peak-product","lean":"OrderWalk.product OrderWalk.peak_count OrderWalk.occupation CollatzAnalysis.StreamOrder.peak_count CollatzAnalysis.StreamOrder.occupation"},
-  {"ids":"N689","related":"survival-jump","lean":"OrderWalk.minimum OrderWalk.at_min OrderWalk.jump OrderWalk.counted"}
+  {"ids":"N689","related":"survival-jump","lean":"OrderWalk.minimum OrderWalk.at_min OrderWalk.jump OrderWalk.counted"},
+  {"ids":"N704","related":"basin-limits","lean":"Basin.alternates Basin.adjacent Basin.within_next Basin.padding Basin.contains Basin.union Basin.goal Basin.largest Basin.attained Basin.strictly"},
+  {"ids":"N705","related":"basin-machine","lean":"Basin.observed Basin.recovers Basin.minimal Basin.criterion Basin.pair Basin.terminals Basin.trim Basin.basic_bound Basin.levels"},
+  {"ids":"N706","related":"basin-update","lean":"Basin.even Basin.odd Basin.advance Basin.stay Basin.old_exact Basin.old_within Basin.update"},
+  {"ids":"N707","related":"basin-initial","lean":"Basin.double Basin.complete Basin.sample Basin.plateau Basin.after"}
 ]

@@ -122,8 +122,18 @@ Rank becomes time, time becomes rank and the final rise count
 is unchanged. An optimal signed counter for the full horizon
 orders the heights with ties decided in favor of the earlier time.
 The product for each jump in Chapter 75 is now proved.
-Next examine the matching endpoint counts 40 and 41 at 64 steps
-and whether a short window can suffice to stream the sorted order.
+[Chapter 78](lean/book/Chapter78.html) and the
+[backward languages](research_report/backward_languages.md)
+distinguish exact time from a cumulative visit. Allow arbitrary
+leading zeros. The previous graph is the 0 child of the new root.
+At 64 steps 861,962 states represent the cumulative set. The first
+gap is still 27, verified through 69. Keep the issue of the limit
+separate from the complexity at individual dates.
+Next use the inverse time bounds to realize ternary classes as
+binary residuals, study the odd-step budget and try to prove
+that regularity of the union already implies convergence.
+The time and rank question at the boundary counts 40 and 41
+and streaming the order from nearby heights remain separate threads.
 No sequence of constant refinements is active.
 
 ## 15 December 2026 · Closing review of PR #75

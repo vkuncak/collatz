@@ -106,6 +106,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 75](Chapter75.html) counts successful continuations and shows exactly how much the count remembers.
 [Chapter 76](Chapter76.html) gives the exact states for deciding on ordinary bits, a storage lower bound and four circuit designs.
 [Chapter 77](Chapter77.html) exchanges time with rank on actual trajectories and proves the product rule for Chapter 75.
+[Chapter 78](Chapter78.html) grows the two padded binary languages backwards from 1 and verifies the first missing values.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -187,6 +188,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [75](Chapter75.html) | What can a count remember? | [StreamSurvival](../Collatz/StreamSurvival.lean), [StreamMass](../Collatz/StreamMass.lean), [StreamProfile](../Collatz/StreamProfile.lean), [StreamLevel](../Collatz/StreamLevel.lean), [StreamParityState](../Collatz/StreamParityState.lean), [StreamStairs](../Collatz/StreamStairs.lean) |
 | [76](Chapter76.html) | How much storage does one survival bit require? | [StreamLastDate](../Collatz/StreamLastDate.lean), [StreamFlip](../Collatz/StreamFlip.lean), [StreamDigits](../Collatz/StreamDigits.lean), [StreamDecision](../Collatz/StreamDecision.lean), [StreamPrice](../Collatz/StreamPrice.lean), [StreamPrices](../Collatz/StreamPrices.lean), [StreamCounter](../Collatz/StreamCounter.lean), [StreamApply](../Collatz/StreamApply.lean), [StreamTags](../Collatz/StreamTags.lean), [StreamSlots](../Collatz/StreamSlots.lean), [StreamStorage](../Collatz/StreamStorage.lean), [StreamWires](../Collatz/StreamWires.lean), [StreamNormalize](../Collatz/StreamNormalize.lean), [StreamHalves](../Collatz/StreamHalves.lean) |
 | [77](Chapter77.html) | When does a height occupy a given rank? | [StreamSign](../Collatz/StreamSign.lean), [StreamMerge](../Collatz/StreamMerge.lean), [StreamExchange](../Collatz/StreamExchange.lean), [StreamOrder](../Collatz/StreamOrder.lean), [StreamRank](../Collatz/StreamRank.lean), [StreamPartner](../Collatz/StreamPartner.lean), [StreamSymmetry](../Collatz/StreamSymmetry.lean), [StreamStride](../Collatz/StreamStride.lean), [StreamMinimumWord](../Collatz/StreamMinimumWord.lean), [StreamFactor](../Collatz/StreamFactor.lean), [StreamJump](../Collatz/StreamJump.lean), [StreamCountWords](../Collatz/StreamCountWords.lean) |
+| [78](Chapter78.html) | Which binary words can we reach backwards from 1? | [StreamBasin](../Collatz/StreamBasin.lean), [StreamPadded](../Collatz/StreamPadded.lean), [StreamLanguages](../Collatz/StreamLanguages.lean), [StreamPreimage](../Collatz/StreamPreimage.lean), [StreamTrim](../Collatz/StreamTrim.lean), [StreamFirstGap](../Collatz/StreamFirstGap.lean) |
 
 ### Reading path for machine arithmetic
 

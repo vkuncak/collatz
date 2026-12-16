@@ -78,6 +78,10 @@ See the [receipt](stream_apply_verification.txt) and the [actual descent version
 Run `lake build Collatz.StreamCountWords` and `lake env lean CheckStreamOrder.lean`.
 See the [receipt](stream_order_verification.txt) and the [unconditional versions](../lean-mathlib/CollatzAnalysis/StreamOrder.lean).
 
+[Chapter 78](book/Chapter78.html) grows the two padded binary languages backwards from 1 and verifies the first missing values.
+Run `lake build Collatz.StreamFirstGap` and `lake env lean CheckStreamBasin.lean`.
+See the [receipt](stream_basin_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

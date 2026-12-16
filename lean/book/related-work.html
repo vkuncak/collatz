@@ -1411,15 +1411,15 @@ supplies no lower bound on the ordinal required by Collatz.</p></section>
 <section class="topic" id="lit-coordinates"><h2><a href="#lit-coordinates">What survives a change of coordinates?</a></h2><p><a href="https://arxiv.org/abs/2007.06979v4">Stérin and Woods, arXiv Theorem 16</a><sup><a href="#ref-sterinwoods2020" title="The Collatz process embeds a base conversion algorithm">182</a></sup> read
 ternary and binary representations of the same number from a column
 and a row of a grid. A different choice is to use one alphabet
-<span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x0end-ddb44a7aa2" data-tex="0,1,2">0,1,2</span> with place values in the ratio <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x1end-42217b3dbe" data-tex="3/2">3/2</span>, as in the rational bases
+<span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx0end-465456916c" data-tex="0,1,2">0,1,2</span> with place values in the ratio <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx1end-7d5618a08e" data-tex="3/2">3/2</span>, as in the rational bases
 of <a href="https://doi.org/10.1007/s11856-008-1056-4">Akiyama, Frougny and Sakarovitch</a><sup><a href="#ref-akiyama2008" title="Powers of rationals modulo 1 and rational base number systems">6</a></sup>.</p>
 <p><a href="https://arxiv.org/abs/2504.13716v1">Eliahou and Verger-Gaugry</a><sup><a href="#ref-eliahou2025digits" title="The number system in rational base 3/2 and the 3x + 1 problem">55</a></sup> show that an odd
-shortcut step appends <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x2end-7f41f9bb61" data-tex="1">1</span>. They ask how to halve an even input
+shortcut step appends <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx2end-cc49fe0e1b" data-tex="1">1</span>. They ask how to halve an even input
 (Question 20 in the journal, 4.4 on arXiv). We can run the doubling
 rule of <a href="https://arxiv.org/abs/1208.5412v2">Marsault and Sakarovitch, arXiv Definition 16</a><sup><a href="#ref-marsault2013" title="On sets of numbers rationally represented in a rational base number system">131</a></sup>
 backwards. <a href="results.html#r-rational-digits">Chapter 2</a> gives the
 three-state rule, proves minimality for immediate output from right
-to left and recognizes <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x3end-be4894c28e" data-tex="20\bmod27">20\bmod27</span> by the suffix <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x4end-e93a8a2060" data-tex="121">121</span>.</p>
+to left and recognizes <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx3end-24f3342c97" data-tex="20\bmod27">20\bmod27</span> by the suffix <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx4end-2bb86c93a3" data-tex="121">121</span>.</p>
 <p><strong>Computing a fixed iterate in binary.</strong> A carry and a parity test
 suffice for one shortcut step. There are two ways to pose the problem
 for many steps. In the Presburger construction of
@@ -1446,7 +1446,7 @@ supply the carries of the binary adders with logarithmic depth.</p>
 two smaller Collatz calculations and a constant number of integer
 products. <a href="https://doi.org/10.4007/annals.2021.193.2.4">Harvey and van der Hoeven</a><sup><a href="#ref-harvey2021" title="Integer multiplication in time O(n log n)">44</a></sup> explicitly
 include Boolean circuits in §1. Their size bound gives a theoretical
-<span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x5end-4e719417eb" data-tex="O(k\log^2(k+1))">O(k\log^2(k+1))</span> circuit for <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x6end-dcce8ed13c" data-tex="k">k</span> steps on a <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x7end-207c318a8f" data-tex="k">k</span>-bit word. The
+<span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx5end-05909f0d1a" data-tex="O(k\log^2(k+1))">O(k\log^2(k+1))</span> circuit for <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx6end-eeb9744919" data-tex="k">k</span> steps on a <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx7end-434d147e03" data-tex="k">k</span>-bit word. The
 number of gates, depth and size of a hierarchical description measure
 different resources.</p>
 <p><strong>Choosing an abstraction.</strong> <a href="https://doi.org/10.1007/978-3-540-27813-9_29">Bouajjani, Habermehl and Vojnar</a><sup><a href="#ref-bhv2004" title="Abstract Regular Model Checking">5</a></sup>
@@ -1507,10 +1507,15 @@ For the invertible split into Feller chains and earlier work of
 <a href="https://arxiv.org/abs/2007.13991">Pitman and Tang, §2 and §3.2</a><sup><a href="#ref-pitmantang2023" title="Extreme order statistics of random walks">86</a></sup>. The two-sided
 exchange at a mark and the application to complete blocks of ordinary
 Collatz starts use the segment comparison proved in this project.</p>
+<p><a href="Chapter78.html">Chapter 78</a> builds the languages of all binary words
+reaching 1 at or by a fixed total time. <a href="https://arxiv.org/abs/1907.00775v4">Stérin, Definition 29, Lemma 30 and Theorem 1</a><sup><a href="#ref-sterin2020" title="Binary expression of ancestors in the Collatz graph">181</a></sup> instead allows arbitrarily
+many halvings at a fixed number of odd steps. His choice of one
+representation per ancestor can include leading zeros. We allow
+all paddings and keep the earlier graph at each new deadline.</p>
 <p>Eliahou and Verger-Gaugry also prove that a limiting
-even fraction of <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x8end-a72c14fa9b" data-tex="1/2">1/2</span> <strong>along every positive shortcut orbit</strong> is
-equivalent to Collatz (Proposition 6). Their auxiliary map <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x9end-7689939472" data-tex="U">U</span>
-instead appends <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x10end-133c463fed" data-tex="2">2</span> at an even input. For the distinction between
+even fraction of <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx8end-43d45808a8" data-tex="1/2">1/2</span> <strong>along every positive shortcut orbit</strong> is
+equivalent to Collatz (Proposition 6). Their auxiliary map <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx9end-330aacc52a" data-tex="U">U</span>
+instead appends <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx10end-00511aee41" data-tex="2">2</span> at an even input. For the distinction between
 normality questions about rational-base words and the actual
 Collatz itinerary, see <a href="https://arxiv.org/abs/2510.11723v2">Andrieu, Eliahou and Vivion, §3.3</a><sup><a href="#ref-andrieu2026" title="A normality conjecture on rational base number systems">12</a></sup>.</p>
 <p><a href="https://doi.org/10.56947/amcs.v34.812">Asli’s rotation model</a><sup><a href="#ref-asli2026" title="Near-conjugacy of Collatz map to circle rotation">18</a></sup> gives a useful way to track
@@ -1528,13 +1533,13 @@ The guide’s <a href="statements.html#guide-H1">H1</a> and <a href="statements.
 compare the derivatives and the basin formulations.</p>
 <p>The factorization of the trigonometric extension also
 appears on the integers in <a href="Chapter29.html">Chapter 29</a>.
-In the coordinate <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x11end-b1a2214dbd" data-tex="4x+1">4x+1</span> each step <a href="results.html#r-quarter-step">adds one before
+In the coordinate <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx11end-1c31cd7a5a" data-tex="4x+1">4x+1</span> each step <a href="results.html#r-quarter-step">adds one before
 multiplying</a>. Its use here
 only requires integer orbits.</p>
 <p>Try the <a href="../../complex-explorer/index.html">complex explorer</a>.
-Select <strong>Basin boundary</strong>, then switch between <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x12end-8a1b62f2a9" data-tex="F">F</span> and <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x13end-27852c4c9b" data-tex="G">G</span> without
-changing the view. Both send <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x14end-9cc13c6af8" data-tex="1">1</span> to <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x15end-abbac02590" data-tex="2">2</span> and <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x16end-7e340812f6" data-tex="2">2</span> to <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x17end-4c439862ac" data-tex="1">1</span>. Near that
-cycle <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x18end-e84bea4478" data-tex="F">F</span> has multiplier <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x19end-94f10c5afc" data-tex="3/4">3/4</span> while <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath59db283f3702a716x20end-e3079125bc" data-tex="G">G</span> has multiplier zero. The
+Select <strong>Basin boundary</strong>, then switch between <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx12end-ec0af99130" data-tex="F">F</span> and <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx13end-fc2e3868ad" data-tex="G">G</span> without
+changing the view. Both send <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx14end-cb39414147" data-tex="1">1</span> to <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx15end-691dd52f07" data-tex="2">2</span> and <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx16end-dafa9bfc14" data-tex="2">2</span> to <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx17end-89d9864692" data-tex="1">1</span>. Near that
+cycle <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx18end-723cce53d2" data-tex="F">F</span> has multiplier <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx19end-db4060444f" data-tex="3/4">3/4</span> while <span class="math-inline" data-math-id="math-lit-coordinates-jechprotectedmath20e0eb2210fde80bx20end-efaf17dafe" data-tex="G">G</span> has multiplier zero. The
 multiplier is the derivative of the two-step map at the cycle. The
 difference affects how nearby points approach it. The colours show
 a finite numerical test. A pixel alone cannot establish convergence.</p></section>

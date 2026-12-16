@@ -454,3 +454,31 @@ and the symmetric conditioning in
 for exact Collatz heights. The [report](../research_report/time_rank.md)
 gives the full table formula and relates it to the earlier
 increase in the count of successful continuations.
+
+## Working backwards from 1
+
+Allow every binary representation, including any number of
+leading zeros. Which words have reached 1 after **exactly**
+$n$ steps? Which have reached it **by** $n$ steps? The shortcut
+runs $1\to2\to1$, so the first collection $E_n$ alternates.
+The second collection $B_n$ grows. In fact $B_{n+1}$ is the
+disjoint union of $E_n$ and $E_{n+1}$. The union over all
+deadlines consists of every binary word containing a 1
+exactly if the conjecture holds.
+
+Both searches use the same small operation. Start with
+$E_0=\{1\}$ or $B_1=\{1,2\}$. In the next graph the low
+bit 0 sends us to the **entire previous graph**. The low bit
+1 sends us to a copy reading $3q+2$ in that graph, where
+$q$ is the unread integer. This needs only three possible carries.
+Share nodes whenever the two children agree. Empty continuations
+and zero padding give the same answer.
+
+At time 64, the [program](../research_directions/binary-transducers-2026-12-16/backward.py)
+finds 266,121,949 integers in the cumulative language, with
+861,962 states. Yet the first missing positive integer remains
+27 from step 16 through step 69. Then it jumps to 54 and 73.
+Those gaps and the update rules are proved in
+[Chapter 78](../lean/book/Chapter78.html). The [full table](../research_report/backward_languages.md)
+is computational. [Stérin](https://arxiv.org/abs/1907.00775)
+uses the related clock which charges only for the odd steps.

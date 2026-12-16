@@ -422,3 +422,23 @@ The [core](../../lean/stream_order_verification.txt) and
 cover the symmetry, peak product and the earlier survivor count
 formula. See the [report](../../research_report/time_rank.md)
 for the full polynomial formula and its proof on paper.
+
+## Exact time and first visits to 1
+
+Run `python3 -I -S backward.py 64 --check --layers`. The default
+horizon is 32. The optional check enumerates the actual sets and
+every residual through 32 and compares the final two exact counts
+(capped at steps 63 and 64) with a separate inverse tree using a
+periodic table for the final twelve levels. To reproduce the first
+jumps beyond 27, use 71 in place of 64. This bigger run has several
+million nodes. The state counts, least missing values and difference
+between padded words and values are in the
+[report](../../research_report/backward_languages.md).
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamFirstGap
+lake env lean CheckStreamBasin.lean | diff -u stream_basin_verification.txt -
+lake env leanchecker -v Collatz.StreamBasin Collatz.StreamPadded Collatz.StreamLanguages Collatz.StreamPreimage Collatz.StreamTrim Collatz.StreamFirstGap
+~~~

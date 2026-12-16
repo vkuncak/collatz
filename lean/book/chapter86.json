@@ -1,0 +1,30 @@
+{
+  "chapter": 86,
+  "title": "How many starts escape every smaller visitor?",
+  "subtitle": "A sharp exponent for two meeting tests, even after extra steps, with uniform control of growth on odd strides.",
+  "modules": [
+    {
+      "path": "Collatz/StreamSolo.lean",
+      "title": "The clocks test different ways of catching up"
+    },
+    {
+      "path": "Collatz/StreamUniversal.lean",
+      "title": "Prefixes safe under every choice of the next bits"
+    },
+    {
+      "path": "Collatz/StreamSoloClock.lean",
+      "title": "A single endpoint suffices to test the entire history"
+    },
+    {
+      "path": "Collatz/StreamSoloGrowth.lean",
+      "title": "A consequence for maximum height"
+    },
+    {
+      "path": "Collatz/StreamSoloSize.lean",
+      "title": "Which finite checks are covered?"
+    }
+  ],
+  "expected_exercises": [
+    "86.1"
+  ]
+}

@@ -1,0 +1,31 @@
+import Collatz.StreamParityCount
+
+#print axioms Collatz.Obdd.lifted
+#print axioms Collatz.Obdd.lifted_step
+#print axioms Collatz.Obdd.move_correct
+#print axioms Collatz.Obdd.from_snapshot
+#print axioms Collatz.Obdd.next_snapshot
+#print axioms Collatz.Obdd.read_iff
+#print axioms Collatz.Obdd.on_input
+#print axioms Collatz.Obdd.at_address
+#print axioms Collatz.Obdd.room
+#print axioms Collatz.Obdd.layer_bound
+#print axioms Collatz.Obdd.slot_eq
+#print axioms Collatz.Obdd.common_test
+#print axioms Collatz.Obdd.screened_interval
+#print axioms Collatz.Obdd.check_words
+#print axioms Collatz.Obdd.layer_iff
+#print axioms Collatz.Obdd.layer_exact
+#print axioms Collatz.Obdd.distinct
+#print axioms Collatz.Obdd.ask
+#print axioms Collatz.Obdd.parity64
+#print axioms Collatz.Obdd.integer_iff
+#print axioms Collatz.Obdd.contains
+#print axioms Collatz.Obdd.contained
+#print axioms Collatz.Obdd.live_word
+#print axioms Collatz.Obdd.zero_comparison
+#print axioms Collatz.Obdd.no_rivals
+#print axioms Collatz.Obdd.all_rivals
+#print axioms Collatz.Obdd.deeper
+#print axioms Collatz.Obdd.decrease
+#print axioms Collatz.Obdd.example_check

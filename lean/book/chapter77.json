@@ -1,0 +1,58 @@
+{
+  "chapter": 77,
+  "title": "When does a height occupy a given rank?",
+  "subtitle": "Exchange time with rank on actual trajectories, keeping the total rise count. Use the same split to count the successful continuations.",
+  "modules": [
+    {
+      "path": "Collatz/StreamSign.lean",
+      "title": "A word and the signs of its suffixes"
+    },
+    {
+      "path": "Collatz/StreamMerge.lean",
+      "title": "How to undo the split"
+    },
+    {
+      "path": "Collatz/StreamExchange.lean",
+      "title": "Exchanging a time with a rank"
+    },
+    {
+      "path": "Collatz/StreamOrder.lean",
+      "title": "Do the signs predict the order of the actual heights?"
+    },
+    {
+      "path": "Collatz/StreamRank.lean",
+      "title": "Computing the rank by two counts"
+    },
+    {
+      "path": "Collatz/StreamPartner.lean",
+      "title": "A computable partner for each start"
+    },
+    {
+      "path": "Collatz/StreamSymmetry.lean",
+      "title": "The symmetry theorem"
+    },
+    {
+      "path": "Collatz/StreamStride.lean",
+      "title": "Shifts and odd strides"
+    },
+    {
+      "path": "Collatz/StreamMinimumWord.lean",
+      "title": "Return to the table of successful continuations"
+    },
+    {
+      "path": "Collatz/StreamFactor.lean",
+      "title": "A multiplication rule for counting"
+    },
+    {
+      "path": "Collatz/StreamJump.lean",
+      "title": "Exactly how many new words enter?"
+    },
+    {
+      "path": "Collatz/StreamCountWords.lean",
+      "title": "From counts of words back to ordinary digits"
+    }
+  ],
+  "expected_exercises": [
+    "77.1"
+  ]
+}

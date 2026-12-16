@@ -1,0 +1,36 @@
+import Collatz.StreamOffsets
+
+#print axioms Collatz.Obdd.event_count
+#print axioms Collatz.Obdd.sector_lt
+#print axioms Collatz.Obdd.seen_zero
+#print axioms Collatz.Obdd.seen_all
+#print axioms Collatz.Obdd.seen_le
+#print axioms Collatz.Obdd.seen_agree
+#print axioms Collatz.Obdd.moves
+#print axioms Collatz.Obdd.marks
+#print axioms Collatz.Obdd.all_marks
+#print axioms Collatz.Obdd.sectors_agree
+#print axioms Collatz.Obdd.Rows.nodup
+#print axioms Collatz.Obdd.rectangle
+#print axioms Collatz.Obdd.in_group
+#print axioms Collatz.Obdd.same_region
+#print axioms Collatz.Obdd.group_product
+#print axioms Collatz.Obdd.few_regions
+#print axioms Collatz.Obdd.group_square
+#print axioms Collatz.Obdd.twice_le
+#print axioms Collatz.Obdd.sum_twice_le
+#print axioms Collatz.Obdd.list_cauchy
+#print axioms Collatz.Obdd.Rows.by_count
+#print axioms Collatz.Obdd.count_cover
+#print axioms Collatz.Obdd.square_sum
+#print axioms Collatz.Obdd.layer_square
+#print axioms Collatz.Obdd.before_hiding
+#print axioms Collatz.Obdd.Rows.show_all
+#print axioms Collatz.Obdd.projected_square
+#print axioms Collatz.Obdd.only_start
+#print axioms Collatz.Obdd.hide_exact
+#print axioms Collatz.Obdd.hide_waiting
+#print axioms Collatz.Obdd.extend_offset
+#print axioms Collatz.Obdd.offset_fall
+#print axioms Collatz.Obdd.offset_rise
+#print axioms Collatz.Obdd.offset_last

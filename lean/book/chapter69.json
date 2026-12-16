@@ -1,0 +1,26 @@
+{
+  "chapter": 69,
+  "title": "Which questions survive abstraction?",
+  "subtitle": "Predicting a carry observation after every continuation, with the coarsest possible state partition.",
+  "modules": [
+    {
+      "path": "Collatz/StreamThreshold.lean",
+      "title": "Pulling a threshold back through a word"
+    },
+    {
+      "path": "Collatz/StreamRotation.lean",
+      "title": "How long until a cut repeats?"
+    },
+    {
+      "path": "Collatz/StreamQuotient.lean",
+      "title": "The coarsest exact abstraction"
+    },
+    {
+      "path": "Collatz/StreamLevels.lean",
+      "title": "A choice of ternary levels"
+    }
+  ],
+  "expected_exercises": [
+    "69.1"
+  ]
+}

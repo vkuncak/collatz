@@ -1,0 +1,7 @@
+'CollatzAnalysis.Credit.exact_meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Credit.high_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Credit.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Credit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Credit.decide_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Credit.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Credit.six_first' depends on axioms: [propext, Classical.choice, Quot.sound]

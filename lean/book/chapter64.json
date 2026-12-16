@@ -1,0 +1,46 @@
+{
+  "chapter": 64,
+  "title": "How many states compute a Collatz iterate?",
+  "subtitle": "Read a binary number from the right. Three integers describe the smallest machine, on either clock.",
+  "modules": [
+    {
+      "path": "Collatz/StreamStep.lean",
+      "title": "Reading a bit"
+    },
+    {
+      "path": "Collatz/StreamRun.lean",
+      "title": "Running the machine"
+    },
+    {
+      "path": "Collatz/StreamSlope.lean",
+      "title": "Recovering a state from its answers"
+    },
+    {
+      "path": "Collatz/StreamUnique.lean",
+      "title": "Why changing the output schedule cannot save states"
+    },
+    {
+      "path": "Collatz/StreamStates.lean",
+      "title": "From prefixes to the complete state list"
+    },
+    {
+      "path": "Collatz/StreamList.lean",
+      "title": "Which states can occur?"
+    },
+    {
+      "path": "Collatz/StreamCarry.lean",
+      "title": "Every permitted multiplier needs all its carries"
+    },
+    {
+      "path": "Collatz/StreamSize.lean",
+      "title": "Counting states without counting paths twice"
+    },
+    {
+      "path": "Collatz/StreamMinimum.lean",
+      "title": "The minimum for each clock"
+    }
+  ],
+  "expected_exercises": [
+    "64.1"
+  ]
+}

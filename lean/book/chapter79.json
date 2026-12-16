@@ -1,0 +1,42 @@
+{
+  "chapter": 79,
+  "title": "Why must the backwards graphs grow exponentially?",
+  "subtitle": "A binary prefix can prescribe a ternary remainder. A long string of halvings gives a matching high part that no other prefix can use.",
+  "modules": [
+    {
+      "path": "Collatz/StreamColumns.lean",
+      "title": "All ternary columns occur"
+    },
+    {
+      "path": "Collatz/StreamBasinWidth.lean",
+      "title": "A bound using the inverse tree"
+    },
+    {
+      "path": "Collatz/StreamBranches.lean",
+      "title": "A branching family with a common deadline"
+    },
+    {
+      "path": "Collatz/StreamIsolation.lean",
+      "title": "A large multiple of a power of two stands alone"
+    },
+    {
+      "path": "Collatz/StreamCross.lean",
+      "title": "No crossed pair can succeed"
+    },
+    {
+      "path": "Collatz/StreamCoverCut.lean",
+      "title": "What can a machine remember across a cut?"
+    },
+    {
+      "path": "Collatz/StreamNFA.lean",
+      "title": "Reading in either direction"
+    },
+    {
+      "path": "Collatz/StreamExponential.lean",
+      "title": "Exponential cost even with a free clock"
+    }
+  ],
+  "expected_exercises": [
+    "79.1"
+  ]
+}

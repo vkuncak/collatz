@@ -1,0 +1,42 @@
+{
+  "chapter": 72,
+  "title": "Can one finite machine rule out escape?",
+  "subtitle": "A test for a whole progression, a test for divergence, and the false paths that a regular cover must keep.",
+  "modules": [
+    {
+      "path": "Collatz/StreamProgression.lean",
+      "title": "A common deadline for a progression"
+    },
+    {
+      "path": "Collatz/StreamPostpone.lean",
+      "title": "How to defeat a deadline"
+    },
+    {
+      "path": "Collatz/StreamCover.lean",
+      "title": "Reading the classes that remain"
+    },
+    {
+      "path": "Collatz/StreamRegular.lean",
+      "title": "Every regular overapproximation accepts a whole progression"
+    },
+    {
+      "path": "Collatz/StreamMistakes.lean",
+      "title": "A forced false positive at bounded length"
+    },
+    {
+      "path": "Collatz/StreamEscape.lean",
+      "title": "Which infinite paths matter?"
+    },
+    {
+      "path": "Collatz/StreamPadding.lean",
+      "title": "A family with just one free exponent"
+    },
+    {
+      "path": "Collatz/StreamFalsePath.lean",
+      "title": "The machine can keep a path known to reach one"
+    }
+  ],
+  "expected_exercises": [
+    "72.1"
+  ]
+}

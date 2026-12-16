@@ -1,0 +1,42 @@
+{
+  "chapter": 87,
+  "title": "Decision diagrams beyond the input width",
+  "subtitle": "As the address window moves, each suffix switches in and out only once. This bounds the number of different remaining questions.",
+  "modules": [
+    {
+      "path": "Collatz/StreamEvents.lean",
+      "title": "A moving interval on a circle"
+    },
+    {
+      "path": "Collatz/StreamSectors.lean",
+      "title": "Two marks per suffix suffice"
+    },
+    {
+      "path": "Collatz/StreamRectangle.lean",
+      "title": "A rectangle at a fixed rise count"
+    },
+    {
+      "path": "Collatz/StreamRowCount.lean",
+      "title": "Two ways to bound one group"
+    },
+    {
+      "path": "Collatz/StreamCauchy.lean",
+      "title": "Paying for all the groups together"
+    },
+    {
+      "path": "Collatz/StreamLayer.lean",
+      "title": "The bound for a layer of the diagram"
+    },
+    {
+      "path": "Collatz/StreamProjection.lean",
+      "title": "Hiding the parities beyond the width"
+    },
+    {
+      "path": "Collatz/StreamOffsets.lean",
+      "title": "Building the diagram without expanding its answers"
+    }
+  ],
+  "expected_exercises": [
+    "87.1"
+  ]
+}

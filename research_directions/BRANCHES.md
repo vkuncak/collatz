@@ -1,5 +1,25 @@
 # Consolidated branch map
 
+## 16 December 2026 · Binary transducers
+
+[PR #75](https://github.com/vkuncak/collatz/pull/75) was merged at
+`7251623a8a2281197fccdfa8d8f6a86c2c6f9dd7`, preserving the reviewed
+tree at `73aa036baad212a964ff82ed0d334c853911ed7e`. The single active
+branch `research/binary-transducers-2026-12-16` starts at that merge.
+The lead owns the [investigation](binary-transducers-2026-12-16/README.md),
+proofs, experiments, report, guide and publication. No other imports.
+
+[PR #76](https://github.com/vkuncak/collatz/pull/76) opened against
+`main` at branch head `f2a1f32f663bc5012e5cf9b64ce3dc764e08c352`.
+The [closing assessment](../research_report/binary_review.md)
+covers Chapters 64–90 through the [tree of winning visits](../research_report/record_tree.md).
+The first open problem is to combine a short input interval and
+a longer deadline for the smaller visitor. No imports or
+constant refinements remain in progress. Any further research
+belongs on a new branch after the merge is verified.
+The [source snapshot](https://github.com/vkuncak/collatz/commit/1de4a35faf68f13c4f46c00c4d89c65528ca32bb)
+is the reference for the refreshed print fallback.
+
 ## 15 December 2026 · Inverse errors
 
 The user merged [#72](https://github.com/vkuncak/collatz/pull/72)

@@ -1,5 +1,116 @@
 # Collatz reduction certificates and rational coverage
 
+**[What the binary experiments changed](binary_review.md)** gives the short
+route through Chapters 64–90, the main open question and four ways
+to combine results across the book.
+
+[The minimum reverse binary transducer](binary_transducers.md)
+counts the states for each fixed power of both Collatz maps. The
+transient states measure repeated heights, the closed components
+are the carries of multiplication by powers of three.
+
+[The first return](landing_transducers.md) cannot be computed by a
+finite transducer on ordinary digits, even on the sufficient class
+alone. On bounded returns the size is exponential in the rise budget.
+
+[Bounded clauses](regular_invariants.md) give an exact tradeoff
+between the power of the transition and the size of a safety proof.
+
+[Verifying a pair](paired_transducers.md) gives larger exponential
+rates on both clocks. Counting distinct heights determines those rates.
+
+[Sequential Boolean circuits](sequential_circuits.md) implement both
+exponential state families with linear-size shared logic.
+
+[Which carries can share a state?](carry_abstractions.md) classifies
+exact abstractions and both input and output transformation sets.
+
+[Descent from the low bits](height_automata.md) gives an exact Boolean
+abstraction, its size and a circuit for a comparison on the actual orbit.
+
+[Squaring a circuit](squaring_circuits.md) distinguishes the cost of
+writing a definition, streaming the input and receiving all bits at once.
+
+[What can finite automata prove about escape?](regular_escape.md)
+characterizes common deadlines and shows why every fixed regular
+cover retains entire paths that reach one.
+
+[How much would one stack buy?](grammar_escape.md) shows that a
+context-free separator exists exactly under a logarithmic bound on
+coefficient stopping time. A single counter would then suffice.
+
+[A smaller test for a late peak](recursive_peaks.md) applies contraction
+twice. A linear coefficient deadline would settle the all-time peak
+before that deadline, with no logarithm estimate needed.
+
+[What can a count remember?](continuation_counts.md) characterizes
+the exact state for counting. One count determines the entire Boolean
+test when the remaining inputs are parities.
+
+[How much storage does one survival bit require?](survival_machines.md)
+classifies the exact states on ordinary digits. It compares four circuits
+and gives a verified 23-bit lower bound at 64 steps.
+
+[When does a height occupy a given rank?](time_rank.md) gives an explicit
+pairing on integers, a count for every peak time and the product formula
+for successful continuations. The pair preserves the final rise count.
+
+[Working backwards from 1](backward_languages.md) builds the minimal
+graphs for exact time and cumulative visits on padded binary input.
+The first missing positive value stays 27 from step 16 through 69.
+
+[Why the graphs must grow exponentially](backward_states.md)
+shows how every allowed ternary class appears at a binary cut.
+The pruned inverse tree supplies an identity matrix in the table of
+answers to both finite reachability questions.
+
+[Is the union regular?](regular_limit.md) proves that any regular
+binary question unchanged by a shortcut step is constant on
+positives. For eventual arrival at 1 a finite automaton exists
+if and only if Collatz holds.
+
+[Two orders of limits](fixed_cut.md) compares the deadline with
+the number of possible high bits. At each fixed low depth the
+unrestricted machine eventually distinguishes every forward
+column. A different order gives a finite-table criterion for Collatz.
+
+[The parity of the arrival time](arrival_phase.md) proves
+nonregularity of both halves of the basin without assuming
+convergence, and classifies visits on an arbitrary set of dates.
+
+[Permitted dates for a first visit](first_dates.md) proves
+that first arrival at 1 in any infinite set of dates with
+infinite complement defines a nonregular binary language.
+
+[Decision diagrams for unresolved starts](decision_diagrams.md)
+derives the low-first node count and proves correctness of
+iterating sets of unresolved heights. The experiments compare
+bit orders, including exact minima on small instances.
+
+[Decision diagrams on orbit parities](parity_diagrams.md)
+counts 501 nodes through step 64 and gives a polynomial
+construction at any fixed inverse comparison depth.
+
+[How many starts escape both meeting tests?](isolated_starts.md)
+proves the exact exponential rate for two clocks on high blocks,
+including uniform height bounds in every progression of odd stride.
+
+[Decision diagrams beyond one parity period](window_diagrams.md)
+give a square-root bound in the number of passing words,
+including after hiding the parities beyond the input width.
+
+[An inverse search with extra time](credit_programs.md) returns
+one instruction for a whole progression. A smaller visitor
+on one positive lift implies a uniform formula on all of them.
+
+[A count on every full period](credit_density.md) gives
+a fixed positive share for a range of parity biases,
+a uniform error bound and the exponent for ordinary counts.
+
+[A tree of inverse records](record_tree.md) gives the eligible
+deadlines, recovers a progression formula from the next node,
+and counts first removals by the incoming edges.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

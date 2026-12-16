@@ -158,6 +158,12 @@ def contents(chapters: list[dict]) -> str:
         52: "Binary digits and exact growth",
         57: "Unsigned termination and height",
         60: "Missing bits and machine cycles",
+        64: "Binary transducers and circuits",
+        72: "Escape, contraction and peaks",
+        75: "Counting, memory and rank",
+        78: "Backward reachability and regular languages",
+        84: "Decision diagrams and surviving starts",
+        88: "Smaller visitors and inverse records",
     }
     rows = []
     for manifest in chapters:

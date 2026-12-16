@@ -719,6 +719,26 @@ all sufficiently large lifts of the binary class. The ballot
 upper bound used in 178 gives the same order, including the
 factor $(n+1)^{-3/2}$ after the exponential term.
 
+[Chapter 89](Chapter89.html) counts survivors at arbitrary
+finite visitor allowances. The fair-bit exponent follows
+also from the sharper order in [178](cite:weaver2026meeting).
+The [biased bound](results.html#r-credit-floor) here works
+even for arbitrarily large allowances. The proof uses
+finite periods and [bounds the additional mass](results.html#r-credit-tail)
+removed by any further increase in the allowance.
+
+[Chapter 90](Chapter90.html) uses the earlier
+[uniqueness of the winning word](results.html#r-word-choice)
+to store one label per occupied ternary prefix.
+In the terminology of [207, §1](cite:weaver2026deadline)
+the query on high periods is whether the visitor count
+is positive. [The allowed lags](results.html#r-record-slots)
+describe the first allowance where this can happen,
+and [the edge identity](results.html#r-edge-count)
+counts the changes across dates. The labels retain
+winning visits. Counting every visitor would require
+more information.
+
 [187, §6 and Appendix A](cite:weaver2026saved) aligns two
 paths to study the time saved by a smaller visitor during
 a long excursion without strict descent. [Chapter 19](Chapter19.html)
@@ -865,6 +885,15 @@ The [smaller polynomial threshold](results.html#r-small-binary)
 takes [Rhin's estimate](cite:rhin1987) as an explicit
 hypothesis. The growing counts and allowance laws of
 207 remain outside this formalization.
+
+[Chapter 88](Chapter88.html) takes the event $V_{d,c}(X)>0$
+of [207, §1](cite:weaver2026deadline) at arbitrary fixed date
+$d$ and allowance $c$. We vary $X$ in a progression.
+[One pair of integers](results.html#r-credit-exact) constructs
+a visitor on every positive lift if any lift admits one.
+This applies without an escaping path hypothesis. Theorem 2
+of 207 studies lists of visitors as the date changes along
+copies of a reference path. Our period concerns existence.
 
 [Chapter 34](Chapter34.html) varies the interval of
 starting values in a **single** escaping component.
@@ -1510,7 +1539,183 @@ backwards. [Chapter 2](results.html#r-rational-digits) gives the
 three-state rule, proves minimality for immediate output from right
 to left and recognizes $20\bmod27$ by the suffix $121$.
 
-The same paper by Eliahou and Verger-Gaugry proves that a limiting
+**Computing a fixed iterate in binary.** A carry and a parity test
+suffice for one shortcut step. There are two ways to pose the problem
+for many steps. In the Presburger construction of
+[Klaedtke](cite:klaedtke2005) a finite automaton reads an aligned
+input and proposed answer. For computing an answer directly,
+[Caucal and Rispal](cite:caucal2022) give sequential transducers.
+Their [paper on powers](cite:caucal2025) describes the difficulty
+of representing the products in reverse binary in §2 and develops
+uniform constructions in other bases. Our
+[reverse binary calculation](results.html#r-stream-minimum)
+allows a final output word. It identifies the smallest machine for
+each power on both clocks. The number of states contributed before
+the last clock tick is governed by the [height repetitions](Chapter16.html).
+In [Chapter 67](Chapter67.html) the aligned graph on pairs of
+binary words has a larger minimum exponential rate than the machine
+which can choose when to emit digits. The rates use the earlier
+fixed-count calculation following [Leen](cite:leen2026tilted).
+
+**Sequential circuits.** [Brent and Kung](cite:brent1982) give the
+parallel prefix construction used in our [Boolean networks](Chapter68.html).
+Shared prefix computations pass all the low bits between groups and
+supply the carries of the binary adders with logarithmic depth.
+
+**All input bits at once.** For [Chapter 71](Chapter71.html) we use
+[Karatsuba and Ofman](cite:karatsuba1962) to implement a split into
+two smaller Collatz calculations and a constant number of integer
+products. [Harvey and van der Hoeven](cite:harvey2021) explicitly
+include Boolean circuits in §1. Their size bound gives a theoretical
+$O(k\log^2(k+1))$ circuit for $k$ steps on a $k$-bit word. The
+number of gates, depth and size of a hierarchical description measure
+different resources.
+
+**Choosing an abstraction.** [Bouajjani, Habermehl and Vojnar](cite:bhv2004)
+merge states according to intersections with predicate languages
+(§4) or agreement on short continuations (§5). [Chapter 69](Chapter69.html)
+computes the entire refinement for a carry threshold and identifies
+the stable equivalence for any observation of a carry. A single
+threshold can require exponentially many rounds in the trit count.
+
+**Tracking reachability.** [Esparza, Raskin and Welzel-Mohr](cite:esparza2025)
+intersect all inductive invariants expressible with a bounded number
+of clauses at each width. Corollary 11 gives a regular overapproximation.
+Their transition system preserves word length. It fits the fixed-width
+machine of [Chapter 1A](Chapter01A.html) directly. To study exact
+orbits with padding one must also account for steps beyond that width.
+[Chapter 66](Chapter66.html) applies their construction to the exact
+shortcut with endpoints in range. For the example of avoiding multiples
+of three the entire answer depends only on the product of the clause
+budget and the number of steps per transition.
+
+[Chapter 72](Chapter72.html) asks for a cover of all low-bit words
+with no coefficient contraction yet. Any fixed regular cover retains
+a full arithmetic progression, even some paths certified to reach 1.
+This limits that particular safety argument. The progression test
+extends the [dyadic screen](Chapter49.html) to odd strides and gives
+an explicit gap between possible counterexamples. Compare the role
+of the least representative in [Lagarias, Theorem E](cite:lagarias1985).
+
+[Greibach](cite:greibach1965) puts context-free grammars for nonempty words
+in a form where each expansion consumes a letter. [Chapter 73](Chapter73.html)
+uses this external reduction to bound the stack after a prefix. The unary
+case of [Parikh](cite:parikh1966) would give eventual periodicity for the
+zero strings from each pending symbol. Lean proves the needed one-sided
+extension directly. Applying it to all zero extensions of ordinary integers
+yields the characterization by coefficient stopping time.
+
+[Chapter 74](Chapter74.html) allows a hypothetical failure of first-drop
+agreement. On a record-setting path this leaves only a small overshoot
+above the band. Applying the same coefficient test to that overshoot
+bounds the latest possible record. A separate argument uses the estimate
+of [Rhin](cite:rhin1987) as an explicit additional premise to turn a
+hypothetical uniform coefficient deadline into a polynomial bound on
+time to repetition.
+
+[Chapter 75](Chapter75.html) returns to the active words of [Terras](cite:terras1976).
+Allow an arbitrary initial multiplier from a surviving prefix. The count
+at one deadline determines the entire future test on parity words. The
+different possible counts are indexed by threshold multipliers. Splitting
+at the least partial product as in the fluctuation argument of
+[Sparre Andersen](cite:andersen1954sums) computes the increases at all thresholds.
+
+[Chapter 76](Chapter76.html) gives the minimal states when the inputs are
+ordinary digits. It combines the prefix restriction of [Terras](cite:terras1976)
+with the earlier bound on the correction at a first contraction. This limits
+how many prefixes can share a code, even when only the final survival bit
+is needed. The two-increment test refines the [integer score](results.html#r-integer-score)
+by proving optimality for the chosen counter convention.
+
+[Chapter 77](Chapter77.html) exchanges time with rank on actual integer
+trajectories. At rank zero this gives the peak version of the
+[Sparre Andersen identity](cite:andersen1954sums). Compare
+[Brandt, Theorem 1.1](cite:brandt1961), including symmetric conditioning.
+For the invertible split into Feller chains and earlier work of
+[Wendel](cite:wendel1960) on ordered partial sums see
+[Pitman and Tang, §2 and §3.2](cite:pitmantang2023). The two-sided
+exchange at a mark and the application to complete blocks of ordinary
+Collatz starts use the segment comparison proved in this project.
+
+[Chapter 78](Chapter78.html) builds the languages of all binary words
+reaching 1 at or by a fixed total time. [Stérin, Definition 29,
+Lemma 30 and Theorem 1](cite:sterin2020) instead allows arbitrarily
+many halvings at a fixed number of odd steps. His choice of one
+representation per ancestor can include leading zeros. We allow
+all paddings and keep the earlier graph at each new deadline.
+
+[Chapter 79](Chapter79.html) transfers the pruned leaf counts of
+[Applegate and Lagarias](cite:applegatelagarias1995tree), as stated in
+[Kontorovich and Lagarias, Theorem 2.4 and (6.2)](cite:arxiv0910.1944),
+to lower and upper bounds on the size of the machines. It uses
+the rectangle argument of [Glaister and Shallit, Theorem 1](cite:glaistershallit1996).
+Our step constructs the distinguishing pairs by isolating a multiple
+of a power of two inside each ternary restriction.
+
+[Chapter 80](Chapter80.html) proves the part of
+[Cobham's theorem](cite:cobham1969) needed for binary and
+ternary kernels. It adapts the local periods of [Krebs](cite:krebs2018).
+[Mol, Rampersad, Shallit and Stipulanti](cite:mol2019) also study
+the length of agreement on a finite initial interval.
+[Bell and Lagarias, Theorem 1.2](cite:belllagarias2015) characterize
+the rationality of the generating function for starts reaching 1.
+Here the weaker hypothesis of regularity of their binary representations
+already implies convergence. The argument works by proving that
+any regular question unchanged by a shortcut step is constant on
+the positive integers.
+
+[Chapter 81](Chapter81.html) also uses the rectangle argument
+of [Glaister and Shallit](cite:glaistershallit1996) to give an
+exact cost at a fixed cut for all sufficiently late deadlines.
+One distinguishing high part works against every competing
+column of at least the same slope.
+
+[Chapter 82](Chapter82.html) extends the application of
+[Cobham's theorem](cite:cobham1969) to questions invariant
+under any fixed positive number of steps. The even and odd
+visits to 1 are each nonregular. This separates a condition
+on the total time from the fixed rise count in [Stérin](cite:sterin2020).
+
+[Chapter 83](Chapter83.html) allows finitely many exceptions
+to the block identity, so that [Cobham's theorem](cite:cobham1969)
+also applies to a question about the first visit itself.
+A repeating pattern of allowed dates can survive regularity
+only when it is constant.
+
+[Chapter 84](Chapter84.html) uses the reduced ordered diagrams
+of [Bryant](cite:bryant1986) and the subset optimization of
+[Friedman and Supowit](cite:friedmansupowit1990). Here the
+survival question has no redundant next test at any undecided
+prefix in low-first order. We also try symbolic iteration on
+the heights left after removing a known set.
+
+[Chapter 85](Chapter85.html) uses the parity bijection
+of [Terras](cite:terras1976) to re-encode the input.
+The simple counter for surviving parity words can also
+read the needed ternary digits of the height and apply
+the [inverse sieve](Chapter56.html). We distinguish this
+operation from variable ordering in the original coordinates.
+
+[Chapter 86](Chapter86.html) complements
+[Weaver 178](cite:weaver2026meeting) with a bound uniform
+in the high part, including every odd progression. Isolation
+is tested both by elapsed time and by the number of rises.
+The proof also guarantees growth and covers steps beyond
+the width. It determines the exponent in the sublinear
+extension regime. The polynomial factor in the fair-bit
+density is a different level of precision.
+
+[Hosaka, Takenaga and Yajima](cite:hosaka1994) bound
+width for ordinary threshold functions from both ends.
+[Abío et al., Sections 3 and 5](cite:abio2012) store
+intervals of equivalent right-hand sides when constructing
+decision diagrams. [Chapter 87](Chapter87.html) uses
+circular intervals and offsets depending on the rise
+count. It bounds the number of rows in terms of the
+number of paths that pass the test before restricting the
+address, also when hiding the last parity variables.
+
+Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$
 instead appends $2$ at an even input. For the distinction between

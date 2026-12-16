@@ -1,0 +1,33 @@
+import Collatz.StreamCountWords
+
+#print axioms Collatz.OrderWalk.full
+#print axioms Collatz.OrderWalk.pure_sides
+#print axioms Collatz.OrderWalk.merge_sides
+#print axioms Collatz.OrderWalk.sides_merge
+#print axioms Collatz.OrderWalk.exchange_spec
+#print axioms Collatz.OrderWalk.involution
+#print axioms Collatz.OrderWalk.new_time
+#print axioms Collatz.OrderWalk.new_place
+#print axioms Collatz.OrderWalk.size_exchange
+#print axioms Collatz.OrderWalk.ones_exchange
+#print axioms Collatz.OrderWalk.order
+#print axioms Collatz.OrderWalk.no_equal
+#print axioms Collatz.OrderWalk.by_score
+#print axioms Collatz.OrderWalk.actual
+#print axioms Collatz.OrderWalk.paired
+#print axioms Collatz.OrderWalk.example_pair
+#print axioms Collatz.OrderWalk.symmetry
+#print axioms Collatz.OrderWalk.band_iff
+#print axioms Collatz.OrderWalk.peak
+#print axioms Collatz.OrderWalk.sample
+#print axioms Collatz.OrderWalk.change_high
+#print axioms Collatz.OrderWalk.survey_eq
+#print axioms Collatz.OrderWalk.all_strides
+#print axioms Collatz.OrderWalk.minimum
+#print axioms Collatz.OrderWalk.at_min
+#print axioms Collatz.OrderWalk.product
+#print axioms Collatz.OrderWalk.jump
+#print axioms Collatz.OrderWalk.sample_jump
+#print axioms Collatz.OrderWalk.counted
+#print axioms Collatz.OrderWalk.peak_count
+#print axioms Collatz.OrderWalk.occupation

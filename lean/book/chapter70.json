@@ -1,0 +1,34 @@
+{
+  "chapter": 70,
+  "title": "Deciding descent from the low bits",
+  "subtitle": "Exactly which prefixes may share a state, and why the same circuit also answers a question about actual heights.",
+  "modules": [
+    {
+      "path": "Collatz/StreamBand.lean",
+      "title": "From a high value to a Boolean test"
+    },
+    {
+      "path": "Collatz/StreamForce.lean",
+      "title": "Recover the number of rises still needed"
+    },
+    {
+      "path": "Collatz/StreamPeriod.lean",
+      "title": "Why we cannot discard one more bit"
+    },
+    {
+      "path": "Collatz/StreamBandTest.lean",
+      "title": "The coarsest exact decision at each depth"
+    },
+    {
+      "path": "Collatz/StreamDescent.lean",
+      "title": "The same test decides actual descent"
+    },
+    {
+      "path": "Collatz/StreamWidth.lean",
+      "title": "A fixed number of wires suffices"
+    }
+  ],
+  "expected_exercises": [
+    "70.1"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "chapter": 78,
+  "title": "Which binary words can we reach backwards from 1?",
+  "subtitle": "Keep all leading zeros. Build the minimal machines for exact time and for all visits by a deadline.",
+  "modules": [
+    {
+      "path": "Collatz/StreamBasin.lean",
+      "title": "One step back"
+    },
+    {
+      "path": "Collatz/StreamPadded.lean",
+      "title": "Which words should the union contain?"
+    },
+    {
+      "path": "Collatz/StreamLanguages.lean",
+      "title": "Exactly what is a state?"
+    },
+    {
+      "path": "Collatz/StreamPreimage.lean",
+      "title": "Adding a level without unfolding all its integers"
+    },
+    {
+      "path": "Collatz/StreamTrim.lean",
+      "title": "Why minimization is simple here"
+    },
+    {
+      "path": "Collatz/StreamFirstGap.lean",
+      "title": "How many initial numbers have appeared?"
+    }
+  ],
+  "expected_exercises": [
+    "78.1"
+  ]
+}

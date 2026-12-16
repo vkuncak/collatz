@@ -1,0 +1,38 @@
+{
+  "chapter": 81,
+  "title": "Two orders of limits",
+  "subtitle": "Fix the low bits. Does it matter whether we enlarge the time allowed or the set of possible high bits first?",
+  "modules": [
+    {
+      "path": "Collatz/StreamPlateau.lean",
+      "title": "A single plateau would suffice"
+    },
+    {
+      "path": "Collatz/StreamWindowLimit.lean",
+      "title": "Stabilizing any finite table"
+    },
+    {
+      "path": "Collatz/StreamSmallTables.lean",
+      "title": "A criterion using only finite tables"
+    },
+    {
+      "path": "Collatz/StreamTargetPower.lean",
+      "title": "Selecting a high part at a prescribed deadline"
+    },
+    {
+      "path": "Collatz/StreamDistinguish.lean",
+      "title": "One success excludes all higher slopes"
+    },
+    {
+      "path": "Collatz/StreamFullCut.lean",
+      "title": "The full partition for late deadlines"
+    },
+    {
+      "path": "Collatz/StreamCutSize.lean",
+      "title": "Even a guessing machine pays for every column"
+    }
+  ],
+  "expected_exercises": [
+    "81.1"
+  ]
+}

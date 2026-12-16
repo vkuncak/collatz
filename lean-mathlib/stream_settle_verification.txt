@@ -1,0 +1,4 @@
+'CollatzAnalysis.StreamSettle.eventual_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamSettle.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamSettle.by_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamSettle.grammar' depends on axioms: [propext, Classical.choice, Quot.sound]

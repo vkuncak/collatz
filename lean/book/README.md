@@ -2,8 +2,10 @@
 
 **The HTML book and Lean sources are authoritative.** The
 [PDF](Collatz-in-Lean.pdf) is a conventional fallback for reading and
-printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/ccdc51c9439274078afb11ee8f5d953a2a0ea459)
-covers Chapters 1–63, including the optional Chapter 1A on pages 12–29.
+printing. The [source for the print snapshot](https://github.com/vkuncak/collatz/commit/1de4a35faf68f13c4f46c00c4d89c65528ca32bb)
+covers Chapters 1–90. The optional Chapter 1A is on pages 14–31.
+Chapters 64–90 run from page 459 through page 555, with the
+tree of winning visits on pages 551–555.
 Both editions use the same source. See
 [Print edition](#print-edition) below.
 
@@ -31,6 +33,14 @@ Chapters 52–63 also use the machine to study digits of exact
 trajectories. Throughout the book $T$ means the ordinary, exact
 shortcut. We name the finite map whenever we use it.
 The conjecture is open.
+
+To follow **binary iteration and inverse visits**, start with
+[the example from 13](../../guide/binary_transducers.md).
+[Chapter 64](Chapter64.html) asks how much a machine must remember,
+[Chapter 78](Chapter78.html) asks which inputs reach 1 by a deadline,
+and [Chapter 90](Chapter90.html) relates meetings to first appearances.
+The [closing assessment](../../research_report/binary_review.md)
+connects these questions to earlier chapters and lists open problems.
 
 For a short route, [take the tour](results.html) or
 [follow 27 and 31](#one-example-three-questions). They reach
@@ -92,6 +102,33 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 [Chapter 61](Chapter61.html) classifies the word widths that admit a fixed parity pattern and constructs simultaneous zero bits on exact climbs.
 [Chapter 62](Chapter62.html) finds the unique five positions that can stay clear among the low 64 bits during arbitrarily large exact gains.
 [Chapter 63](Chapter63.html) classifies the first possible gap between missing positions and reduces a general list of bits to the smallest machine.
+[Chapter 64](Chapter64.html) computes the exact number of states for every power of both maps on binary inputs.
+[Chapter 65](Chapter65.html) finds a regular family of indices in the sufficient class whose next landing defeats finite memory.
+[Chapter 66](Chapter66.html) gives an exact tradeoff between grouping steps and using more clauses in a safety proof.
+[Chapter 67](Chapter67.html) classifies the smallest synchronous checker for every shortcut power.
+[Chapter 68](Chapter68.html) gives the linear circuit construction and a gate lower bound for any fixed code per state.
+[Chapter 69](Chapter69.html) finds the coarsest exact abstraction of a carry component for any observation.
+[Chapter 70](Chapter70.html) proves when low bits decide actual descent and minimizes a family of Boolean tests.
+[Chapter 71](Chapter71.html) compares squaring a streaming machine with building a circuit for a whole word.
+[Chapter 72](Chapter72.html) turns escape into a question about binary prefixes and shows where regular approximations fail.
+[Chapter 73](Chapter73.html) asks what it would take for a grammar or even a single counter to separate these paths.
+[Chapter 74](Chapter74.html) uses the same test at two scales to control all future records of $M$.
+[Chapter 75](Chapter75.html) counts successful continuations and shows exactly how much the count remembers.
+[Chapter 76](Chapter76.html) gives the exact states for deciding on ordinary bits, a storage lower bound and four circuit designs.
+[Chapter 77](Chapter77.html) exchanges time with rank on actual trajectories and proves the product rule for Chapter 75.
+[Chapter 78](Chapter78.html) grows the two padded binary languages backwards from 1 and verifies the first missing values.
+[Chapter 79](Chapter79.html) forces exponentially many states in either input direction, even allowing nondeterminism.
+[Chapter 80](Chapter80.html) shows that regularity of the union is equivalent to Collatz. The proof includes the required case of Cobham's theorem.
+[Chapter 81](Chapter81.html) compares finite tables with unrestricted high digits and explains which order of limits matters for convergence.
+[Chapter 82](Chapter82.html) proves nonregularity of each phase, extends the rigidity theorem to any fixed block of steps and classifies arbitrary observation dates.
+[Chapter 83](Chapter83.html) classifies every set of permitted first visits to 1. It proves rigidity with a finite set of exceptions.
+[Chapter 84](Chapter84.html) characterizes the internal nodes of the low-first survival diagram and proves a verification rule for sets of current heights.
+[Chapter 85](Chapter85.html) computes the 501-node count and bounds the diagram including inverse comparisons. It proves a sufficient check on accepted paths.
+[Chapter 86](Chapter86.html) bounds the cost of listing survivors of the two meeting tests. The proof of the rate continues in Lean with Mathlib.
+[Chapter 87](Chapter87.html) bounds the number of residual questions at every depth, including after hiding the additional parities.
+[Chapter 88](Chapter88.html) uses the same inverse search for visits and progression certificates, including with extra steps for a smaller visitor.
+[Chapter 89](Chapter89.html) bounds how many starts survive arbitrarily large finite allowances and how much further refinement can remove.
+[Chapter 90](Chapter90.html) uses one tree of inverse winners for extra meeting time, counting removals and the previous multiplier of a discovery.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
@@ -159,6 +196,33 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [61](Chapter61.html) | Which word widths admit a given loop? | [WidthDigits](../Collatz/WidthDigits.lean), [WidthPeriod](../Collatz/WidthPeriod.lean), [WidthCongruence](../Collatz/WidthCongruence.lean), [WidthStep](../Collatz/WidthStep.lean), [WidthLaps](../Collatz/WidthLaps.lean), [WidthTable](../Collatz/WidthTable.lean), [WidthSeven](../Collatz/WidthSeven.lean), [WidthExact](../Collatz/WidthExact.lean), [WidthMany](../Collatz/WidthMany.lean), [WidthCompare](../Collatz/WidthCompare.lean) |
 | [62](Chapter62.html) | How many of the low 64 bits can stay zero? | [FiveTraces](../Collatz/FiveTraces.lean), [FiveSearch](../Collatz/FiveSearch.lean), [FiveTest](../Collatz/FiveTest.lean), [FiveBound](../Collatz/FiveBound.lean), [FiveColumns](../Collatz/FiveColumns.lean), [FiveSharp](../Collatz/FiveSharp.lean), [FiveBefore](../Collatz/FiveBefore.lean), [LapProjection](../Collatz/LapProjection.lean), [LapTimes](../Collatz/LapTimes.lean), [LapColumns](../Collatz/LapColumns.lean), [FiveIllustration](../Collatz/FiveIllustration.lean) |
 | [63](Chapter63.html) | Which bits can stay zero as the gain grows? | [TwelveRows](../Collatz/TwelveRows.lean), [TwelveTest](../Collatz/TwelveTest.lean), [TwelvePath](../Collatz/TwelvePath.lean), [TwelveTrace](../Collatz/TwelveTrace.lean), [TwelveEquality](../Collatz/TwelveEquality.lean), [TwelveTransfer](../Collatz/TwelveTransfer.lean), [TwelveSupport](../Collatz/TwelveSupport.lean), [TwelveRise](../Collatz/TwelveRise.lean), [TwelveCopy](../Collatz/TwelveCopy.lean), [TwelveMask](../Collatz/TwelveMask.lean), [TwelveHeight](../Collatz/TwelveHeight.lean), [TwelveRank](../Collatz/TwelveRank.lean) |
+| [64](Chapter64.html) | How many states compute a Collatz iterate? | [StreamStep](../Collatz/StreamStep.lean), [StreamRun](../Collatz/StreamRun.lean), [StreamSlope](../Collatz/StreamSlope.lean), [StreamUnique](../Collatz/StreamUnique.lean), [StreamStates](../Collatz/StreamStates.lean), [StreamList](../Collatz/StreamList.lean), [StreamCarry](../Collatz/StreamCarry.lean), [StreamSize](../Collatz/StreamSize.lean), [StreamMinimum](../Collatz/StreamMinimum.lean) |
+| [65](Chapter65.html) | Can a finite machine compute one landing? | [StreamLanding](../Collatz/StreamLanding.lean), [StreamLength](../Collatz/StreamLength.lean), [StreamObserver](../Collatz/StreamObserver.lean), [StreamScales](../Collatz/StreamScales.lean), [StreamCut](../Collatz/StreamCut.lean) |
+| [66](Chapter66.html) | How many clauses does a shortcut save? | [StreamClause](../Collatz/StreamClause.lean), [StreamAncestors](../Collatz/StreamAncestors.lean), [StreamInvariant](../Collatz/StreamInvariant.lean) |
+| [67](Chapter67.html) | Why can checking an answer cost more than writing it? | [StreamPairs](../Collatz/StreamPairs.lean), [StreamExtremes](../Collatz/StreamExtremes.lean), [StreamIdentify](../Collatz/StreamIdentify.lean), [StreamWindows](../Collatz/StreamWindows.lean), [StreamPairList](../Collatz/StreamPairList.lean), [StreamPairCover](../Collatz/StreamPairCover.lean), [StreamPairSize](../Collatz/StreamPairSize.lean) |
+| [68](Chapter68.html) | How much logic does a transition need? | [StreamCircuit](../Collatz/StreamCircuit.lean), [StreamGates](../Collatz/StreamGates.lean), [StreamBlocks](../Collatz/StreamBlocks.lean), [StreamClock](../Collatz/StreamClock.lean) |
+| [69](Chapter69.html) | Which questions survive abstraction? | [StreamThreshold](../Collatz/StreamThreshold.lean), [StreamRotation](../Collatz/StreamRotation.lean), [StreamQuotient](../Collatz/StreamQuotient.lean), [StreamLevels](../Collatz/StreamLevels.lean) |
+| [70](Chapter70.html) | Deciding descent from the low bits | [StreamBand](../Collatz/StreamBand.lean), [StreamForce](../Collatz/StreamForce.lean), [StreamPeriod](../Collatz/StreamPeriod.lean), [StreamBandTest](../Collatz/StreamBandTest.lean), [StreamDescent](../Collatz/StreamDescent.lean), [StreamWidth](../Collatz/StreamWidth.lean) |
+| [71](Chapter71.html) | Squaring a Collatz circuit | [StreamFusion](../Collatz/StreamFusion.lean), [StreamBatch](../Collatz/StreamBatch.lean), [StreamDelay](../Collatz/StreamDelay.lean), [StreamSquaring](../Collatz/StreamSquaring.lean), [StreamSensitive](../Collatz/StreamSensitive.lean) |
+| [72](Chapter72.html) | Can one finite machine rule out escape? | [StreamProgression](../Collatz/StreamProgression.lean), [StreamPostpone](../Collatz/StreamPostpone.lean), [StreamCover](../Collatz/StreamCover.lean), [StreamRegular](../Collatz/StreamRegular.lean), [StreamMistakes](../Collatz/StreamMistakes.lean), [StreamEscape](../Collatz/StreamEscape.lean), [StreamPadding](../Collatz/StreamPadding.lean), [StreamFalsePath](../Collatz/StreamFalsePath.lean) |
+| [73](Chapter73.html) | How much would one stack buy? | [StreamSeparator](../Collatz/StreamSeparator.lean), [StreamGrammar](../Collatz/StreamGrammar.lean), [StreamPump](../Collatz/StreamPump.lean), [StreamPumpBound](../Collatz/StreamPumpBound.lean), [StreamStack](../Collatz/StreamStack.lean), [StreamSeparation](../Collatz/StreamSeparation.lean) |
+| [74](Chapter74.html) | A smaller test for a late peak | [StreamOvershoot](../Collatz/StreamOvershoot.lean), [StreamRestart](../Collatz/StreamRestart.lean), [StreamPeakBound](../Collatz/StreamPeakBound.lean), [StreamPeakScale](../Collatz/StreamPeakScale.lean), [StreamBandExit](../Collatz/StreamBandExit.lean), [StreamSettle](../Collatz/StreamSettle.lean), [StreamSmall](../Collatz/StreamSmall.lean) |
+| [75](Chapter75.html) | What can a count remember? | [StreamSurvival](../Collatz/StreamSurvival.lean), [StreamMass](../Collatz/StreamMass.lean), [StreamProfile](../Collatz/StreamProfile.lean), [StreamLevel](../Collatz/StreamLevel.lean), [StreamParityState](../Collatz/StreamParityState.lean), [StreamStairs](../Collatz/StreamStairs.lean) |
+| [76](Chapter76.html) | How much storage does one survival bit require? | [StreamLastDate](../Collatz/StreamLastDate.lean), [StreamFlip](../Collatz/StreamFlip.lean), [StreamDigits](../Collatz/StreamDigits.lean), [StreamDecision](../Collatz/StreamDecision.lean), [StreamPrice](../Collatz/StreamPrice.lean), [StreamPrices](../Collatz/StreamPrices.lean), [StreamCounter](../Collatz/StreamCounter.lean), [StreamApply](../Collatz/StreamApply.lean), [StreamTags](../Collatz/StreamTags.lean), [StreamSlots](../Collatz/StreamSlots.lean), [StreamStorage](../Collatz/StreamStorage.lean), [StreamWires](../Collatz/StreamWires.lean), [StreamNormalize](../Collatz/StreamNormalize.lean), [StreamHalves](../Collatz/StreamHalves.lean) |
+| [77](Chapter77.html) | When does a height occupy a given rank? | [StreamSign](../Collatz/StreamSign.lean), [StreamMerge](../Collatz/StreamMerge.lean), [StreamExchange](../Collatz/StreamExchange.lean), [StreamOrder](../Collatz/StreamOrder.lean), [StreamRank](../Collatz/StreamRank.lean), [StreamPartner](../Collatz/StreamPartner.lean), [StreamSymmetry](../Collatz/StreamSymmetry.lean), [StreamStride](../Collatz/StreamStride.lean), [StreamMinimumWord](../Collatz/StreamMinimumWord.lean), [StreamFactor](../Collatz/StreamFactor.lean), [StreamJump](../Collatz/StreamJump.lean), [StreamCountWords](../Collatz/StreamCountWords.lean) |
+| [78](Chapter78.html) | Which binary words can we reach backwards from 1? | [StreamBasin](../Collatz/StreamBasin.lean), [StreamPadded](../Collatz/StreamPadded.lean), [StreamLanguages](../Collatz/StreamLanguages.lean), [StreamPreimage](../Collatz/StreamPreimage.lean), [StreamTrim](../Collatz/StreamTrim.lean), [StreamFirstGap](../Collatz/StreamFirstGap.lean) |
+| [79](Chapter79.html) | Why must the backwards graphs grow exponentially? | [StreamColumns](../Collatz/StreamColumns.lean), [StreamBasinWidth](../Collatz/StreamBasinWidth.lean), [StreamBranches](../Collatz/StreamBranches.lean), [StreamIsolation](../Collatz/StreamIsolation.lean), [StreamCross](../Collatz/StreamCross.lean), [StreamCoverCut](../Collatz/StreamCoverCut.lean), [StreamNFA](../Collatz/StreamNFA.lean), [StreamExponential](../Collatz/StreamExponential.lean) |
+| [80](Chapter80.html) | Is the union regular? | [StreamKernels](../Collatz/StreamKernels.lean), [StreamNearPowers](../Collatz/StreamNearPowers.lean), [StreamColors](../Collatz/StreamColors.lean), [StreamRecurrent](../Collatz/StreamRecurrent.lean), [StreamLocalPeriod](../Collatz/StreamLocalPeriod.lean), [StreamCobham](../Collatz/StreamCobham.lean), [StreamBreakPeriod](../Collatz/StreamBreakPeriod.lean), [StreamConstant](../Collatz/StreamConstant.lean), [StreamRigidity](../Collatz/StreamRigidity.lean) |
+| [81](Chapter81.html) | Two orders of limits | [StreamPlateau](../Collatz/StreamPlateau.lean), [StreamWindowLimit](../Collatz/StreamWindowLimit.lean), [StreamSmallTables](../Collatz/StreamSmallTables.lean), [StreamTargetPower](../Collatz/StreamTargetPower.lean), [StreamDistinguish](../Collatz/StreamDistinguish.lean), [StreamFullCut](../Collatz/StreamFullCut.lean), [StreamCutSize](../Collatz/StreamCutSize.lean) |
+| [82](Chapter82.html) | The parity of the arrival time | [StreamFixedSteps](../Collatz/StreamFixedSteps.lean), [StreamStridePeriod](../Collatz/StreamStridePeriod.lean), [StreamDoubleQuestion](../Collatz/StreamDoubleQuestion.lean), [StreamStrideConstant](../Collatz/StreamStrideConstant.lean), [StreamStrideRigidity](../Collatz/StreamStrideRigidity.lean), [StreamPhase](../Collatz/StreamPhase.lean), [StreamFiniteChange](../Collatz/StreamFiniteChange.lean), [StreamDates](../Collatz/StreamDates.lean), [StreamPhaseRows](../Collatz/StreamPhaseRows.lean) |
+| [83](Chapter83.html) | Which first visits can a machine recognize? | [StreamTailStep](../Collatz/StreamTailStep.lean), [StreamAffineTest](../Collatz/StreamAffineTest.lean), [StreamTailPeriod](../Collatz/StreamTailPeriod.lean), [StreamTailRigid](../Collatz/StreamTailRigid.lean), [StreamFirstVisit](../Collatz/StreamFirstVisit.lean), [StreamFirstSchedule](../Collatz/StreamFirstSchedule.lean), [StreamFirstClass](../Collatz/StreamFirstClass.lean), [StreamSquareDates](../Collatz/StreamSquareDates.lean) |
+| [84](Chapter84.html) | Decision diagrams for unresolved starts | [StreamNode](../Collatz/StreamNode.lean), [StreamRobdd](../Collatz/StreamRobdd.lean), [StreamImages](../Collatz/StreamImages.lean), [StreamOrders](../Collatz/StreamOrders.lean) |
+| [85](Chapter85.html) | Decision diagrams on orbit parities | [StreamTrit](../Collatz/StreamTrit.lean), [StreamSieve](../Collatz/StreamSieve.lean), [StreamParityBox](../Collatz/StreamParityBox.lean), [StreamParityNodes](../Collatz/StreamParityNodes.lean), [StreamParityLimits](../Collatz/StreamParityLimits.lean), [StreamParityCount](../Collatz/StreamParityCount.lean) |
+| [86](Chapter86.html) | How many starts escape every smaller visitor? | [StreamSolo](../Collatz/StreamSolo.lean), [StreamUniversal](../Collatz/StreamUniversal.lean), [StreamSoloClock](../Collatz/StreamSoloClock.lean), [StreamSoloGrowth](../Collatz/StreamSoloGrowth.lean), [StreamSoloSize](../Collatz/StreamSoloSize.lean) |
+| [87](Chapter87.html) | Decision diagrams beyond the input width | [StreamEvents](../Collatz/StreamEvents.lean), [StreamSectors](../Collatz/StreamSectors.lean), [StreamRectangle](../Collatz/StreamRectangle.lean), [StreamRowCount](../Collatz/StreamRowCount.lean), [StreamCauchy](../Collatz/StreamCauchy.lean), [StreamLayer](../Collatz/StreamLayer.lean), [StreamProjection](../Collatz/StreamProjection.lean), [StreamOffsets](../Collatz/StreamOffsets.lean) |
+| [88](Chapter88.html) | One search for a whole progression | [StreamAllowance](../Collatz/StreamAllowance.lean), [StreamTritCredit](../Collatz/StreamTritCredit.lean), [StreamCreditGap](../Collatz/StreamCreditGap.lean), [StreamTicket](../Collatz/StreamTicket.lean), [StreamIssue](../Collatz/StreamIssue.lean), [StreamNoTicket](../Collatz/StreamNoTicket.lean), [StreamCreditTest](../Collatz/StreamCreditTest.lean), [StreamSix](../Collatz/StreamSix.lean), [StreamInspect](../Collatz/StreamInspect.lean), [StreamCompile](../Collatz/StreamCompile.lean) |
+| [89](Chapter89.html) | How many starts survive extra time? | [StreamBudgetChoice](../Collatz/StreamBudgetChoice.lean), [StreamResizing](../Collatz/StreamResizing.lean), [StreamDigitsBudget](../Collatz/StreamDigitsBudget.lean), [StreamCreditRate](../Collatz/StreamCreditRate.lean), [StreamLastRise](../Collatz/StreamLastRise.lean) |
+| [90](Chapter90.html) | One ternary tree for winning visits | [StreamCalendar](../Collatz/StreamCalendar.lean), [StreamOccupancy](../Collatz/StreamOccupancy.lean), [StreamNewDigit](../Collatz/StreamNewDigit.lean), [StreamExtraFalls](../Collatz/StreamExtraFalls.lean), [StreamTritVisit](../Collatz/StreamTritVisit.lean), [StreamTritLookup](../Collatz/StreamTritLookup.lean), [StreamPredecessor](../Collatz/StreamPredecessor.lean), [StreamRecordGap](../Collatz/StreamRecordGap.lean), [StreamNotice](../Collatz/StreamNotice.lean), [StreamEdgeProfile](../Collatz/StreamEdgeProfile.lean), [StreamRecordCount](../Collatz/StreamRecordCount.lean) |
 
 ### Reading path for machine arithmetic
 
@@ -827,7 +891,8 @@ number column in the contents, reading paths and statement register
 from the destinations of the printed links. A second layout could move
 those same destinations. The check reads the saved PDF and compares
 each printed number with its link. It also checks the HTML, the PDF
-input fingerprint, the authority notice and the structure of the links.
+input fingerprint, the authority notice, the bookmark titles and hierarchy,
+and the structure of the links.
 It does not need network access.
 
 ## Extend a lesson

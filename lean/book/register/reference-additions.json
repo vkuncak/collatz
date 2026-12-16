@@ -728,6 +728,192 @@
       "title": "Collatz Constraint Network C: Spectral Representation of the Collatz Transfer Operator on the Ring of 2-adic Integers and Asymptotics of Spectral Gaps under Finite Truncation Scale Growth",
       "venue": "Zenodo preprint",
       "doi": "10.5281/zenodo.21844847"
+    },
+    {
+      "id": "klaedtke2005",
+      "authors": "Felix Klaedtke",
+      "year": 2005,
+      "title": "Bounds on the Automata Size for Presburger Arithmetic",
+      "venue": "Preprint",
+      "url": "https://arxiv.org/abs/cs/0506008"
+    },
+    {
+      "id": "caucal2022",
+      "authors": "Didier Caucal and Chloé Rispal",
+      "year": 2022,
+      "title": "Synchronizable functions on integers",
+      "venue": "Preprint",
+      "url": "https://arxiv.org/abs/2205.14018"
+    },
+    {
+      "id": "caucal2025",
+      "authors": "Didier Caucal and Chloé Rispal",
+      "year": 2025,
+      "title": "On the Powers of the Collatz Function",
+      "venue": "Machines, Computations, and Universality, 115–129",
+      "doi": "10.1007/978-3-031-81202-6_8"
+    },
+    {
+      "id": "esparza2025",
+      "authors": "Javier Esparza, Michael Raskin and Christoph Welzel-Mohr",
+      "year": 2025,
+      "title": "Regular Model Checking Upside-Down: An Invariant-Based Approach",
+      "venue": "Logical Methods in Computer Science 21(1), article 4",
+      "doi": "10.46298/lmcs-21(1:4)2025",
+      "url": "https://arxiv.org/abs/2205.03060"
+    },
+    {
+      "id": "brent1982",
+      "authors": "Richard P. Brent and H. T. Kung",
+      "year": 1982,
+      "title": "A Regular Layout for Parallel Adders",
+      "venue": "IEEE Transactions on Computers C-31(3), 260–264",
+      "doi": "10.1109/TC.1982.1675982"
+    },
+    {
+      "id": "bhv2004",
+      "authors": "Ahmed Bouajjani, Peter Habermehl and Tomáš Vojnar",
+      "year": 2004,
+      "title": "Abstract Regular Model Checking",
+      "venue": "Computer Aided Verification, LNCS 3114, 372–386",
+      "doi": "10.1007/978-3-540-27813-9_29",
+      "url": "https://hal.science/hal-00159512v1"
+    },
+    {
+      "id": "karatsuba1962",
+      "authors": "A. A. Karatsuba and Yu. P. Ofman",
+      "year": 1962,
+      "title": "Multiplication of many-digital numbers by automatic computers",
+      "venue": "Doklady Akademii Nauk SSSR 145(2), 293–294",
+      "url": "https://www.mathnet.ru/eng/dan/v145/i2/p293"
+    },
+    {
+      "id": "harvey2021",
+      "authors": "David Harvey and Joris van der Hoeven",
+      "year": 2021,
+      "title": "Integer multiplication in time O(n log n)",
+      "venue": "Annals of Mathematics 193(2), 563–617",
+      "doi": "10.4007/annals.2021.193.2.4",
+      "url": "https://www.texmacs.org/joris/nlogn/nlogn.pdf"
+    },
+    {
+      "id": "greibach1965",
+      "authors": "Sheila A. Greibach",
+      "year": 1965,
+      "title": "A New Normal-Form Theorem for Context-Free Phrase Structure Grammars",
+      "venue": "Journal of the ACM 12(1), 42–52",
+      "doi": "10.1145/321250.321254"
+    },
+    {
+      "id": "parikh1966",
+      "authors": "Rohit J. Parikh",
+      "year": 1966,
+      "title": "On Context-Free Languages",
+      "venue": "Journal of the ACM 13(4), 570–581",
+      "doi": "10.1145/321356.321364"
+    },
+    {
+      "id": "pitmantang2023",
+      "authors": "Jim Pitman and Wenpin Tang",
+      "year": 2023,
+      "title": "Extreme order statistics of random walks",
+      "venue": "Annales de l’Institut Henri Poincaré, Probabilités et Statistiques 59(1), 97–116",
+      "doi": "10.1214/22-AIHP1254",
+      "url": "https://arxiv.org/abs/2007.13991"
+    },
+    {
+      "id": "brandt1961",
+      "authors": "Achi Brandt",
+      "year": 1961,
+      "title": "A Generalization of a Combinatorial Theorem of Sparre Andersen About Sums of Random Variables",
+      "venue": "Mathematica Scandinavica 9, 352–358",
+      "doi": "10.7146/math.scand.a-10640"
+    },
+    {
+      "id": "wendel1960",
+      "authors": "J. G. Wendel",
+      "year": 1960,
+      "title": "Order Statistics of Partial Sums",
+      "venue": "Annals of Mathematical Statistics 31(4), 1034–1044",
+      "doi": "10.1214/aoms/1177705676"
+    },
+    {
+      "id": "glaistershallit1996",
+      "authors": "Ian Glaister, Jeffrey Shallit",
+      "year": 1996,
+      "title": "A lower bound technique for the size of nondeterministic finite automata",
+      "venue": "Information Processing Letters 59(2), 75–77",
+      "doi": "10.1016/0020-0190(96)00095-6",
+      "url": "https://cs.uwaterloo.ca/~shallit/Papers/nfa.pdf"
+    },
+    {
+      "id": "cobham1969",
+      "authors": "Alan Cobham",
+      "title": "On the base-dependence of sets of numbers recognizable by finite automata",
+      "year": 1969,
+      "venue": "Mathematical Systems Theory 3(2), 186–192",
+      "doi": "10.1007/BF01746527"
+    },
+    {
+      "id": "krebs2018",
+      "authors": "Thijmen J. P. Krebs",
+      "title": "A more reasonable proof of Cobham’s theorem",
+      "year": 2018,
+      "venue": "arXiv:1801.06704",
+      "url": "https://arxiv.org/abs/1801.06704"
+    },
+    {
+      "id": "mol2019",
+      "authors": "Lucas Mol, Narad Rampersad, Jeffrey Shallit and Manon Stipulanti",
+      "title": "Cobham’s Theorem and Automaticity",
+      "year": 2019,
+      "venue": "International Journal of Foundations of Computer Science 30(8), 1363–1379",
+      "doi": "10.1142/S0129054119500308",
+      "url": "https://arxiv.org/abs/1809.00679"
+    },
+    {
+      "id": "belllagarias2015",
+      "authors": "Jason P. Bell and Jeffrey C. Lagarias",
+      "title": "3x+1 inverse orbit generating functions almost always have natural boundaries",
+      "year": 2015,
+      "venue": "Acta Arithmetica 170(2), 101–120",
+      "doi": "10.4064/aa170-2-1",
+      "url": "https://arxiv.org/abs/1408.6884"
+    },
+    {
+      "id": "bryant1986",
+      "authors": "Randal E. Bryant",
+      "title": "Graph-Based Algorithms for Boolean Function Manipulation",
+      "year": 1986,
+      "venue": "IEEE Transactions on Computers C-35(8), 677–691",
+      "doi": "10.1109/TC.1986.1676819"
+    },
+    {
+      "id": "friedmansupowit1990",
+      "authors": "S. J. Friedman and K. J. Supowit",
+      "title": "Finding the optimal variable ordering for binary decision diagrams",
+      "year": 1990,
+      "venue": "IEEE Transactions on Computers 39(5), 710–713",
+      "doi": "10.1109/12.53586"
+    },
+    {
+      "id": "hosaka1994",
+      "authors": "Kazuhisa Hosaka, Yasuhiko Takenaga and Shuzo Yajima",
+      "title": "On the size of ordered binary decision diagrams representing threshold functions",
+      "year": 1994,
+      "venue": "ISAAC 1994, LNCS 834, 584–592",
+      "doi": "10.1007/3-540-58325-4_226",
+      "url": "https://hdl.handle.net/2433/84052",
+      "label": "Kyoto report"
+    },
+    {
+      "id": "abio2012",
+      "authors": "Ignasi Abío, Robert Nieuwenhuis, Albert Oliveras, Enric Rodríguez-Carbonell and Valentin Mayer-Eichberger",
+      "title": "A New Look at BDDs for Pseudo-Boolean Constraints",
+      "year": 2012,
+      "venue": "Journal of Artificial Intelligence Research 45, 443–480",
+      "doi": "10.1613/jair.3653",
+      "url": "https://arxiv.org/abs/1401.5860"
     }
   ]
 }

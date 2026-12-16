@@ -1,0 +1,38 @@
+{
+  "chapter": 67,
+  "title": "Why can checking an answer cost more than writing it?",
+  "subtitle": "A verifier on aligned binary words, two extreme increases and the number of distinct heights.",
+  "modules": [
+    {
+      "path": "Collatz/StreamPairs.lean",
+      "title": "Building a continuation"
+    },
+    {
+      "path": "Collatz/StreamExtremes.lean",
+      "title": "Read off the two extreme increases"
+    },
+    {
+      "path": "Collatz/StreamIdentify.lean",
+      "title": "Which equations can be merged?"
+    },
+    {
+      "path": "Collatz/StreamWindows.lean",
+      "title": "Reading beyond the clock"
+    },
+    {
+      "path": "Collatz/StreamPairList.lean",
+      "title": "Listing one equation per state"
+    },
+    {
+      "path": "Collatz/StreamPairCover.lean",
+      "title": "Every listed state occurs"
+    },
+    {
+      "path": "Collatz/StreamPairSize.lean",
+      "title": "The minimum state count"
+    }
+  ],
+  "expected_exercises": [
+    "67.1"
+  ]
+}

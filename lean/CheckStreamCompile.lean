@@ -1,0 +1,36 @@
+import Collatz.StreamCompile
+
+#print axioms Collatz.Credit.time_cap
+#print axioms Collatz.Credit.clocks
+#print axioms Collatz.Credit.standard
+#print axioms Collatz.Credit.by_trits
+#print axioms Collatz.Credit.three_four_five
+#print axioms Collatz.Credit.plateau
+#print axioms Collatz.Credit.period
+#print axioms Collatz.Credit.copies
+#print axioms Collatz.Credit.margin
+#print axioms Collatz.Credit.Ticket.run
+#print axioms Collatz.Credit.Ticket.meet
+#print axioms Collatz.Credit.Ticket.next
+#print axioms Collatz.Credit.issue
+#print axioms Collatz.Credit.no_first
+#print axioms Collatz.Credit.exact_meeting
+#print axioms Collatz.Credit.compile
+#print axioms Collatz.Credit.uniform
+#print axioms Collatz.Credit.test_spec
+#print axioms Collatz.Credit.Meeting.later
+#print axioms Collatz.Credit.Meeting.eliminate
+#print axioms Collatz.Credit.high_iff
+#print axioms Collatz.Credit.high_copies
+#print axioms Collatz.Credit.flat
+#print axioms Collatz.Credit.no_direct
+#print axioms Collatz.Credit.six_instruction
+#print axioms Collatz.Credit.six_values
+#print axioms Collatz.Credit.six_first
+#print axioms Collatz.Credit.found
+#print axioms Collatz.Credit.missed
+#print axioms Collatz.Credit.inverse
+#print axioms Collatz.Credit.checked
+#print axioms Collatz.Credit.emits
+#print axioms Collatz.Credit.decide_all
+#print axioms Collatz.Credit.six_program

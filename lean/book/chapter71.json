@@ -1,0 +1,30 @@
+{
+  "chapter": 71,
+  "title": "Squaring a Collatz circuit",
+  "subtitle": "Shared definitions, simultaneous hardware and the first bit that can be known.",
+  "modules": [
+    {
+      "path": "Collatz/StreamFusion.lean",
+      "title": "Combining two clocks and two carries"
+    },
+    {
+      "path": "Collatz/StreamBatch.lean",
+      "title": "Splitting a word instead of repeating a wide step"
+    },
+    {
+      "path": "Collatz/StreamDelay.lean",
+      "title": "Why the answer cannot start early"
+    },
+    {
+      "path": "Collatz/StreamSquaring.lean",
+      "title": "How small is the description?"
+    },
+    {
+      "path": "Collatz/StreamSensitive.lean",
+      "title": "Even a one-bit answer can need every input"
+    }
+  ],
+  "expected_exercises": [
+    "71.1"
+  ]
+}

@@ -15,6 +15,222 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 16 December 2026 · Closing review of PR #76
+
+Start with the [closing assessment](research_report/binary_review.md)
+for the contributions of Chapters 64–90, their limits and the
+next questions. The [guide](guide/binary_transducers.md) and
+[checks](research_directions/binary-transducers-2026-12-16/README.md)
+give the mathematical and reproducibility details. This review
+ends the research on this branch. After merge, verify the merge
+tree before starting any further work on a fresh branch.
+
+The [reviewed HTML and Lean](https://github.com/vkuncak/collatz/commit/1de4a35faf68f13c4f46c00c4d89c65528ca32bb)
+are authoritative. The 1172-page PDF fallback links to that revision.
+It includes Chapter 90 on pages 551–555. The print check compares
+all 1121 bookmark labels and their nesting with the source.
+All 27 core and 10 Mathlib verification records reproduced exactly.
+The 192 core and 29 Mathlib proof modules changed here passed
+kernel replay in batches.
+
+The sole research branch `research/binary-transducers-2026-12-16`
+starts at main `7251623a8a2281197fccdfa8d8f6a86c2c6f9dd7`, the merge
+of [#75](https://github.com/vkuncak/collatz/pull/75). The tree matches
+the reviewed head `73aa036baad212a964ff82ed0d334c853911ed7e`.
+The lead owns the mathematics, experiments, proofs and book.
+No imports. See the [registry](research_directions/BRANCHES.md).
+
+[PR #76](https://github.com/vkuncak/collatz/pull/76) opened at
+`f2a1f32f663bc5012e5cf9b64ce3dc764e08c352`.
+[Chapter 64](lean/book/Chapter64.html) verifies the count via
+`Stream.exact_size`. The lower bound even lets a competitor
+choose its output delay independently at every prefix.
+
+[First result](research_report/binary_transducers.md) and
+[checks](research_directions/binary-transducers-2026-12-16/README.md).
+For both clocks, the exponential cost in the minimal reverse-binary
+machine comes from the final multiplication. The other states are
+counted by Chapter 16. Preserve the output convention in comparisons.
+[Chapter 65](lean/book/Chapter65.html) and the
+[first-return proof](research_report/landing_transducers.md)
+show that even on $83\bmod128$ a single step of $F$ is beyond
+finite transducers on ordinary integer digits. This concerns $F$ itself,
+not the further accelerated map on retained indices. The rise-capped
+and time-capped versions both have exponential state cost.
+
+[Chapter 66](lean/book/Chapter66.html) applies the suggested regular
+model checking paper to the exact graph on padded words. For starts
+prime to three and unsafe multiples of three the strongest bounded
+invariant depends just on the product of the step and clause budgets.
+The [report](research_report/regular_invariants.md) gives both minimal
+automata. Keep the fixed binary width separate from the exact orbit.
+
+[Chapter 67](lean/book/Chapter67.html) gives the exact minimum list
+of tests on pairs for the shortcut graph. The [report](research_report/paired_transducers.md)
+also addresses the ordinary clock. The fixed-count entropy theorem
+sets the growth rates of the checkers and of the transient states of
+the computers. The concentration concerns states, not typical orbits.
+[Chapter 68](lean/book/Chapter68.html) separates Boolean gates from
+state count. The [circuit proof](research_report/sequential_circuits.md)
+and [generator](research_directions/binary-transducers-2026-12-16/hardware/README.md)
+give near-optimal storage, linear shared logic and logarithmic depth.
+The gate lower bound assumes one code per state. It applies even to
+arbitrary Boolean gates of one output. The gate net is tested, while
+Lean proves the lower bound and grouped arithmetic.
+[Chapter 69](lean/book/Chapter69.html) and the
+[abstraction report](research_report/carry_abstractions.md)
+use Bouajjani, Habermehl and Vojnar. For a fixed carry multiplier
+all exact transition congruences are indexed by subsets of the
+ternary levels of the changes. Prescribing the input and prescribing
+the output give very different actions.
+[Chapter 70](lean/book/Chapter70.html) applies exact abstraction to
+[height and descent](research_report/height_automata.md). For every
+start at least $2^k$ only its low $k$ bits matter to the descent
+test at time $k$, even after earlier drops. Power separation supplied
+by Mathlib removes the core premise. The state cost follows from
+the fixed-count height theorem, the arithmetic from a shrinking
+number of relevant carry bits.
+[Chapter 71](lean/book/Chapter71.html) compares
+[squaring on three measures](research_report/squaring_circuits.md).
+We can fuse two prefix states without enumerating their product.
+Distinguish a hierarchy of definitions, shared gates on the stream
+and the circuit receiving a parameterized width all at once.
+The latter has a quasi-linear size upper bound via fast multiplication.
+All $k$ low wires can matter even for the Boolean height question.
+[Chapter 72](lean/book/Chapter72.html) and
+[the escape report](research_report/regular_escape.md) give an
+exact test for a uniform drop on progression tails. If a single
+positive integer survives after arbitrarily many padded zeros,
+it escapes. Conversely every escaping orbit has such a suffix.
+Every finite automaton covering all surviving words accepts
+every continuation after enough low ones, including all the
+prefixes of explicit paths to one. Keep cycles separate.
+[Chapter 73](lean/book/Chapter73.html) and the
+[grammar theorem](research_report/grammar_escape.md) characterize
+context-free separators. A fixed multiple of bit length must
+suffice for first coefficient contraction. One counter would then
+suffice. Lean proves the normal-form case including zero extension.
+The time bound remains open.
+[Chapter 74](lean/book/Chapter74.html) and the
+[recursive peak test](research_report/recursive_peaks.md) use
+only the small overshoot above a band at first contraction.
+Under a linear coefficient deadline the all-time peak occurs
+strictly before that deadline on sufficiently large bands.
+No power gap is assumed there. Polynomial time to a repeated
+state uses the extra external premise `RhinTwo`.
+[Chapter 75](lean/book/Chapter75.html) and the
+[count theorem](research_report/continuation_counts.md)
+give the minimal state for future parities. One count determines
+the entire test and there are quadratically many different counts
+at a given horizon across all earlier lengths.
+[Chapter 76](lean/book/Chapter76.html) and the
+[through-deadline test](research_report/survival_machines.md)
+show exactly what has to be kept on ordinary input bits.
+Two integer increments suffice on supplied parities. For ordinary
+digits a first drop through step 64 needs at least 23 bits by
+the kernel proof and exactly 29 by two state enumerations,
+allowing a free clock. Normalizing each carry by its odd multiplier
+makes the two successors roundings followed by a cyclic shift.
+[Chapter 77](lean/book/Chapter77.html) and the
+[time and rank theorem](research_report/time_rank.md)
+show how to pair actual trajectories marked at one time.
+Rank becomes time, time becomes rank and the final rise count
+is unchanged. An optimal signed counter for the full horizon
+orders the heights with ties decided in favor of the earlier time.
+The product for each jump in Chapter 75 is now proved.
+[Chapter 78](lean/book/Chapter78.html) and the
+[backward languages](research_report/backward_languages.md)
+distinguish exact time from a cumulative visit. Allow arbitrary
+leading zeros. The previous graph is the 0 child of the new root.
+At 64 steps 861,962 states represent the cumulative set. The first
+gap is still 27, verified through 69. Keep the issue of the limit
+separate from the complexity at individual dates.
+[Chapter 79](lean/book/Chapter79.html) and the
+[lower bound](research_report/backward_states.md)
+turn all the unit ancestors at step $r$ into an identity submatrix
+at any deadline of at least $9r$, at a suitable split.
+Every unit restriction modulo $3^h$ occurs at each binary depth
+from $4h$ onwards. Even nondeterministic readers need
+exponentially many states for each finite-time question.
+[Chapter 80](lean/book/Chapter80.html) and the
+[regularity argument](research_report/regular_limit.md) show that
+the union is regular iff Collatz holds. Any invariant regular
+question is constant on positives. The key input is the restriction
+to 1 modulo 3, for which both kernels are inside the binary kernel.
+The needed case of Cobham's theorem is proved in core Lean.
+[Chapter 81](lean/book/Chapter81.html) compares the
+[two orders of limits](research_report/fixed_cut.md).
+At fixed low depth $d$, arbitrarily large finite tables with at
+most $d$ distinct rows would imply Collatz. With unrestricted
+high parts first, all late dates recover the forward columns
+even for the cumulative question. [Chapter 82](lean/book/Chapter82.html) proves
+[nonregularity of each phase](research_report/arrival_phase.md)
+and rigidity for every block length. Arbitrary observation dates
+are classified. [Chapter 83](lean/book/Chapter83.html) classifies
+[first visits](research_report/first_dates.md) using rigidity
+outside a finite set. A first visit to a unit target at a date
+in $A$ is nonregular whenever both $A$ and its complement are
+infinite. [Chapter 84](lean/book/Chapter84.html) and the
+[order experiments](research_report/decision_diagrams.md)
+start the decision diagram investigation. Low-first survival
+needs a test at every undecided node. We proved the separate
+iteration on sets of unresolved heights, which safely merges
+orbits. [Chapter 85](lean/book/Chapter85.html) and the
+[parity construction](research_report/parity_diagrams.md)
+give 501 tests on chronological parities at 64 steps.
+Twelve rival rises leave 15,107,022,683,661,712 candidates
+in 385,190 nodes. Two separate algorithms agree.
+[Chapter 86](lean/book/Chapter86.html) combines late losses
+and the power gap. Even testing all smaller starts at both
+clocks (time OR odd count) and merging equal heights leaves
+the full exponent of simple no-drop for n+o(n) dates per
+block of 2^n high starts. See [isolation](research_report/isolated_starts.md)
+for common residues, height and odd strides. Lean with
+Mathlib proves the limit. A credit for arbitrary early
+visitors can exceed both budgets and is a separate question.
+
+[Chapter 87](lean/book/Chapter87.html) proves the
+[parity diagram layer bound](research_report/window_diagrams.md),
+including projection to k inputs. The interval cache
+constructs it in time polynomial in t times the square root
+of the number of passing words before the address restriction.
+It can take much more work than the reduced diagram size.
+[Chapter 88](lean/book/Chapter88.html) compiles a query
+on an inverse tree to [one progression instruction](research_report/credit_programs.md)
+for smaller visitors with extra time. Both successful and
+failed searches have uniform meaning on positive lifts.
+[Chapter 89](lean/book/Chapter89.html) proves a positive
+[biased share and uniform count exponent](research_report/credit_density.md)
+for all extra allowances on full periods. It bounds
+the mass that can be removed by any further increase.
+The sharper fair-bit natural density order follows from
+Weaver 178. Keep the biased comparison separate.
+[Chapter 90](lean/book/Chapter90.html) indexes winners by
+the low ternary digits of their target. The [tree report](research_report/record_tree.md)
+gives the affine formula at an occupied node, the possible time
+and rise gaps, and the identity counting removals by incoming
+edges. The parent gives the previous multiplier of Chapter 21.
+The separate bounded-counter reductions for inverse and meeting
+languages are written arguments [NoLean].
+
+**Open question.** For $X$ in $[2^n,2^{n+1})$, $d=n+m$ and
+$m+c=o(n)$, do $2^{(\eta+o(1))n}$ starts have no smaller
+positive visitor to $T^d(X)$ by $d+c$, where $\eta=H_2(\log_3 2)$?
+Try fixed positive $c$ first. Start Chapter 89 on a shorter
+prefix with room for the trits. Use the gaps in Chapter 90,
+align the first loss as in Chapter 19, then try to handle all
+the unused bits as in Chapter 86. The move from a complete
+period to actual starts and the change of clock both need proofs.
+See the [closing assessment](research_report/binary_review.md)
+for the four steps and separate leads on peaks, interval
+verification and inverse reachability. No sequence of constant
+refinements is active.
+
+Deferred questions include other targets (compare Bell and
+Lagarias, Theorem 1.2), a single progression using §82 of the
+report, the odd clock, the time and rank boundary counts 40
+and 41 and streaming the order from nearby heights.
+
 ## 15 December 2026 · Closing review of PR #75
 
 [PR #75](https://github.com/vkuncak/collatz/pull/75) on

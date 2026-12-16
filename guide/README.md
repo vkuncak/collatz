@@ -1,5 +1,9 @@
 # Collatz research guide
 
+[Reading the input one bit at a time](binary_transducers.md)
+computes any fixed number of shortcut or ordinary steps with
+three integers. Why does the smallest machine still grow exponentially?
+
 An optional [machine arithmetic detour](machine_words.md)
 asks what changes when a numerator **wraps before division**.
 The same step results from keeping $w-1$ bits **after**

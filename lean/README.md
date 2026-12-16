@@ -8,6 +8,128 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## The minimum binary machine
+
+[Chapter 64](book/Chapter64.html) computes any fixed number of steps on
+both clocks. It proves that the reachable triples are exactly the listed
+ones and that no smaller family of future functions can handle every
+input prefix. [Report](../research_report/binary_transducers.md) and
+[axiom check](stream_verification.txt). Run `lake build Collatz.StreamMinimum`
+and `lake env lean CheckStream.lean` from this directory.
+
+[Chapter 65](book/Chapter65.html) uses the first return on $83\bmod128$
+to rule out every finite suffix list at an input cut. The
+[report](../research_report/landing_transducers.md) explains how this
+rules out finite transducers. Run `lake build Collatz.StreamCut` and
+`lake env lean CheckStreamReturn.lean`. See the
+[receipt](stream_return_verification.txt).
+
+[Chapter 66](book/Chapter66.html) computes the exact intersection of
+bounded-clause inductive invariants for avoiding multiples of three.
+Run `lake build Collatz.StreamInvariant` and `lake env lean CheckStreamSafety.lean`.
+See the [receipt](stream_safety_verification.txt).
+
+[Chapter 67](book/Chapter67.html) minimizes the aligned binary tests
+for the graph of each shortcut power. Run `lake build Collatz.StreamPairSize`
+and `lake env lean CheckStreamPairs.lean`. See the [receipt](stream_pairs_verification.txt).
+
+[Chapter 68](book/Chapter68.html) proves a gate lower bound, the
+grouped transition and the drain bound. Run `lake build Collatz.StreamClock`
+and `lake env lean CheckStreamHardware.lean`. See the [receipt](stream_hardware_verification.txt)
+and the [circuit generator](../research_directions/binary-transducers-2026-12-16/hardware/README.md).
+
+[Chapter 69](book/Chapter69.html) characterizes observational equivalence
+in a carry component. Run `lake build Collatz.StreamLevels` and
+`lake env lean CheckStreamObservations.lean`. See the [receipt](stream_observations_verification.txt).
+
+[Chapter 70](book/Chapter70.html) determines when the low bits suffice for descent.
+Run `lake build Collatz.StreamWidth` and `lake env lean CheckStreamBands.lean`.
+See the [receipt](stream_bands_verification.txt) and the
+[unconditional version](../lean-mathlib/CollatzAnalysis/StreamDrop.lean).
+
+[Chapter 71](book/Chapter71.html) proves the composition rule and divide-and-conquer evaluation.
+Run `lake build Collatz.StreamSensitive` and `lake env lean CheckStreamComposition.lean`.
+See the [receipt](stream_composition_verification.txt).
+
+[Chapter 72](book/Chapter72.html) proves the progression and infinite-path results.
+Run `lake build Collatz.StreamFalsePath` and `lake env lean CheckStreamCoverage.lean`.
+See the [receipt](stream_coverage_verification.txt) and the
+[positive-index theorem](../lean-mathlib/CollatzAnalysis/StreamCoverage.lean).
+
+[Chapter 73](book/Chapter73.html) characterizes grammar separators by coefficient stopping time.
+Run `lake build Collatz.StreamSeparation` and `lake env lean CheckStreamSeparation.lean`.
+See the [receipt](stream_separation_verification.txt).
+
+[Chapter 74](book/Chapter74.html) uses an overshoot to shorten the next test.
+Run `lake build Collatz.StreamSmall` and `lake env lean CheckStreamSettle.lean`.
+See the [receipt](stream_settle_verification.txt) and the
+[conditional bound on time to repetition](../lean-mathlib/CollatzAnalysis/StreamSettle.lean).
+
+[Chapter 75](book/Chapter75.html) gives exact states for counting survivors in a full block.
+Run `lake build Collatz.StreamStairs` and `lake env lean CheckStreamCounts.lean`.
+See the [receipt](stream_counts_verification.txt) and the
+[exact number of counts](../lean-mathlib/CollatzAnalysis/StreamCounts.lean).
+
+[Chapter 76](book/Chapter76.html) decides survival on ordinary low bits and proves a lower bound on the storage of any streaming solution.
+Run `lake build Collatz.StreamHalves` and `lake env lean CheckStreamApply.lean`.
+See the [receipt](stream_apply_verification.txt) and the [actual descent versions](../lean-mathlib/CollatzAnalysis/StreamApply.lean).
+
+[Chapter 77](book/Chapter77.html) pairs trajectories by time and rank for all positive high parts and verifies the continuation count formula.
+Run `lake build Collatz.StreamCountWords` and `lake env lean CheckStreamOrder.lean`.
+See the [receipt](stream_order_verification.txt) and the [unconditional versions](../lean-mathlib/CollatzAnalysis/StreamOrder.lean).
+
+[Chapter 78](book/Chapter78.html) grows the two padded binary languages backwards from 1 and verifies the first missing values.
+Run `lake build Collatz.StreamFirstGap` and `lake env lean CheckStreamBasin.lean`.
+See the [receipt](stream_basin_verification.txt).
+
+[Chapter 79](book/Chapter79.html) forces exponentially many states in either input direction, even allowing nondeterminism.
+Run `lake build Collatz.StreamExponential` and `lake env lean CheckStreamExponential.lean`.
+See the [receipt](stream_exponential_verification.txt).
+
+[Chapter 80](book/Chapter80.html) shows that regularity of the union is equivalent to Collatz. The proof includes the required case of Cobham's theorem.
+Run `lake build Collatz.StreamRigidity` and `lake env lean CheckStreamRigidity.lean`.
+See the [receipt](stream_rigidity_verification.txt).
+
+[Chapter 81](book/Chapter81.html) compares finite tables with unrestricted high digits and explains which order of limits matters for convergence.
+Run `lake build Collatz.StreamCutSize` and `lake env lean CheckStreamCutSize.lean`.
+See the [receipt](stream_cut_size_verification.txt).
+
+[Chapter 82](book/Chapter82.html) proves nonregularity of each phase, extends the rigidity theorem to any fixed block of steps and classifies arbitrary observation dates.
+Run `lake build Collatz.StreamPhaseRows` and `lake env lean CheckStreamPhaseRows.lean`.
+See the [receipt](stream_phase_verification.txt).
+
+[Chapter 83](book/Chapter83.html) classifies every set of permitted first visits to 1. It proves rigidity with a finite set of exceptions.
+Run `lake build Collatz.StreamSquareDates` and `lake env lean CheckStreamSquareDates.lean`.
+See the [receipt](stream_first_dates_verification.txt).
+
+[Chapter 84](book/Chapter84.html) characterizes the internal nodes of the low-first survival diagram and proves a verification rule for sets of current heights.
+Run `lake build Collatz.StreamOrders` and `lake env lean CheckStreamOrders.lean`.
+See the [receipt](stream_obdd_verification.txt).
+
+[Chapter 85](book/Chapter85.html) computes the 501-node count and bounds the diagram including inverse comparisons. It proves a sufficient check on accepted paths.
+Run `lake build Collatz.StreamParityCount` and `lake env lean CheckStreamParityCount.lean`.
+See the [receipt](stream_parity_obdd_verification.txt).
+
+[Chapter 86](book/Chapter86.html) bounds the cost of listing survivors of the two meeting tests. The proof of the rate continues in Lean with Mathlib.
+Run `lake build Collatz.StreamSoloSize` and `lake env lean CheckStreamSoloSize.lean`.
+See the [receipt](stream_solo_verification.txt).
+
+[Chapter 87](book/Chapter87.html) bounds the number of residual questions at every depth, including after hiding the additional parities.
+Run `lake build Collatz.StreamOffsets` and `lake env lean CheckStreamOffsets.lean`.
+See the [receipt](stream_windows_verification.txt).
+
+[Chapter 88](book/Chapter88.html) uses the same inverse search for visits and progression certificates, including with extra steps for a smaller visitor.
+Run `lake build Collatz.StreamCompile` and `lake env lean CheckStreamCompile.lean`.
+See the [receipt](stream_credit_verification.txt).
+
+[Chapter 89](book/Chapter89.html) bounds how many starts survive arbitrarily large finite allowances and how much further refinement can remove.
+Run `lake build Collatz.StreamLastRise` and `lake env lean CheckStreamLastRise.lean`.
+See the [receipt](stream_credit_rate_verification.txt).
+
+[Chapter 90](book/Chapter90.html) uses one tree of inverse winners for extra meeting time, counting removals and the previous multiplier of a discovery.
+Run `lake build Collatz.StreamRecordCount` and `lake env lean CheckStreamRecordCount.lean`.
+See the [receipt](stream_records_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

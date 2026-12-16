@@ -1,0 +1,35 @@
+import Collatz.StreamExponential
+
+#print axioms Collatz.Basin.column
+#print axioms Collatz.Basin.realize
+#print axioms Collatz.Basin.all_columns
+#print axioms Collatz.Basin.at_level
+#print axioms Collatz.Basin.change_base
+#print axioms Collatz.Basin.width
+#print axioms Collatz.Basin.candidate_count
+#print axioms Collatz.Basin.exact_width
+#print axioms Collatz.Basin.within_width
+#print axioms Collatz.Basin.branches
+#print axioms Collatz.Basin.many
+#print axioms Collatz.Basin.above
+#print axioms Collatz.Basin.below
+#print axioms Collatz.Basin.separated
+#print axioms Collatz.Basin.few
+#print axioms Collatz.Basin.isolated
+#print axioms Collatz.Basin.rem_unit
+#print axioms Collatz.Basin.rem_inj
+#print axioms Collatz.Basin.match_only
+#print axioms Collatz.Basin.on_time
+#print axioms Collatz.Basin.sample_square
+#print axioms Collatz.Basin.identity
+#print axioms Collatz.Basin.Cover.lower
+#print axioms Collatz.Basin.Matrix.lower
+#print axioms Collatz.Basin.NFA.midway
+#print axioms Collatz.Basin.NFA.cover
+#print axioms Collatz.Basin.matrixCover
+#print axioms Collatz.Basin.square
+#print axioms Collatz.Basin.layer
+#print axioms Collatz.Basin.transfer
+#print axioms Collatz.Basin.exponential
+#print axioms Collatz.Basin.nondeterministic
+#print axioms Collatz.Basin.deterministic

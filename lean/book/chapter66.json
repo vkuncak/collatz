@@ -1,0 +1,22 @@
+{
+  "chapter": 66,
+  "title": "How many clauses does a shortcut save?",
+  "subtitle": "An exact safety calculation for the bounded invariants of regular model checking.",
+  "modules": [
+    {
+      "path": "Collatz/StreamClause.lean",
+      "title": "What can a single clause exclude?"
+    },
+    {
+      "path": "Collatz/StreamAncestors.lean",
+      "title": "The ancestors of a multiple of three"
+    },
+    {
+      "path": "Collatz/StreamInvariant.lean",
+      "title": "An exact tradeoff between depth and clauses"
+    }
+  ],
+  "expected_exercises": [
+    "66.1"
+  ]
+}

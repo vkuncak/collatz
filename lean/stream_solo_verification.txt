@@ -1,0 +1,21 @@
+'Collatz.Obdd.both_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.Solo.earlier' does not depend on any axioms
+'Collatz.Obdd.Solo.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.Solo.no_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.Solo.separate' does not depend on any axioms
+'Collatz.Obdd.Solo.costs' does not depend on any axioms
+'Collatz.Obdd.matches_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.win_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.all_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.no_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.one_per_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.match_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.last_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.visitor_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.no_ones' depends on axioms: [propext]
+'Collatz.Obdd.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.bit_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.position_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Obdd.short' depends on axioms: [propext, Classical.choice, Quot.sound]

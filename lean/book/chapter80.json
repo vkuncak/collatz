@@ -1,0 +1,46 @@
+{
+  "chapter": 80,
+  "title": "Is the union regular?",
+  "subtitle": "Any finite automaton for eventual arrival at 1 would imply convergence. The key is a ternary question hidden in the binary machine.",
+  "modules": [
+    {
+      "path": "Collatz/StreamKernels.lean",
+      "title": "What changes when the deadline disappears?"
+    },
+    {
+      "path": "Collatz/StreamNearPowers.lean",
+      "title": "Getting powers of two and three close together"
+    },
+    {
+      "path": "Collatz/StreamColors.lean",
+      "title": "A color for the high digits"
+    },
+    {
+      "path": "Collatz/StreamRecurrent.lean",
+      "title": "Repeated colors and a common multiple"
+    },
+    {
+      "path": "Collatz/StreamLocalPeriod.lean",
+      "title": "Shifting one window by a common period"
+    },
+    {
+      "path": "Collatz/StreamCobham.lean",
+      "title": "Cobham's theorem for the two bases"
+    },
+    {
+      "path": "Collatz/StreamBreakPeriod.lean",
+      "title": "Turning periodicity on a tail into a true period"
+    },
+    {
+      "path": "Collatz/StreamConstant.lean",
+      "title": "The order of two operations makes a difference of one"
+    },
+    {
+      "path": "Collatz/StreamRigidity.lean",
+      "title": "Regularity would suffice"
+    }
+  ],
+  "expected_exercises": [
+    "80.1"
+  ]
+}

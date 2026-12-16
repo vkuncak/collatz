@@ -1,0 +1,33 @@
+import CollatzAnalysis.StreamSoloLimit
+
+#print axioms CollatzAnalysis.Survival.lost_branch
+#print axioms CollatzAnalysis.Survival.tails_mass
+#print axioms CollatzAnalysis.Survival.geometric_room
+#print axioms CollatzAnalysis.Survival.pay_for_suffix
+#print axioms CollatzAnalysis.Survival.linear_tails
+#print axioms CollatzAnalysis.Survival.lower_price
+#print axioms CollatzAnalysis.Survival.wt_exp
+#print axioms CollatzAnalysis.Survival.split_wt
+#print axioms CollatzAnalysis.Survival.split_mass
+#print axioms CollatzAnalysis.Survival.edge_properties
+#print axioms CollatzAnalysis.Survival.close_prices
+#print axioms CollatzAnalysis.Survival.mass_implies_count
+#print axioms CollatzAnalysis.Survival.many_tails
+#print axioms CollatzAnalysis.Survival.in_block
+#print axioms CollatzAnalysis.Survival.forced_card
+#print axioms CollatzAnalysis.Survival.all_blocks
+#print axioms CollatzAnalysis.Survival.lower_block
+#print axioms CollatzAnalysis.Survival.heights
+#print axioms CollatzAnalysis.Survival.supplied
+#print axioms CollatzAnalysis.Survival.upper_block
+#print axioms CollatzAnalysis.Survival.heavy_weight
+#print axioms CollatzAnalysis.Survival.heavy_upper
+#print axioms CollatzAnalysis.Survival.common_residues
+#print axioms CollatzAnalysis.Survival.two_tests
+#print axioms CollatzAnalysis.Survival.forced_height
+#print axioms CollatzAnalysis.Survival.stride_lower
+#print axioms CollatzAnalysis.Survival.stride_upper
+#print axioms CollatzAnalysis.Survival.stride_rates
+#print axioms CollatzAnalysis.Survival.extra_bounds
+#print axioms CollatzAnalysis.Survival.solo_entropy
+#print axioms CollatzAnalysis.Survival.binary_rate

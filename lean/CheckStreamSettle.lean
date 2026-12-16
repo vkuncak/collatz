@@ -1,0 +1,32 @@
+import Collatz.StreamSmall
+
+#print axioms Collatz.Overshoot.first
+#print axioms Collatz.Overshoot.correction
+#print axioms Collatz.Overshoot.First.price
+#print axioms Collatz.Overshoot.restore
+#print axioms Collatz.Overshoot.restart
+#print axioms Collatz.Overshoot.below
+#print axioms Collatz.Overshoot.brief
+#print axioms Collatz.Overshoot.alive
+#print axioms Collatz.Overshoot.final
+#print axioms Collatz.Overshoot.obstruction
+#print axioms Collatz.Overshoot.scales
+#print axioms Collatz.Overshoot.tests
+#print axioms Collatz.Overshoot.linear
+#print axioms Collatz.Overshoot.height
+#print axioms Collatz.Overshoot.grammar_height
+#print axioms Collatz.Overshoot.first_drop
+#print axioms Collatz.Overshoot.progress
+#print axioms Collatz.Overshoot.leave
+#print axioms Collatz.Overshoot.band_exit
+#print axioms Collatz.Overshoot.entry
+#print axioms Collatz.Overshoot.tail_bound
+#print axioms Collatz.Overshoot.repeats
+#print axioms Collatz.Overshoot.to_one
+#print axioms Collatz.Overshoot.small_cycle
+#print axioms Collatz.Overshoot.scans_spec
+#print axioms Collatz.Overshoot.scan
+#print axioms Collatz.Overshoot.batch_spec
+#print axioms Collatz.Overshoot.last_small
+#print axioms Collatz.Overshoot.small10000
+#print axioms Collatz.Overshoot.late100

@@ -1,0 +1,36 @@
+import Collatz.StreamHalves
+
+#print axioms Collatz.Survival.Date.dates
+#print axioms Collatz.Survival.cut
+#print axioms Collatz.Survival.prepare
+#print axioms Collatz.Survival.last
+#print axioms Collatz.Survival.flip
+#print axioms Collatz.Survival.minimal
+#print axioms Collatz.Survival.remember
+#print axioms Collatz.Survival.reads_eq
+#print axioms Collatz.Survival.exact
+#print axioms Collatz.Survival.fixed
+#print axioms Collatz.Survival.Optimum.separates
+#print axioms Collatz.Survival.Optimum.least
+#print axioms Collatz.Survival.lastBit_spec
+#print axioms Collatz.Survival.optimum
+#print axioms Collatz.Survival.Optimum.correct
+#print axioms Collatz.Survival.Correct.compares
+#print axioms Collatz.Survival.least
+#print axioms Collatz.Survival.trim
+#print axioms Collatz.Survival.monitor
+#print axioms Collatz.Survival.actual_drop
+#print axioms Collatz.Survival.through
+#print axioms Collatz.Survival.full_state
+#print axioms Collatz.Survival.sixty_four
+#print axioms Collatz.Survival.nearby
+#print axioms Collatz.Survival.recover
+#print axioms Collatz.Survival.pack
+#print axioms Collatz.Survival.storage
+#print axioms Collatz.Survival.price64
+#print axioms Collatz.Survival.storage64
+#print axioms Collatz.Survival.bits64
+#print axioms Collatz.Survival.branch
+#print axioms Collatz.Survival.wires
+#print axioms Collatz.Survival.same_offset
+#print axioms Collatz.Survival.successors

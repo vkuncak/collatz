@@ -7,6 +7,58 @@ built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
 The [manifest](lake-manifest.json) pins the corresponding Mathlib
 release candidate.
 
+## Descent from the low bits
+
+[StreamDrop](CollatzAnalysis/StreamDrop.lean) supplies the verified power
+gap to [Chapter 70](../lean/book/Chapter70.html). For every start at least
+$2^k$, comparing $3^h$ with $2^k$ decides descent after $k$ steps.
+Run `lake build CollatzAnalysis.StreamDrop` and `lake env lean CheckStreamDrop.lean`.
+See the [receipt](stream_drop_verification.txt).
+
+[StreamCoverage](CollatzAnalysis/StreamCoverage.lean) extends the result to
+[Chapter 72](../lean/book/Chapter72.html). One prefix contraction covers every
+positive index in a progression with the prescribed low bits. Run
+`lake build CollatzAnalysis.StreamCoverage` and `lake env lean CheckStreamCoverage.lean`.
+See the [receipt](stream_coverage_verification.txt).
+
+[StreamSettle](CollatzAnalysis/StreamSettle.lean) uses the explicit
+`RhinTwo` premise with the hypothetical coefficient deadline of
+[Chapter 74](../lean/book/Chapter74.html) to derive polynomial time to
+repetition. Run `lake build CollatzAnalysis.StreamSettle` and
+`lake env lean CheckStreamSettle.lean`. See the [receipt](stream_settle_verification.txt).
+
+[StreamScores](CollatzAnalysis/StreamScores.lean), [StreamCuts](CollatzAnalysis/StreamCuts.lean)
+and [StreamCounts](CollatzAnalysis/StreamCounts.lean) prove the exact size
+of the answer set in [Chapter 75](../lean/book/Chapter75.html).
+Run `lake build CollatzAnalysis.StreamCounts` and `lake env lean CheckStreamCounts.lean`.
+See the [receipt](stream_counts_verification.txt).
+
+[StreamApply](CollatzAnalysis/StreamApply.lean) proves the [Chapter 76](../lean/book/Chapter76.html) results about actual descent with the verified power gap.
+Run `lake build CollatzAnalysis.StreamApply` and `lake env lean CheckStreamApply.lean`.
+See the [receipt](stream_apply_verification.txt).
+
+[StreamOrder](CollatzAnalysis/StreamOrder.lean) supplies the verified power gap to [Chapter 77](../lean/book/Chapter77.html), including the odd strides version of the symmetry.
+Run `lake build CollatzAnalysis.StreamOrder` and `lake env lean CheckStreamOrder.lean`.
+See the [receipt](stream_order_verification.txt).
+
+[StreamSoloLimit](CollatzAnalysis/StreamSoloLimit.lean) proves the exact exponential rate for isolation under two clocks in [Chapter 86](../lean/book/Chapter86.html).
+[StreamSoloStride](CollatzAnalysis/StreamSoloStride.lean) gives a simultaneous lower bound for isolation and height in every progression of odd stride.
+Run `lake build CollatzAnalysis.StreamSoloLimit` and `lake env lean CheckStreamSolo.lean`.
+See the [receipt](stream_solo_verification.txt).
+
+[StreamCreditExact](CollatzAnalysis/StreamCreditExact.lean) proves the unconditional progression and search results for [Chapter 88](../lean/book/Chapter88.html).
+Run `lake build CollatzAnalysis.StreamCreditExact` and `lake env lean CheckStreamCredit.lean`.
+See the [receipt](stream_credit_verification.txt).
+
+[StreamVisitPeriod](CollatzAnalysis/StreamVisitPeriod.lean) proves the full-period exponent for [Chapter 89](../lean/book/Chapter89.html).
+[StreamCountTail](CollatzAnalysis/StreamCountTail.lean) gives a uniform bound for all further refinements.
+Run `lake build CollatzAnalysis.StreamCountTail` and `lake env lean CheckStreamVisitPeriod.lean`.
+See the [receipt](stream_credit_rate_verification.txt).
+
+[StreamEdges](CollatzAnalysis/StreamEdges.lean) counts first removals by a bijection with ordinary winners in [Chapter 90](../lean/book/Chapter90.html).
+Run `lake build CollatzAnalysis.StreamEdges` and `lake env lean CheckStreamEdges.lean`.
+See the [receipt](stream_records_verification.txt).
+
 ## Height and time on the fall clock
 
 [SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer

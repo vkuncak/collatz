@@ -1,0 +1,38 @@
+{
+  "chapter": 74,
+  "title": "A smaller test for a late peak",
+  "subtitle": "Read the overshoot as a new input. Separate a deadline for records from a deadline for leaving a band.",
+  "modules": [
+    {
+      "path": "Collatz/StreamOvershoot.lean",
+      "title": "How much can we overshoot?"
+    },
+    {
+      "path": "Collatz/StreamRestart.lean",
+      "title": "Read a smaller integer from the overshoot"
+    },
+    {
+      "path": "Collatz/StreamPeakBound.lean",
+      "title": "Every later record needs a surviving prefix"
+    },
+    {
+      "path": "Collatz/StreamPeakScale.lean",
+      "title": "Applying the same test at a second scale"
+    },
+    {
+      "path": "Collatz/StreamBandExit.lean",
+      "title": "How quickly can we leave through the lower edge?"
+    },
+    {
+      "path": "Collatz/StreamSettle.lean",
+      "title": "A conditional polynomial bound on time to repetition"
+    },
+    {
+      "path": "Collatz/StreamSmall.lean",
+      "title": "Checking the small side of the alternative"
+    }
+  ],
+  "expected_exercises": [
+    "74.1"
+  ]
+}

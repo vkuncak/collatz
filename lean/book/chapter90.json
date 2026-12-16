@@ -1,0 +1,54 @@
+{
+  "chapter": 90,
+  "title": "One ternary tree for winning visits",
+  "subtitle": "Read the extra time of a meeting and the earlier multiplier of a new height from the same pair of labels.",
+  "modules": [
+    {
+      "path": "Collatz/StreamCalendar.lean",
+      "title": "At most one date per extra digit"
+    },
+    {
+      "path": "Collatz/StreamOccupancy.lean",
+      "title": "Winners at one height"
+    },
+    {
+      "path": "Collatz/StreamNewDigit.lean",
+      "title": "Which extra steps can change the test?"
+    },
+    {
+      "path": "Collatz/StreamExtraFalls.lean",
+      "title": "A two-branch generator for the allowed dates"
+    },
+    {
+      "path": "Collatz/StreamTritVisit.lean",
+      "title": "One node for infinitely many targets"
+    },
+    {
+      "path": "Collatz/StreamTritLookup.lean",
+      "title": "An executable table entry"
+    },
+    {
+      "path": "Collatz/StreamPredecessor.lean",
+      "title": "The previous occupied node"
+    },
+    {
+      "path": "Collatz/StreamRecordGap.lean",
+      "title": "Reading a meeting instruction from an edge"
+    },
+    {
+      "path": "Collatz/StreamNotice.lean",
+      "title": "Counting first changes by reading incoming edges"
+    },
+    {
+      "path": "Collatz/StreamEdgeProfile.lean",
+      "title": "The same edge measures the delay of a discovery"
+    },
+    {
+      "path": "Collatz/StreamRecordCount.lean",
+      "title": "All earlier dates in one pass"
+    }
+  ],
+  "expected_exercises": [
+    "90.1"
+  ]
+}

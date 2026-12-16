@@ -1,0 +1,26 @@
+{
+  "chapter": 84,
+  "title": "Decision diagrams for unresolved starts",
+  "subtitle": "A complement, a change of variable order and a change of evidence have different effects. Only the last lets us forget which start gave a particular height.",
+  "modules": [
+    {
+      "path": "Collatz/StreamNode.lean",
+      "title": "What remains at a cut?"
+    },
+    {
+      "path": "Collatz/StreamRobdd.lean",
+      "title": "The exact nodes for low bits first"
+    },
+    {
+      "path": "Collatz/StreamImages.lean",
+      "title": "Forget the starts when their paths meet"
+    },
+    {
+      "path": "Collatz/StreamOrders.lean",
+      "title": "Computing with a diagram of heights"
+    }
+  ],
+  "expected_exercises": [
+    "84.1"
+  ]
+}

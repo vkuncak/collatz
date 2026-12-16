@@ -122,6 +122,10 @@ See the [receipt](stream_windows_verification.txt).
 Run `lake build Collatz.StreamCompile` and `lake env lean CheckStreamCompile.lean`.
 See the [receipt](stream_credit_verification.txt).
 
+[Chapter 89](book/Chapter89.html) bounds how many starts survive arbitrarily large finite allowances and how much further refinement can remove.
+Run `lake build Collatz.StreamLastRise` and `lake env lean CheckStreamLastRise.lean`.
+See the [receipt](stream_credit_rate_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

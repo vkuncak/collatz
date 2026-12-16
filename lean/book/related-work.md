@@ -719,6 +719,14 @@ all sufficiently large lifts of the binary class. The ballot
 upper bound used in 178 gives the same order, including the
 factor $(n+1)^{-3/2}$ after the exponential term.
 
+[Chapter 89](Chapter89.html) counts survivors at arbitrary
+finite visitor allowances. The fair-bit exponent follows
+also from the sharper order in [178](cite:weaver2026meeting).
+The [biased bound](results.html#r-credit-floor) here works
+even for arbitrarily large allowances. The proof uses
+finite periods and [bounds the additional mass](results.html#r-credit-tail)
+removed by any further increase in the allowance.
+
 [187, §6 and Appendix A](cite:weaver2026saved) aligns two
 paths to study the time saved by a smaller visitor during
 a long excursion without strict descent. [Chapter 19](Chapter19.html)

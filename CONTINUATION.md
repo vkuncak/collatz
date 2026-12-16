@@ -183,15 +183,20 @@ It can take much more work than the reduced diagram size.
 on an inverse tree to [one progression instruction](research_report/credit_programs.md)
 for smaller visitors with extra time. Both successful and
 failed searches have uniform meaning on positive lifts.
-Next bound how many starts remain with sublinear extra
-time. Compare each ordinary winner to a later winner
-over all ternary extensions. Additional rises cost ternary
-digits, which may pay for a geometric sum at biases
-just above log base three of two. Then adapt Chapter 19
-to first meetings where the rival is longer. Also compare
-real-time counters and affine registers for inverse and
-meeting languages, keeping membership, counting and
-emptiness separate. Separately, recursive cuts by path
+[Chapter 89](lean/book/Chapter89.html) proves a positive
+[biased share and uniform count exponent](research_report/credit_density.md)
+for all extra allowances on full periods. It bounds
+the mass that can be removed by any further increase.
+The sharper fair-bit natural density order follows from
+Weaver 178. Keep the biased comparison separate.
+Next index winners by their target trits and study the
+clocks between successive occupied nodes. Compare real-time
+counters and affine registers for inverse and meeting
+languages. For periods longer than the input, adapt Chapter
+19 to a first loss with a longer rival. Chapter 89
+supplies a positive starting mass on a slightly shorter
+prefix. Keep membership, counting and emptiness separate.
+Separately, recursive cuts by path
 counts should give a fourth-root space bound for counting
 and listing, using the streams in Chapter 51.
 Deferred questions include the other targets (compare Bell and

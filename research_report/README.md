@@ -99,6 +99,10 @@ including after hiding the parities beyond the input width.
 one instruction for a whole progression. A smaller visitor
 on one positive lift implies a uniform formula on all of them.
 
+[A count on every full period](credit_density.md) gives
+a fixed positive share for a range of parity biases,
+a uniform error bound and the exponent for ordinary counts.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

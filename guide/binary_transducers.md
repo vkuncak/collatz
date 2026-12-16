@@ -734,3 +734,37 @@ the meeting question and the construction of a formula.
 Core Lean checks positive certificates. The Mathlib file
 [StreamCreditExact](../lean-mathlib/CollatzAnalysis/StreamCreditExact.lean)
 also justifies failure on a whole class.
+
+## Chapter 89 · What a whole table can tell us
+
+[Book](../lean/book/Chapter89.html) ·
+[Mass, counting and literature comparison](../research_report/credit_density.md)
+
+For the date $d$, let rivals use $R$ more rises.
+Test one whole period of $2^d3^R$ starts. A replacement
+that beats an ordinary winner must take both more steps
+and more rises. Give it $i$ more steps and $j$ more rises.
+For fixed $i,j$ the replacement determines the original
+start. It lives in a table of size $2^{d+i}3^{R-j}$
+and satisfies $2^i\le3^j$. This is the counting step
+worth remembering (`Credit.link` and `Extra.ledger`).
+
+In an experiment that chooses each chronological parity
+with probability $2/3$ of a rise, then chooses the extra
+ternary digits uniformly, at least $3/200$ of the mass
+passing the ordinary test survives **any finite allowance**.
+Only a geometrically small part of the original mass can
+be lost by refining much further. Lean proves uniform
+bounds on both quantities. These are weighted statements.
+For ordinary counts the [companion proof](../lean-mathlib/CollatzAnalysis/StreamCountTail.lean)
+controls absolute error on the scale $3^R2^{\eta d}$ with
+$\eta=H_2(\log_3 2)$. Exponents for full periods already
+follow from the sharper unweighted order in
+[Weaver 178](https://rstation.ai/problems/collatz/papers/178/v1).
+The Lean proof uses the finite replacement argument.
+
+A count of surviving starts is different from a statement
+about the cost of a symbolic algorithm. One instruction
+can handle a large number of starts. Conversely a small
+error in mass cannot justify discarding a single untested
+case in an exhaustive check.

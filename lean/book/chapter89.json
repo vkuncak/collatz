@@ -1,0 +1,30 @@
+{
+  "chapter": 89,
+  "title": "How many starts survive extra time?",
+  "subtitle": "Following a replacement path explains how many ternary digits the search consumes and bounds the error of stopping the refinement.",
+  "modules": [
+    {
+      "path": "Collatz/StreamBudgetChoice.lean",
+      "title": "A winner for the leftover allowance"
+    },
+    {
+      "path": "Collatz/StreamResizing.lean",
+      "title": "Where the replacement lives"
+    },
+    {
+      "path": "Collatz/StreamDigitsBudget.lean",
+      "title": "Two ways to refine the table"
+    },
+    {
+      "path": "Collatz/StreamCreditRate.lean",
+      "title": "What does all the extra time buy?"
+    },
+    {
+      "path": "Collatz/StreamLastRise.lean",
+      "title": "Knowing when to stop refining"
+    }
+  ],
+  "expected_exercises": [
+    "89.1"
+  ]
+}

@@ -727,5 +727,10 @@
   {"ids":"N746","related":"credit-clocks","lean":"Credit.time_cap Credit.clocks Credit.standard Credit.by_trits Credit.three_four_five Credit.period Credit.plateau"},
   {"ids":"N747","related":"credit-exact","lean":"Credit.margin Credit.Ticket.run Credit.issue Credit.no_first Credit.Meeting.later Credit.Meeting.eliminate CollatzAnalysis.Credit.exact_meeting CollatzAnalysis.Credit.high_iff CollatzAnalysis.Credit.compile CollatzAnalysis.Credit.uniform CollatzAnalysis.Credit.flat"},
   {"ids":"N748","related":"credit-search","lean":"Credit.found Credit.missed Credit.inverse Credit.checked Credit.emits Credit.test_spec CollatzAnalysis.Credit.decide_all"},
-  {"ids":"N749","related":"credit-six","lean":"Credit.no_direct Credit.six_values Credit.six_program CollatzAnalysis.Credit.six_first"}
+  {"ids":"N749","related":"credit-six","lean":"Credit.no_direct Credit.six_values Credit.six_program CollatzAnalysis.Credit.six_first"},
+  {"ids":"N750","related":"credit-refine","lean":"Credit.count_pair CollatzAnalysis.Extra.quota_zero CollatzAnalysis.Extra.rows_down CollatzAnalysis.Extra.trits_down CollatzAnalysis.Extra.period_mass CollatzAnalysis.Extra.period_card"},
+  {"ids":"N751","related":"credit-replace","lean":"Credit.improved Credit.backup Credit.within Credit.link Credit.Link.injective Credit.five_eight CollatzAnalysis.Extra.pay CollatzAnalysis.Extra.ledger"},
+  {"ids":"N752","related":"credit-floor","lean":"CollatzAnalysis.Extra.fixed_share CollatzAnalysis.Extra.band_share CollatzAnalysis.Extra.explicit_share CollatzAnalysis.Extra.edge_inside CollatzAnalysis.Extra.all_dates CollatzAnalysis.Extra.real_share"},
+  {"ids":"N753","related":"credit-tail","lean":"Credit.full_cost CollatzAnalysis.Extra.new_cost CollatzAnalysis.Extra.telescope CollatzAnalysis.Extra.tail CollatzAnalysis.Extra.explicit_tail CollatzAnalysis.Extra.edge_difference CollatzAnalysis.Extra.fair_tail"},
+  {"ids":"N754","related":"credit-number","lean":"Credit.standard CollatzAnalysis.Extra.quota_prices CollatzAnalysis.Extra.many_cells CollatzAnalysis.Extra.upper_cells CollatzAnalysis.Extra.uniform_rate CollatzAnalysis.Extra.real_rate"}
 ]

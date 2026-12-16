@@ -664,3 +664,23 @@ lake build CollatzAnalysis.StreamCreditExact
 lake env lean CheckStreamCredit.lean | diff -u stream_credit_verification.txt -
 lake env leanchecker -v CollatzAnalysis.StreamCreditExact
 ~~~
+
+## Replacing a winner and counting the survivors
+
+The core counts changes of clocks and digits along an improvement. Mathlib transfers the weights and compares full periods. See `Extra.ledger`, `fixed_share`, `real_rate` and `fair_tail`.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamLastRise
+lake env lean CheckStreamLastRise.lean | diff -u stream_credit_rate_verification.txt -
+lake env leanchecker -v Collatz.StreamBudgetChoice Collatz.StreamResizing Collatz.StreamDigitsBudget Collatz.StreamCreditRate Collatz.StreamLastRise
+~~~
+
+From `lean-mathlib/` run
+
+~~~sh
+lake build CollatzAnalysis.StreamCountTail
+lake env lean CheckStreamVisitPeriod.lean | diff -u stream_credit_rate_verification.txt -
+lake env leanchecker -v CollatzAnalysis.StreamQuota CollatzAnalysis.StreamQuotaStep CollatzAnalysis.StreamPayments CollatzAnalysis.StreamPaymentBound CollatzAnalysis.StreamBudgetBand CollatzAnalysis.StreamBandOdds CollatzAnalysis.StreamWeightedCount CollatzAnalysis.StreamVisitPeriod CollatzAnalysis.StreamAllowanceStep CollatzAnalysis.StreamAllowanceTail CollatzAnalysis.StreamCountTail
+~~~

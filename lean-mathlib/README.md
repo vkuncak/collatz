@@ -50,6 +50,11 @@ See the [receipt](stream_solo_verification.txt).
 Run `lake build CollatzAnalysis.StreamCreditExact` and `lake env lean CheckStreamCredit.lean`.
 See the [receipt](stream_credit_verification.txt).
 
+[StreamVisitPeriod](CollatzAnalysis/StreamVisitPeriod.lean) proves the full-period exponent for [Chapter 89](../lean/book/Chapter89.html).
+[StreamCountTail](CollatzAnalysis/StreamCountTail.lean) gives a uniform bound for all further refinements.
+Run `lake build CollatzAnalysis.StreamCountTail` and `lake env lean CheckStreamVisitPeriod.lean`.
+See the [receipt](stream_credit_rate_verification.txt).
+
 ## Height and time on the fall clock
 
 [SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer

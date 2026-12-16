@@ -1,0 +1,4 @@
+'CollatzAnalysis.StreamDrop.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamDrop.same_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamDrop.band_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamDrop.arithmetic_descent' depends on axioms: [propext, Classical.choice, Quot.sound]

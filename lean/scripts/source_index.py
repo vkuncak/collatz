@@ -149,6 +149,7 @@ def write(book, modules, refs, output):
     supplements.append(root / "research_report/paired_transducers.md")
     supplements.append(root / "research_report/sequential_circuits.md")
     supplements.append(root / "research_report/carry_abstractions.md")
+    supplements.append(root / "research_report/height_automata.md")
     supplements.extend((root / "guide/formalizations.md", root / "research_report/rational_digits.md"))
     collections.append(("supplements", "Guide and report supplements", [note_link(root, p) for p in supplements]))
     collections.append(("report", "Report sources in reading order", report_files(root)))

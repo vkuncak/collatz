@@ -42,6 +42,11 @@ and the [circuit generator](../research_directions/binary-transducers-2026-12-16
 in a carry component. Run `lake build Collatz.StreamLevels` and
 `lake env lean CheckStreamObservations.lean`. See the [receipt](stream_observations_verification.txt).
 
+[Chapter 70](book/Chapter70.html) determines when the low bits suffice for descent.
+Run `lake build Collatz.StreamWidth` and `lake env lean CheckStreamBands.lean`.
+See the [receipt](stream_bands_verification.txt) and the
+[unconditional version](../lean-mathlib/CollatzAnalysis/StreamDrop.lean).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

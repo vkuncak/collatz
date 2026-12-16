@@ -185,3 +185,27 @@ of 1 forces all 18 cuts prime to three.
 specializes the refinement method of
 [Bouajjani, Habermehl and Vojnar](https://doi.org/10.1007/978-3-540-27813-9_29),
 and how to generate a shortest word witnessing a false merger.
+
+## A single bit about the actual orbit
+
+For any $X\ge2^k$ the low $k$ input bits suffice to answer
+**is $T^k(X)$ below $X$?** Count the odd steps $h$ and compare
+$3^h$ to $2^k$. The smaller multiplier wins even after accounting
+for all the added ones. The proof uses the project's separation of
+powers. It works after earlier drops, too. At $k=4$ compare
+25 and 26. After two bits both have one rise. Their carries are
+1 and 2. The same remaining two bits give $T^4(25)=44$ and
+$T^4(26)=5$. So simply counting the rises so far cannot be enough.
+
+For any threshold $B$ on the total rises, stop as soon as the
+answer is forced. Otherwise, with $r$ steps left, retain the rise
+count and **only the low $r$ bits of the carry**. Two prefixes
+at this depth have the same remaining test exactly when these
+descriptions match. Unlike the final carry problem, we now
+discard high binary digits. The deadline is what makes that safe.
+
+[Chapter 70](../lean/book/Chapter70.html) proves the exact test,
+the [report](../research_report/height_automata.md) counts its
+states and the [hardware example](../research_directions/binary-transducers-2026-12-16/hardware/README.md#a-circuit-returning-one-bit)
+implements the decision. This tests a fixed deadline on one
+input. It cannot justify extrapolating a convergence check.

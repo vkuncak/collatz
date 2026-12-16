@@ -195,3 +195,34 @@ lake env leanchecker -v Collatz.StreamThreshold Collatz.StreamRotation Collatz.S
 See the [receipt](../../lean/stream_observations_verification.txt).
 The count of congruences and the transformation monoids are written
 deductions, separate from the formal classification theorem.
+
+## A decision about actual heights
+
+[Chapter 70](../../lean/book/Chapter70.html) · [Proof](../../research_report/height_automata.md) ·
+[One-bit hardware](hardware/README.md#a-circuit-returning-one-bit)
+
+~~~sh
+python3 -B -I -S bands.py
+~~~
+
+Check the equivalence of keys and suffix truth tables for **every**
+length through 12, threshold and input. Simulate the generated Boolean
+circuits on the same inputs. For the no-drop threshold also test a
+second, larger lift of every input. Generate layer sizes up to 32
+bits, test longer circuits on selected inputs through 128 bits and
+count gates on designs through 1,024. From `lean/` run
+
+~~~sh
+lake build Collatz.StreamWidth
+lake env lean CheckStreamBands.lean
+lake env leanchecker -v Collatz.StreamBand Collatz.StreamForce Collatz.StreamPeriod Collatz.StreamBandTest Collatz.StreamDescent Collatz.StreamWidth
+cd ../lean-mathlib
+lake build CollatzAnalysis.StreamDrop
+lake env lean CheckStreamDrop.lean
+lake env leanchecker -v CollatzAnalysis.StreamDrop
+~~~
+
+The [core](../../lean/stream_bands_verification.txt) uses an explicit
+power gap premise for actual descent. The
+[Mathlib](../../lean-mathlib/stream_drop_verification.txt) result
+has no such premise.

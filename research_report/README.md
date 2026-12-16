@@ -21,6 +21,9 @@ exponential state families with linear-size shared logic.
 [Which carries can share a state?](carry_abstractions.md) classifies
 exact abstractions and both input and output transformation sets.
 
+[Descent from the low bits](height_automata.md) gives an exact Boolean
+abstraction, its size and a circuit for a comparison on the actual orbit.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

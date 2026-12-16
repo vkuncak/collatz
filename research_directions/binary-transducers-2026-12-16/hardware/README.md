@@ -84,3 +84,29 @@ aigsim /tmp/t8.aig /tmp/t8.vec
 The three stimulus positions are reset, din and eof. The three
 outputs are valid, dout and done. The reference simulator also
 describes the outputs as properties, which we ignore here.
+
+## A circuit returning one bit
+
+[Chapter 70](../../../lean/book/Chapter70.html) asks whether
+$T^k(2^k+x)\ge3^B$ for an unsigned $k$-bit word $x$ including zero.
+Choose $1\le B\le k$, defaulting to the smallest $B$ with $3^B\ge2^k$.
+With this default the output also says whether every lift
+$X\ge2^k$ with these low bits has $T^k(X)\ge X$.
+
+~~~sh
+python3 -B -I -S height.py 1024
+python3 -B -I -S height.py 8 --threshold 6 --aag /tmp/h.aag --verilog /tmp/h.v
+iverilog -g2012 -Pheight_bench.K=8 -Pheight_bench.B=6 -o /tmp/h.vvp /tmp/h.v height_bench.sv
+vvp /tmp/h.vvp
+~~~
+
+This is a separate design with the same top-level module name.
+Assert `reset` for one cycle. Supply exactly $k$ bits to `din`
+on successive clocks, low bit first. The leading one is implicit.
+Read `high` when `done` becomes true. The two outputs remain stable
+until reset. There is no end-of-file input.
+
+For $(k,B)=(1,1),(4,1),(4,4),(8,6),(12,8)$, Icarus Verilog 12
+passed every input against ordinary integer arithmetic and
+AIGER 1.9.9 converted the ASCII files. Run the broader truth-table
+and bit-parallel checks with `python3 -B -I -S ../bands.py`.

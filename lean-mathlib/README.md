@@ -7,6 +7,14 @@ built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
 The [manifest](lake-manifest.json) pins the corresponding Mathlib
 release candidate.
 
+## Descent from the low bits
+
+[StreamDrop](CollatzAnalysis/StreamDrop.lean) supplies the verified power
+gap to [Chapter 70](../lean/book/Chapter70.html). For every start at least
+$2^k$, comparing $3^h$ with $2^k$ decides descent after $k$ steps.
+Run `lake build CollatzAnalysis.StreamDrop` and `lake env lean CheckStreamDrop.lean`.
+See the [receipt](stream_drop_verification.txt).
+
 ## Height and time on the fall clock
 
 [SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer

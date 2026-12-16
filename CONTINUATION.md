@@ -66,9 +66,16 @@ Lean proves the lower bound and grouped arithmetic.
 use Bouajjani, Habermehl and Vojnar. For a fixed carry multiplier
 all exact transition congruences are indexed by subsets of the
 ternary levels of the changes. Prescribing the input and prescribing
-the output give very different actions. Next apply exact abstractions
-before expiry to the height questions. No sequence of constant
-refinements is active.
+the output give very different actions.
+[Chapter 70](lean/book/Chapter70.html) applies exact abstraction to
+[height and descent](research_report/height_automata.md). For every
+start at least $2^k$ only its low $k$ bits matter to the descent
+test at time $k$, even after earlier drops. Power separation supplied
+by Mathlib removes the core premise. The state cost follows from
+the fixed-count height theorem, the arithmetic from a shrinking
+number of relevant carry bits. Next study the ordering of the actual
+heights across that interval and what the time of the maximum tells
+us about the whole path. No sequence of constant refinements is active.
 
 ## 15 December 2026 · Closing review of PR #75
 

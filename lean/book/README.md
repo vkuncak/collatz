@@ -32,6 +32,14 @@ trajectories. Throughout the book $T$ means the ordinary, exact
 shortcut. We name the finite map whenever we use it.
 The conjecture is open.
 
+To follow **binary iteration and inverse visits**, start with
+[the example from 13](../../guide/binary_transducers.md).
+[Chapter 64](Chapter64.html) asks how much a machine must remember,
+[Chapter 78](Chapter78.html) asks which inputs reach 1 by a deadline,
+and [Chapter 90](Chapter90.html) relates meetings to first appearances.
+The [closing assessment](../../research_report/binary_review.md)
+connects these questions to earlier chapters and lists open problems.
+
 For a short route, [take the tour](results.html) or
 [follow 27 and 31](#one-example-three-questions). They reach
 242 on different dates. Changing which of them is in the table
@@ -881,7 +889,8 @@ number column in the contents, reading paths and statement register
 from the destinations of the printed links. A second layout could move
 those same destinations. The check reads the saved PDF and compares
 each printed number with its link. It also checks the HTML, the PDF
-input fingerprint, the authority notice and the structure of the links.
+input fingerprint, the authority notice, the bookmark titles and hierarchy,
+and the structure of the links.
 It does not need network access.
 
 ## Extend a lesson

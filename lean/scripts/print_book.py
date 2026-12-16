@@ -156,7 +156,9 @@ class Edition:
                   '<h1>Results by question</h1>',
                   markup(one(root, "//main/header/p[last()]"))]
         for s in root.xpath("//main/section"):
-            heading = one(s, "./h2").text_content().strip()
+            # PDFDocEncoding reads byte 0xA0 as a euro sign. Give the
+            # nonbreaking separator in an HTML heading a printable label.
+            heading = one(s, "./h2").text_content().strip().replace("\xa0", "·")
             self.bookmarks.append((2, heading, s.get("id")))
             pieces.append(f'<div class="results-section" id="{s.get("id")}">{markup(one(s, "./h2"))}')
             for item in s.xpath("./article"):
@@ -415,16 +417,19 @@ def publish(edition, pdf, path):
         doc.save(path, garbage=3, deflate=True, no_new_id=True)
 
 
-def check(path, labels):
+def check(path, edition):
     with fitz.open(path) as doc:
         if doc.metadata.get("keywords") != "reader-sha256=" + digest():
             raise ValueError("Stale PDF. Regenerate it after the HTML or print code changes.")
         if not all(t in doc[0].get_text() for t in ("authoritative", "conventional fallback")):
             raise ValueError("The print edition must state its scope on page one")
-        for page, _, _, desired, printed in contents_rows(doc, labels):
+        expected = [(level, title) for level, title, _ in edition.bookmarks]
+        if [(level, title) for level, title, _ in doc.get_toc()] != expected:
+            raise ValueError("PDF bookmark titles or nesting differ from the book")
+        for page, _, _, desired, printed in contents_rows(doc, edition.page_labels):
             if printed != [desired]:
                 raise ValueError(f"Page {page.number + 1} shows {printed} for a link to {desired}")
-        print(f"Verified {len(labels)} printed page numbers against their destinations")
+        print(f"Verified {len(edition.page_labels)} printed page numbers against their destinations")
         internal = external = 0
         for i, pg in enumerate(doc):
             for link in pg.get_links():
@@ -449,14 +454,14 @@ def main():
     edition = Edition(args.ref)
     if args.check:
         edition.document()
-        check(args.output, edition.page_labels)
+        check(args.output, edition)
         return
     args.output.parent.mkdir(parents=True, exist_ok=True)
     data = print_bytes(edition, args.chromium)
     with TemporaryDirectory(dir=args.output.parent) as temp:
         fresh = Path(temp) / args.output.name
         publish(edition, data, fresh)
-        check(fresh, edition.page_labels)
+        check(fresh, edition)
         fresh.replace(args.output)
     print(args.output)
 

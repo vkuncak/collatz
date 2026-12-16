@@ -90,7 +90,7 @@ private theorem strip {w a p q : Nat} (hp : p<2^w) (_hq : q<2^a) (wa : w≤a)
       pow,Nat.mul_assoc,Nat.add_mul_div_left _ _ (Nat.two_pow_pos _)] at v
   exact v
 
-private theorem maximal {w a p q : Nat} (hp : p<2^w) (hq : q<2^a) (mix : Mixed g)
+theorem maximal {w a p q : Nat} (hp : p<2^w) (hq : q<2^a) (mix : Mixed g)
     (eq : ∀ u, 0<u → p+2^w*g u = q+2^a*l u) : a≤w := by
   by_cases wa : w<a
   · have de := strip hp hq (by omega) eq

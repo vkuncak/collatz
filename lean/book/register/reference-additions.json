@@ -778,6 +778,23 @@
       "venue": "Computer Aided Verification, LNCS 3114, 372–386",
       "doi": "10.1007/978-3-540-27813-9_29",
       "url": "https://hal.science/hal-00159512v1"
+    },
+    {
+      "id": "karatsuba1962",
+      "authors": "A. A. Karatsuba and Yu. P. Ofman",
+      "year": 1962,
+      "title": "Multiplication of many-digital numbers by automatic computers",
+      "venue": "Doklady Akademii Nauk SSSR 145(2), 293–294",
+      "url": "https://www.mathnet.ru/eng/dan/v145/i2/p293"
+    },
+    {
+      "id": "harvey2021",
+      "authors": "David Harvey and Joris van der Hoeven",
+      "year": 2021,
+      "title": "Integer multiplication in time O(n log n)",
+      "venue": "Annals of Mathematics 193(2), 563–617",
+      "doi": "10.4007/annals.2021.193.2.4",
+      "url": "https://www.texmacs.org/joris/nlogn/nlogn.pdf"
     }
   ]
 }

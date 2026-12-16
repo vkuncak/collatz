@@ -73,9 +73,17 @@ start at least $2^k$ only its low $k$ bits matter to the descent
 test at time $k$, even after earlier drops. Power separation supplied
 by Mathlib removes the core premise. The state cost follows from
 the fixed-count height theorem, the arithmetic from a shrinking
-number of relevant carry bits. Next study the ordering of the actual
-heights across that interval and what the time of the maximum tells
-us about the whole path. No sequence of constant refinements is active.
+number of relevant carry bits.
+[Chapter 71](lean/book/Chapter71.html) compares
+[squaring on three measures](research_report/squaring_circuits.md).
+We can fuse two prefix states without enumerating their product.
+Distinguish a hierarchy of definitions, shared gates on the stream
+and the circuit receiving a parameterized width all at once.
+The latter has a quasi-linear size upper bound via fast multiplication.
+All $k$ low wires can matter even for the Boolean height question.
+Next measure whether small summaries suffice to decide descent on
+a whole class. Then revisit height ordering and the time of the
+maximum. No sequence of constant refinements is active.
 
 ## 15 December 2026 · Closing review of PR #75
 

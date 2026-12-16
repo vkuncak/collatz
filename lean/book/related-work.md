@@ -1533,6 +1533,15 @@ parallel prefix construction used in our [Boolean networks](Chapter68.html).
 Shared prefix computations pass all the low bits between groups and
 supply the carries of the binary adders with logarithmic depth.
 
+**All input bits at once.** For [Chapter 71](Chapter71.html) we use
+[Karatsuba and Ofman](cite:karatsuba1962) to implement a split into
+two smaller Collatz calculations and a constant number of integer
+products. [Harvey and van der Hoeven](cite:harvey2021) explicitly
+include Boolean circuits in §1. Their size bound gives a theoretical
+$O(k\log^2(k+1))$ circuit for $k$ steps on a $k$-bit word. The
+number of gates, depth and size of a hierarchical description measure
+different resources.
+
 **Choosing an abstraction.** [Bouajjani, Habermehl and Vojnar](cite:bhv2004)
 merge states according to intersections with predicate languages
 (§4) or agreement on short continuations (§5). [Chapter 69](Chapter69.html)

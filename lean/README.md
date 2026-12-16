@@ -47,6 +47,10 @@ Run `lake build Collatz.StreamWidth` and `lake env lean CheckStreamBands.lean`.
 See the [receipt](stream_bands_verification.txt) and the
 [unconditional version](../lean-mathlib/CollatzAnalysis/StreamDrop.lean).
 
+[Chapter 71](book/Chapter71.html) proves the composition rule and divide-and-conquer evaluation.
+Run `lake build Collatz.StreamSensitive` and `lake env lean CheckStreamComposition.lean`.
+See the [receipt](stream_composition_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

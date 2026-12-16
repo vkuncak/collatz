@@ -209,3 +209,33 @@ the [report](../research_report/height_automata.md) counts its
 states and the [hardware example](../research_directions/binary-transducers-2026-12-16/hardware/README.md#a-circuit-returning-one-bit)
 implements the decision. This tests a fixed deadline on one
 input. It cannot justify extrapolating a convergence check.
+
+## Squaring and two different meanings of size
+
+[Chapter 71](../lean/book/Chapter71.html) starts from
+$T^{2k}(x)=T^k(T^k(x))$. Thirteen steps need only the list
+$1,2,3,6,12,13$. The same module definition can appear twice
+in one join. Its two calls see different values, so a small list
+need not mean a small flattened circuit.
+
+* **One bit at a time.** No upper bound on input length is needed.
+  Compose two powers by adding their clocks and rise counts and
+  concatenating their ternary carries. We can also keep the copies
+  separate and place registers between them. More registers can
+  shorten a hardware cycle at the cost of a longer wait for the
+  first digit.
+* **All bits at once.** Choose input width $n$ independently of
+  the power $k$. Split the $k$ low bits in half. The first half
+  tells us how to transform the next half before the second call.
+  The high part of a long input needs just one more multiply and
+  add. At $n=k$ this gives size $O(k^{\log_2 3})$ using Karatsuba,
+  or $O(k\log^2(k+1))$ with the theoretical multiplier of
+  [Harvey and van der Hoeven](https://doi.org/10.4007/annals.2021.193.2.4).
+  Asking just whether the endpoint is below the start still
+  needs all $k$ low input bits in the worst case for $X\ge2^k$.
+
+The [report](../research_report/squaring_circuits.md) distinguishes
+description length, gates, cycle depth and latency. For an induction
+proof we need a further distinction. Evaluating one integer cheaply
+and deciding a property of **every** integer in a class are different
+tasks.

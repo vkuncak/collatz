@@ -110,3 +110,55 @@ For $(k,B)=(1,1),(4,1),(4,4),(8,6),(12,8)$, Icarus Verilog 12
 passed every input against ordinary integer arithmetic and
 AIGER 1.9.9 converted the ASCII files. Run the broader truth-table
 and bit-parallel checks with `python3 -B -I -S ../bands.py`.
+
+## Two implementations of squaring
+
+[Chapter 71](../../../lean/book/Chapter71.html) · [Proof and counts](../../../research_report/squaring_circuits.md)
+
+For **streaming**, use the same pins and reset protocol as `power.py`.
+Here `square.py` supports the shortcut only and $k\ge1$. Each join
+refers to two modules. A pipeline register between them costs one
+extra cycle. Choose `--block L` for a flattened design with up to
+$L$ copies between registers. The first output bit occurs
+$k+\lfloor(k-1)/L\rfloor$ cycles after the first input, counting
+the first input cycle as zero.
+
+~~~sh
+python3 -B -I -S square.py 13 --hierarchy /tmp/chain.v --verilog /tmp/flat.v
+iverilog -g2012 -Pbench.K=13 -Pbench.SLOW=0 -o /tmp/chain.vvp /tmp/chain.v bench.sv
+vvp /tmp/chain.vvp
+python3 -B -I -S square.py 1024 --block 4
+~~~
+
+Replace `chain.v` by `flat.v` to test the other implementation.
+Both passed all inputs from 1 through 1,023 at powers 1, 2, 8, 13
+in Icarus Verilog 12. For large powers request **only**
+`--hierarchy` and keep the file as source. Elaboration would
+instantiate the full circuit. To reproduce a count of 64 joins,
+use `python3 -B -I -S square.py 18446744073709551616 --hierarchy /tmp/plan.v`.
+
+For **all input wires at once**, use `batch.py` with $k\ge1$ and
+`--inputs n` for $n\ge1$ (default $n=k$). The ASCII AIGER file has
+no registers. Bit 0 comes first on both vectors. Zero is permitted.
+For the one-bit variant, use exactly $k$ low bits and an implicit
+leading one, just as with `height.py`.
+
+~~~sh
+python3 -B -I -S batch.py 32 --inputs 50
+python3 -B -I -S batch.py 32 --inputs 50 --unroll
+python3 -B -I -S batch.py 64 --threshold 41
+python3 -B -I -S batch.py 8 --aag /tmp/b8.aag
+python3 -B -I -S square_check.py
+~~~
+
+For the last design file, AIGER 1.9.9 on `10110000` and `11111111`
+gives `0100000000000` and `0000010110011`, respectively. These
+are the exact $T^8$ values 2 and 6,560, low bit first.
+
+The script checks composition for both clocks through 8 steps per
+copy and all prefixes of width at most 8. It checks the plans through
+1,024, tests bits and exact pipeline timing up to 64 stages, checks
+small multiplier circuits and all thresholds through 12, tests
+both combinational implementations exhaustively for $n=k$ through
+13 and includes unequal widths and seeded random inputs through 256.
+These are separate from the proofs in Lean.

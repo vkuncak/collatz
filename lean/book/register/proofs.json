@@ -652,5 +652,10 @@
   {"ids":"N654","related":"observation-exact","lean":"Cuts.threshold Cuts.rotate Cuts.adjacent Cuts.arbitrary_observer Cuts.classify Cuts.truncate"},
   {"ids":"N658","related":"band-descent","lean":"Bands.descent Bands.same_descent Bands.band_descent Bands.after_drop CollatzAnalysis.StreamDrop.descent CollatzAnalysis.StreamDrop.same_descent CollatzAnalysis.StreamDrop.band_descent"},
   {"ids":"N659","related":"band-keys","lean":"Bands.observes Bands.suffix Bands.force_iff Bands.live_iff Bands.minimal Bands.exact"},
-  {"ids":"N661","related":"band-width","lean":"Bands.bit_step Bands.mask Bands.late_count Bands.bounded_count Bands.exact_count Bands.arithmetic_descent CollatzAnalysis.StreamDrop.arithmetic_descent"}
+  {"ids":"N661","related":"band-width","lean":"Bands.bit_step Bands.mask Bands.late_count Bands.bounded_count Bands.exact_count Bands.arithmetic_descent CollatzAnalysis.StreamDrop.arithmetic_descent"},
+  {"ids":"N663","related":"fusion-cascade","lean":"Fusion.assoc Fusion.valid Fusion.apply Fusion.ready Fusion.identify Fusion.composition Fusion.square"},
+  {"ids":"N664","related":"fusion-plan","lean":"Fusion.cost Fusion.span Fusion.power Fusion.limit Fusion.sharp"},
+  {"ids":"N665","related":"fusion-latency","lean":"Fusion.delayed Fusion.no_early Fusion.exact_delay"},
+  {"ids":"N666","related":"fusion-batch","lean":"Fusion.lift Fusion.product Fusion.correct Fusion.all_inputs Fusion.doubled"},
+  {"ids":"N668","related":"fusion-sensitive","lean":"Fusion.force_distinguishes Fusion.sensitive"}
 ]

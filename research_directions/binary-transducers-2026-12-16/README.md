@@ -226,3 +226,22 @@ The [core](../../lean/stream_bands_verification.txt) uses an explicit
 power gap premise for actual descent. The
 [Mathlib](../../lean-mathlib/stream_drop_verification.txt) result
 has no such premise.
+
+## Building powers by squaring
+
+[Proof and measurements](../../research_report/squaring_circuits.md) ·
+[Hardware checks](hardware/README.md#two-implementations-of-squaring)
+
+Keep $n$, the input width of a combinational circuit, separate
+from $k$, the number of shortcut steps. For a streaming machine
+the input has no prescribed length. Run from `lean/`.
+
+~~~sh
+lake build Collatz.StreamSensitive
+lake env lean CheckStreamComposition.lean
+lake env leanchecker -v Collatz.StreamUnique Collatz.StreamFusion Collatz.StreamBatch Collatz.StreamDelay Collatz.StreamSquaring Collatz.StreamSensitive
+~~~
+
+[Proof receipt](../../lean/stream_composition_verification.txt).
+The only change to the earlier modules is to expose the width
+comparison `Stream.maximal` used again in the composition proof.

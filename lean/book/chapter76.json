@@ -1,0 +1,66 @@
+{
+  "chapter": 76,
+  "title": "How much storage does one survival bit require?",
+  "subtitle": "Compare one pass over low digits, one pass over parities and a circuit with all the digits available together.",
+  "modules": [
+    {
+      "path": "Collatz/StreamLastDate.lean",
+      "title": "What is the last bit that can matter?"
+    },
+    {
+      "path": "Collatz/StreamFlip.lean",
+      "title": "Why one more bit cannot be discarded"
+    },
+    {
+      "path": "Collatz/StreamDigits.lean",
+      "title": "From periods to the smallest state on ordinary digits"
+    },
+    {
+      "path": "Collatz/StreamDecision.lean",
+      "title": "The exact equivalence for the whole machine"
+    },
+    {
+      "path": "Collatz/StreamPrice.lean",
+      "title": "A small signed counter for all deadlines"
+    },
+    {
+      "path": "Collatz/StreamPrices.lean",
+      "title": "Computing the increments"
+    },
+    {
+      "path": "Collatz/StreamCounter.lean",
+      "title": "Could a counter for survival alone use smaller increments?"
+    },
+    {
+      "path": "Collatz/StreamApply.lean",
+      "title": "From the shift register to actual drops"
+    },
+    {
+      "path": "Collatz/StreamTags.lean",
+      "title": "How many bits must a streaming decision keep?"
+    },
+    {
+      "path": "Collatz/StreamSlots.lean",
+      "title": "Counting the possible codes"
+    },
+    {
+      "path": "Collatz/StreamStorage.lean",
+      "title": "A lower bound without enumerating the states"
+    },
+    {
+      "path": "Collatz/StreamWires.lean",
+      "title": "Does every remaining wire matter?"
+    },
+    {
+      "path": "Collatz/StreamNormalize.lean",
+      "title": "Can we count the states of a large machine?"
+    },
+    {
+      "path": "Collatz/StreamHalves.lean",
+      "title": "Two halvings and a cyclic shift"
+    }
+  ],
+  "expected_exercises": [
+    "76.1"
+  ]
+}

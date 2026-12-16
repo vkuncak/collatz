@@ -33,6 +33,10 @@ of the answer set in [Chapter 75](../lean/book/Chapter75.html).
 Run `lake build CollatzAnalysis.StreamCounts` and `lake env lean CheckStreamCounts.lean`.
 See the [receipt](stream_counts_verification.txt).
 
+[StreamApply](CollatzAnalysis/StreamApply.lean) proves the [Chapter 76](../lean/book/Chapter76.html) results about actual descent with the verified power gap.
+Run `lake build CollatzAnalysis.StreamApply` and `lake env lean CheckStreamApply.lean`.
+See the [receipt](stream_apply_verification.txt).
+
 ## Height and time on the fall clock
 
 [SimpleResidue](CollatzAnalysis/SimpleResidue.lean) sums the integer

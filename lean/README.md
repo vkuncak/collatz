@@ -70,6 +70,10 @@ Run `lake build Collatz.StreamStairs` and `lake env lean CheckStreamCounts.lean`
 See the [receipt](stream_counts_verification.txt) and the
 [exact number of counts](../lean-mathlib/CollatzAnalysis/StreamCounts.lean).
 
+[Chapter 76](book/Chapter76.html) decides survival on ordinary low bits and proves a lower bound on the storage of any streaming solution.
+Run `lake build Collatz.StreamHalves` and `lake env lean CheckStreamApply.lean`.
+See the [receipt](stream_apply_verification.txt) and the [actual descent versions](../lean-mathlib/CollatzAnalysis/StreamApply.lean).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

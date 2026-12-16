@@ -162,3 +162,57 @@ small multiplier circuits and all thresholds through 12, tests
 both combinational implementations exhaustively for $n=k$ through
 13 and includes unequal widths and seeded random inputs through 256.
 These are separate from the proofs in Lean.
+
+## Surviving through a deadline
+
+[Chapter 76](../../../lean/book/Chapter76.html) ·
+[Comparison](../../../research_report/survival_machines.md)
+
+Use `watch.py` to decide whether any step through $k$ drops below
+a start $X\ge2^k$. A high output means **no** drop. After generating
+a design for $k$, use the printed number $s$ of relevant bits.
+Depending on $k$, this is $k$ or $k-1$. No leading one or end marker
+is needed. The AIG files use the same register order as generated
+Verilog.
+
+~~~sh
+python3 -B -I -S watch.py 64 serial --aag /tmp/through64.aag
+python3 -B -I -S watch.py 64 buffered
+python3 -B -I -S watch.py 64 parities
+python3 -B -I -S watch.py 64 parallel --aag /tmp/all64.aag
+python3 -B -I -S watch_check.py
+~~~
+
+The `serial` and `buffered` interfaces receive bits of $X$
+least significant first. The `parities` interface receives
+$X\bmod2,T(X)\bmod2,\ldots$ instead. For all three give one
+rising clock edge with `reset=1`, then $s$ with `reset=0`
+and one bit on `din` per clock. Use `high` once `done`
+goes high. Both outputs then hold until reset. The combinational
+`parallel` design supplies input wires `x0` through
+`x` followed by the index $s-1$, with `x0` least significant.
+Its sole output is `high`. It has no clock, reset or delay
+registers.
+
+The script checks every input through 13 steps against arbitrary
+precision iteration, then seeded inputs and paths on both sides of
+possible first drops for 16, 31, 32, 48, 64, 65, 127 and 128.
+The 256 and 1,024 rows only measure sizes. To test the clocked
+exports with Icarus Verilog, including the unused sixth bit, run
+
+~~~sh
+for m in serial buffered parities; do
+  p=0
+  if [ "$m" = parities ]; then p=1; fi
+  for k in 1 2 6 8; do
+    python3 -B -I -S watch.py "$k" "$m" --verilog /tmp/watch.v
+    iverilog -g2012 -Pwatch_bench.K="$k" -Pwatch_bench.PARITIES="$p" \
+      -o /tmp/watch.sim /tmp/watch.v watch_bench.sv
+    vvp /tmp/watch.sim
+  done
+done
+~~~
+
+All four AIGER exports at those widths also passed conversion with
+`aigtoaig`. This checks the file format. Functional checks use
+the original network and the independent Verilog testbench.

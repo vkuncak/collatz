@@ -36,6 +36,20 @@ def width(k):
     return lo
 
 
+def advance(net, q, c, bit):
+    """One low-first bit. The extra carry from adding q is used before truncation."""
+    w = len(c)
+    z = net.add(c, [net.both(bit, t) for t in q])
+    odd, half = z[0], z[1:]
+
+    def triple(x):
+        return net.add(x, [0]+x[:-1])[:w]
+
+    next_c = net.blend(odd, net.add(triple(half), bits(2, w))[:w], half)
+    next_q = net.blend(odd, triple(q), q)
+    return odd, next_q, next_c
+
+
 def circuit(k, threshold):
     if not 1 <= threshold <= k:
         raise ValueError("require 1 <= threshold <= power")
@@ -49,14 +63,7 @@ def circuit(k, threshold):
     c = net.bank("carry", w)
     running = net.any(ticks)
     more = net.any(rises)
-    z = net.add(c, [net.both(bit, t) for t in q])
-    odd, half = z[0], z[1:]
-
-    def triple(x):
-        return net.add(x, [0]+x[:-1])[:w]
-
-    next_c = net.blend(odd, net.add(triple(half), bits(2, w))[:w], half)
-    next_q = net.blend(odd, triple(q), q)
+    odd, next_q, next_c = advance(net, q, c, bit)
     drivers = net.decrement(ticks, running)
     drivers += net.decrement(rises, net.both(net.both(odd, running), more))
     # After k bits the result is latched. No further arithmetic is observed.

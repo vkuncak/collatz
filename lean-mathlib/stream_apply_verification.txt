@@ -1,0 +1,7 @@
+'CollatzAnalysis.StreamApply.actual_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamApply.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamApply.full_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamApply.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamApply.storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamApply.bits64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.StreamApply.wires' depends on axioms: [propext, Classical.choice, Quot.sound]

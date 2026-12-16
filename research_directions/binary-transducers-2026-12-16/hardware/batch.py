@@ -64,15 +64,18 @@ def multiply(net, a, b, cutoff=20):
     return add(net, lo+hi, [0]*half+cross, size)
 
 
-def summary(net, x, cutoff):
+def summary(net, x, cutoff, trace=None):
+    """Optionally collect the successive input parities at the leaves."""
     k = len(x)
     if k == 1:
+        if trace is not None:
+            trace.append(x[0])
         return [1, x[0]], [0, x[0]]
     a = k//2
     b = k-a
-    q, c = summary(net, x[:a], cutoff)
+    q, c = summary(net, x[:a], cutoff, trace)
     mid = add(net, multiply(net, q, x[a:], cutoff), c, len(q)+b)
-    p, e = summary(net, mid[:b], cutoff)
+    p, e = summary(net, mid[:b], cutoff, trace)
     value = add(net, multiply(net, p, mid[b:], cutoff), e, width(k))
     return fit(multiply(net, p, q, cutoff), width(k)), value
 

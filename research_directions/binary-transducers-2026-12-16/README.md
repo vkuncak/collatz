@@ -339,3 +339,59 @@ The [core receipt](../../lean/stream_counts_verification.txt)
 covers the recurrence and the exact equivalence on parity words.
 The [Mathlib receipt](../../lean-mathlib/stream_counts_verification.txt)
 covers the number of distinct answers as the earlier prefix varies.
+
+## One decision through a deadline
+
+[Chapter 76](../../lean/book/Chapter76.html) ·
+[Proof and measurements](../../research_report/survival_machines.md) ·
+[Four circuits](hardware/README.md)
+
+Run here. The first command checks every binary suffix partition
+against exact iteration for deadlines through 16. It also evaluates
+the separate state lower bound through 1,024, without enumerating
+those automata.
+
+~~~sh
+python3 -B -I -S survival.py
+g++ -O3 -std=c++20 survival_size.cpp -o /tmp/survival_size
+g++ -O3 -std=c++20 survival_direct.cpp -o /tmp/survival_direct
+/tmp/survival_size 64 30 verbose >/tmp/normalized.txt
+/tmp/survival_direct 64 >/tmp/direct.txt
+diff -u /tmp/direct.txt /tmp/normalized.txt
+tail -1 /tmp/direct.txt
+~~~
+
+Both C++ programs count the actual states with at least one
+successful suffix, layer by layer. Use a 64-bit host with several
+GiB of available memory for the largest example. Both programs
+support $1\le k\le64$. The first uses the normalized coordinate,
+merging pairs of sorted banks, then folding and rotating bit sets
+at small moduli. The second works with the ordinary carries by
+directly computing both successors. The two switches to a dense
+representation occur at different depths. The summary line gives
+$k,s$, total states including a single sink, largest live layer,
+its first depth and minimum register bits with external clock
+including rejection. At 64 it is `64 64 2411472709 487802019 37 29`.
+
+We compared the implementations at every layer through $k=40$
+and at multiples of four from 44 to 64. Through 40 we also checked
+the Python set count and a second run with the dense cutoff set
+to zero. Keep the default cutoff for large deadlines.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamHalves
+lake env lean CheckStreamApply.lean | diff -u stream_apply_verification.txt -
+lake env leanchecker -v Collatz.StreamLastDate Collatz.StreamFlip Collatz.StreamDigits Collatz.StreamDecision Collatz.StreamPrice Collatz.StreamPrices Collatz.StreamCounter Collatz.StreamApply Collatz.StreamTags Collatz.StreamSlots Collatz.StreamStorage Collatz.StreamWires Collatz.StreamNormalize Collatz.StreamHalves
+cd ../lean-mathlib
+lake build CollatzAnalysis.StreamApply
+lake env lean CheckStreamApply.lean | diff -u stream_apply_verification.txt -
+lake env leanchecker -v CollatzAnalysis.StreamApply
+~~~
+
+The [core](../../lean/stream_apply_verification.txt) covers the
+mathematical state classification, counter, register lower bound
+and transition formulas. The [Mathlib checks](../../lean-mathlib/stream_apply_verification.txt)
+give the corresponding results for actual descent without a
+separate power-gap premise. Neither state enumeration is a Lean proof.

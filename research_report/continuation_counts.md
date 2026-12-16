@@ -41,7 +41,7 @@ See [StreamSurvival](../lean/Collatz/StreamSurvival.lean) and
 
 The recurrence is a backward version of the classical active-word
 count of [Terras](https://doi.org/10.4064/aa-30-3-241-252).
-[Chapter 3](../lean/book/results.html#r-record-count) computes the
+[Chapter 4](../lean/book/results.html#r-record-count) computes the
 forward counts and [Chapter 50](../lean/book/Chapter50.html)
 studies partial blocks, where the positions of the words matter.
 The result above does not allow dropping the high-part restriction

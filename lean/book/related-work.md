@@ -1591,6 +1591,13 @@ different possible counts are indexed by threshold multipliers. Splitting
 at the least partial product as in the fluctuation argument of
 [Sparre Andersen](cite:andersen1954sums) computes the increases at all thresholds.
 
+[Chapter 76](Chapter76.html) gives the minimal states when the inputs are
+ordinary digits. It combines the prefix restriction of [Terras](cite:terras1976)
+with the earlier bound on the correction at a first contraction. This limits
+how many prefixes can share a code, even when only the final survival bit
+is needed. The two-increment test refines the [integer score](results.html#r-integer-score)
+by proving optimality for the chosen counter convention.
+
 Eliahou and Verger-Gaugry also prove that a limiting
 even fraction of $1/2$ **along every positive shortcut orbit** is
 equivalent to Collatz (Proposition 6). Their auxiliary map $U$

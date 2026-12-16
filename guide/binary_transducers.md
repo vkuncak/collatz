@@ -361,3 +361,54 @@ a label in a table. Writing the count itself can take 65 bits.
 See the [proof](../research_report/continuation_counts.md)
 and [exact table generator](../research_directions/binary-transducers-2026-12-16/stairs.py).
 The count doesn't tell us that a particular infinite path drops.
+
+## What an ordinary binary stream must remember
+
+Ask whether $T^i(X)\ge X$ for every $1\le i\le k$ and assume
+$X\ge2^k$. One drop followed by a recovery still counts as a
+drop. For a prefix of $d$ low bits with value $x$, let $h$
+count its rises and $c=T^d(x)$. Set
+$$
+    H=\lfloor k\log_3 2\rfloor,\qquad
+    s=\lfloor H\log_2 3\rfloor+1.
+$$
+Then $s=k$ or $k-1$. After $s$ steps a surviving orbit has
+at least $H+1$ rises, enough to survive to the deadline.
+At six steps we can stop after five. At 64 steps we need
+all 64 bits.
+
+Once there has been a coefficient contraction we can reject
+forever. Once a surviving prefix has $H+1$ rises we can accept.
+In every other case **the rise count and exactly the low
+$s-d$ bits of the carry** distinguish all the different
+tests on higher digits. Equal states have identical answers.
+Different states can be distinguished by a common suffix.
+
+| At 64 steps | Meaning |
+|---|---|
+| 23 bits | Lean lower bound on binary streaming storage, even with a free clock |
+| 29 bits | Exact minimum from two state enumerations with a free clock and unrestricted logic |
+| 47 bits | Implemented stream with a buffer for the first half and 45,619 AND gates |
+| 100 bits | Implemented stream with two arithmetic registers and 1,822 AND gates |
+| 0 internal bits | All 64 input wires at once and 54,181 AND gates |
+
+The two streaming designs include the clock and accept one
+digit per tick. The one with more storage also has a shorter
+path of gates between ticks. These are circuits for a single
+Boolean output. The transducer at the start of this guide
+produces the full integer for an input of **arbitrary** length.
+
+The cheapest version depends on what is supplied. With the
+**parities** as inputs, add 17 on a rise and subtract 29 on
+a fall, starting at zero. Reject on the first nonpositive score
+after a step. For 64 steps, no smaller difference between the
+two integer increments works with that convention. This circuit
+uses 20 register bits and 159 gates. It assumes the parities have
+already been computed.
+
+[Chapter 76](../lean/book/Chapter76.html) proves the state and
+counter theorems. The [report](../research_report/survival_machines.md)
+gives the counts and circuit comparisons. This still leaves the
+[escape question](../research_report/regular_escape.md) of how a
+fixed starting integer behaves under arbitrarily many zero
+extensions.

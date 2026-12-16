@@ -43,6 +43,10 @@ before that deadline, with no logarithm estimate needed.
 the exact state for counting. One count determines the entire Boolean
 test when the remaining inputs are parities.
 
+[How much storage does one survival bit require?](survival_machines.md)
+classifies the exact states on ordinary digits. It compares four circuits
+and gives a verified 23-bit lower bound at 64 steps.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

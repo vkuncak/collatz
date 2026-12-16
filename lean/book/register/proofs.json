@@ -675,5 +675,11 @@
   {"ids":"N685","related":"survival-count","lean":"Survival.spec Survival.split Survival.count_eq Survival.actual"},
   {"ids":"N686","related":"survival-profile","lean":"Survival.profile_iff Survival.earlier Survival.parity_iff Survival.child_count Survival.example_counts"},
   {"ids":"N687","related":"survival-rises","lean":"Survival.realize Survival.plateau Survival.strict Survival.count_key"},
-  {"ids":"N688","related":"survival-size","lean":"Survival.profile_iff Survival.example_stairs CollatzAnalysis.StreamScores.exact"}
+  {"ids":"N688","related":"survival-size","lean":"Survival.profile_iff Survival.example_stairs CollatzAnalysis.StreamScores.exact"},
+  {"ids":"N690","related":"survival-wires","lean":"Survival.Date.dates Survival.lastBit_spec Survival.cut Survival.trim Survival.branch Survival.wires CollatzAnalysis.StreamApply.wires"},
+  {"ids":"N691","related":"survival-keys","lean":"Survival.flip Survival.minimal Survival.remember Survival.reads_eq Survival.exact Survival.fixed Survival.full_state CollatzAnalysis.StreamApply.full_state"},
+  {"ids":"N692","related":"survival-counter","lean":"Survival.optimum Survival.Optimum.separates Survival.Optimum.correct Survival.Correct.compares Survival.least"},
+  {"ids":"N693","related":"survival-monitor","lean":"Survival.monitor Survival.actual_drop Survival.through Survival.sixty_four CollatzAnalysis.StreamApply.actual_drop CollatzAnalysis.StreamApply.through"},
+  {"ids":"N694","related":"survival-storage","lean":"Survival.nearby Survival.recover Survival.pack Survival.storage Survival.price64 Survival.storage64 Survival.bits64 CollatzAnalysis.StreamApply.faithful CollatzAnalysis.StreamApply.storage CollatzAnalysis.StreamApply.bits64"},
+  {"ids":"N696","related":"survival-offset","lean":"Survival.same_offset Survival.successors"}
 ]

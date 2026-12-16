@@ -107,10 +107,17 @@ state uses the extra external premise `RhinTwo`.
 give the minimal state for future parities. One count determines
 the entire test and there are quadratically many different counts
 at a given horizon across all earlier lengths.
-Next contrast the corresponding test on ordinary starting bits.
-Use the decomposition at the minimum for the rank and time of
-each actual orbit value. No sequence of constant refinements
-is active.
+[Chapter 76](lean/book/Chapter76.html) and the
+[through-deadline test](research_report/survival_machines.md)
+show exactly what has to be kept on ordinary input bits.
+Two integer increments suffice on supplied parities. For ordinary
+digits a first drop through step 64 needs at least 23 bits by
+the kernel proof and exactly 29 by two state enumerations,
+allowing a free clock. Normalizing each carry by its odd multiplier
+makes the two successors roundings followed by a cyclic shift.
+Next apply the decomposition at the minimum to actual heights,
+comparing rank with time and keeping the final rise count.
+No sequence of constant refinements is active.
 
 ## 15 December 2026 · Closing review of PR #75
 

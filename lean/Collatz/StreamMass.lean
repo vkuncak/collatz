@@ -10,7 +10,7 @@ $$
  N(r+1,d,h)=N(r,d+1,h)+N(r,d+1,h+1).
 $$
 This is the backward version of the classical
-[positive-prefix count](Chapter03.html). It holds for **any**
+[positive-prefix count](Chapter04.html). It holds for **any**
 affine continuation $a u+c$ with $a$ odd, as $u$ ranges over
 $0,\ldots,2^r-1$. In particular the carry $c$ disappears.
 

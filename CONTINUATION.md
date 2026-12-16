@@ -147,10 +147,13 @@ The needed case of Cobham's theorem is proved in core Lean.
 At fixed low depth $d$, arbitrarily large finite tables with at
 most $d$ distinct rows would imply Collatz. With unrestricted
 high parts first, all late dates recover the forward columns
-even for the cumulative question. Investigate the parity of the
-arrival time retained in the two subsequences of exact dates.
-Also examine other targets, coverage modulo powers of three
-and Stérin's odd-step budget.
+even for the cumulative question. [Chapter 82](lean/book/Chapter82.html) proves
+[nonregularity of each phase](research_report/arrival_phase.md)
+and rigidity for every block length. Arbitrary observation dates
+are classified. Next distinguish a permitted visit from the first
+visit being at a permitted date. The latter should be much more
+restrictive. Also examine regularity on a single progression
+using §82 of the report, targets other than 1, and the odd clock.
 The time and rank question at the boundary counts 40 and 41
 and streaming the order from nearby heights remain separate threads.
 No sequence of constant refinements is active.

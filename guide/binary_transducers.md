@@ -559,3 +559,23 @@ $k,n$ together give at most $d$ distinct rows. The kernel
 checks this criterion (`Basin.thin_tables`), the second
 order of limits (`Basin.full_cut`) and an example of two
 rows that merge and separate again (`Basin.meet_once`).
+
+## The two separate limits at exact dates
+
+[Chapter 82](../lean/book/Chapter82.html) proves that reaching
+1 at an **even** date is a nonregular language. So is reaching
+it at an **odd** date. This is unconditional. They form a
+disjoint partition of the convergent starts. If every positive
+start converges, their union has a two-state machine.
+
+The main theorem applies to any question unchanged after a
+fixed number $m>0$ of steps. If the question is regular it must
+be constant on the positive integers (`Basin.Stride.rigid`).
+The two phases are unchanged after two steps, yet 1 and 2 have
+different phases.
+
+The [proof and table](../research_report/arrival_phase.md)
+also classify arbitrary observation dates. Sampling at powers
+of two gives a nonregular language. Sampling at squares detects
+all convergent starts because both parities recur arbitrarily
+late. Lean checks this classification (`Basin.scheduled`).

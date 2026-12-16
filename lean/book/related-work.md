@@ -1639,6 +1639,12 @@ of [Glaister and Shallit](cite:glaistershallit1996) to give an
 exact cost at a fixed cut for all sufficiently late deadlines.
 One distinguishing high part works against every competing
 column of at least the same slope.
+
+[Chapter 82](Chapter82.html) extends the application of
+[Cobham's theorem](cite:cobham1969) to questions invariant
+under any fixed positive number of steps. The even and odd
+visits to 1 are each nonregular. This separates a condition
+on the total time from the fixed rise count in [Stérin](cite:sterin2020).
 the positive integers.
 
 Eliahou and Verger-Gaugry also prove that a limiting

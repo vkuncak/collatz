@@ -70,6 +70,10 @@ the number of possible high bits. At each fixed low depth the
 unrestricted machine eventually distinguishes every forward
 column. A different order gives a finite-table criterion for Collatz.
 
+[The parity of the arrival time](arrival_phase.md) proves
+nonregularity of both halves of the basin without assuming
+convergence, and classifies visits on an arbitrary set of dates.
+
 ## How long must we search to bound every future height?
 
 [One drop certificate](drop_scan.md) proves convergence through

@@ -1,0 +1,46 @@
+{
+  "chapter": 82,
+  "title": "The parity of the arrival time",
+  "subtitle": "An even visit and an odd visit each define a nonregular language. What happens if we inspect only at selected dates?",
+  "modules": [
+    {
+      "path": "Collatz/StreamFixedSteps.lean",
+      "title": "Taking whole blocks of steps"
+    },
+    {
+      "path": "Collatz/StreamStridePeriod.lean",
+      "title": "Removing the factors two and three again"
+    },
+    {
+      "path": "Collatz/StreamDoubleQuestion.lean",
+      "title": "A second question relates adjacent positions"
+    },
+    {
+      "path": "Collatz/StreamStrideConstant.lean",
+      "title": "Why two steps in the index suffice"
+    },
+    {
+      "path": "Collatz/StreamStrideRigidity.lean",
+      "title": "Returning to arbitrary positive starts"
+    },
+    {
+      "path": "Collatz/StreamPhase.lean",
+      "title": "Two nonregular languages whose union might be simple"
+    },
+    {
+      "path": "Collatz/StreamFiniteChange.lean",
+      "title": "Changing finitely many answers"
+    },
+    {
+      "path": "Collatz/StreamDates.lean",
+      "title": "Sampling exact dates in an arbitrary set"
+    },
+    {
+      "path": "Collatz/StreamPhaseRows.lean",
+      "title": "Both answers occur after every low prefix"
+    }
+  ],
+  "expected_exercises": [
+    "82.1"
+  ]
+}

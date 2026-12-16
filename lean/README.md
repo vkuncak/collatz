@@ -94,6 +94,10 @@ See the [receipt](stream_rigidity_verification.txt).
 Run `lake build Collatz.StreamCutSize` and `lake env lean CheckStreamCutSize.lean`.
 See the [receipt](stream_cut_size_verification.txt).
 
+[Chapter 82](book/Chapter82.html) proves nonregularity of each phase, extends the rigidity theorem to any fixed block of steps and classifies arbitrary observation dates.
+Run `lake build Collatz.StreamPhaseRows` and `lake env lean CheckStreamPhaseRows.lean`.
+See the [receipt](stream_phase_verification.txt).
+
 ## Optional unsigned arithmetic
 
 [Chapter 1A](book/Chapter01A.html) has a separate namespace

@@ -495,3 +495,18 @@ lake build Collatz.StreamCutSize
 lake env lean CheckStreamCutSize.lean | diff -u stream_cut_size_verification.txt -
 lake env leanchecker -v Collatz.StreamPlateau Collatz.StreamWindowLimit Collatz.StreamSmallTables Collatz.StreamTargetPower Collatz.StreamDistinguish Collatz.StreamFullCut Collatz.StreamCutSize
 ~~~
+
+## The parity of a visit
+
+[Chapter 82](../../lean/book/Chapter82.html) classifies
+[arbitrary observation dates](../../research_report/arrival_phase.md).
+The formal proof includes both phases, their disjointness
+and the extension to any fixed block length.
+
+From `lean/` run
+
+~~~sh
+lake build Collatz.StreamPhaseRows
+lake env lean CheckStreamPhaseRows.lean | diff -u stream_phase_verification.txt -
+lake env leanchecker -v Collatz.StreamFixedSteps Collatz.StreamStridePeriod Collatz.StreamDoubleQuestion Collatz.StreamStrideConstant Collatz.StreamStrideRigidity Collatz.StreamPhase Collatz.StreamFiniteChange Collatz.StreamDates Collatz.StreamPhaseRows
+~~~
